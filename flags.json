@@ -1,0 +1,784 @@
+{
+ "AC": {
+  "name": "Ascension Island",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Ascension Island.svg",
+  "licence": "Public domain"
+ },
+ "AI": {
+  "name": "Anguilla",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Anguilla.svg",
+  "licence": "Public domain"
+ },
+ "AS": {
+  "name": "American Samoa",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of American Samoa.svg",
+  "licence": "Public domain"
+ },
+ "BM": {
+  "name": "Bermuda",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Bermuda.svg",
+  "licence": "Public domain"
+ },
+ "BZ": {
+  "name": "Belize",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Belize.svg",
+  "licence": "Public domain"
+ },
+ "DM": {
+  "name": "Dominica",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Dominica.svg",
+  "licence": "Public domain"
+ },
+ "DO": {
+  "name": "Dominican Republic",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Dominican Republic.svg",
+  "licence": "Public domain"
+ },
+ "EA": {
+  "name": "Ceuta and Melilla",
+  "same_as": "ES"
+ },
+ "EC": {
+  "name": "Ecuador",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Ecuador.svg",
+  "licence": "Public domain"
+ },
+ "EH": {
+  "name": "Western Sahara (Sahrawi flag)",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Sahrawi Arab Democratic Republic.svg",
+  "licence": "Public domain"
+ },
+ "FJ": {
+  "name": "Fiji",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Fiji.svg",
+  "licence": "Public domain"
+ },
+ "FK": {
+  "name": "Falkland Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Falkland Islands.svg",
+  "licence": "Public domain"
+ },
+ "FM": {
+  "name": "Federated States of Micronesia",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Federated States of Micronesia.svg",
+  "licence": "Public domain"
+ },
+ "GA": {
+  "name": "Gabon",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Gabon.svg",
+  "licence": "Public domain"
+ },
+ "GD": {
+  "name": "Grenada",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Grenada.svg",
+  "licence": "Public domain"
+ },
+ "GH": {
+  "name": "Ghana",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Ghana.svg",
+  "licence": "Public domain"
+ },
+ "GM": {
+  "name": "The Gambia",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of The Gambia.svg",
+  "licence": "Public domain"
+ },
+ "GN": {
+  "name": "Guinea",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Guinea.svg",
+  "licence": "Public domain"
+ },
+ "GQ": {
+  "name": "Equatorial Guinea",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Equatorial Guinea.svg",
+  "licence": "Public domain"
+ },
+ "GS": {
+  "name": "South Georgia and the South Sandwich Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of South Georgia and the South Sandwich Islands.svg",
+  "licence": "CC0"
+ },
+ "GT": {
+  "name": "Guatemala",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Guatemala.svg",
+  "licence": "Public domain"
+ },
+ "GU": {
+  "name": "Guam",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Guam.svg",
+  "licence": "Public domain"
+ },
+ "GW": {
+  "name": "Guinea-Bissau",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Guinea-Bissau.svg",
+  "licence": "Public domain"
+ },
+ "HM": {
+  "name": "Heard Island and McDonald Islands",
+  "same_as": "AU"
+ },
+ "HT": {
+  "name": "Haiti",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Haiti.svg",
+  "licence": "Public domain"
+ },
+ "IC": {
+  "name": "Canary Islands",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of the Canary Islands.svg",
+  "licence": "Public domain"
+ },
+ "IO": {
+  "name": "British Indian Ocean Territory",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the British Indian Ocean Territory 2025.svg",
+  "licence": "Public domain"
+ },
+ "KE": {
+  "name": "Kenya",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Kenya.svg",
+  "licence": "Public domain"
+ },
+ "KI": {
+  "name": "Kiribati",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Kiribati.svg",
+  "licence": "Public domain"
+ },
+ "KM": {
+  "name": "Comoros",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Comoros.svg",
+  "licence": "Public domain"
+ },
+ "KN": {
+  "name": "Saint Kitts and Nevis",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Saint Kitts and Nevis.svg",
+  "licence": "Public domain"
+ },
+ "KW": {
+  "name": "Kuwait",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Kuwait.svg",
+  "licence": "Public domain"
+ },
+ "KY": {
+  "name": "Cayman Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Cayman Islands.svg",
+  "licence": "Public domain"
+ },
+ "MH": {
+  "name": "Marshall Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Marshall Islands.svg",
+  "licence": "Public domain"
+ },
+ "MP": {
+  "name": "Northern Mariana Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Northern Mariana Islands.svg",
+  "licence": "Public domain"
+ },
+ "MS": {
+  "name": "Montserrat",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Montserrat.svg",
+  "licence": "Public domain"
+ },
+ "MU": {
+  "name": "Mauritius",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Mauritius.svg",
+  "licence": "Public domain"
+ },
+ "MV": {
+  "name": "Maldives",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Maldives.svg",
+  "licence": "Public domain"
+ },
+ "MW": {
+  "name": "Malawi",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Malawi.svg",
+  "licence": "Public domain"
+ },
+ "MX": {
+  "name": "Mexico",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Mexico.svg",
+  "licence": "Public domain"
+ },
+ "MZ": {
+  "name": "Mozambique",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Mozambique.svg",
+  "licence": "Public domain"
+ },
+ "NC": {
+  "name": "New Caledonia (FLNKS/Kanak flag)",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of FLNKS.svg",
+  "licence": "Public domain"
+ },
+ "NF": {
+  "name": "Norfolk Island",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Norfolk Island.svg",
+  "licence": "CC0"
+ },
+ "NI": {
+  "name": "Nicaragua",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Nicaragua.svg",
+  "licence": "Public domain"
+ },
+ "NR": {
+  "name": "Nauru",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Nauru.svg",
+  "licence": "Public domain"
+ },
+ "OM": {
+  "name": "Oman",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Oman.svg",
+  "licence": "Public domain"
+ },
+ "PK": {
+  "name": "Pakistan",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Pakistan.svg",
+  "licence": "Public domain"
+ },
+ "PN": {
+  "name": "Pitcairn Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Pitcairn Islands.svg",
+  "licence": "Public domain"
+ },
+ "PW": {
+  "name": "Palau",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Palau.svg",
+  "licence": "Public domain"
+ },
+ "PY": {
+  "name": "Paraguay",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Paraguay.svg",
+  "licence": "Public domain"
+ },
+ "RW": {
+  "name": "Rwanda",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Rwanda.svg",
+  "licence": "Public domain"
+ },
+ "SB": {
+  "name": "Solomon Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Solomon Islands.svg",
+  "licence": "Public domain"
+ },
+ "SC": {
+  "name": "Seychelles",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Seychelles.svg",
+  "licence": "Public domain"
+ },
+ "SH": {
+  "name": "Saint Helena",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Saint Helena.svg",
+  "licence": "Public domain"
+ },
+ "SL": {
+  "name": "Sierra Leone",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Sierra Leone.svg",
+  "licence": "Public domain"
+ },
+ "SN": {
+  "name": "Senegal",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Senegal.svg",
+  "licence": "Public domain"
+ },
+ "ST": {
+  "name": "São Tomé and Príncipe",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of São Tomé and Príncipe.svg",
+  "licence": "Public domain"
+ },
+ "SV": {
+  "name": "El Salvador",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of El Salvador.svg",
+  "licence": "Public domain"
+ },
+ "SZ": {
+  "name": "Eswatini",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Eswatini.svg",
+  "licence": "Public domain"
+ },
+ "TA": {
+  "name": "Tristan da Cunha",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Tristan da Cunha.svg",
+  "licence": "Public domain"
+ },
+ "TC": {
+  "name": "Turks and Caicos Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the Turks and Caicos Islands.svg",
+  "licence": "Public domain"
+ },
+ "TD": {
+  "name": "Chad",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Chad.svg",
+  "licence": "Public domain"
+ },
+ "TG": {
+  "name": "Togo",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Togo.svg",
+  "licence": "Public domain"
+ },
+ "TK": {
+  "name": "Tokelau",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Tokelau.svg",
+  "licence": "Public domain"
+ },
+ "TL": {
+  "name": "East Timor",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of East Timor.svg",
+  "licence": "Public domain"
+ },
+ "TN": {
+  "name": "Tunisia",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Tunisia.svg",
+  "licence": "Public domain"
+ },
+ "TO": {
+  "name": "Tonga",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Tonga.svg",
+  "licence": "Public domain"
+ },
+ "TT": {
+  "name": "Trinidad and Tobago",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Trinidad and Tobago.svg",
+  "licence": "Public domain"
+ },
+ "TV": {
+  "name": "Tuvalu",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Tuvalu.svg",
+  "licence": "Public domain"
+ },
+ "TZ": {
+  "name": "Tanzania",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Tanzania.svg",
+  "licence": "Public domain"
+ },
+ "UG": {
+  "name": "Uganda",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Uganda.svg",
+  "licence": "Public domain"
+ },
+ "UY": {
+  "name": "Uruguay",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Uruguay.svg",
+  "licence": "Public domain"
+ },
+ "VC": {
+  "name": "Saint Vincent and the Grenadines",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Saint Vincent and the Grenadines.svg",
+  "licence": "Public domain"
+ },
+ "VE": {
+  "name": "Venezuela",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Venezuela.svg",
+  "licence": "Public domain"
+ },
+ "VG": {
+  "name": "British Virgin Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the British Virgin Islands.svg",
+  "licence": "Public domain"
+ },
+ "VI": {
+  "name": "United States Virgin Islands",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of the United States Virgin Islands.svg",
+  "licence": "Public domain"
+ },
+ "VU": {
+  "name": "Vanuatu",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Vanuatu.svg",
+  "licence": "Public domain"
+ },
+ "WS": {
+  "name": "Samoa",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Samoa.svg",
+  "licence": "Public domain"
+ },
+ "ZM": {
+  "name": "Zambia",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Zambia.svg",
+  "licence": "Public domain"
+ },
+ "DG": {
+  "name": "Diego Garcia",
+  "same_as": "IO"
+ },
+ "CA-AB": {
+  "name": "Alberta",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Alberta.svg",
+  "licence": "Public domain"
+ },
+ "CA-BC": {
+  "name": "British Columbia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of British Columbia.svg",
+  "licence": "Public domain"
+ },
+ "CA-MB": {
+  "name": "Manitoba",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Manitoba.svg",
+  "licence": "Public domain"
+ },
+ "CA-NB": {
+  "name": "New Brunswick",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of New Brunswick.svg",
+  "licence": "Public domain"
+ },
+ "CA-NS": {
+  "name": "Nova Scotia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Nova Scotia.svg",
+  "licence": "Public domain"
+ },
+ "CA-NT": {
+  "name": "Northwest Territories",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of the Northwest Territories.svg",
+  "licence": "Public domain"
+ },
+ "CA-ON": {
+  "name": "Ontario",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Ontario.svg",
+  "licence": "Public domain"
+ },
+ "CA-PE": {
+  "name": "Prince Edward Island",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Prince Edward Island.svg",
+  "licence": "Public domain"
+ },
+ "CA-SK": {
+  "name": "Saskatchewan",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Saskatchewan.svg",
+  "licence": "Public domain"
+ },
+ "CA-YT": {
+  "name": "Yukon",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Yukon.svg",
+  "licence": "Public domain"
+ },
+ "US-AR": {
+  "name": "Arkansas",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Arkansas.svg",
+  "licence": "Public domain"
+ },
+ "US-CT": {
+  "name": "Connecticut",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Connecticut.svg",
+  "licence": "Public domain"
+ },
+ "US-DE": {
+  "name": "Delaware",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Delaware.svg",
+  "licence": "Public domain"
+ },
+ "US-FL": {
+  "name": "Florida",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Florida.svg",
+  "licence": "Public domain"
+ },
+ "US-GA": {
+  "name": "Georgia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of the State of Georgia.svg",
+  "licence": "Public domain"
+ },
+ "US-IA": {
+  "name": "Iowa",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Iowa.svg",
+  "licence": "Public domain"
+ },
+ "US-ID": {
+  "name": "Idaho",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Idaho.svg",
+  "licence": "Public domain"
+ },
+ "US-IL": {
+  "name": "Illinois",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Illinois.svg",
+  "licence": "Public domain"
+ },
+ "US-KS": {
+  "name": "Kansas",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Kansas.svg",
+  "licence": "Public domain"
+ },
+ "US-KY": {
+  "name": "Kentucky",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Kentucky.svg",
+  "licence": "Public domain"
+ },
+ "US-LA": {
+  "name": "Louisiana",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Louisiana.svg",
+  "licence": "Public domain"
+ },
+ "US-MA": {
+  "name": "Massachusetts",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Massachusetts.svg",
+  "licence": "Public domain"
+ },
+ "US-ME": {
+  "name": "Maine",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Maine.svg",
+  "licence": "Public domain"
+ },
+ "US-MI": {
+  "name": "Michigan",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Michigan.svg",
+  "licence": "Public domain"
+ },
+ "US-MN": {
+  "name": "Minnesota",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Minnesota.svg",
+  "licence": "Public domain"
+ },
+ "US-MO": {
+  "name": "Missouri",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Missouri.svg",
+  "licence": "Public domain"
+ },
+ "US-MS": {
+  "name": "Mississippi",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Mississippi.svg",
+  "licence": "Copyrighted free use"
+ },
+ "US-MT": {
+  "name": "Montana",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Montana.svg",
+  "licence": "Public domain"
+ },
+ "US-NC": {
+  "name": "North Carolina",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of North Carolina.svg",
+  "licence": "Public domain"
+ },
+ "US-ND": {
+  "name": "North Dakota",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of North Dakota.svg",
+  "licence": "Public domain"
+ },
+ "US-NE": {
+  "name": "Nebraska",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Nebraska.svg",
+  "licence": "Public domain"
+ },
+ "US-NH": {
+  "name": "New Hampshire",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of New Hampshire.svg",
+  "licence": "Public domain"
+ },
+ "US-NJ": {
+  "name": "New Jersey",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of New Jersey.svg",
+  "licence": "Public domain"
+ },
+ "US-NV": {
+  "name": "Nevada",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Nevada.svg",
+  "licence": "Public domain"
+ },
+ "US-NY": {
+  "name": "New York",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of New York.svg",
+  "licence": "Public domain"
+ },
+ "US-OH": {
+  "name": "Ohio",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Ohio.svg",
+  "licence": "Public domain"
+ },
+ "US-OK": {
+  "name": "Oklahoma",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Oklahoma.svg",
+  "licence": "Public domain"
+ },
+ "US-OR": {
+  "name": "Oregon",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Oregon.svg",
+  "licence": "Public domain"
+ },
+ "US-PA": {
+  "name": "Pennsylvania",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Pennsylvania.svg",
+  "licence": "Public domain"
+ },
+ "US-RI": {
+  "name": "Rhode Island",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Rhode Island.svg",
+  "licence": "Public domain"
+ },
+ "US-SD": {
+  "name": "South Dakota",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of South Dakota.svg",
+  "licence": "Public domain"
+ },
+ "US-UT": {
+  "name": "Utah",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Utah.svg",
+  "licence": "Public domain"
+ },
+ "US-VA": {
+  "name": "Virginia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Virginia.svg",
+  "licence": "Public domain"
+ },
+ "US-VT": {
+  "name": "Vermont",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Vermont.svg",
+  "licence": "Public domain"
+ },
+ "US-WA": {
+  "name": "Washington",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Washington.svg",
+  "licence": "Public domain"
+ },
+ "US-WI": {
+  "name": "Wisconsin",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Wisconsin.svg",
+  "licence": "Public domain"
+ },
+ "US-WV": {
+  "name": "West Virginia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of West Virginia.svg",
+  "licence": "Public domain"
+ },
+ "US-WY": {
+  "name": "Wyoming",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Wyoming.svg",
+  "licence": "Public domain"
+ },
+ "US-AS": {
+  "name": "American Samoa",
+  "same_as": "AS",
+  "same_glyph": true
+ },
+ "US-GU": {
+  "name": "Guam",
+  "same_as": "GU",
+  "same_glyph": true
+ },
+ "US-MP": {
+  "name": "Northern Mariana Islands",
+  "same_as": "MP",
+  "same_glyph": true
+ },
+ "US-VI": {
+  "name": "U.S. Virgin Islands",
+  "same_as": "VI",
+  "same_glyph": true
+ }
+}
