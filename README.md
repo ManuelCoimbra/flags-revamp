@@ -56,11 +56,15 @@ Browsers fetch only the files that a page uses. In Chromium, English text takes 
 a common smiley 270 KB, and country flags add 590 KB, instead of 13 MB for each style. Emojis joined from several characters
 (👩‍🚀) are in one file of 2.2 MB. Letters that come from two files, such as "Če", lose their kerning.
 
+`dist/picker.html` is a page to search for a flag or an emoji, in English or Portuguese, and copy it. It needs `picker.js` and
+`web/` beside it. The names come from [emojibase](https://emojibase.dev) (MIT) and [Unicode CLDR](https://cldr.unicode.org)
+(Unicode License).
+
 ## Building
 
 ```sh
 pip install -r requirements.txt
-python build.py && python web.py && python demo.py
+python build.py && python web.py && python demo.py && python picker.py
 python tests/test_font.py
 python tests/test_styles.py
 python tests/test_emoji.py  # every emoji, in every spelling
@@ -73,6 +77,7 @@ with its source picture. `python tests/audit.py DIR` does the same for the shape
 and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.
 
 `python tests/test_web.py DIR` compares `dist/web/` with the whole fonts in a browser, and checks what pages fetch.
+`node tests/test_picker.js DIR` searches and copies in the picker.
 `python tests/audit_emoji.py DIR` compares every emoji with the picture it was traced from, in a browser.
 
 Google publishes Noto 3D as pictures. `python trace_emojis.py` fetches them and turns each into shapes of about 18 colours,
