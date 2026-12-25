@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write dist/index.html, a page that shows every added flag using the web font."""
 import json
-from pathlib import Path
+import emoji
 from build import ROOT, sequence
 
 flags = json.loads((ROOT / "flags.json").read_text())
@@ -14,6 +14,14 @@ PLACES = {
     "TH": "ประเทศไทย", "LA": "ປະເທດລາວ", "KH": "កម្ពុជា", "MM": "မြန်မာ", "AM": "Հայաստան", "GE": "საქართველო",
     "ET": "ኢትዮጵያ", "MV": "ދިވެހިރާއްޖެ", "BT": "འབྲུག་ཡུལ", "CA-NU": "ᓄᓇᕗᑦ", "MN": "ᠮᠣᠩᠭᠣᠯ",
 }
+groups = {}
+listed = {s: g for s, _, g, _ in emoji.listed()}
+for full, name in emoji.wanted().values():
+    groups.setdefault(listed[full], []).append(
+        f'<li title="{name}">{"".join(f"&#x{x:X};" for x in full)}</li>')
+titles = {"Component": "Skin tone and hair samples", "Flags": "Other flags"}
+emojis = "".join(f'<h2>{titles.get(g, g).replace("&", "&amp;")}</h2><ul class="e">{"".join(items)}</ul>'
+                 for g, items in groups.items())
 flag = lambda c: "".join(f"&#x{x:X};" for x in sequence(c))
 places = "".join(f'<li class="t">{flag(c)} <bdi>{n}</bdi></li>' for c, n in PLACES.items())
 (ROOT / "dist/index.html").write_text(f"""<!DOCTYPE html>
@@ -24,6 +32,7 @@ places = "".join(f'<li class="t">{flag(c)} <bdi>{n}</bdi></li>' for c, n in PLAC
 body {{ font: 15px/1.4 "Flags Revamp", sans-serif; background: #dcd8cc; color: #222; margin: 2rem auto; max-width: 1200px; padding: 0 1rem; }}
 ul {{ list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.2rem; }}
 .t {{ font: 26px/1.5 "Flags Revamp"; }}
+.e {{ font: 40px/1.2 "Flags Revamp"; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: .3rem; }}
 .f {{ font: 72px/1.15 "Flags Revamp"; display: block; white-space: nowrap; }}
 </style>
 <h1>Flags Revamp</h1>
@@ -35,5 +44,7 @@ ul {{ list-style: none; padding: 0; display: grid; grid-template-columns: repeat
 {part("Germany", lambda c: c.startswith("DE-"))}
 {part("Switzerland", lambda c: c.startswith("CH-"))}
 {part("Proposed", lambda c: c.startswith("XL-"))}
+<h1>The {len(emoji.wanted())} emojis</h1>
+{emojis}
 </html>
 """, "utf-8")

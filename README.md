@@ -20,15 +20,20 @@ Gujarati, Gurmukhi, Hebrew, Kannada, Khmer, Lao, Malayalam, Mongolian, Myanmar, 
 Thaana, Thai, Tibetan (Noto Serif) and Tifinagh. There is one weight, Regular. Chinese, Japanese and Korean are not
 included.
 
+`FlagsRevamp` also has all 1,665 emojis of Unicode's list that are not flags of places, from
+[Noto Color Emoji](https://github.com/googlefonts/noto-emoji), in yellow only: a skin tone is accepted, but shows the
+yellow emoji. The original's own hearts, circles, squares, rainbow, kangaroo and skull gave way to Noto's when they are
+used by themselves. ©®™‼⁉ℹ☸⚧ are text unless a variation selector (U+FE0F) asks for the emoji.
+
 ## Fonts
 
 | File in `dist/` | Use |
 | --- | --- |
-| `FlagsRevamp.ttf` | Install on a computer. COLR/CPAL and SVG colour tables. |
+| `FlagsRevamp.ttf` | Install on a computer. Flags, text and emojis. COLR/CPAL and SVG colour tables. |
 | `FlagsRevamp.woff2`, `.woff` | Web pages. COLR/CPAL only. |
-| `FlagsRevampPUA.*` | One Private Use Area character per flag, for software without ligatures. See `PUA_Mappings.txt`. |
-| `FlagsRevampOnly.ttf` | Flags without text, to add to a program's own fonts. |
-| `index.html` | Shows the added flags. |
+| `FlagsRevampPUA.*` | No emojis. One Private Use Area character per flag, for software without ligatures. See `PUA_Mappings.txt`. |
+| `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts. |
+| `index.html` | Shows the added flags and the emojis. |
 
 The sequences are the same as in BabelStone Flags: two regional indicators for a country (🇰🇪), or a black flag with
 tag characters for a subdivision (`US-OH` = `1F3F4 E0075 E0073 E006F E0068 E007F`). Software without colour font
@@ -40,6 +45,7 @@ support shows a waving flag with the code on it, as in the original.
 pip install -r requirements.txt
 python build.py && python demo.py
 python tests/test_font.py
+python tests/test_emoji.py  # every emoji, in every spelling
 python tests/test_text.py   # shapes text in every script and compares it with the Noto fonts
 ```
 
@@ -47,11 +53,20 @@ python tests/test_text.py   # shapes text in every script and compares it with t
 with its source picture. `python tests/audit.py DIR` does the same for the shapes at 1080 pixels high
 and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.
 
+`python tests/audit_emoji.py DIR` compares every emoji with Noto Color Emoji in a browser.
+
+`source/emoji/NotoColorEmoji-Yellow.ttf` is a part of the published `NotoColorEmoji-Regular.ttf` (without skin tones
+and flags), written by `python emoji.py FILE`.
+
+A font can have 65,535 glyphs, and every colour of a picture takes one. Some 3,000 are free. If more are needed, raise
+the numbers in `STEPS` in `emoji.py`.
+
 To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`.
 
 ## Limits
 
-- COLR version 0 has only solid colours, so gradients are drawn in fine steps.
+- COLR version 0 has only solid colours, so gradients are drawn in steps, finer on
+  large shapes. The steps can show when an emoji is drawn very large.
 - Details smaller than 2 of the font's 2048 units are left out, and lines about that thin can merge. The sea on
   Nicaragua's flag is the main case.
 - HM and EA show the flags of Australia and Spain, and DG shows the flag of the British Indian Ocean Territory.
@@ -67,6 +82,9 @@ Andrew West.
 
 The text is from the Noto fonts in `source/noto/`, Copyright 2022 The Noto Project Authors
 (<https://github.com/notofonts>), under the same licence. Noto is a trademark of Google LLC.
+
+The emojis are from Noto Color Emoji and, for software without colour fonts, Noto Emoji, Copyright 2013-2026 Google LLC,
+under the same licence. `emoji-test.txt` is Unicode's, under the [Unicode License](https://www.unicode.org/license.txt).
 
 The pictures in `flags/` come from Wikimedia Commons, directly or through the public-domain packages
 [svg-country-flags](https://github.com/hjnilsson/country-flags) and

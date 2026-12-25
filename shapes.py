@@ -42,6 +42,10 @@ class Flatten:
         self.curve([self.contours[-1][-1], *points])
 
     def qCurveTo(self, *points):
+        if points[-1] is None:  # a closed contour whose corners are all implied, halfway between its points
+            (x0, y0), (x1, y1) = points[0], points[-2]
+            points = (*points[:-1], ((x0 + x1) / 2, (y0 + y1) / 2))
+            self.moveTo(points[-1])
         for i, p in enumerate(points[:-1]):
             q = points[i + 1]
             end = q if i == len(points) - 2 else ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)

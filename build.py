@@ -5,15 +5,13 @@ Each SVG is flattened to solid-colour layers (COLR/CPAL), gets a monochrome
 fallback glyph assembled from the original font's own flag and letters, and is
 reached through the same character sequences the original font uses.
 """
-import argparse, copy, hashlib, inspect, json, math, multiprocessing, os, pickle, re
+import argparse, copy, hashlib, inspect, json, multiprocessing, pickle, re
 from pathlib import Path
 
 import pathops
 from fontTools import subset
 from fontTools.misc.transform import Transform
-from fontTools.pens.cu2quPen import Cu2QuPen
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
@@ -27,6 +25,8 @@ from lxml import etree
 from picosvg.svg import SVG
 from picosvg.svg_transform import Affine2D
 
+import emoji
+import painting
 import shapes
 import text_font
 
@@ -37,9 +37,6 @@ VERSION = "2.000"
 # The original font's flag box: 1800 units high, 100 units of space each side.
 BOTTOM, TOP, SIDE = -100, 1700, 100
 HEIGHT = TOP - BOTTOM
-MIN_AREA = 4  # smallest contour kept, by its box in square units: 2 by 2, on a flag 1800 high
-CURVE_ERROR = 0.4
-COLOUR_MERGE = 5  # largest per-channel difference treated as the same colour
 GRADIENT_STEP = 14  # colour change between two steps of a gradient
 
 
@@ -158,9 +155,7 @@ def rgba(value, opacity):
 
 
 def gradients_of(root):
-    """{id: function that splits a path into [(colour, path)]}: COLR version 0 has only solid fills.
-
-    Each step is painted over the one before, so that no seams show between them."""
+    """{id: function that splits a path into [(colour, path)]}"""
     ns = "{http://www.w3.org/2000/svg}"
 
     def reader(el):
@@ -174,82 +169,16 @@ def gradients_of(root):
             stops.append((offset, rgba(get("stop-color", "#000"), float(get("stop-opacity", 1)))))
         if not stops:
             return None
-
-        def colour(t):
-            for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-                if t0 <= t < t1:
-                    return tuple(round(a + (b - a) * (t - t0) / (t1 - t0)) for a, b in zip(c0, c1))
-            return stops[0][1] if t < stops[0][0] else stops[-1][1]
-
-        edges = {stops[0][0]}  # where the colour changes, from the start to the end
-        for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-            n = max(1, -(-max(abs(a - b) for a, b in zip(c0, c1)) // GRADIENT_STEP))
-            edges.update(t0 + (t1 - t0) * i / n for i in range(n + 1))
-        edges = sorted(edges)
-        steps = [(edges[-1], stops[-1][1])]  # (up to here, this colour), from the end to the start
-        steps += [(t1, colour((t0 + t1) / 2)) for t0, t1 in reversed(list(zip(edges, edges[1:])))]
-        steps.append((edges[0], stops[0][1]))
         place = Affine2D.fromstring(el.get("gradientTransform", ""))
         get = lambda k, d=0: float(el.get(k, d))
-
-        def region(t):
-            """The part of the plane where the gradient is before t."""
-            path = pathops.Path()
-            pen = TransformPen(path.getPen(), tuple(place))
-            if el.tag == ns + "linearGradient":
-                x, y = get("x1"), get("y1")
-                dx, dy = get("x2") - x, get("y2") - y
-                far = 40000 / max(1e-9, math.hypot(dx, dy) * min(place_scale(place)))
-                corners = [(t, -far), (t, far), (t - far, far), (t - far, -far)]
-                points = [(x + dx * u - dy * v, y + dy * u + dx * v) for u, v in corners]
-                pen.moveTo(points[0])
-                for q in points[1:]:
-                    pen.lineTo(q)
-            else:
-                cx, cy, r = get("cx"), get("cy"), get("r") * t
-                fx, fy = get("fx", cx), get("fy", cy)
-                cx, cy, k = fx + (cx - fx) * t, fy + (cy - fy) * t, .5522847 * r
-                pen.moveTo((cx + r, cy))
-                pen.curveTo((cx + r, cy + k), (cx + k, cy + r), (cx, cy + r))
-                pen.curveTo((cx - k, cy + r), (cx - r, cy + k), (cx - r, cy))
-                pen.curveTo((cx - r, cy - k), (cx - k, cy - r), (cx, cy - r))
-                pen.curveTo((cx + k, cy - r), (cx + r, cy - k), (cx + r, cy))
-            pen.closePath()
-            return path
-
-        def split(shape):
-            pieces = [(steps[0][1], shape)]
-            for t, c in steps[1:]:
-                if t <= 0 and el.tag == ns + "radialGradient":
-                    continue
-                area = region(t)
-                piece = shapes.combine(pathops.PathOp.INTERSECTION, shape, area)
-                if c[3] < 255 or pieces[-1][0][3] < 255:  # see-through steps must not overlap
-                    last = pieces[-1]
-                    pieces[-1] = (last[0], shapes.combine(pathops.PathOp.DIFFERENCE, last[1], area))
-                pieces.append((c, piece))
-            return [(c, p) for c, p in pieces if any(True for _ in p.contours)]
-        return split
+        if el.tag == ns + "linearGradient":
+            return painting.gradient(stops, GRADIENT_STEP, place, line=(get("x1"), get("y1"), get("x2"), get("y2")))
+        cx, cy = get("cx"), get("cy")
+        return painting.gradient(stops, GRADIENT_STEP, place,
+                               circles=(get("fx", cx), get("fy", cy), 0, cx, cy, get("r")))
 
     found = {el.get("id"): reader(el) for el in root.iter(ns + "linearGradient", ns + "radialGradient")}
     return {k: v for k, v in found.items() if v}
-
-
-def place_scale(m):
-    """The least and greatest stretch of an affine transform."""
-    a, b, c, d = m[:4]
-    e, f = math.hypot(a + d, b - c), math.hypot(a - d, b + c)
-    return max(1e-9, abs(e - f) / 2), (e + f) / 2
-
-
-def close(a, b):
-    return a[3] == b[3] and max(abs(x - y) for x, y in zip(a, b)) <= COLOUR_MERGE
-
-
-def visible(contour):
-    """Not a speck. (Its own area would not tell: that is zero for a contour that crosses itself.)"""
-    x0, y0, x1, y1 = contour.bounds
-    return (x1 - x0) * (y1 - y0) >= MIN_AREA
 
 
 def convert(path):
@@ -262,24 +191,7 @@ def convert(path):
     pen = box.getPen()
     pen.moveTo((0, 0)); pen.lineTo((width, 0)); pen.lineTo((width, HEIGHT)); pen.lineTo((0, HEIGHT)); pen.closePath()
 
-    layers = []  # [colour, [paths], [bounds]]
-
-    def add(colour, p):
-        # Join the lowest reachable layer of this colour: a path may move down past layers that it does not
-        # touch. Paths that may overlap stay apart, because uniting them is where skia-pathops goes wrong.
-        b = p.bounds
-        touches = lambda layer: any(b[0] <= o[2] and o[0] <= b[2] and b[1] <= o[3] and o[1] <= b[3] for o in layer[2])
-        target = None
-        for layer in reversed(layers):
-            if touches(layer):
-                break
-            if close(layer[0], colour):
-                target = layer
-        if target:
-            target[1].append(p); target[2].append(b)
-        else:
-            layers.append([colour, [p], [b]])
-
+    stack = painting.Stack()
     for shape in pico.shapes():
         ref = re.match(r"url\(#(.+?)\)", shape.fill)
         opacity = shape.opacity * shape.fill_opacity
@@ -290,39 +202,22 @@ def convert(path):
         b = p.bounds
         if b[0] < -1 or b[1] < -1 or b[2] > width + 1 or b[3] > HEIGHT + 1:
             p = shapes.combine(pathops.PathOp.INTERSECTION, p, box)
-        if not any(map(visible, p.contours)):
+        if not any(map(painting.visible, p.contours)):
             continue
         if ref:
             pieces = [((*c[:3], round(c[3] * opacity)), q) for c, q in gradients[ref.group(1)](p)]
         else:
             pieces = [(rgba(shape.fill, opacity), p)]
         for colour, p in pieces:
-            if colour[3] >= 6:
-                add(colour, p)
+            if colour[3]:
+                stack.add(colour, p)
 
-    out = []
-    place = Transform(1, 0, 0, -1, SIDE, TOP)
-    for colour, paths, _ in layers:
-        kept = pathops.Path()
-        for contour in (c for p in paths for c in p.contours):
-            if visible(contour):
-                contour.draw(kept.getPen())
-        ttpen = TTGlyphPen(None)
-        kept.draw(TransformPen(Cu2QuPen(ttpen, CURVE_ERROR, all_quadratic=True), place))
-        glyph = ttpen.glyph()
-        if not glyph.numberOfContours:
-            continue
-        glyph.coordinates.toInt()
-        glyph.program = Program(); glyph.program.fromBytecode(b"")
-        svgpen = SVGPathPen(None)
-        glyph.draw(svgpen, None)
-        out.append((colour, glyph, svgpen.getCommands()))
-    return width, out
+    return width, stack.glyphs(Transform(1, 0, 0, -1, SIDE, TOP))
 
 
-CONVERSION = Path(shapes.__file__).read_bytes() + "".join(
-    [inspect.getsource(f) for f in (inline_css, expand_uses, normalised_svg, rgba, gradients_of, place_scale, visible, close, convert)]
-    + [repr((BOTTOM, TOP, SIDE, MIN_AREA, CURVE_ERROR, COLOUR_MERGE, GRADIENT_STEP))]).encode()
+CONVERSION = Path(shapes.__file__).read_bytes() + Path(painting.__file__).read_bytes() + "".join(
+    [inspect.getsource(f) for f in (inline_css, expand_uses, normalised_svg, rgba, gradients_of, convert)]
+    + [repr((BOTTOM, TOP, SIDE, GRADIENT_STEP))]).encode()
 
 
 def cached(job):
@@ -503,13 +398,8 @@ class Builder:
                 table.tables.append(t)
         table.tables.sort(key=lambda t: (t.platformID, t.platEncID))
 
-        flag_lookups = font["GSUB"].table.LookupList.Lookup if "GSUB" in font else []
-        moved = {old[cp]: g for cp, g in chars.items() if cp in old}
-        for lookup in flag_lookups:
-            for st in lookup.SubTable:
-                for ligs in st.ligatures.values():
-                    for lig in ligs:
-                        lig.Component = [moved.get(c, c) for c in lig.Component]
+        flag_lookups = self.flag_lookups = font["GSUB"].table.LookupList.Lookup if "GSUB" in font else []
+        self.replace_components({old[cp]: g for cp, g in chars.items() if cp in old})
         for tag in ("GSUB", "GPOS", "GDEF"):
             text[tag].table  # decompile with the new names
             text[tag].ensureDecompiled(recurse=True)
@@ -530,6 +420,90 @@ class Builder:
         os2.sxHeight, os2.sCapHeight = (round(getattr(main["OS/2"], k) * scale) for k in ("sxHeight", "sCapHeight"))
         os2.recalcUnicodeRanges(font)
         os2.recalcCodePageRanges(font)
+
+    def replace_components(self, moved):
+        """Let the flag sequences use other glyphs for their characters."""
+        for lookup in self.flag_lookups:
+            for st in lookup.SubTable:
+                for ligs in st.ligatures.values():
+                    for lig in ligs:
+                        lig.Component = [moved.get(c, c) for c in lig.Component]
+                assert not moved.keys() & st.ligatures.keys()
+
+    def spell_out(self, forms, cmap):
+        """Let the flag sequences have variation selectors, which not all software skips."""
+        selector = cmap[emoji.VS16]
+        for lookup in self.flag_lookups:
+            for st in lookup.SubTable:
+                for first, ligs in st.ligatures.items():
+                    if first != cmap[0x1F3F3] and first != cmap[0x1F3F4]:
+                        continue
+                    for lig in list(ligs):
+                        if lig.Component[0] != cmap[emoji.ZWJ]:
+                            continue
+                        middle, last = lig.Component[:-1], lig.Component[-1]
+                        ends = [[last], [last, selector]] + ([[forms[last]]] if last in forms else [])
+                        for start in ([], [selector]):
+                            for end in ends:
+                                extra = otTables.Ligature()
+                                extra.Component, extra.LigGlyph = start + middle + end, lig.LigGlyph
+                                extra.CompCount = len(extra.Component) + 1
+                                if extra.Component != lig.Component:
+                                    ligs.append(extra)
+                    ligs.sort(key=lambda lig: -len(lig.Component))
+
+    def add_emojis(self, drawings):
+        """Add {sequence: (advance, plain glyph, [(rgba, glyph, svg path)])}, sharing equal shapes."""
+        font, same, glyphs = self.font, {}, {}
+        plain = TTFont(emoji.PLAIN)
+
+        def fallback(name, source, advance):
+            glyph = copy.deepcopy(plain["glyf"][source])
+            glyph.expand(plain["glyf"])
+            if glyph.isComposite():
+                parts, pen = DecomposingRecordingPen(plain.getGlyphSet()), TTGlyphPen(None)
+                plain.getGlyphSet()[source].draw(parts)
+                parts.replay(pen)
+                glyph = pen.glyph()
+            glyph.program = Program(); glyph.program.fromBytecode(b"")
+            if glyph.numberOfContours:
+                glyph.coordinates.translate(((advance - plain["hmtx"][source][0]) // 2, 0))
+            self.add_glyph(name, glyph, advance)
+
+        for sequence, (advance, source, shapes_) in drawings.items():
+            name = "emoji." + "_".join(f"{c:X}" for c in sequence)
+            layers = []
+            for i, (colour, glyph, _) in enumerate(shapes_):
+                key = advance, tuple(glyph.coordinates), tuple(glyph.endPtsOfContours), bytes(glyph.flags)
+                if key not in same:
+                    same[key] = f"{name}.{i}"
+                    self.add_glyph(same[key], copy.deepcopy(glyph), advance)
+                layers.append(LayerRecord(same[key], self.colour(colour)))
+            fallback(name, source, advance)
+            self.colr[name], self.docs[name] = layers, [(c, d) for c, _, d in shapes_]
+            glyphs[sequence] = name
+
+        old, chars = dict(font.getBestCmap()), {}
+        for (first, *rest), name in glyphs.items():
+            # A character that is text by default stays text, if there is a glyph for that.
+            if not rest and (first not in old or old[first] in self.colr):
+                chars[first] = name
+        fallback("emoji.keycap", plain.getBestCmap()[emoji.KEYCAP], advance)
+        chars[emoji.KEYCAP] = "emoji.keycap"
+        for table in font["cmap"].tables:
+            table.cmap.update({c: g for c, g in chars.items() if table.format == 12 or c <= 0xFFFF})
+        self.replace_components({old[c]: g for c, g in chars.items() if c in old})
+
+        # Text characters with an emoji form: browsers look for it in this table. The flags know both forms.
+        forms = {s[0]: g for s, g in glyphs.items() if len(s) == 1 and s[0] not in chars}
+        table = CmapSubtable.newSubtable(14)
+        table.platformID, table.platEncID, table.language, table.cmap = 0, 5, 0xFF, {}
+        table.uvsDict = {emoji.VS16: sorted(forms.items())}
+        font["cmap"].tables.append(table)
+        font["cmap"].tables.sort(key=lambda t: (t.platformID, t.platEncID))
+        self.spell_out({old[c]: g for c, g in forms.items()}, font.getBestCmap())
+        self.attach(font["GSUB"].table, emoji.lookups(font.getBestCmap(), glyphs))
+        font["OS/2"].recalcUnicodeRanges(font)
 
     @staticmethod
     def attach(gsub, lookups):
@@ -579,8 +553,10 @@ class Builder:
             if lang.ReqFeatureIndex != 0xFFFF:
                 lang.ReqFeatureIndex = position[lang.ReqFeatureIndex]
 
-    def finish(self, family, out, text):
+    def finish(self, family, out, text, emojis):
         self.add_text(text)
+        if emojis:
+            self.add_emojis(emojis)
         font, order = self.font, self.order
         font.setGlyphOrder(order)
         font["glyf"].glyphOrder = order
@@ -608,8 +584,12 @@ class Builder:
                 rec.string = new
             elif rec.nameID == 10:
                 rec.string = str(rec).replace("BabelStone Flags", family) + " Text is from the Noto fonts."
+                if emojis:
+                    rec.string += " Emojis are from Noto Color Emoji, in yellow only."
             elif rec.nameID == 0:
                 rec.string = str(rec) + ". Text: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)"
+                if emojis:
+                    rec.string += ". Emojis: Copyright 2013-2026 Google LLC (https://github.com/googlefonts/noto-emoji)"
         font["head"].fontRevision = float(VERSION)
         out.parent.mkdir(exist_ok=True)
         font.save(out)
@@ -622,7 +602,7 @@ class Builder:
             web.save(out.with_suffix("." + flavor))
 
 
-def build(source, family, out, flags, art, extra, mapped):
+def build(source, family, out, flags, art, extra, mapped, emojis):
     b = Builder(source)
     font = b.font
     cmap = font.getBestCmap()
@@ -705,7 +685,7 @@ def build(source, family, out, flags, art, extra, mapped):
             for s in lk.SubTable:
                 for v in s.ligatures.values():
                     v.sort(key=lambda l: -len(l.Component))
-    b.finish(family, out, text_font.text_font(ROOT / ".cache"))
+    b.finish(family, out, text_font.text_font(ROOT / ".cache"), emojis)
 
 
 def flags_only(source, out):
@@ -753,10 +733,11 @@ def main():
             extra[code] = nxt[code[:2]]
             nxt[code[:2]] += 1
     text_font.text_font(cache).close()
-    jobs = [(ROOT / "source/BabelStoneFlags.ttf", FAMILY, ROOT / "dist/FlagsRevamp.ttf", flags, art, extra, False)]
+    jobs = [(ROOT / "source/BabelStoneFlags.ttf", FAMILY, ROOT / "dist/FlagsRevamp.ttf", flags, art, extra, False,
+             emoji.drawings(cache))]
     solo = {c: f for c, f in flags.items() if not f.get("same_glyph")}
     jobs.append((ROOT / "source/BabelStoneFlagsPUA.ttf", FAMILY + " PUA", ROOT / "dist/FlagsRevampPUA.ttf",
-                 solo, art, extra, True))
+                 solo, art, extra, True, None))
     with multiprocessing.Pool(2) as pool:
         pool.starmap(build, jobs)
     flags_only(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/FlagsRevampOnly.ttf")
