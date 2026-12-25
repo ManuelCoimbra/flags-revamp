@@ -194,6 +194,7 @@ def main():
                          f'font-display: swap; src: url({file}.woff2) format("woff2"); '
                          f"unicode-range: {unicode_range(chars & characters)}; }}")
     (OUT / "flags-revamp.css").write_text("\n".join(faces) + "\n", "utf-8")
+    shutil.copy(ROOT / "OFL.txt", OUT)  # it has to go with every copy
     for p in sorted(OUT.iterdir(), key=lambda p: -p.stat().st_size):
         print(p.name, p.stat().st_size)
 

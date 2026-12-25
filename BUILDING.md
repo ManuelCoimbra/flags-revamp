@@ -39,6 +39,8 @@ the pictures of how the samples should look. `node tests/test_pages.js DIR` open
 `python build.py --pictures FILE` writes a font with the flags and emojis but no text (21 MB), for programs that add it to
 their own fonts. It is made from `dist/FlagsRevamp.ttf` and not kept here.
 
+`python release.py` packs the files of a release; [RELEASING.md](RELEASING.md) has the steps.
+
 ## What was added to BabelStone Flags
 
 - all 75 "Unsupported ISO 3166-1 Country Codes" listed on the BabelStone page (AI to ZM)

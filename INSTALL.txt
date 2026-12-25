@@ -1,0 +1,29 @@
+FLAGS REVAMP: HOW TO INSTALL
+
+Regular is the file FlagsRevamp.ttf. The other three are for real bold and italics.
+
+
+WINDOWS
+1. If you have an older Flags Revamp, remove it first: Settings > Personalization > Fonts > Flags Revamp > Uninstall.
+2. Unpack the zip. Windows can't install the fonts properly from inside it.
+3. Select the four .ttf files, right-click and choose Install.
+4. Close and reopen your programs, and choose the font "Flags Revamp".
+
+MAC
+Unpack the zip, open each .ttf file and choose Install.
+
+LINUX
+Copy the .ttf files to ~/.local/share/fonts, then run: fc-cache -f
+
+ANDROID AND IPHONE
+Phones mostly keep to their own fonts, so you can't switch the whole phone to this one. It works:
+- in apps that let you add a font file: unpack the zip in your files app, then pick FlagsRevamp.ttf in the app;
+- on websites that use it.
+
+
+GOOD TO KNOW
+- Others see these flags and emojis only if they have the font too.
+- Some programs draw emojis with the system's font, whatever font you choose.
+- Older programs show some skin tones in yellow.
+
+The font is free to use, change and share under the SIL Open Font License, in OFL.txt.
