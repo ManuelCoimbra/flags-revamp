@@ -17,9 +17,14 @@ EUROPEAN = {"DFLT", "latn", "cyrl", "grek"}
 UPEM = 2048  # as in the flag font
 
 
-def sources():
-    files = sorted(NOTO.glob("*.ttf"))
-    return sorted(files, key=lambda f: f.stem != f"{MAIN}-Regular")  # Noto Sans first: it wins shared characters
+def sources(style="Regular"):
+    """The fonts for a style. Only Noto Sans has italics; a font without the style lends its nearest one."""
+    files = []
+    for regular in sorted(NOTO.glob("*-Regular.ttf")):
+        found = [regular.with_stem(regular.stem.replace("Regular", s))
+                 for s in (style, "Bold" if style.startswith("Bold") else "Regular", "Regular")]
+        files.append(next(f for f in found if f.exists()))
+    return sorted(files, key=lambda f: f.stem.split("-")[0] != MAIN)  # Noto Sans first: it wins shared characters
 
 
 def european(cp):
@@ -37,13 +42,15 @@ def own_scripts(font, main):
             scripts.ScriptRecord, scripts.ScriptCount = own, len(own)
 
 
-def prepare(path, out, main):
+def prepare(path, out, main, only=None):
     font = TTFont(path)
     own_scripts(font, main)
     # The script fonts carry a copy of basic Latin; Noto Sans provides that.
     keep = {cp for cp in font.getBestCmap()
             if not 0xE000 <= cp <= 0xF8FF 
             and (ud.script(cp) != "Deva" if main else not european(cp) or cp == 0x20)}
+    if only is not None:
+        keep = only
     options = subset.Options(layout_features=["*"], glyph_names=True, hinting=False, notdef_outline=True,
                              name_IDs=["*"], drop_tables=["STAT", "gasp", "prep", "fpgm", "cvt ", "DSIG", "MATH", "vhea", "vmtx", "VORG"])
     sub = subset.Subsetter(options)
@@ -109,9 +116,13 @@ def unify_joiners(font):
         font["GDEF"].table.GlyphClassDef.classDefs.pop(name, None)
 
 
-def text_font(cache):
-    """Return the merged font, from the cache when nothing has changed."""
-    files = sources()
+def make(cache, style):
+    text_font(cache, style).close()
+
+
+def text_font(cache, style="Regular"):
+    """Return the merged font of a style, from the cache when nothing has changed."""
+    files = sources(style)
     key = hashlib.sha256(b"".join(f.read_bytes() for f in files) + Path(__file__).read_bytes()).hexdigest()
     hit = cache / f"text-{key}.ttf"
     if not hit.exists():
@@ -121,6 +132,12 @@ def text_font(cache):
                 parts.append(f"{tmp}/{i:02}.ttf")
                 prepare(f, parts[-1], i == 0)
                 name_joiners(parts[-1])
+            # Noto's italics lack a few characters: lend them the upright ones.
+            upright = files[0].with_stem(files[0].stem.replace("BoldItalic", "Bold").replace("Italic", "Regular"))
+            lent = TTFont(upright).getBestCmap().keys() - TTFont(files[0]).getBestCmap().keys()
+            if lent:
+                parts.append(f"{tmp}/lent.ttf")
+                prepare(upright, parts[-1], True, lent)
             font = merge.Merger().merge(parts)
             unify_joiners(font)
             font.save(hit)

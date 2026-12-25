@@ -5,7 +5,7 @@ Each SVG is flattened to solid-colour layers (COLR/CPAL), gets a monochrome
 fallback glyph assembled from the original font's own flag and letters, and is
 reached through the same character sequences the original font uses.
 """
-import argparse, copy, hashlib, inspect, json, multiprocessing, pickle, re
+import argparse, copy, hashlib, inspect, json, multiprocessing, os, pickle, re
 from pathlib import Path
 
 import pathops
@@ -32,7 +32,8 @@ import text_font
 
 ROOT = Path(__file__).resolve().parent
 FAMILY = "Flags Revamp"
-VERSION = "2.000"
+STYLES = ("Regular", "Bold", "Italic", "BoldItalic")
+VERSION = "2.100"
 
 # The original font's flag box: 1800 units high, 100 units of space each side.
 BOTTOM, TOP, SIDE = -100, 1700, 100
@@ -346,8 +347,10 @@ def lookup_glyphs(font):
 
 
 class Builder:
-    def __init__(self, source):
-        self.font = TTFont(source)
+    def __init__(self, source, style):
+        self.font, self.style = TTFont(source), style
+        if style != "Regular":  # for a few old programs; it would double each of these files
+            del self.font["SVG "]
         self.order = self.font.getGlyphOrder()
         self.colr, self.palettes = self.font["COLR"].ColorLayers, self.font["CPAL"].palettes
         self.colours = {}
@@ -408,7 +411,7 @@ class Builder:
             self.attach(font["GSUB"].table, flag_lookups)
 
         # Noto Sans's line spacing; the original's cuts off accents on capitals.
-        main = TTFont(text_font.sources()[0])
+        main = TTFont(text_font.sources(self.style)[0])
         scale = font["head"].unitsPerEm / main["head"].unitsPerEm
         up, down = round(main["hhea"].ascent * scale), round(main["hhea"].descent * scale)
         hhea, os2 = font["hhea"], font["OS/2"]
@@ -420,6 +423,13 @@ class Builder:
         os2.sxHeight, os2.sCapHeight = (round(getattr(main["OS/2"], k) * scale) for k in ("sxHeight", "sCapHeight"))
         os2.recalcUnicodeRanges(font)
         os2.recalcCodePageRanges(font)
+        bold, italic = "Bold" in self.style, "Italic" in self.style
+        os2.usWeightClass = 700 if bold else 400
+        os2.fsSelection = os2.fsSelection & ~0b1100001 | italic | bold << 5 | (not bold and not italic) << 6
+        font["head"].macStyle = bold | italic << 1
+        font["post"].italicAngle = main["post"].italicAngle
+        for k in ("caretSlopeRise", "caretSlopeRun"):
+            setattr(hhea, k, getattr(main["hhea"], k))
 
     def replace_components(self, moved):
         """Let the flag sequences use other glyphs for their characters."""
@@ -573,9 +583,13 @@ class Builder:
                     f'<g transform="scale(1,-1)">{paths}</g></svg>', gid, gid, True))
         name = font["name"]
         ps = family.replace(" ", "")
+        style = self.style.replace("BoldItalic", "Bold Italic")
+        full = family
+        if style != "Regular":
+            full, ps = f"{family} {style}", f"{ps}-{self.style}"
         original = name.getDebugName(5)
         for rec in list(name.names):
-            new = {1: family, 3: f"{family}:{VERSION}", 4: family, 6: ps, 16: family,
+            new = {1: family, 2: style, 3: f"{full}:{VERSION}", 4: full, 6: ps, 16: family, 17: style,
                    5: f"Version {VERSION}; based on BabelStone Flags {original.replace('Version ', '')}",
                    7: "", 8: "", 11: "", 12: ""}.get(rec.nameID)
             if new == "":
@@ -594,7 +608,7 @@ class Builder:
         out.parent.mkdir(exist_ok=True)
         font.save(out)
         font.close()
-        for flavor in ("woff2", "woff"):
+        for flavor in ("woff2", "woff") if self.style == "Regular" else ("woff2",):
             web = TTFont(out)
             web.flavor = flavor
             if "SVG " in web:  # browsers use COLR; the SVG copy would triple the download
@@ -602,8 +616,8 @@ class Builder:
             web.save(out.with_suffix("." + flavor))
 
 
-def build(source, family, out, flags, art, extra, mapped, emojis):
-    b = Builder(source)
+def build(source, family, out, flags, art, extra, mapped, emojis, style):
+    b = Builder(source, style)
     font = b.font
     cmap = font.getBestCmap()
     ligs = None
@@ -685,7 +699,7 @@ def build(source, family, out, flags, art, extra, mapped, emojis):
             for s in lk.SubTable:
                 for v in s.ligatures.values():
                     v.sort(key=lambda l: -len(l.Component))
-    b.finish(family, out, text_font.text_font(ROOT / ".cache"), emojis)
+    b.finish(family, out, text_font.text_font(ROOT / ".cache", style), emojis)
 
 
 def flags_only(source, out):
@@ -732,14 +746,17 @@ def main():
         if "-" in code and code not in PRIVATE and not f.get("same_glyph"):
             extra[code] = nxt[code[:2]]
             nxt[code[:2]] += 1
-    text_font.text_font(cache).close()
-    jobs = [(ROOT / "source/BabelStoneFlags.ttf", FAMILY, ROOT / "dist/FlagsRevamp.ttf", flags, art, extra, False,
-             emoji.drawings(cache))]
+    drawings = emoji.drawings(cache)
+    jobs = [(ROOT / "source/BabelStoneFlags.ttf", FAMILY,
+             ROOT / f"dist/FlagsRevamp{'' if style == 'Regular' else '-' + style}.ttf",
+             flags, art, extra, False, drawings, style) for style in STYLES]
     solo = {c: f for c, f in flags.items() if not f.get("same_glyph")}
     jobs.append((ROOT / "source/BabelStoneFlagsPUA.ttf", FAMILY + " PUA", ROOT / "dist/FlagsRevampPUA.ttf",
-                 solo, art, extra, True, None))
-    with multiprocessing.Pool(2) as pool:
-        pool.starmap(build, jobs)
+                 solo, art, extra, True, None, "Regular"))
+    with multiprocessing.Pool(min(len(jobs), os.cpu_count())) as pool:
+        pool.starmap(text_font.make, [(cache, style) for style in STYLES], chunksize=1)
+    with multiprocessing.Pool(min(len(jobs), os.cpu_count())) as pool:
+        pool.starmap(build, jobs, chunksize=1)
     flags_only(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/FlagsRevampOnly.ttf")
     (ROOT / "dist/PUA_Mappings.txt").write_text(
         (ROOT / "source/Flag_PUA_Mappings.txt").read_text("utf-8-sig").rstrip("\n") + "\n\n# Added by Flags Revamp\n"

@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import emoji  # noqa: E402
 from build import lookup_glyphs  # noqa: E402
 
-path = ROOT / "dist/FlagsRevamp.ttf"
+path = ROOT / "dist" / (sys.argv[1] if len(sys.argv) > 1 else "FlagsRevamp.ttf")  # or the file of another style
 font = TTFont(path)
 hbfont, order = hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), font.getGlyphOrder()
 colr, cmap = font["COLR"].ColorLayers, font.getBestCmap()

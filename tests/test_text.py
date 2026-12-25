@@ -1,4 +1,7 @@
-"""Check that text in every script is shaped exactly as in the original Noto font."""
+"""Check that text in every script is shaped exactly as in the original Noto font.
+
+    python tests/test_text.py [Bold|Italic|BoldItalic]
+"""
 import json, random, re, sys
 from pathlib import Path
 import uharfbuzz as hb
@@ -10,7 +13,9 @@ sys.path.insert(0, str(ROOT))
 import text_font  # noqa: E402
 from build import sequence  # noqa: E402
 
-UPEM, TOLERANCE = 2048, 3  # each source is rounded from 1000 units
+UPEM = 2048
+# Each source is rounded from 1000 units. In an outline two such roundings add up: accent and letter, or both edges.
+TOLERANCE = [0] + [3] * 4 + [4] * 4  # cluster, advances and offsets, outline
 
 
 def load(path):
@@ -41,23 +46,24 @@ def valid(font, text):
 
 
 def same(a, b):
-    return len(a) == len(b) and all(x[0] == y[0] and all(abs(p - q) <= TOLERANCE for p, q in zip(x, y)) for x, y in zip(a, b))
+    return len(a) == len(b) and all(all(abs(p - q) <= t for p, q, t in zip(x, y, TOLERANCE)) for x, y in zip(a, b))
 
 
-new = load(ROOT / "dist/FlagsRevamp.ttf")
+STYLE = sys.argv[1] if len(sys.argv) > 1 else "Regular"
+new = load(ROOT / f"dist/FlagsRevamp{'' if STYLE == 'Regular' else '-' + STYLE}.ttf")
 flag = "".join(map(chr, sequence("KE")))
 ohio = "".join(map(chr, sequence("US-OH")))
 failed = 0
 rng = random.Random(1)
 names = json.loads((ROOT / "tests/names.json").read_text("utf-8"))
-for path in text_font.sources():
+for path in text_font.sources(STYLE):
     source = load(path)
     by_script = {}
     for cp in TTFont(path).getBestCmap():
         by_script.setdefault(ud.script(cp), []).append(chr(cp))
-    main = path.stem == "NotoSans-Regular"
+    main = path.stem.startswith("NotoSans-")
     scripts = [s for s in by_script if s not in ("Zyyy", "Zinh", "Zzzz") and not (main and s == "Deva") and (main or s not in ("Latn", "Grek", "Cyrl"))]
-    if path.stem == "NotoSansThaana-Regular":
+    if path.stem.startswith("NotoSansThaana-"):
         scripts = ["Thaa"]  # its Arabic digits come from Noto Sans Arabic
     for s in scripts:
         chars = sorted(by_script[s])

@@ -17,7 +17,9 @@ Every flag emoji for a country or region now has a glyph. The original flags and
 It also replaces the original's ASCII letters with [Noto Sans](https://notofonts.github.io): accented Latin, Greek and
 Cyrillic, plus Arabic, Armenian, Bengali, Canadian Aboriginal syllabics, Cherokee, Devanagari, Ethiopic, Georgian,
 Gujarati, Gurmukhi, Hebrew, Kannada, Khmer, Lao, Malayalam, Mongolian, Myanmar, N'Ko, Oriya, Sinhala, Tamil, Telugu,
-Thaana, Thai, Tibetan (Noto Serif) and Tifinagh. There is one weight, Regular. Chinese, Japanese and Korean are not
+Thaana, Thai, Tibetan (Noto Serif) and Tifinagh. There are four styles: Regular, Bold,
+Italic and Bold Italic. Noto has italics for Latin, Greek and Cyrillic only, and no bold for Mongolian, N'Ko and Tifinagh;
+those use the nearest style. Flags and emojis are the same in all four. Chinese, Japanese and Korean are not
 included.
 
 `FlagsRevamp` also has all 1,665 emojis of Unicode's list that are not flags of places, from
@@ -30,7 +32,8 @@ used by themselves. ©®™‼⁉ℹ☸⚧ are text unless a variation selector 
 | File in `dist/` | Use |
 | --- | --- |
 | `FlagsRevamp.ttf` | Install on a computer. Flags, text and emojis. COLR/CPAL and SVG colour tables. |
-| `FlagsRevamp.woff2`, `.woff` | Web pages. COLR/CPAL only. |
+| `FlagsRevamp-Bold.ttf`, `-Italic`, `-BoldItalic` | Install these as well for real bold and italics. COLR/CPAL colour tables only. |
+| `FlagsRevamp*.woff2`, `FlagsRevamp.woff` | Web pages. COLR/CPAL only. |
 | `FlagsRevampPUA.*` | No emojis. One Private Use Area character per flag, for software without ligatures. See `PUA_Mappings.txt`. |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts. |
 | `index.html` | Shows the added flags and the emojis. |
@@ -45,8 +48,10 @@ support shows a waving flag with the code on it, as in the original.
 pip install -r requirements.txt
 python build.py && python demo.py
 python tests/test_font.py
+python tests/test_styles.py
 python tests/test_emoji.py  # every emoji, in every spelling
 python tests/test_text.py   # shapes text in every script and compares it with the Noto fonts
+python tests/test_text.py Bold   # or Italic, BoldItalic; test_emoji.py takes a file name
 ```
 
 `node tests/render.js DIR && python tests/compare.py DIR` (needs Playwright, Pillow and NumPy) compares each glyph
