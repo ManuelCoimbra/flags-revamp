@@ -1,0 +1,73 @@
+# Building Flags Revamp
+
+```sh
+pip install -r requirements.txt
+python build.py && python web.py && python picker.py && python test_page.py
+python tests/test_font.py
+python tests/test_styles.py
+python tests/test_emoji.py  # every emoji, in every spelling
+python tests/test_text.py   # shapes text in every script and compares it with the Noto fonts
+python tests/test_text.py Bold   # or Italic, BoldItalic; test_emoji.py takes a file name
+```
+
+`node tests/render.js DIR && python tests/compare.py DIR` (needs Playwright, Pillow and NumPy) compares each glyph
+with its source picture. `python tests/audit.py DIR` does the same for the shapes at 1080 pixels high
+and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.
+
+`python tests/test_web.py DIR` compares `dist/web/` with the whole fonts in a browser, and checks what pages fetch.
+`node tests/test_picker.js DIR` searches and copies in the picker.
+`python tests/audit_emoji.py DIR` compares every emoji with the picture it was traced from, in a browser.
+
+Google publishes Noto 3D as pictures. `python trace_emojis.py` fetches them and turns each into shapes of about 18 colours,
+in `source/emoji/Noto3D.zip`. A font can hold pictures, too, but Qt and Pango then showed nothing of the font but the
+emojis: no flags and no text. The script needs [potrace](https://potrace.sourceforge.net), SciPy, Pillow and imagequant; building the
+fonts does not.
+
+A font can have 65,535 glyphs, and every colour of a picture takes one. If more are needed, lower `COLOURS` in
+`trace_emojis.py`. Skin tones take one glyph each: Google draws all tones on the same outlines, so they are the yellow
+emoji's shapes in other colours. COLR version 0 has room for 65,535 layers. It holds the tones of single characters and of
+some other people; `colr.py` puts the others in COLR version 1, with the yellow emoji in version 0.
+
+To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`.
+
+`index.html`, `picker.html` and `test.html` in `dist/` are written by hand. `picker.py` writes the names of the flags and emojis,
+from [emojibase](https://emojibase.dev) (MIT) and [Unicode CLDR](https://cldr.unicode.org) (Unicode License), and `test_page.py`
+the pictures of how the samples should look. `node tests/test_pages.js DIR` opens the website and the test page.
+
+## What was added to BabelStone Flags
+
+- all 75 "Unsupported ISO 3166-1 Country Codes" listed on the BabelStone page (AI to ZM)
+- the 5 other emoji regions it lacked: Ascension Island (AC), Diego Garcia (DG), Ceuta and Melilla (EA),
+  Canary Islands (IC) and Tristan da Cunha (TA)
+- the 38 US states it lacked, plus US-AS, US-GU, US-MP and US-VI
+- the 10 Canadian provinces and territories it lacked
+- the 15 German states and 17 Swiss cantons it lacked
+- a proposed flag for the Levant (Levantine Arabic), at the private code point U+10F000. It is not official, and
+  its designer is not known; the drawing here is a redrawing
+
+The original flags and sequences are unchanged. Its ASCII letters gave way to Noto Sans, and its hearts, circles, squares,
+rainbow, kangaroo and skull to Google's when they are used by themselves.
+
+A flag is two regional indicators for a country (🇰🇪), or a black flag with tag characters for a region
+(`US-OH` = `1F3F4 E0075 E0073 E006F E0068 E007F`), as in the original. Software without colour fonts shows a waving flag with the
+code on it.
+
+The scripts besides Latin, Greek and Cyrillic are Arabic, Armenian, Bengali, Canadian Aboriginal syllabics, Cherokee, Devanagari,
+Ethiopic, Georgian, Gujarati, Gurmukhi, Hebrew, Kannada, Khmer, Lao, Malayalam, Mongolian, Myanmar, N'Ko, Oriya, Sinhala, Tamil,
+Telugu, Thaana, Thai, Tibetan (Noto Serif) and Tifinagh. Noto has italics for Latin, Greek and Cyrillic only, and no bold for
+Mongolian, N'Ko and Tifinagh; those use the nearest style.
+
+`FlagsRevamp.ttf` has COLR/CPAL colour tables, and SVG for the flags. The other files have COLR/CPAL only.
+
+## Limits
+
+- COLR version 0 has only solid colours, so gradients are drawn in steps, finer on
+  large shapes. The emojis have about 18 colours each. The steps can show when one is drawn very large.
+- Software that knows only COLR version 0 shows about half of the skin tones in yellow: those of couples and of many
+  people with a gender, a job or a sport. Browsers know version 1, except for older ones and maybe Safari.
+- Details smaller than 2 of the font's 2048 units are left out, and lines about that thin can merge. The sea on
+  Nicaragua's flag is the main case.
+- HM and EA show the flags of Australia and Spain, and DG shows the flag of the British Indian Ocean Territory.
+- NC shows the FLNKS (Kanak) flag. New Caledonia also flies the flag of France.
+- A stray vowel mark or joiner outside a word may be placed slightly differently than in the Noto fonts.
+- Letters that come from two of the web files, such as "Če", lose their kerning.

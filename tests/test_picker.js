@@ -38,17 +38,28 @@ const assert = require('assert'), dist = path.join(__dirname, '../dist'), out = 
   for (const t of ['Countries', 'Regions', 'People', 'Symbols']) { await page.click(`[data-t=${t}]`); await picture(t); }
   // Every entry copies exactly itself
   const wrong = await page.evaluate(async () => {
-    const bad = [], write = navigator.clipboard.writeText;
+    const bad = [], write = navigator.clipboard.writeText, spelled = t => t;
     let got; navigator.clipboard.writeText = async t => { got = t };
     for (const tab of new Set(ITEMS.map(i => i[2]))) {
       document.querySelector(`[data-t="${tab}"]`).click();
       for (const b of document.querySelectorAll('section:last-child [data-n], section [data-n]')) {
-        b.click(); await 0; if (got !== b.querySelector('i').textContent || got !== ITEMS[b.dataset.n][0]) bad.push(ITEMS[b.dataset.n]);
+        b.click(); await 0; if (got !== b.querySelector('i').textContent || got !== spelled(ITEMS[b.dataset.n][0])) bad.push(ITEMS[b.dataset.n]);
       }
     }
     delete navigator.clipboard.writeText; return bad;
   });
   assert.deepEqual(wrong, []);
+  // With a skin tone, what is copied is in Unicode's list
+  const listed = new Set(fs.readFileSync(path.join(__dirname, '../source/emoji/emoji-test.txt'), 'utf8').split('\n')
+    .filter(l => /; (fully-qualified|component)/.test(l)).map(l => String.fromCodePoint(...l.split(';')[0].trim().split(' ').map(x => parseInt(x, 16)))));
+  await page.click('#tone'); await page.click('#tones [aria-label=medium]'); await page.click('[data-t=People]'); await picture('tones');
+  const toned = await page.evaluate(() => [...document.querySelectorAll('section:last-child [data-n]')].map(b => b.dataset.text));
+  assert.deepEqual(toned.filter(t => !listed.has(t)), []);
+  console.log(toned.filter(t => t.includes('🏽')).length, 'of', toned.length, 'people in the tone');
+  await page.click('section:last-child [data-n]'); assert.equal(await clip(), '👋🏽');
+  await page.reload(); assert.equal(await page.locator('#tone').textContent(), '✋🏽'); await settle();
+  assert.equal(await page.locator('[data-n]').first().getAttribute('data-text'), '👋🏽');
+  await page.click('#tone'); await picture('choose'); await page.click('#tones [aria-label=yellow]');
   // Every entry is one glyph: as wide as a flag or an emoji, not as its parts
   const parts = await page.evaluate(async () => {
     const c = document.createElement('canvas').getContext('2d'); c.font = '100px "Flags Revamp"';

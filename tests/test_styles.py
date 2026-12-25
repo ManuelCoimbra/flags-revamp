@@ -5,6 +5,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import colr  # noqa: E402
 from build import STYLES  # noqa: E402
 
 fonts = {s: TTFont(ROOT / f"dist/FlagsRevamp{'' if s == 'Regular' else '-' + s}.ttf") for s in STYLES}
@@ -19,15 +20,18 @@ def outline(font, name):
 def stored(font, name):
     """The glyph as in the file: much faster than reading its points, and equal for equal glyphs."""
     glyph = font["glyf"].glyphs[name]
+    if glyph.isComposite():  # made of another glyph, which has another number in each style
+        glyph = font["glyf"][name]
+        return [(c.x, c.y, stored(font, c.glyphName)) for c in glyph.components], font["hmtx"][name]
     return getattr(glyph, "data", None) or outline(font, name), font["hmtx"][name]
 
 
 def pictures(font):
     """Every colour picture, in glyph order: the same in all styles."""
-    colr, order = font["COLR"].ColorLayers, font.getGlyphOrder()
+    drawn, order = colr.layers(font)[0], font.getGlyphOrder()
     for name in order:
-        if name in colr:
-            yield stored(font, name), [(l.colorID, stored(font, l.name)) for l in colr[name]]
+        if name in drawn:
+            yield stored(font, name), [(l.colorID, stored(font, l.name)) for l in drawn[name]]
 
 
 for style, font in fonts.items():

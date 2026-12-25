@@ -26,6 +26,7 @@ char = {g: c for c, g in old.getBestCmap().items()}
 flags = [[char[c] for c in s] for s in lookup_glyphs(old)[1]] + [
     sequence(c) for c in json.loads((ROOT / "flags.json").read_text())]
 emojis = [full for full, _ in emoji.wanted().values()]
+toned = [full for full, *_ in emoji.tones().values()]
 spellings = [s for s, *_ in emoji.listed()]
 names = [n for group in json.loads((ROOT / "tests/names.json").read_text("utf-8")).values() for n in group]
 characters = [chr(c) for c in TTFont(ROOT / "dist/FlagsRevamp.ttf", lazy=True).getBestCmap()
@@ -33,7 +34,7 @@ characters = [chr(c) for c in TTFont(ROOT / "dist/FlagsRevamp.ttf", lazy=True).g
 marks = ["e\u0301", "\u0436\u0301", "\u03b1\u0304", "\u25cc\u093e", "\u0915\u0964", "\u0995\u0965", "1\ufe0f\u20e3 1 1"]
 styles = {"regular": "", "bold": "font-weight:700", "italic": "font-style:italic",
           "bolditalic": "font-weight:700;font-style:italic"}
-pages = {"flags": cells(flags, 48), "emojis": cells(emojis, 40), "spellings": cells(spellings, 24),
+pages = {"flags": cells(flags, 48), "emojis": cells(emojis, 40), "tones": cells(toned, 40), "spellings": cells(spellings, 24),
          "names": cells(names, 24)}
 for style, css in styles.items():
     pages[f"text-{style}"] = f'<div style="{css}">{cells(marks + names[:400] + flags[:20] + emojis[::60], 24)}</div>'

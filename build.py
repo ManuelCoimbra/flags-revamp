@@ -25,6 +25,7 @@ from lxml import etree
 from picosvg.svg import SVG
 from picosvg.svg_transform import Affine2D
 
+import colr
 import emoji
 import painting
 import shapes
@@ -353,7 +354,7 @@ class Builder:
             del self.font["SVG "]
         self.order = self.font.getGlyphOrder()
         self.colr, self.palettes = self.font["COLR"].ColorLayers, self.font["CPAL"].palettes
-        self.colours = {}
+        self.colours, self.toned = {}, {}
         for i, c in enumerate(self.palettes[0]):
             self.colours.setdefault((c.red, c.green, c.blue, c.alpha), i)
         self.docs = {}
@@ -463,8 +464,8 @@ class Builder:
                     ligs.sort(key=lambda lig: -len(lig.Component))
 
     def add_emojis(self, drawings):
-        """Add {sequence: (advance, plain glyph, [(rgba, glyph)])}, sharing equal shapes."""
-        font, same, glyphs = self.font, {}, {}
+        """Add {sequence: (advance, plain glyph, [(rgba, glyph)], {toned sequence: [rgba]})}, sharing equal shapes."""
+        font, same, glyphs, forms = self.font, {}, {}, {}
         plain = TTFont(emoji.PLAIN)
 
         def fallback(name, source, advance):
@@ -480,7 +481,7 @@ class Builder:
                 glyph.coordinates.translate(((advance - plain["hmtx"][source][0]) // 2, 0))
             self.add_glyph(name, glyph, advance)
 
-        for sequence, (advance, source, shapes_) in drawings.items():
+        for sequence, (advance, source, shapes_, others) in drawings.items():
             name = "emoji." + "_".join(f"{c:X}" for c in sequence)
             layers = []
             for i, (colour, glyph) in enumerate(shapes_):
@@ -492,6 +493,23 @@ class Builder:
             fallback(name, source, advance)
             self.colr[name] = layers  # and no SVG copy, which would more than double the font
             glyphs[sequence] = name
+            for toned, colours in others.items():
+                glyphs[toned] = "emoji." + "_".join(f"{c:X}" for c in toned)
+                forms[toned] = name, [LayerRecord(l.name, self.colour(c)) for l, c in zip(layers, colours, strict=True)]
+        # Those that most people use first come first, as long as there is room for them in version 0: single
+        # characters, then other single people, then couples.
+        room = colr.LIMIT - sum(map(len, self.colr.values()))
+        for toned in sorted(forms, key=lambda s: (sum(c in emoji.TONES for c in s), len(s))):
+            name, layers = forms[toned]
+            outline = TTGlyphPen(font["glyf"].glyphs)
+            outline.addComponent(name, (1, 0, 0, 1, 0, 0))
+            self.add_glyph(glyphs[toned], outline.glyph(), emoji.ADVANCE)
+            room -= len(layers)
+            if room >= 0:
+                self.colr[glyphs[toned]] = layers
+            else:
+                self.colr[glyphs[toned]] = self.colr[name]
+                self.toned[glyphs[toned]] = layers
 
         old, chars = dict(font.getBestCmap()), {}
         for (first, *rest), name in glyphs.items():
@@ -572,6 +590,9 @@ class Builder:
         font["glyf"].glyphOrder = order
         font["glyf"]._reverseGlyphOrder = {}
         font["CPAL"].numPaletteEntries = len(self.palettes[0])
+        assert len(order) < 0xFFFF and len(self.palettes[0]) < 0xFFFF, (len(order), len(self.palettes[0]))
+        if self.toned:
+            colr.add(font, self.toned, (emoji.LEFT, emoji.BOTTOM, emoji.LEFT + emoji.SIZE, emoji.BOTTOM + emoji.SIZE))
         if self.has_svg:
             for doc in font["SVG "].docList:
                 doc.data = doc.data.lstrip("\ufeff")  # Pango and Cairo show nothing of a line that has one
@@ -601,7 +622,7 @@ class Builder:
             elif rec.nameID == 10:
                 rec.string = str(rec).replace("BabelStone Flags", family) + " Text is from the Noto fonts."
                 if emojis:
-                    rec.string += " Emojis are traced from Google's Noto 3D, in yellow only."
+                    rec.string += " Emojis are traced from Google's Noto 3D."
             elif rec.nameID == 0:
                 rec.string = str(rec) + ". Text: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)"
                 if emojis:

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Flag and emoji picker</title>
-<meta name="claude:search" content="Emoji picker and flag picker drawn in the Flags Revamp font. Search in English or Portuguese, tap one of about 2,000 emojis, country flags or region flags, and it is copied to paste elsewhere. A yellow header with a search field and tabs sits above a grid of glossy emojis. Also an emoji keyboard, flag keyboard, copy and paste emojis.">
+<meta name="claude:search" content="Emoji picker and flag picker drawn in the Flags Revamp font. Search in English or Portuguese, tap one of about 2,000 emojis, country flags or region flags, choose a skin tone, and it is copied to paste elsewhere. A yellow header with a search field and tabs sits above a grid of glossy emojis. Also an emoji keyboard, flag keyboard, copy and paste emojis.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
 <style>
@@ -15,6 +15,10 @@ header>*,main,footer{max-width:1240px;margin-inline:auto}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 h1{font-size:24px;line-height:1.1;margin:0;flex:none}
 .top div{flex:1 1 280px;position:relative}
+#tone{order:1;margin-left:auto}@media(min-width:700px){#tone{order:3;margin-left:0}}.top div{order:2}
+#tone,#tones button{width:44px;height:44px;border:0;border-radius:10px;background:#fff4c9;font:30px/1 "Flags Revamp";padding:0;cursor:pointer}
+#tone:hover,#tone[aria-expanded=true],#tones button:hover{background:#fff}#tones button[aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}
+#tones{display:flex;gap:4px;align-items:center;padding-top:8px}#tones[hidden]{display:none}#tones span{margin-right:auto}
 input{width:100%;height:48px;font:inherit;font-size:17px;border:0;border-radius:10px;padding:0 52px 0 16px;background:#fff;color:#1d1a12}
 input::placeholder{color:#6a6350}
 #clear{position:absolute;right:2px;top:2px;width:44px;height:44px;font-size:24px;line-height:1;background:none;border:0;color:#1d1a12;cursor:pointer}
@@ -39,7 +43,9 @@ footer{padding:0 max(4vw,16px) 120px;color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){#said{transition:none}}
 </style></head><body>
 <header><div class="top"><h1>Flags and emojis</h1>
-<div><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search: heart, coração, Brazil, US-OH" aria-label="Search flags and emojis"><button id="clear" aria-label="Clear the search" hidden>×</button></div></div>
+<div><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search: heart, coração, Brazil, US-OH" aria-label="Search flags and emojis"><button id="clear" aria-label="Clear the search" hidden>×</button></div>
+<button id="tone" aria-label="Skin tone" aria-controls="tones" aria-expanded="false" title="Skin tone"></button></div>
+<p id="tones" style="margin-block:0" hidden></p>
 <nav id="tabs" aria-label="Groups"></nav></header>
 <main id="list"></main>
 <footer>Drawn in Flags Revamp. Pasted elsewhere, an emoji or flag takes the look of that app's own font, unless the app uses this one. Emojis are Google's Noto 3D, names from emojibase and Unicode CLDR.</footer>
@@ -53,23 +59,30 @@ const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, 
 const bare = s => s.replace(/\ufe0f/g, "");
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {} } catch {}
-let recent = (Array.isArray(saved.recent) ? saved.recent : []).map(t => ITEMS.findIndex(i => i[0] === t)).filter(n => n >= 0);
+const TONES = ["", "🏻", "🏼", "🏽", "🏾", "🏿"], TONE_NAMES = ["yellow", "light", "medium-light", "medium", "medium-dark", "dark"];
+const bases = new Set(TONE_BASES), untone = t => bare(t.replace(/[🏻🏼🏽🏾🏿]/gu, ""));
+let tone = TONES.includes(saved.tone) ? saved.tone : "";
+// An entry as it is copied: with the tone after each character that takes one, but not on the hands between two people
+const spell = (n, t = tone) => ITEMS[n][6] !== 1 || !t ? ITEMS[n][0]
+  : [...ITEMS[n][0]].map((c, i, all) => bases.has(c) && !(c === "🤝" && i) ? c + t : c === "\ufe0f" && bases.has(all[i - 1]) ? "" : c).join("");
+const find = new Map(ITEMS.map((i, n) => [bare(i[0]), n]));
+let recent = (Array.isArray(saved.recent) ? saved.recent : []).filter(t => find.has(untone(String(t))));
 let tab = TABS.includes(saved.tab) ? saved.tab : TABS[0], timer;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({tab, recent: recent.map(n => ITEMS[n][0])})) } catch {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({tab, tone, recent})) } catch {} };
 // Each entry's words, and its names in English and Portuguese
 const index = ITEMS.map(i => ({names: [plain(i[1]), plain(i[4])], words: plain(`${i[1]} ${i[3]} ${i[3].split("-").pop()} ${i[4]} ${i[5]}`).split(/[\s,:()]+/)}));
 
-const cell = n => {
-  const [text, name, group, code] = ITEMS[n], flag = group === "Countries" || group === "Regions";
-  return `<button data-n="${n}" title="${esc(name)}${code && ` (${code})`}" ${flag ? "" : `aria-label="${esc(name)}"`}><i aria-hidden="true">${text}</i>${flag ? esc(name) : ""}</button>`;
+const cell = (n, text = spell(n)) => {
+  const [, name, group, code] = ITEMS[n], flag = group === "Countries" || group === "Regions";
+  return `<button data-n="${n}" data-text="${text}" title="${esc(name)}${code && ` (${code})`}" ${flag ? "" : `aria-label="${esc(name)}"`}><i aria-hidden="true">${text}</i>${flag ? esc(name) : ""}</button>`;
 };
-const grid = (title, ns, extra = "") => {
+const grid = (title, ns, extra = "", texts = []) => {
   const wide = ns.some(n => ["Countries", "Regions"].includes(ITEMS[n][2]));
-  return `<section>${title ? `<h2>${esc(title)}${extra}</h2>` : ""}<div class="grid${wide ? " wide" : ""}">${ns.map(cell).join("")}</div></section>`;
+  return `<section>${title ? `<h2>${esc(title)}${extra}</h2>` : ""}<div class="grid${wide ? " wide" : ""}">${ns.map((n, i) => cell(n, texts[i])).join("")}</div></section>`;
 };
 // How well an entry fits all the words that were typed; 0 when it doesn't
 const fit = (n, query, terms) => {
-  if (bare(ITEMS[n][0]) === bare(query)) return 100;
+  if (bare(ITEMS[n][0]) === untone(query)) return 100;
   const {names, words} = index[n], whole = plain(query);
   let score = names.includes(whole) ? 50 : names.some(m => m.startsWith(whole)) ? 20 : 0;
   for (const t of terms) {
@@ -84,6 +97,8 @@ const all = ITEMS.map((_, n) => n);
 function draw() {
   const query = $("search").value.trim(), terms = plain(query).split(/[\s,:()]+/).filter(Boolean);
   $("clear").hidden = !$("search").value;
+  $("tone").textContent = `✋${tone}`;
+  $("tones").innerHTML = "<span>Skin tone</span>" + TONES.map((t, i) => `<button data-t="${t}" aria-pressed="${t === tone}" aria-label="${TONE_NAMES[i]}" title="${TONE_NAMES[i]}">✋${t}</button>`).join("");
   $("tabs").innerHTML = TABS.map(t => `<button data-t="${t}" aria-pressed="${!query && t === tab}">${t}</button>`).join("");
   if (query) {
     const found = all.map(n => [n, fit(n, query, terms)]).filter(f => f[1]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(f => f[0]);
@@ -94,7 +109,7 @@ function draw() {
     return;
   }
   const mine = all.filter(n => ITEMS[n][2] === tab), homes = [...new Set(mine.map(n => ITEMS[n][6]))];
-  $("list").innerHTML = (recent.length ? grid("Copied recently", recent, '<button id="forget">Clear</button>') : "")
+  $("list").innerHTML = (recent.length ? grid("Copied recently", recent.map(t => find.get(untone(t))), '<button id="forget">Clear</button>', recent) : "")
     + (tab === "Regions" ? homes.map(h => grid(h, mine.filter(n => ITEMS[n][6] === h))).join("") : grid(tab, mine));
 }
 
@@ -112,7 +127,7 @@ $("list").onclick = async e => {
   if (e.target.id === "forget") { recent = []; save(); draw(); return }
   const button = e.target.closest("[data-n]");
   if (!button) return;
-  const n = +button.dataset.n, [text, name, group, code] = ITEMS[n], done = await copy(text);
+  const n = +button.dataset.n, [, name, group, code] = ITEMS[n], text = button.dataset.text, done = await copy(text);
   button.focus({preventScroll: true});
   document.querySelector(".done")?.classList.remove("done");
   button.classList.toggle("done", done);
@@ -123,7 +138,7 @@ $("list").onclick = async e => {
   $("said").className = "on";
   clearTimeout(timer);
   timer = setTimeout(() => $("said").className = "", done ? note ? 5000 : 2000 : 15000);
-  if (done) { recent = [n, ...recent.filter(r => r !== n)].slice(0, 12); save() } // shown at the next change of tab, so nothing moves
+  if (done) { recent = [text, ...recent.filter(r => r !== text)].slice(0, 12); save() } // shown at the next change of tab, so nothing moves
 };
 $("tabs").onclick = e => {
   const t = e.target.dataset.t;
@@ -133,6 +148,12 @@ $("tabs").onclick = e => {
   show();
 };
 const show = () => { const b = $("tabs").querySelector("[aria-pressed=true]"); if (b) $("tabs").scrollLeft = b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2 };
+$("tone").onclick = () => { $("tones").hidden = !$("tones").hidden; $("tone").setAttribute("aria-expanded", !$("tones").hidden) };
+$("tones").onclick = e => {
+  const t = e.target.dataset.t;
+  if (t === undefined) return;
+  tone = t; $("tones").hidden = true; $("tone").setAttribute("aria-expanded", false); $("tone").focus({preventScroll: true}); save(); draw();
+};
 $("search").oninput = () => { draw(); scrollTo(0, 0) };
 $("search").onkeydown = e => {
   if (e.key === "Escape") { $("search").value = ""; draw() }

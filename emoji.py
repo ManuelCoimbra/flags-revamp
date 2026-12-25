@@ -1,4 +1,7 @@
-"""The emojis: Google's Noto 3D as COLR version 0 layers, in yellow only.
+"""The emojis: Google's Noto 3D as COLR layers, in yellow and in every skin tone.
+
+A toned emoji has the shapes of the yellow one in other colours. COLR version 0 has room for 65,535 layers, which is not
+enough for all of them: the rest are in version 1. Software that knows only version 0 shows those in yellow.
 
 source/emoji/ holds the drawings (written by trace_emojis.py), the plain Noto Emoji (the fallback without colour), and
 Unicode's list of emojis.
@@ -60,6 +63,16 @@ def wanted():
             and (group != "Flags" or s[0] in (0x1F3C1, 0x1F6A9, 0x1F38C))}
 
 
+def tones():
+    """{sequence with skin tones, without variation selectors: (full sequence, name, the same in yellow)}"""
+    result = {}
+    for s, status, _, name in listed():
+        if status == "fully-qualified" and toned(s):
+            yellow = tuple(c for c in bare(s) if c not in TONES)
+            result[bare(s)] = s, name, PAIRS.get(yellow, yellow)
+    return result
+
+
 def shaper(path):
     """A function from a sequence to the names of its glyphs."""
     font, order = hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), TTFont(path).getGlyphOrder()
@@ -81,23 +94,25 @@ def file_name(sequence):
 
 
 def convert(svg):
-    """[(rgba, glyph)] from a drawing of trace_emojis.py, which has one path for each colour."""
+    """[(rgba, glyph)], and the colours for each skin tone, from a drawing of trace_emojis.py, which has one path for each colour."""
     size, step = map(float, re.search(r'viewBox="0 0 (\d+) .*?matrix\(([\d.]+)', svg, re.S).groups())
-    scale, layers = SIZE / size * step, []
-    for colour, alpha, path in re.findall(r'<path fill="#(\w{6})"(?: fill-opacity="([\d.]+)")? d="([^"]+)"/>', svg):
+    scale, layers, others = SIZE / size * step, [], []
+    for colour, alpha, toned_, path in re.findall(r'<path fill="#(\w{6})"(?: fill-opacity="([\d.]+)")?(?: data-tones="([^"]+)")? d="([^"]+)"/>', svg):
         pen = TTGlyphPen(None)
         parse_path(path, TransformPen(Cu2QuPen(pen, CURVE_ERROR, all_quadratic=True), (scale, 0, 0, scale, LEFT, BOTTOM)))
         glyph = pen.glyph()
         glyph.coordinates.toInt()
         glyph.program = Program(); glyph.program.fromBytecode(b"")
-        layers.append(((*bytes.fromhex(colour), round(float(alpha or 1) * 255)), glyph))
-    return layers
+        see = round(float(alpha or 1) * 255)
+        layers.append(((*bytes.fromhex(colour), see), glyph))
+        others.append([(*bytes.fromhex(c), see) for c in toned_.split()])
+    return layers, list(zip(*others))
 
 
 def drawings(cache):
-    """{sequence: (advance, plain glyph name, [(rgba, glyph)])}"""
+    """{sequence: (advance, plain glyph name, [(rgba, glyph)], {toned sequence: [rgba]})}"""
     code = b"".join(p.read_bytes() for p in (COLOUR, PLAIN, SOURCE / "emoji-test.txt"))
-    code += "".join(map(inspect.getsource, (wanted, listed, convert, drawings))).encode()
+    code += "".join(map(inspect.getsource, (wanted, listed, tones, convert, drawings))).encode()
     code += repr((ADVANCE, SIZE, LEFT, BOTTOM, CURVE_ERROR)).encode()
     hit = cache / ("emoji-" + hashlib.sha256(code).hexdigest())
     if hit.exists():
@@ -111,7 +126,11 @@ def drawings(cache):
         svgs = [file.read(file_name(s) + ".svg").decode() for s in names]
     with multiprocessing.get_context("fork").Pool() as pool:
         layers = pool.map(convert, svgs, chunksize=16)
-    result = {s: (ADVANCE, name[0], drawn) for (s, name), drawn in zip(names.items(), layers)}
+    forms = {}
+    for s, (_, _, yellow) in tones().items():
+        forms.setdefault(yellow, []).append(s)
+    result = {s: (ADVANCE, name[0], drawn, dict(zip(forms.get(s, []), others, strict=True)))
+              for (s, name), (drawn, others) in zip(names.items(), layers)}
     hit.write_bytes(pickle.dumps(result))
     return result
 
@@ -138,11 +157,24 @@ def lookup(ligatures):
 def lookups(char, glyphs):
     """The two lookups that make the sequences. char: {character: glyph}, glyphs: {sequence: glyph}."""
     single = {s[0]: g for s, g in glyphs.items() if len(s) == 1}
-    # First, characters lose their variation selector, or their skin tone.
+    # First, characters lose their variation selector, or get their skin tone.
     first = {(char[c], char[VS16]): g for c, g in single.items()}
-    first |= {(char[c], char[t]): single[c] for c in tone_bases() for t in TONES}
+    first |= {(char[c], char[t]): glyphs[c, t] for c in tone_bases() for t in TONES}
     # Then sequences are joined. Only keycaps still have a selector here: digits are not emojis by themselves.
-    then = {tuple(single.get(c, char[c]) for c in s): g for s, g in glyphs.items() if len(s) > 1}
+    def parts(sequence):
+        """The glyphs of a sequence after the first lookup."""
+        result = []
+        for i, c in enumerate(sequence):
+            if c not in TONES or i == 0:
+                pair = sequence[i:i + 2]
+                result.append(glyphs[pair] if toned(pair[1:]) else single.get(c, char[c]))
+        return tuple(result)
+
+    then = {parts(s): g for s, g in glyphs.items() if len(parts(s)) > 1}
     then |= {(char[s[0]], char[VS16], char[KEYCAP]): g for s, g in glyphs.items() if s[-1] == KEYCAP}
-    then |= {tuple(single.get(c, char[c]) for c in pair): glyphs[s] for pair, s in PAIRS.items()}
+    for pair, s in PAIRS.items():
+        then[parts(pair)] = glyphs[s]
+        for t in TONES:  # two people of the same tone can be one character, too
+            both = tuple(x for c in pair for x in ((c, t) if c in tone_bases() and c != HANDS else (c,)))
+            then.setdefault(parts(both), glyphs[s[0], t, *s[1:]])
     return [lookup(first), lookup(then)]

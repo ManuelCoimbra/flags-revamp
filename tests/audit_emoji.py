@@ -21,11 +21,12 @@ CELL, COLUMNS, PAGE, BLOCK = 240, 10, 60, 6
 LIMIT = 37  # with 18 colours for each, some difference is certain: this only catches what got worse
 
 OUT.mkdir(parents=True, exist_ok=True)
-wanted = [("".join(map(chr, full)), name) for full, name in emoji.wanted().values()]
+every = emoji.wanted() | emoji.tones()
+wanted = [("".join(map(chr, full)), name) for full, name, *_ in every.values()]
 em = 2048
 (OUT / "emojis.json").write_text(json.dumps(
     {"cell": CELL, "columns": COLUMNS, "page": PAGE, "list": [t for t, _ in wanted],
-     "pictures": [str(trace_emojis.picture(s)) for s in emoji.wanted()],
+     "pictures": [str(trace_emojis.picture(s)) for s in every],
      "size": emoji.SIZE / em, "left": emoji.LEFT / em, "top": (emoji.SIZE + emoji.BOTTOM) / em}))
 subprocess.run(["node", ROOT / "tests/audit_emoji.js", OUT], check=True)
 results = []

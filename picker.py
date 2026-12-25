@@ -70,13 +70,15 @@ def main():
 
     # Emojis, in the order and with the spelling of Unicode; joined ones come after the other smileys, as their
     # web file is large
+    toned = {"".join(map(chr, yellow)) for _, _, yellow in emoji.tones().values()}
     ours = {"".join(map(chr, full)).replace("\ufe0f", "") for full, _ in emoji.wanted().values()}
     for key in sorted(ours, key=lambda k: ("\u200d" in k and english[k]["group"] == 0, english.get(k, {}).get("order", 9999))):
         e, p = english.get(key), portuguese.get(key)
         if e is None or e.get("group") not in GROUPS and e.get("group") != 9:
             continue  # the samples of skin tones and hair
         group = GROUPS.get(e["group"], "Flags")
-        rows.append([e["unicode"], e["label"], group, "", p["label"], words(*e.get("tags", []), *p.get("tags", []))])
+        rows.append([e["unicode"], e["label"], group, "", p["label"], words(*e.get("tags", []), *p.get("tags", [])),
+                     *([1] if key in toned else [])])
 
     # Flags
     countries, parts = {}, {}
@@ -117,12 +119,13 @@ def main():
         rows.append([text, en, "Flags", "", pt, words(*tags)])
     order = {g: i for i, g in enumerate([*GROUPS.values(), "Flags", "Countries", "Regions"])}
     plain = lambda s: s.replace("Å", "A").replace("Ã", "A")
-    rows.sort(key=lambda r: (order[r[2]], *((r[6] if len(r) > 6 else "", plain(r[1])) if order[r[2]] > order["Flags"] else ("", ""))))
+    rows.sort(key=lambda r: (order[r[2]], *((r[6] if len(r) > 6 and r[6] != 1 else "", plain(r[1])) if order[r[2]] > order["Flags"] else ("", ""))))
     assert not missing, missing
     print(len(rows), "entries")
     (ROOT / "dist/picker.js").write_text(
-        "// Written by picker.py: what to copy, name, group, code, Portuguese name, more words to search for, country of a region.\n"
-        "// Names: emojibase-data (MIT) and Unicode CLDR (Unicode License).\nconst ITEMS = [\n"
+        "// Written by picker.py: what to copy, name, group, code, Portuguese name, more words to search for, country of a region\n"
+        "// or 1 for an emoji that comes in skin tones.\n"
+        "// Names: emojibase-data (MIT) and Unicode CLDR (Unicode License).\nconst TONE_BASES = " + json.dumps("".join(map(chr, emoji.tone_bases())), ensure_ascii=False) + ";\nconst ITEMS = [\n"
         + "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + ",\n" for r in rows) + "];\n", "utf-8")
 
 

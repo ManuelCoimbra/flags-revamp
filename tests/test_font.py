@@ -6,6 +6,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import colr  # noqa: E402
 from build import lookup_glyphs, sequence, pua  # noqa: E402
 
 flags = json.loads((ROOT / "flags.json").read_text())
@@ -22,13 +23,14 @@ def shape(text, font=hbfont):
 
 # 1. Every added sequence gives one glyph, in colour, of the right width, in all tables.
 svg = {d.startGlyphID: d.data for d in new["SVG "].docList}
+drawn = colr.layers(new)[0]
 assert not any(d.startswith("\ufeff") for d in svg.values()), "Pango and Cairo show nothing of a line with such a glyph"
 seen = {}
 for code in flags:
     gids = shape(sequence(code))
     assert len(gids) == 1, (code, gids)
     name = new.getGlyphName(gids[0])
-    layers = new["COLR"].ColorLayers[name]
+    layers = drawn[name]
     assert layers and svg[gids[0]].count("<path") == len(layers), code
     assert all(l.colorID < len(new["CPAL"].palettes[0]) for l in layers), code
     assert all(new["hmtx"][l.name][0] == new["hmtx"][name][0] or flags[code].get("same_as") for l in layers), code
@@ -54,8 +56,8 @@ def outline(font, g):  # saving corrects rounding in the stored bounding boxes, 
 # By glyph number: the fonts store no glyph names.
 for i, g in enumerate(order_old):
     assert outline(old, g) == outline(new, order_new[i]), g
-layers = lambda f, g: [(f.getGlyphID(l.name), l.colorID) for l in f["COLR"].ColorLayers[g]]
-assert all(layers(old, g) == layers(new, order_new[old.getGlyphID(g)]) for g in old["COLR"].ColorLayers)
+layers = lambda f, found: [(f.getGlyphID(l.name), l.colorID) for l in found]
+assert all(layers(old, old["COLR"].ColorLayers[g]) == layers(new, drawn[order_new[old.getGlyphID(g)]]) for g in old["COLR"].ColorLayers)
 assert new["CPAL"].palettes[0][:len(old["CPAL"].palettes[0])] == old["CPAL"].palettes[0]
 oldsvg = {d.startGlyphID: d.data for d in old["SVG "].docList}
 assert all(svg[k] == v.lstrip("\ufeff") for k, v in oldsvg.items())  # Pango cannot read what begins with this
