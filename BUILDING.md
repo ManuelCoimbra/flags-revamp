@@ -30,7 +30,8 @@ A font can have 65,535 glyphs, and every colour of a picture takes one. If more 
 emoji's shapes in other colours. COLR version 0 has room for 65,535 layers. It holds the tones of single characters and of
 some other people; `colr.py` puts the others in COLR version 1, with the yellow emoji in version 0.
 
-To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`.
+To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`. With `"redrawn": true` it replaces a flag of the
+original font. `GB-WLS.svg` was widened to 5:3, and the tree of `NF.svg` was repaired by hand: the Commons file has a green block among the branches.
 
 `index.html`, `picker.html` and `test.html` in `dist/` are written by hand. `picker.py` writes the names of the flags and emojis,
 from [emojibase](https://emojibase.dev) (MIT) and [Unicode CLDR](https://cldr.unicode.org) (Unicode License), and `test_page.py`
@@ -52,7 +53,9 @@ their own fonts. It is made from `dist/FlagsRevamp.ttf` and not kept here.
 - a proposed flag for the Levant (Levantine Arabic), at the private code point U+10F000. It is not official, and
   its designer is not known; the drawing here is a redrawing
 
-The original flags and sequences are unchanged. Its ASCII letters gave way to Noto Sans, and its hearts, circles, squares,
+The original sequences are unchanged, and so are its flags, but for the 27 marked `redrawn` in `flags.json`. Those had lost their
+outlines or small parts (Moldova, Serbia, Spain, Wales, California and others), had rough shapes (Malaysia, Brazil, Malta) or
+wrong colours (the rays of Arizona were blue). Argentina, Arizona and Northern Ireland also got the proportions of their sources. Its ASCII letters gave way to Noto Sans, and its hearts, circles, squares,
 rainbow, kangaroo and skull to Google's when they are used by themselves.
 
 A flag is two regional indicators for a country (🇰🇪), or a black flag with tag characters for a region

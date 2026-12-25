@@ -1,4 +1,4 @@
-"""Check sequences, fallbacks, naming, and that the original font's glyphs are untouched."""
+"""Check sequences, fallbacks, naming, and that the original font's glyphs are untouched, but for the redrawn flags."""
 import json, sys
 from pathlib import Path
 import uharfbuzz as hb
@@ -34,7 +34,7 @@ for code in flags:
     assert layers and svg[gids[0]].count("<path") == len(layers), code
     assert all(l.colorID < len(new["CPAL"].palettes[0]) for l in layers), code
     assert all(new["hmtx"][l.name][0] == new["hmtx"][name][0] or flags[code].get("same_as") for l in layers), code
-    assert new["glyf"][name].numberOfContours >= 8, code
+    assert new["glyf"][name].numberOfContours >= 8 or flags[code].get("redrawn"), code  # section 3 checks those
     seen[code] = name
 assert shape(sequence("KE") + sequence("US-OH") + sequence("UG")) == [new.getGlyphID(seen[c]) for c in ("KE", "US-OH", "UG")]
 
@@ -48,19 +48,30 @@ assert not missing, missing
 before = lookup_glyphs(old)[1]
 char = {g: cp for cp, g in old.getBestCmap().items()}
 order_old, order_new = old.getGlyphOrder(), new.getGlyphOrder()
+redrawn = {before[tuple(old.getBestCmap()[c] for c in sequence(k))] for k, f in flags.items() if f.get("redrawn")}
+assert len(redrawn) == sum(1 for f in flags.values() if f.get("redrawn"))
+
+
 def outline(font, g):  # saving corrects rounding in the stored bounding boxes, so compare the points
     points, ends, on_curve = font["glyf"][g].getCoordinates(font["glyf"])
     return list(points), list(ends), [f & 1 for f in on_curve], font["hmtx"][g]
 
 
-# By glyph number: the fonts store no glyph names.
+# By glyph number: the fonts store no glyph names. Flags that were redrawn in another width have a new waving flag, too.
+wider = []
+used = {l.name for g, found in old["COLR"].ColorLayers.items() if g not in redrawn for l in found} | set(char)
+parts = {l.name for g in redrawn for l in old["COLR"].ColorLayers[g]} - used  # these glyphs have new shapes
 for i, g in enumerate(order_old):
-    assert outline(old, g) == outline(new, order_new[i]), g
+    if g not in parts and outline(old, g) != outline(new, order_new[i]):
+        assert g in redrawn, g
+        wider.append(g)
+assert len(wider) == 3, wider  # Argentina, Arizona and Northern Ireland
 layers = lambda f, found: [(f.getGlyphID(l.name), l.colorID) for l in found]
-assert all(layers(old, old["COLR"].ColorLayers[g]) == layers(new, drawn[order_new[old.getGlyphID(g)]]) for g in old["COLR"].ColorLayers)
+assert all(layers(old, old["COLR"].ColorLayers[g]) == layers(new, drawn[order_new[old.getGlyphID(g)]]) for g in old["COLR"].ColorLayers if g not in redrawn)
+assert all(layers(old, old["COLR"].ColorLayers[g]) != layers(new, drawn[order_new[old.getGlyphID(g)]]) for g in redrawn)
 assert new["CPAL"].palettes[0][:len(old["CPAL"].palettes[0])] == old["CPAL"].palettes[0]
 oldsvg = {d.startGlyphID: d.data for d in old["SVG "].docList}
-assert all(svg[k] == v.lstrip("\ufeff") for k, v in oldsvg.items())  # Pango cannot read what begins with this
+assert all(svg[k] == v.lstrip("\ufeff") for k, v in oldsvg.items() if order_old[k] not in redrawn)  # Pango cannot read what begins with this
 
 # 4. Private Use Area edition.
 p_old, p_new = (TTFont(ROOT / p) for p in ("source/BabelStoneFlagsPUA.ttf", "dist/FlagsRevampPUA.ttf"))
@@ -79,4 +90,4 @@ for code, f in flags.items():
 for f in [new, p_new, TTFont(ROOT / "dist/FlagsRevamp.woff2")]:
     for r in f["name"].names:
         assert r.nameID not in (1, 4, 6, 16) or "babelstone" not in str(r).lower()
-print(f"ok: {len(flags)} added, {len(before)} original sequences unchanged, {len(order_new)} glyphs")
+print(f"ok: {len(flags) - len(redrawn)} added, {len(redrawn)} redrawn, {len(before)} original sequences unchanged, {len(order_new)} glyphs")

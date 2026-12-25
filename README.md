@@ -10,7 +10,7 @@ A font with every country's flag, every emoji in every skin tone, and text in mo
 - **Text:** Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included.
 
 It is a modified version of [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) 4.13 by Andrew West, with the
-165 flags that were missing there.
+165 flags that were missing there, and 27 of its flags drawn anew in full detail.
 
 ## Install
 

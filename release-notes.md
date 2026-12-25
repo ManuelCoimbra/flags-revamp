@@ -4,14 +4,15 @@ The first release of Flags Revamp: a font with every country's flag, every emoji
 
 ## Download
 
-- **`FlagsRevamp-2.1.zip`**: for your computer. Regular, Bold, Italic and Bold Italic, with `INSTALL.txt`.
-- **`FlagsRevamp-web-2.1.zip`**: for your website. Browsers fetch only the parts that a page uses, about 80 KB for English text.
+- **`FlagsRevamp-2.2.zip`**: for your computer. Regular, Bold, Italic and Bold Italic, with `INSTALL.txt`.
+- **`FlagsRevamp-web-2.2.zip`**: for your website. Browsers fetch only the parts that a page uses, about 80 KB for English text.
 - **`FlagsRevampOnly.ttf`**: only the flags, to put next to a font you already use.
 
 ## What's in it
 
 - **Flags:** all countries and territories, US states, Canadian provinces and territories, German and Austrian states, Swiss
-  cantons, and more regions. 165 of them are new since BabelStone Flags 4.13.
+  cantons, and more regions. 165 of them are new since BabelStone Flags 4.13, and 27 have
+  their details back, such as the coats of arms of Moldova, Serbia and Spain.
 - **Emojis:** all 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones.
 - **Text:** Noto Sans in more than 25 scripts. Chinese, Japanese and Korean are not included.
 
@@ -24,5 +25,5 @@ The first release of Flags Revamp: a font with every country's flag, every emoji
 ## Credits
 
 Based on [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) by Andrew West, who did not make or endorse this
-version. Text from Google's Noto fonts, emojis traced from Google's Noto 3D, added flags from Wikimedia Commons.
+version. Text from Google's Noto fonts, emojis traced from Google's Noto 3D, added and redrawn flags from Wikimedia Commons.
 Under the SIL Open Font License 1.1.

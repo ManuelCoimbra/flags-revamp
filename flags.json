@@ -1,4 +1,193 @@
 {
+ "AD": {
+  "name": "Andorra",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Andorra.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "AR": {
+  "name": "Argentina",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Argentina.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "BR": {
+  "name": "Brazil",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Brazil.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "BT": {
+  "name": "Bhutan",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Bhutan.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "ES": {
+  "name": "Spain",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Spain.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "GI": {
+  "name": "Gibraltar",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Gibraltar.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "HR": {
+  "name": "Croatia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Croatia.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "IM": {
+  "name": "Isle of Man",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of the Isle of Man.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "JE": {
+  "name": "Jersey",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Jersey.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "KZ": {
+  "name": "Kazakhstan",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Kazakhstan.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "LI": {
+  "name": "Liechtenstein",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Liechtenstein.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "LK": {
+  "name": "Sri Lanka",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Sri Lanka.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "MD": {
+  "name": "Moldova",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Moldova.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "ME": {
+  "name": "Montenegro",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Montenegro.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "MT": {
+  "name": "Malta",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Malta.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "MY": {
+  "name": "Malaysia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Malaysia.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "PT": {
+  "name": "Portugal",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Portugal.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "RS": {
+  "name": "Serbia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Serbia.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "SI": {
+  "name": "Slovenia",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Slovenia.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "SM": {
+  "name": "San Marino",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of San Marino.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "SX": {
+  "name": "Sint Maarten",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Sint Maarten.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "VA": {
+  "name": "Vatican City",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of the Vatican City.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "ZW": {
+  "name": "Zimbabwe",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Zimbabwe.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "GB-NIR": {
+  "name": "Northern Ireland",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Northern Ireland.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "GB-WLS": {
+  "name": "Wales",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Wales.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "US-AZ": {
+  "name": "Arizona",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Arizona.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "US-CA": {
+  "name": "California",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of California.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
  "AC": {
   "name": "Ascension Island",
   "source": "region-flags 1.1.0",

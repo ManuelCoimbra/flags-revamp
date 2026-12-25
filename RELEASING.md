@@ -13,12 +13,11 @@
 
 - [ ] The finished branch is merged into `main`.
 - [ ] Settings > General > Danger Zone > Change visibility > Public. Everyone then sees all files and the whole history.
-- [ ] Website: Pages can serve the root or `/docs` of a branch, and ours is in `dist/`, so it needs a small workflow that
-      uploads `dist/`. Then Settings > Pages > Source > GitHub Actions.
+- [ ] Website: Settings > Pages > Source > GitHub Actions, then Actions > Website > Run workflow. It uploads `dist/`.
 - [ ] The website opens without being signed in, and its downloads, picker and device test work.
 
 ## The release
 
-- [ ] Releases > Draft a new release, with the tag `v2.1` on `main` and the title "Flags Revamp 2.1".
+- [ ] Releases > Draft a new release, with the tag `v2.2` on `main` and the title "Flags Revamp 2.2".
 - [ ] The text of `release-notes.md`, and the files in `release/`.
 - [ ] Publish it, then download a zip as a visitor and install from it.

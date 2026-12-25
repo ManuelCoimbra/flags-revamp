@@ -34,7 +34,7 @@ import text_font
 ROOT = Path(__file__).resolve().parent
 FAMILY = "Flags Revamp"
 STYLES = ("Regular", "Bold", "Italic", "BoldItalic")
-VERSION = "2.100"
+VERSION = "2.200"
 
 # The original font's flag box: 1800 units high, 100 units of space each side.
 BOTTOM, TOP, SIDE = -100, 1700, 100
@@ -357,7 +357,7 @@ class Builder:
         self.colours, self.toned = {}, {}
         for i, c in enumerate(self.palettes[0]):
             self.colours.setdefault((c.red, c.green, c.blue, c.alpha), i)
-        self.docs = {}
+        self.docs, self.characters = {}, set(self.font.getBestCmap().values())
         self.has_svg = "SVG " in self.font
 
     def colour(self, c):
@@ -373,6 +373,38 @@ class Builder:
         glyf.glyphs[name] = glyph
         self.order.append(name)
         self.font["hmtx"][name] = (advance, glyph.xMin)
+
+    def add_layers(self, base, shapes, advance, free=()):
+        layers = []
+        for i, (c, glyph, _) in enumerate(shapes):
+            name, glyph = f"{base}.{i}", copy.deepcopy(glyph)
+            if i < len(free):
+                name = free[i]
+                glyph.recalcBounds(self.font["glyf"])
+                self.font["glyf"].glyphs[name] = glyph
+                self.font["hmtx"][name] = (advance, glyph.xMin)
+            else:
+                self.add_glyph(name, glyph, advance)
+            layers.append(LayerRecord(name, self.colour(c)))
+        return layers
+
+    def redraw(self, name, base, width, shapes, waving):
+        """Give a flag of the original font other layers, and its waving flag without colour the new width."""
+        font, advance = self.font, width + 2 * SIDE
+        if abs(advance - font["hmtx"][name][0]) > 2:
+            waving.recalcBounds(font["glyf"])
+            font["glyf"].glyphs[name] = waving
+            font["hmtx"][name] = (advance, waving.xMin)
+        advance = font["hmtx"][name][0]
+        # The old layers' glyphs take the new shapes, as a font has room for only 65,535.
+        former = {layer.name for layer in self.colr.pop(name)}
+        free = sorted(former - {layer.name for found in self.colr.values() for layer in found} - self.characters)
+        self.colr[name] = self.add_layers(base, shapes, advance, free)
+        if self.has_svg:
+            gid = font.getGlyphID(name)
+            font["SVG "].docList = [d for d in font["SVG "].docList if d.startGlyphID != gid]
+        self.docs[name] = [(c, d) for c, _, d in shapes]
+        return name
 
     def add_text(self, text):
         """Replace the original's ASCII with the merged Noto fonts, layout rules included."""
@@ -604,6 +636,7 @@ class Builder:
                 font["SVG "].docList.append(type(font["SVG "].docList[0])(
                     f'<svg version="1.1" xmlns="http://www.w3.org/2000/svg" id="glyph{gid}">'
                     f'<g transform="scale(1,-1)">{paths}</g></svg>', gid, gid, True))
+            font["SVG "].docList.sort(key=lambda d: d.startGlyphID)
         name = font["name"]
         ps = family.replace(" ", "")
         style = self.style.replace("BoldItalic", "Bold Italic")
@@ -645,7 +678,9 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
     cmap = font.getBestCmap()
     ligs = None
     if mapped:
-        existing = lambda code: cmap[pua(code, extra)]
+        listed = {l.split("\t")[2]: int(l.split("\t")[0][2:], 16) for l in
+                  (ROOT / "source/Flag_PUA_Mappings.txt").read_text("utf-8-sig").splitlines() if l.startswith("U+")}
+        existing = lambda code: cmap[listed[code.replace("-", "_")]]
         two = {}
         for i in range(676):
             code = chr(65 + i // 26) + chr(65 + i % 26)
@@ -664,11 +699,14 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
     made = {}
     for code, flag in flags.items():
         if mapped:
-            if pua(code, extra) in cmap:
+            if not flag.get("redrawn") and pua(code, extra) in cmap:
                 raise SystemExit(f"{code} is already in {source.name}")
-        elif code not in PRIVATE and tuple(cmap[c] for c in sequence(code)) in have:
+        elif code not in PRIVATE and not flag.get("redrawn") and tuple(cmap[c] for c in sequence(code)) in have:
             raise SystemExit(f"{code} is already in {source.name}")
         base = "flag_" + code.replace("-", "_")
+        if flag.get("redrawn"):  # the original's glyph, with new pictures
+            made[code] = b.redraw(existing(code), base, *art[code], fallback.make(code[:2], code[3:], art[code][0] + 2 * SIDE))
+            continue
         same = flag.get("same_as")
         if same and flag.get("same_glyph"):
             made[code] = made.get(same) or existing(same)
@@ -686,13 +724,8 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
         else:
             width, shapes = art[code]
             advance = width + 2 * SIDE
-            layers = []
             docs = [(c, d) for c, _, d in shapes]
-            for i, (c, glyph, _) in enumerate(shapes):
-                name = f"{base}.{i}"
-                b.add_glyph(name, copy.deepcopy(glyph), advance)
-                rec = LayerRecord(name, b.colour(c))
-                layers.append(rec)
+            layers = b.add_layers(base, shapes, advance)
         country, _, sub = code.partition("-")
         b.add_glyph(base, fallback.make(country, sub, advance), advance)
         b.colr[base] = layers
@@ -703,9 +736,13 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
         for table in font["cmap"].tables:
             if table.isUnicode():
                 for code, name in made.items():
+                    if flags[code].get("redrawn"):
+                        continue
                     table.cmap[pua(code, extra)] = name
     else:
         for code, name in made.items():
+            if flags[code].get("redrawn"):
+                continue
             if code in PRIVATE:  # add_text spreads this to the right tables
                 for table in font["cmap"].tables:
                     if table.isUnicode():
@@ -772,7 +809,7 @@ def main():
     # First free code point after each country's block; Germany's has no room, so it continues at E440.
     extra, nxt = {}, {"US": 0xE40D, "CA": 0xE333, "CH": 0xE349, "DE": 0xE440}
     for code, f in flags.items():
-        if "-" in code and code not in PRIVATE and not f.get("same_glyph"):
+        if "-" in code and code not in PRIVATE and not f.get("same_glyph") and not f.get("redrawn"):
             extra[code] = nxt[code[:2]]
             nxt[code[:2]] += 1
     drawings = emoji.drawings(cache)
@@ -789,7 +826,7 @@ def main():
     without_text(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/FlagsRevampOnly.ttf", "Only")
     (ROOT / "dist/PUA_Mappings.txt").write_text(
         (ROOT / "source/Flag_PUA_Mappings.txt").read_text("utf-8-sig").rstrip("\n") + "\n\n# Added by Flags Revamp\n"
-        + "".join(f"U+{pua(c, extra):04X}\t\t{c.replace('-', '_')}\t{''.join(map(chr, sequence(c)))}\n" for c in solo), "utf-8")
+        + "".join(f"U+{pua(c, extra):04X}\t\t{c.replace('-', '_')}\t{''.join(map(chr, sequence(c)))}\n" for c, f in solo.items() if not f.get("redrawn")), "utf-8")
     for p in sorted((ROOT / "dist").iterdir()):
         print(p.name, p.stat().st_size)
 
