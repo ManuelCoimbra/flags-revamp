@@ -463,7 +463,7 @@ class Builder:
                     ligs.sort(key=lambda lig: -len(lig.Component))
 
     def add_emojis(self, drawings):
-        """Add {sequence: (advance, plain glyph, [(rgba, glyph, svg path)])}, sharing equal shapes."""
+        """Add {sequence: (advance, plain glyph, [(rgba, glyph)])}, sharing equal shapes."""
         font, same, glyphs = self.font, {}, {}
         plain = TTFont(emoji.PLAIN)
 
@@ -483,14 +483,14 @@ class Builder:
         for sequence, (advance, source, shapes_) in drawings.items():
             name = "emoji." + "_".join(f"{c:X}" for c in sequence)
             layers = []
-            for i, (colour, glyph, _) in enumerate(shapes_):
+            for i, (colour, glyph) in enumerate(shapes_):
                 key = advance, tuple(glyph.coordinates), tuple(glyph.endPtsOfContours), bytes(glyph.flags)
                 if key not in same:
                     same[key] = f"{name}.{i}"
                     self.add_glyph(same[key], copy.deepcopy(glyph), advance)
                 layers.append(LayerRecord(same[key], self.colour(colour)))
             fallback(name, source, advance)
-            self.colr[name], self.docs[name] = layers, [(c, d) for c, _, d in shapes_]
+            self.colr[name] = layers  # and no SVG copy, which would more than double the font
             glyphs[sequence] = name
 
         old, chars = dict(font.getBestCmap()), {}
@@ -573,6 +573,8 @@ class Builder:
         font["glyf"]._reverseGlyphOrder = {}
         font["CPAL"].numPaletteEntries = len(self.palettes[0])
         if self.has_svg:
+            for doc in font["SVG "].docList:
+                doc.data = doc.data.lstrip("\ufeff")  # Pango and Cairo show nothing of a line that has one
             for name, layers in self.docs.items():
                 gid = font.getGlyphID(name)
                 paths = "".join(
@@ -599,7 +601,7 @@ class Builder:
             elif rec.nameID == 10:
                 rec.string = str(rec).replace("BabelStone Flags", family) + " Text is from the Noto fonts."
                 if emojis:
-                    rec.string += " Emojis are from Noto Color Emoji, in yellow only."
+                    rec.string += " Emojis are traced from Google's Noto 3D, in yellow only."
             elif rec.nameID == 0:
                 rec.string = str(rec) + ". Text: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)"
                 if emojis:

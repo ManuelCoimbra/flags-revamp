@@ -22,6 +22,7 @@ def shape(text, font=hbfont):
 
 # 1. Every added sequence gives one glyph, in colour, of the right width, in all tables.
 svg = {d.startGlyphID: d.data for d in new["SVG "].docList}
+assert not any(d.startswith("\ufeff") for d in svg.values()), "Pango and Cairo show nothing of a line with such a glyph"
 seen = {}
 for code in flags:
     gids = shape(sequence(code))
@@ -57,7 +58,7 @@ layers = lambda f, g: [(f.getGlyphID(l.name), l.colorID) for l in f["COLR"].Colo
 assert all(layers(old, g) == layers(new, order_new[old.getGlyphID(g)]) for g in old["COLR"].ColorLayers)
 assert new["CPAL"].palettes[0][:len(old["CPAL"].palettes[0])] == old["CPAL"].palettes[0]
 oldsvg = {d.startGlyphID: d.data for d in old["SVG "].docList}
-assert all(svg[k] == v for k, v in oldsvg.items())
+assert all(svg[k] == v.lstrip("\ufeff") for k, v in oldsvg.items())  # Pango cannot read what begins with this
 
 # 4. Private Use Area edition.
 p_old, p_new = (TTFont(ROOT / p) for p in ("source/BabelStoneFlagsPUA.ttf", "dist/FlagsRevampPUA.ttf"))

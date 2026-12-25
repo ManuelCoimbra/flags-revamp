@@ -41,6 +41,8 @@ for i in range(0, len(characters), 4000):
     pages[f"characters-{i // 4000}"] = cells(characters[i:i + 4000], 24)
 pages = {n: {"html": h, "compare": True} for n, h in pages.items()}
 
+slices = web.picture_slices()
+file_of = lambda c: next(n for n, chars in slices.items() if ord(c) in chars)
 # What a page fetches: the files it needs, and few others. (Browsers measure lines with the space of the Latin file.)
 expected = {
     "Hello, world 123 #*": ["latin-regular"],
@@ -48,6 +50,7 @@ expected = {
     "\U0001F1F5\U0001F1F9 Portugal": ["flags", "latin-regular"],
     text(sequence("US-OH")) + " Ohio": ["flags-regions", "latin-regular"],
     "Nice \U0001F600\u2764\ufe0f": ["emoji-smileys", "latin-regular"],
+    "Rare \U0001F920": [file_of("\U0001F920"), "latin-regular"],
     "OK \U0001F44D\U0001F3FD \U0001F525": ["emoji-hands", "latin-regular"],
     "\U0001F469\u200d\U0001F680": ["emoji-joined", "latin-regular", "sinhala-regular"],
     "Україна": ["cyrillic-regular", "latin-regular"],
@@ -58,8 +61,8 @@ expected = {
     "\u2764\ufe0f\u200d\U0001F525": ["emoji-hands", "emoji-joined", "emoji-smileys", "latin-regular", "sinhala-regular"],
     "\U0001F3F3\ufe0f\u200d\U0001F308": ["emoji-joined", "latin-regular", "sinhala-regular"],
     "\u00a9\ufe0f \u00a9 1\ufe0f\u20e3": ["latin-regular"],
-    "\u2714\ufe0f": ["emoji-symbols", "latin-regular"],
-    "\u2600\ufe0f \U0001F33B": ["emoji-nature", "emoji-travel", "latin-regular"],
+    "\u2714\ufe0f": [file_of("\u2714"), "latin-regular"],
+    "\u2600\ufe0f \U0001F33B": [file_of("\U0001F33B"), file_of("\u2600"), "latin-regular"],
     "<i>Hello</i> <i>\U0001F1F5\U0001F1F9</i> \U0001F1F5\U0001F1F9": ["flags", "latin-italic", "latin-regular"],
 }
 for i, html in enumerate(expected):

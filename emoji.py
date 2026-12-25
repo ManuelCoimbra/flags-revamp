@@ -1,26 +1,25 @@
-"""The emojis: Noto Color Emoji's drawings as COLR version 0 layers, in yellow only.
+"""The emojis: Google's Noto 3D as COLR version 0 layers, in yellow only.
 
-source/emoji/ holds the two fonts, colour (gradients, COLR version 1) and plain (the fallback without colour), and
-Unicode's list of emojis. The colour font there is a part of the published one: see subset_source.
+source/emoji/ holds the drawings (written by trace_emojis.py), the plain Noto Emoji (the fallback without colour), and
+Unicode's list of emojis.
 """
-import hashlib, inspect, multiprocessing, pickle, re, sys
+import hashlib, inspect, multiprocessing, pickle, re, zipfile
 from pathlib import Path
 
-import pathops
 import uharfbuzz as hb
-from fontTools.misc.transform import Identity, Transform
+from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
-
-import painting
-import shapes
+from fontTools.ttLib.tables.ttProgram import Program
 
 SOURCE = Path(__file__).resolve().parent / "source/emoji"
-COLOUR, PLAIN = SOURCE / "NotoColorEmoji-Yellow.ttf", SOURCE / "NotoEmoji-Regular.ttf"
-SCALE = 2  # from its 1024 units to our 2048
-# Colour change between two steps of a gradient, for shapes of at least this size: bands show most on large ones.
-STEPS = ((1000, 14), (600, 20), (300, 28), (0, 48))
+COLOUR, PLAIN = SOURCE / "Noto3D.zip", SOURCE / "NotoEmoji-Regular.ttf"
+ADVANCE, SIZE = 2550, 2280  # the pictures are square
+CURVE_ERROR = 2  # a quarter of a pixel of theirs
+LEFT, BOTTOM = (ADVANCE - SIZE) // 2, -440  # centred on the flags and capitals
 VS16, ZWJ, KEYCAP = 0xFE0F, 0x200D, 0x20E3
 TONES = range(0x1F3FB, 0x1F400)
 WOMAN, MAN, HANDS = 0x1F469, 0x1F468, 0x1F91D
@@ -75,126 +74,44 @@ def shaper(path):
     return shape
 
 
-# -------------------------------------------------------- COLR version 1 -> 0
+# ------------------------------------------------------------------- pictures
 
-class Pieces(list):
-    def add(self, colour, path):
-        self.append((colour, path))
-
-
-class Reader:
-    def __init__(self, path):
-        self.font = TTFont(path)
-        table = self.font["COLR"].table
-        self.base = {r.BaseGlyph: r.Paint for r in table.BaseGlyphList.BaseGlyphPaintRecord}
-        self.list, self.glyphs = table.LayerList.Paint, self.font.getGlyphSet()
-        self.palette = self.font["CPAL"].palettes[0]
-
-    def colour(self, index, alpha):
-        c = self.palette[index]
-        return c.red, c.green, c.blue, round(c.alpha * alpha)
-
-    @staticmethod
-    def transform(paint):
-        kind = paint.getFormatName()
-        if kind == "PaintTransform":
-            t = paint.Transform
-            return Transform(t.xx, t.yx, t.xy, t.yy, t.dx, t.dy)
-        if kind == "PaintTranslate":
-            return Transform(1, 0, 0, 1, paint.dx, paint.dy)
-        if kind == "PaintScale":
-            return Transform(paint.scaleX, 0, 0, paint.scaleY, 0, 0)
-        if kind == "PaintScaleAroundCenter":
-            return Identity.translate(paint.centerX, paint.centerY).scale(paint.scaleX, paint.scaleY).translate(
-                -paint.centerX, -paint.centerY)
-        raise ValueError(f"{kind} is not supported")
-
-    def paint(self, paint, place, alpha, stack):
-        kind = paint.getFormatName()
-        if kind == "PaintColrLayers":
-            for layer in self.list[paint.FirstLayerIndex:paint.FirstLayerIndex + paint.NumLayers]:
-                self.paint(layer, place, alpha, stack)
-        elif kind == "PaintColrGlyph":
-            self.paint(self.base[paint.Glyph], place, alpha, stack)
-        elif kind == "PaintComposite":  # used for one thing only: to make a group see-through
-            if paint.CompositeMode.name != "SRC_IN" or paint.BackdropPaint.getFormatName() != "PaintSolid":
-                raise ValueError("this composite is not supported")
-            group = Pieces()
-            self.paint(paint.SourcePaint, place, 1, group)
-            for colour, piece in painting.flattened(group, alpha * paint.BackdropPaint.Alpha):
-                stack.add(colour, piece)
-        elif kind == "PaintGlyph":
-            self.fill(paint, place, alpha, stack)
-        else:
-            self.paint(paint.Paint, place.transform(self.transform(paint)), alpha, stack)
-
-    def fill(self, paint, place, alpha, stack):
-        shape = pathops.Path()
-        self.glyphs[paint.Glyph].draw(TransformPen(shape.getPen(), place))
-        if not any(map(painting.visible, shape.contours)):
-            return
-        fill = paint.Paint
-        while not fill.getFormatName().endswith(("Solid", "Gradient")):
-            place = place.transform(self.transform(fill))
-            fill = fill.Paint
-        kind = fill.getFormatName()
-        if kind == "PaintSolid":
-            pieces = [(self.colour(fill.PaletteIndex, fill.Alpha * alpha), shape)]
-        else:
-            stops = [(s.StopOffset, self.colour(s.PaletteIndex, s.Alpha * alpha)) for s in fill.ColorLine.ColorStop]
-            x0, y0, x1, y1 = shape.bounds
-            step = next(step for size, step in STEPS if ((x1 - x0) * (y1 - y0)) ** .5 >= size)
-            if fill.ColorLine.Extend.name != "PAD":
-                raise ValueError("repeating gradients are not supported")
-            if kind == "PaintLinearGradient":
-                # Point 2 gives the direction in which the colour stays the same.
-                x0, y0, dx, dy = fill.x0, fill.y0, fill.x1 - fill.x0, fill.y1 - fill.y0
-                nx, ny = -(fill.y2 - y0), fill.x2 - x0
-                k = (dx * nx + dy * ny) / ((nx * nx + ny * ny) or 1)
-                split = painting.gradient(stops, step, place, line=(x0, y0, x0 + nx * k, y0 + ny * k))
-            elif kind == "PaintRadialGradient":
-                split = painting.gradient(stops, step, place,
-                                          circles=(fill.x0, fill.y0, fill.r0, fill.x1, fill.y1, fill.r1))
-            else:
-                raise ValueError(f"{kind} is not supported")
-            pieces = split(shape)
-        for colour, piece in pieces:
-            if colour[3]:
-                stack.add(colour, piece)
-
-    def convert(self, name):
-        """[(rgba, glyph, svg path)]"""
-        stack = painting.Stack()
-        self.paint(self.base[name], Transform(SCALE, 0, 0, SCALE, 0, 0), 1, stack)
-        return stack.glyphs(Identity)
+def file_name(sequence):
+    return "-".join(f"{c:x}" for c in sequence)
 
 
-reader = None
-
-
-def convert(name):
-    return reader.convert(name)
+def convert(svg):
+    """[(rgba, glyph)] from a drawing of trace_emojis.py, which has one path for each colour."""
+    size, step = map(float, re.search(r'viewBox="0 0 (\d+) .*?matrix\(([\d.]+)', svg, re.S).groups())
+    scale, layers = SIZE / size * step, []
+    for colour, alpha, path in re.findall(r'<path fill="#(\w{6})"(?: fill-opacity="([\d.]+)")? d="([^"]+)"/>', svg):
+        pen = TTGlyphPen(None)
+        parse_path(path, TransformPen(Cu2QuPen(pen, CURVE_ERROR, all_quadratic=True), (scale, 0, 0, scale, LEFT, BOTTOM)))
+        glyph = pen.glyph()
+        glyph.coordinates.toInt()
+        glyph.program = Program(); glyph.program.fromBytecode(b"")
+        layers.append(((*bytes.fromhex(colour), round(float(alpha or 1) * 255)), glyph))
+    return layers
 
 
 def drawings(cache):
-    """{sequence: (advance, plain glyph name, [(rgba, glyph, svg path)])}"""
-    global reader
-    code = b"".join(Path(m).read_bytes() for m in (shapes.__file__, painting.__file__, COLOUR, PLAIN,
-                                                   SOURCE / "emoji-test.txt"))
-    code += "".join(map(inspect.getsource, (Pieces, Reader, wanted, listed, drawings))).encode() + repr((SCALE, STEPS)).encode()
+    """{sequence: (advance, plain glyph name, [(rgba, glyph)])}"""
+    code = b"".join(p.read_bytes() for p in (COLOUR, PLAIN, SOURCE / "emoji-test.txt"))
+    code += "".join(map(inspect.getsource, (wanted, listed, convert, drawings))).encode()
+    code += repr((ADVANCE, SIZE, LEFT, BOTTOM, CURVE_ERROR)).encode()
     hit = cache / ("emoji-" + hashlib.sha256(code).hexdigest())
     if hit.exists():
         return pickle.loads(hit.read_bytes())
-    colour, plain, names = shaper(COLOUR), shaper(PLAIN), {}
+    plain, names = shaper(PLAIN), {}
     for sequence, (full, _) in wanted().items():
-        names[sequence] = one, two = [min(f(sequence), f(full), key=len) for f in (colour, plain)]
-        if len(one) != 1 or len(two) != 1 or ".notdef" in one + two:
-            raise SystemExit(f"{sequence} is not one glyph: {one} {two}")
-    reader = Reader(COLOUR)
-    todo = sorted({one[0] for one, _ in names.values()})
-    with multiprocessing.get_context("fork").Pool() as pool:  # so that the workers share the font read here
-        layers = dict(zip(todo, pool.map(convert, todo, chunksize=8)))
-    result = {s: (reader.font["hmtx"][one[0]][0] * SCALE, two[0], layers[one[0]]) for s, (one, two) in names.items()}
+        names[sequence] = found = min(plain(sequence), plain(full), key=len)
+        if len(found) != 1 or ".notdef" in found:
+            raise SystemExit(f"{sequence} is not one glyph: {found}")
+    with zipfile.ZipFile(COLOUR) as file:
+        svgs = [file.read(file_name(s) + ".svg").decode() for s in names]
+    with multiprocessing.get_context("fork").Pool() as pool:
+        layers = pool.map(convert, svgs, chunksize=16)
+    result = {s: (ADVANCE, name[0], drawn) for (s, name), drawn in zip(names.items(), layers)}
     hit.write_bytes(pickle.dumps(result))
     return result
 
@@ -229,22 +146,3 @@ def lookups(char, glyphs):
     then |= {(char[s[0]], char[VS16], char[KEYCAP]): g for s, g in glyphs.items() if s[-1] == KEYCAP}
     then |= {tuple(single.get(c, char[c]) for c in pair): glyphs[s] for pair, s in PAIRS.items()}
     return [lookup(first), lookup(then)]
-
-
-# --------------------------------------------------------------------- source
-
-def subset_source(published):
-    """Write COLOUR from the published NotoColorEmoji-Regular.ttf, without skin tones, places' flags and SVG."""
-    from fontTools import subset
-    options = subset.Options(layout_features=["*"], layout_closure=False, notdef_outline=True, name_IDs=["*"],
-                             name_languages=["*"], drop_tables=["SVG ", "vhea", "vmtx"], glyph_names=False)
-    shape, sequences = shaper(published), wanted()
-    font = TTFont(published)
-    subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes={c for s in sequences for c in s}, glyphs={g for s in sequences for g in shape(s)})
-    subsetter.subset(font)
-    font.save(COLOUR)
-
-
-if __name__ == "__main__":
-    subset_source(sys.argv[1])

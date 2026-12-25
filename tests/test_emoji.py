@@ -1,5 +1,6 @@
 """Check that every emoji gives its own colour glyph, in any script and spelling, and that flags still work."""
 import sys
+import zipfile
 from pathlib import Path
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
@@ -32,14 +33,15 @@ for sequence, (full, name) in wanted.items():
 assert not bad, bad[:20]
 
 # Different emojis look different, except where the source has one picture for two.
-source = emoji.shaper(emoji.COLOUR)
+drawing = zipfile.ZipFile(emoji.COLOUR)
 look = lambda g: tuple((l.name, l.colorID) for l in colr[g])
 ours, theirs = {}, {}
 for sequence, (full, name) in wanted.items():
     ours.setdefault(look(glyph_of[sequence][0]), set()).add(name)
-    theirs.setdefault(min(source(sequence), source(full), key=len)[0], set()).add(name)
-extra = [v for v in ours.values() if len(v) > 1 and v not in theirs.values()]
-assert extra == [{"astronaut", "woman astronaut"}], extra  # one picture in Noto, too
+    theirs.setdefault(drawing.read(emoji.file_name(sequence) + ".svg"), set()).add(name)
+same = [v for v in theirs.values() if len(v) > 1]
+assert [v for v in ours.values() if len(v) > 1] == same, (ours, same)
+print("one picture:", *(" = ".join(sorted(v)) for v in same), sep="\n  ")
 
 # Every spelling in Unicode's list, with skin tones in yellow, alone and next to each other.
 text_first = {s[0] for s, (full, _) in wanted.items() if len(s) == 1 and len(full) == 2 and cmap[s[0]] not in colr}

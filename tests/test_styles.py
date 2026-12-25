@@ -16,12 +16,18 @@ def outline(font, name):
     return list(points), list(ends), [f & 1 for f in on_curve], font["hmtx"][name][0]
 
 
+def stored(font, name):
+    """The glyph as in the file: much faster than reading its points, and equal for equal glyphs."""
+    glyph = font["glyf"].glyphs[name]
+    return getattr(glyph, "data", None) or outline(font, name), font["hmtx"][name]
+
+
 def pictures(font):
     """Every colour picture, in glyph order: the same in all styles."""
     colr, order = font["COLR"].ColorLayers, font.getGlyphOrder()
     for name in order:
         if name in colr:
-            yield outline(font, name), [(l.colorID, outline(font, l.name)) for l in colr[name]]
+            yield stored(font, name), [(l.colorID, stored(font, l.name)) for l in colr[name]]
 
 
 for style, font in fonts.items():

@@ -133,28 +133,6 @@ def added_up(colours):
     return out
 
 
-def flattened(pieces, alpha):
-    """[(colour, path)] as a group that is see-through as a whole: what is covered inside it does not shine through."""
-    kept = []
-    for colour, path in pieces:
-        if kept and colour[3] == 255 and close(kept[-1][0], colour):  # steps too fine to see
-            outside = shapes.combine(pathops.PathOp.DIFFERENCE, path, kept[-1][1])
-            if abs(outside.area) <= .005 * abs(path.area):
-                continue
-        kept.append((colour, path))
-    result = []
-    for i, (colour, path) in enumerate(kept):
-        for over, cover in kept[i + 1:]:
-            b, c = path.bounds, cover.bounds
-            if over[3] == 255 and b[0] < c[2] and c[0] < b[2] and b[1] < c[3] and c[1] < b[3]:
-                path = shapes.combine(pathops.PathOp.DIFFERENCE, path, cover)
-                if not any(True for _ in path.contours):
-                    break
-        else:
-            result.append(((*colour[:3], round(colour[3] * alpha)), path))
-    return result
-
-
 class Stack:
     """Shapes painted in order, in as few layers as they allow."""
 

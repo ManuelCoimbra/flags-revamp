@@ -32,9 +32,14 @@ CSS = {"Regular": ("normal", 400), "Bold": ("normal", 700), "Italic": ("italic",
 GROUPS = {"Flags": "symbols", "Symbols": "symbols", "Objects": "objects", "Travel & Places": "travel",
           "Activities": "travel", "Food & Drink": "nature", "Animals & Nature": "nature", "Component": "people",
           "People & Body": "people",
-          "Smileys & Emotion": "smileys"}
+          "Smileys & Emotion": "faces"}
 PICTURES = ("flags", "flags-regions", "emoji-nature", "emoji-travel", "emoji-objects", "emoji-symbols", "emoji-joined",
-            "emoji-hands", "emoji-smileys")
+            "emoji-people", "emoji-faces", "emoji-hands", "emoji-smileys")
+AFTER_JOINED = ("emoji-people", "emoji-faces", "emoji-hands", "emoji-smileys")
+CHUNK = 60  # emojis in a file, at some 8 KB each
+# The most used ones have files of their own, so that a page with one of them does not fetch much.
+COMMON = {"emoji-smileys": "\u2764\u263a😀😂🤣😊😍🥰😘😭🥺😅😁😎🤔😉😢😡😱🙄😴🥳🤩😏😋🙂😆😄😃💕💔💯💀🎉✨",
+          "emoji-hands": "👍👎👏🙏👋👌💪🙌🤝✌🤞👉👈👆👇✋👊✊🫶👀🔥💨💫🗨"}
 # Characters that are text or emoji, depending on U+FE0F. Both forms are with the basic letters, and so are keycaps.
 DUAL = {0xA9, 0xAE, 0x203C, 0x2049, 0x2122, 0x2139, 0x2638, 0x26A7}
 
@@ -54,22 +59,32 @@ def picture_slices():
             single.append(sequence)
     for sequence in single:
         name = "emoji-" + GROUPS[group[sequence]]
-        if name == "emoji-people":
-            if sequence[0] in joined and sequence[0] not in emoji.TONES:
-                continue  # fetched for the joined ones anyway
-            name = "emoji-hands"
-        slices[name].update(sequence)
+        if name == "emoji-people" and sequence[0] in joined and sequence[0] not in emoji.TONES:
+            name = "emoji-hands" if chr(sequence[0]) in COMMON["emoji-hands"] else None  # fetched for the joined ones anyway
+        name = next((n for n, chars in COMMON.items() if chr(sequence[0]) in chars), name)
+        if name:
+            slices[name].update(sequence)
     slices["emoji-symbols"] -= DUAL | set(range(0x80)) | {emoji.KEYCAP}
     slices["emoji-hands"].update(emoji.TONES)
-    slices["emoji-hands"].add(0x1F525)  # fire: too common to fetch the big file for
-    slices["emoji-smileys"] -= {0x1F525, 0x1F4A8, 0x1F4AB, 0x1F5E8}  # halves of joined emojis: see below
     slices["flags"].update(range(0x1F1E6, 0x1F200), PRIVATE.values())
     slices["flags-regions"].update(range(0xE0020, 0xE0080), (0x1F3F4, emoji.ZWJ, 0x2620, 0x1F998))
     # With both halves of a joined emoji, a file fetched earlier would show them next to each other.
-    for name in PICTURES[-2:]:
+    for name in AFTER_JOINED:
         for sequence in emoji.wanted():
             assert emoji.ZWJ not in sequence or set(sequence) - {emoji.ZWJ} - slices[name], (name, sequence)
-    return slices
+    # Cut the large ones up, in the order of Unicode's list, where similar emojis are together.
+    place = {c: i for i, sequence in enumerate(emoji.wanted()) for c in sequence[:1]}
+    result, tone_bases = {}, set(emoji.tone_bases())  # a tone must be in the same file
+    for name, chars in slices.items():
+        if name in ("flags", "flags-regions", "emoji-joined", *COMMON):
+            result[name] = chars
+            continue
+        chars = sorted(chars - {emoji.VS16}, key=lambda c: (place.get(c, -1), c))
+        count = -(-len(chars) // CHUNK)
+        for i in range(count):
+            part = {emoji.VS16, *chars[i * len(chars) // count:(i + 1) * len(chars) // count]}
+            result[f"{name}-{i + 1}"] = part | (set(emoji.TONES) if part & tone_bases else set())
+    return result
 
 
 def text_slices(characters):
@@ -158,7 +173,8 @@ def main():
         shutil.copytree(new, OUT)
 
     others = [n for n in text if n not in EUROPEAN and n != "sinhala"]
-    order = [*others, *PICTURES[:-2], "sinhala", *PICTURES[-2:], *EUROPEAN]
+    late = [n for n in pictures if n.startswith(AFTER_JOINED)]
+    order = [*others, *(n for n in pictures if n not in late), "sinhala", *late, *EUROPEAN]
     assert sorted(order) == sorted([*pictures, *text])
     faces = ["/* Flags Revamp, cut into small files. Browsers fetch those that a page uses. SIL Open Font License 1.1. */"]
     for style, (slant, weight) in CSS.items():

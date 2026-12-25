@@ -23,15 +23,15 @@ those use the nearest style. Flags and emojis are the same in all four. Chinese,
 included.
 
 `FlagsRevamp` also has all 1,665 emojis of Unicode's list that are not flags of places, from
-[Noto Color Emoji](https://github.com/googlefonts/noto-emoji), in yellow only: a skin tone is accepted, but shows the
-yellow emoji. The original's own hearts, circles, squares, rainbow, kangaroo and skull gave way to Noto's when they are
+Google's glossy [Noto 3D](https://design.google/library/noto-3d-emoji-design) set, in yellow only: a skin tone is accepted, but shows the
+yellow emoji. The original's own hearts, circles, squares, rainbow, kangaroo and skull gave way to Google's when they are
 used by themselves. ©®™‼⁉ℹ☸⚧ are text unless a variation selector (U+FE0F) asks for the emoji.
 
 ## Fonts
 
 | File in `dist/` | Use |
 | --- | --- |
-| `FlagsRevamp.ttf` | Install on a computer. Flags, text and emojis. COLR/CPAL and SVG colour tables. |
+| `FlagsRevamp.ttf` | Install on a computer. Flags, text and emojis. COLR/CPAL colour tables, and SVG for the flags. |
 | `FlagsRevamp-Bold.ttf`, `-Italic`, `-BoldItalic` | Install these as well for real bold and italics. COLR/CPAL colour tables only. |
 | `web/` | Web pages: small files and a style sheet, see below. COLR/CPAL only. |
 | `FlagsRevamp*.woff2`, `FlagsRevamp.woff` | Web pages, one file for each style. |
@@ -52,9 +52,9 @@ Copy the folder `dist/web/` to the site, and:
 <style>body { font-family: "Flags Revamp", sans-serif }</style>
 ```
 
-Browsers fetch only the files that a page uses. In Chromium, English text takes about 50 KB, Ukrainian 100 KB, text with
-a smiley 200 KB, and country flags add 580 KB, instead of 4.8 MB for each style. Emojis joined from several characters
-(👩‍🚀) are in one file of 580 KB. Letters that come from two files, such as "Če", lose their kerning.
+Browsers fetch only the files that a page uses. In Chromium, English text takes about 80 KB, Ukrainian 125 KB, text with
+a common smiley 270 KB, and country flags add 590 KB, instead of 13 MB for each style. Emojis joined from several characters
+(👩‍🚀) are in one file of 2.2 MB. Letters that come from two files, such as "Če", lose their kerning.
 
 ## Building
 
@@ -73,20 +73,22 @@ with its source picture. `python tests/audit.py DIR` does the same for the shape
 and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.
 
 `python tests/test_web.py DIR` compares `dist/web/` with the whole fonts in a browser, and checks what pages fetch.
-`python tests/audit_emoji.py DIR` compares every emoji with Noto Color Emoji in a browser.
+`python tests/audit_emoji.py DIR` compares every emoji with the picture it was traced from, in a browser.
 
-`source/emoji/NotoColorEmoji-Yellow.ttf` is a part of the published `NotoColorEmoji-Regular.ttf` (without skin tones
-and flags), written by `python emoji.py FILE`.
+Google publishes Noto 3D as pictures. `python trace_emojis.py` fetches them and turns each into shapes of about 18 colours,
+in `source/emoji/Noto3D.zip`. A font can hold pictures, too, but Qt and Pango then showed nothing of the font but the
+emojis: no flags and no text. The script needs [potrace](https://potrace.sourceforge.net), SciPy, Pillow and imagequant; building the
+fonts does not.
 
-A font can have 65,535 glyphs, and every colour of a picture takes one. Some 3,000 are free. If more are needed, raise
-the numbers in `STEPS` in `emoji.py`.
+A font can have 65,535 glyphs, and every colour of a picture takes one. If more are needed, lower `COLOURS` in
+`trace_emojis.py`.
 
 To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`.
 
 ## Limits
 
 - COLR version 0 has only solid colours, so gradients are drawn in steps, finer on
-  large shapes. The steps can show when an emoji is drawn very large.
+  large shapes. The emojis have about 18 colours each. The steps can show when one is drawn very large.
 - Details smaller than 2 of the font's 2048 units are left out, and lines about that thin can merge. The sea on
   Nicaragua's flag is the main case.
 - HM and EA show the flags of Australia and Spain, and DG shows the flag of the British Indian Ocean Territory.
@@ -103,8 +105,10 @@ Andrew West.
 The text is from the Noto fonts in `source/noto/`, Copyright 2022 The Noto Project Authors
 (<https://github.com/notofonts>), under the same licence. Noto is a trademark of Google LLC.
 
-The emojis are from Noto Color Emoji and, for software without colour fonts, Noto Emoji, Copyright 2013-2026 Google LLC,
-under the same licence. `emoji-test.txt` is Unicode's, under the [Unicode License](https://www.unicode.org/license.txt).
+The emojis are traced from Google's Noto 3D pictures. Google calls the set
+["entirely open source"](https://design.google/library/noto-3d-emoji-design) and free for the creative community to use, but
+its site does not name a licence for these pictures. For software without colour fonts there is Noto Emoji, Copyright 2013-2026
+Google LLC, under the SIL Open Font License. `emoji-test.txt` is Unicode's, under the [Unicode License](https://www.unicode.org/license.txt).
 
 The pictures in `flags/` come from Wikimedia Commons, directly or through the public-domain packages
 [svg-country-flags](https://github.com/hjnilsson/country-flags) and

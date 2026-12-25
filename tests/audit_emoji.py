@@ -1,8 +1,8 @@
-"""Compare every emoji as a browser draws it with Noto Color Emoji and with this font.
+"""Compare every emoji as a browser draws it with the picture it was traced from.
 
     python3 tests/audit_emoji.py OUT_DIR
 
-Fails if one is over the limit. OUT_DIR/worst.png shows both, side by side, for the 60 worst: look at it, and at the
+Fetches the pictures that are not there yet. Fails if one is over the limit. OUT_DIR/worst.png shows both, side by side, for the 60 worst: look at it, and at the
 sheets OUT_DIR/b*.png, which have all of them.
 """
 import json, subprocess, sys
@@ -14,15 +14,19 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import emoji
+import trace_emojis
 
 OUT = Path(sys.argv[1]).resolve()
-CELL, COLUMNS, PAGE, BLOCK, LIMIT = 240, 10, 60, 6, 15
-KNOWN = {"lizard": 27}  # its soft stripe, in fewer steps
+CELL, COLUMNS, PAGE, BLOCK = 240, 10, 60, 6
+LIMIT = 37  # with 18 colours for each, some difference is certain: this only catches what got worse
 
 OUT.mkdir(parents=True, exist_ok=True)
 wanted = [("".join(map(chr, full)), name) for full, name in emoji.wanted().values()]
+em = 2048
 (OUT / "emojis.json").write_text(json.dumps(
-    {"cell": CELL, "columns": COLUMNS, "page": PAGE, "list": [t for t, _ in wanted]}))
+    {"cell": CELL, "columns": COLUMNS, "page": PAGE, "list": [t for t, _ in wanted],
+     "pictures": [str(trace_emojis.picture(s)) for s in emoji.wanted()],
+     "size": emoji.SIZE / em, "left": emoji.LEFT / em, "top": (emoji.SIZE + emoji.BOTTOM) / em}))
 subprocess.run(["node", ROOT / "tests/audit_emoji.js", OUT], check=True)
 results = []
 for page in range(-(-len(wanted) // PAGE)):
@@ -46,6 +50,6 @@ for i, (value, name, pair) in enumerate(results[:60]):
     draw.text((left + 2, top + 1), f"{value:.0f} {name}"[:52], fill="white")
 worst.save(OUT / "worst.png")
 print(" | ".join(f"{n}: {v:.1f}" for v, n, _ in results[:20]))
-over = [n for v, n, _ in results if v > KNOWN.get(n, LIMIT)]
+over = [n for v, n, _ in results if v > LIMIT]
 print(f"{len(results)} emojis, over the limit: {over}")
 sys.exit(bool(over))
