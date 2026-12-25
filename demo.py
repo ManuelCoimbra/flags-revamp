@@ -21,5 +21,7 @@ ul {{ list-style: none; padding: 0; display: grid; grid-template-columns: repeat
 {part("Countries and territories", lambda c: "-" not in c)}
 {part("United States", lambda c: c.startswith("US-"))}
 {part("Canada", lambda c: c.startswith("CA-"))}
+{part("Germany", lambda c: c.startswith("DE-"))}
+{part("Switzerland", lambda c: c.startswith("CH-"))}
 </html>
 """, "utf-8")

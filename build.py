@@ -498,7 +498,8 @@ def main():
             w, l = art[c]
             print(c, f"width {w}", f"{len(l)} layers", f"{sum(len(g.coordinates) for _, g, _ in l)} points")
         return
-    extra, nxt = {}, {"US": 0xE40D, "CA": 0xE333}
+    # First free code point after each country's block; Germany's has no room, so it continues at E440.
+    extra, nxt = {}, {"US": 0xE40D, "CA": 0xE333, "CH": 0xE349, "DE": 0xE440}
     for code, f in flags.items():
         if "-" in code and not f.get("same_glyph"):
             extra[code] = nxt[code[:2]]
