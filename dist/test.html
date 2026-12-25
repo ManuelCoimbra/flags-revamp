@@ -53,7 +53,10 @@ const differ = (a, b, w, h) => {
 const draw = async (sample, family) => {
   const c = document.createElement("canvas"), x = c.getContext("2d"), font = `${sample.style} ${SIZE * 2}px ${family}`;
   [c.width, c.height] = [WIDTH * 2, HEIGHT * 2];
-  await document.fonts.load(font, sample.text).catch(() => {});
+  // Text on the page fetches only the files that it needs; fonts.load() would fetch each file that has a space
+  const text = document.createElement("span"); text.style.cssText = `font:${font};position:absolute;visibility:hidden;white-space:nowrap;left:0`;
+  text.textContent = sample.text; document.body.append(text); text.getBoundingClientRect();
+  await document.fonts.ready; text.remove();
   x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#000"; x.font = font; x.fillText(sample.text, 8, HEIGHT * 1.48);
   return c;
 };
