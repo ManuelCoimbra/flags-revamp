@@ -33,7 +33,8 @@ used by themselves. ©®™‼⁉ℹ☸⚧ are text unless a variation selector 
 | --- | --- |
 | `FlagsRevamp.ttf` | Install on a computer. Flags, text and emojis. COLR/CPAL and SVG colour tables. |
 | `FlagsRevamp-Bold.ttf`, `-Italic`, `-BoldItalic` | Install these as well for real bold and italics. COLR/CPAL colour tables only. |
-| `FlagsRevamp*.woff2`, `FlagsRevamp.woff` | Web pages. COLR/CPAL only. |
+| `web/` | Web pages: small files and a style sheet, see below. COLR/CPAL only. |
+| `FlagsRevamp*.woff2`, `FlagsRevamp.woff` | Web pages, one file for each style. |
 | `FlagsRevampPUA.*` | No emojis. One Private Use Area character per flag, for software without ligatures. See `PUA_Mappings.txt`. |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts. |
 | `index.html` | Shows the added flags and the emojis. |
@@ -42,11 +43,24 @@ The sequences are the same as in BabelStone Flags: two regional indicators for a
 tag characters for a subdivision (`US-OH` = `1F3F4 E0075 E0073 E006F E0068 E007F`). Software without colour font
 support shows a waving flag with the code on it, as in the original.
 
+## Web pages
+
+Copy the folder `dist/web/` to the site, and:
+
+```html
+<link rel="stylesheet" href="web/flags-revamp.css">
+<style>body { font-family: "Flags Revamp", sans-serif }</style>
+```
+
+Browsers fetch only the files that a page uses. In Chromium, English text takes about 50 KB, Ukrainian 100 KB, text with
+a smiley 200 KB, and country flags add 580 KB, instead of 4.8 MB for each style. Emojis joined from several characters
+(👩‍🚀) are in one file of 580 KB. Letters that come from two files, such as "Če", lose their kerning.
+
 ## Building
 
 ```sh
 pip install -r requirements.txt
-python build.py && python demo.py
+python build.py && python web.py && python demo.py
 python tests/test_font.py
 python tests/test_styles.py
 python tests/test_emoji.py  # every emoji, in every spelling
@@ -58,6 +72,7 @@ python tests/test_text.py Bold   # or Italic, BoldItalic; test_emoji.py takes a 
 with its source picture. `python tests/audit.py DIR` does the same for the shapes at 1080 pixels high
 and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.
 
+`python tests/test_web.py DIR` compares `dist/web/` with the whole fonts in a browser, and checks what pages fetch.
 `python tests/audit_emoji.py DIR` compares every emoji with Noto Color Emoji in a browser.
 
 `source/emoji/NotoColorEmoji-Yellow.ttf` is a part of the published `NotoColorEmoji-Regular.ttf` (without skin tones
