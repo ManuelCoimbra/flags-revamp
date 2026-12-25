@@ -5,6 +5,9 @@ A browser goes through the faces from the last in the style sheet to the first, 
 still needs. So where files share a character, the one that should be fetched for it alone comes later. All emojis that
 are joined with U+200D are in one file, and it comes after the scripts that use the same joiner, except for Sinhala, where
 that is in many words.
+
+Firefox instead takes the last file that has the first character, and stays with it for what is joined to that. So a file
+with the first half of a joined emoji must have all of it, unless a later one does.
 """
 import multiprocessing
 import os
@@ -34,7 +37,7 @@ GROUPS = {"Flags": "symbols", "Symbols": "symbols", "Objects": "objects", "Trave
           "People & Body": "people",
           "Smileys & Emotion": "faces"}
 PICTURES = ("flags", "flags-regions", "emoji-nature", "emoji-travel", "emoji-objects", "emoji-symbols", "emoji-joined",
-            "emoji-people", "emoji-faces", "emoji-hands", "emoji-smileys")
+            "emoji-pairs", "emoji-people", "emoji-faces", "emoji-hands", "emoji-smileys")
 AFTER_JOINED = ("emoji-people", "emoji-faces", "emoji-hands", "emoji-smileys")
 CHUNK = 60  # emojis in a file, at some 8 KB each
 # The most used ones have files of their own, so that a page with one of them does not fetch much.
@@ -54,15 +57,18 @@ def picture_slices():
     joined.update((emoji.ZWJ, 0x1F3F3, 0x1F308, 0x26A7, 0x1F7E7, 0x2B1B))
     for sequence in emoji.wanted():
         if emoji.ZWJ in sequence:
-            joined.update(sequence)
+            # Few faces are joined with something, so they and the heart are in a small file with that
+            starts_with_face = GROUPS[group[sequence]] == "faces"
+            (slices["emoji-pairs"] if starts_with_face else joined).update(sequence)
         else:
             single.append(sequence)
+    faces = {s[0] for s in emoji.wanted() if emoji.ZWJ in s and GROUPS[group[s]] == "faces"}
     for sequence in single:
         name = "emoji-" + GROUPS[group[sequence]]
         if name == "emoji-people" and sequence[0] in joined and sequence[0] not in emoji.TONES:
             name = "emoji-hands" if chr(sequence[0]) in COMMON["emoji-hands"] else None  # fetched for the joined ones anyway
         name = next((n for n, chars in COMMON.items() if chr(sequence[0]) in chars), name)
-        if name:
+        if name and sequence[0] not in faces:
             slices[name].update(sequence)
     slices["emoji-symbols"] -= DUAL | set(range(0x80)) | {emoji.KEYCAP}
     slices["emoji-hands"].update(emoji.TONES)
@@ -72,11 +78,12 @@ def picture_slices():
     for name in AFTER_JOINED:
         for sequence in emoji.wanted():
             assert emoji.ZWJ not in sequence or set(sequence) - {emoji.ZWJ} - slices[name], (name, sequence)
+            assert emoji.ZWJ not in sequence or sequence[0] not in slices[name], (name, sequence)
     # Cut the large ones up, in the order of Unicode's list, where similar emojis are together.
     place = {c: i for i, sequence in enumerate(emoji.wanted()) for c in sequence[:1]}
     result, tone_bases = {}, set(emoji.tone_bases())  # a tone must be in the same file
     for name, chars in slices.items():
-        if name in ("flags", "flags-regions", "emoji-joined", *COMMON):
+        if name in ("flags", "flags-regions", "emoji-joined", "emoji-pairs", *COMMON):
             result[name] = chars
             continue
         chars = sorted(chars - {emoji.VS16}, key=lambda c: (place.get(c, -1), c))

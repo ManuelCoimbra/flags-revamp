@@ -8,7 +8,7 @@ from pathlib import Path
 
 from build import PRIVATE, ROOT
 
-WIDTH, HEIGHT, SIZE = 640, 72, 40
+WIDTH, HEIGHT, SIZE = 640, 80, 40
 SAMPLES = [  # name, text, style, what it means if it looks different
     ("Country flags", "🇬🇹 🇵🇹 🇧🇷 🇺🇸 🇯🇵 🇮🇳 🇳🇮 🇰🇪", "", "Letters instead of flags mean that the font is not used."),
     ("Regions", "🏴󠁵󠁳󠁯󠁨󠁿 🏴󠁵󠁳󠁴󠁸󠁿 🏴󠁣󠁡󠁱󠁣󠁿 🏴󠁤󠁥󠁢󠁹󠁿 🏴󠁣󠁨󠁧󠁥󠁿 🏴󠁧󠁢󠁳󠁣󠁴󠁿", "", "Black flags mean that this program does not join tag characters."),
@@ -34,7 +34,7 @@ const { chromium } = require('playwright'), fs = require('fs'), [, input, output
     for (const [, text, style] of j.samples) {
       const c = document.createElement('canvas'), x = c.getContext('2d'); [c.width, c.height] = [j.width * 2, j.height * 2];
       const font = `${style} ${j.size * 2}px F`; await document.fonts.load(font, text);
-      x.fillStyle = '#fff'; x.fillRect(0, 0, 1e4, 1e4); x.fillStyle = '#000'; x.font = font; x.fillText(text, 8, j.height * 1.48);
+      x.fillStyle = '#fff'; x.fillRect(0, 0, 1e4, 1e4); x.fillStyle = '#000'; x.font = font; x.fillText(text, 8, j.height * 1.4);
       result.push([c.toDataURL().split(',')[1], x.measureText(text).width]);
     }
     return result;

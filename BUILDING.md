@@ -15,6 +15,8 @@ with its source picture. `python tests/audit.py DIR` does the same for the shape
 and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.
 
 `python tests/test_web.py DIR` compares `dist/web/` with the whole fonts in a browser, and checks what pages fetch.
+`python tests/test_firefox.py FIREFOX` draws every emoji and flag in Firefox, with `dist/web/` and with the whole font. Firefox
+chooses among those files in its own way, so run it, too, after changing how they are cut.
 `node tests/test_picker.js DIR` searches and copies in the picker.
 `python tests/audit_emoji.py DIR` compares every emoji with the picture it was traced from, in a browser.
 
