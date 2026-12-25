@@ -80,10 +80,11 @@ Andrew West.
 The text is from the Noto fonts in `source/noto/`, Copyright 2022 The Noto Project Authors
 (<https://github.com/notofonts>), under the same licence. Noto is a trademark of Google LLC.
 
-The emojis are traced from Google's Noto 3D pictures. Google calls the set
-["entirely open source"](https://design.google/library/noto-3d-emoji-design) and free for the creative community to use, but
-its site does not name a licence for these pictures. For software without colour fonts there is Noto Emoji, Copyright 2013-2026
-Google LLC, under the SIL Open Font License. `emoji-test.txt` is Unicode's, under the [Unicode License](https://www.unicode.org/license.txt).
+The emojis are traced from Google's Noto 3D pictures, Copyright 2013-2026 Google LLC. Their
+[repository](https://github.com/googlefonts/noto-emoji) is under the same licence, and so are
+[the fonts](https://github.com/googlefonts/noto-emoji/blob/main/3D/fonts/LICENSE) that Google makes of them. (As of December 2026
+its README still gives Apache 2.0 for "most image resources", but the licence file it links to has been the Open Font License
+since July 2024.) For software without colour fonts there is Google's Noto Emoji, also under that licence. `emoji-test.txt` is Unicode's, under the [Unicode License](https://www.unicode.org/license.txt).
 
 The pictures in `flags/` come from Wikimedia Commons, directly or through the public-domain packages
 [svg-country-flags](https://github.com/hjnilsson/country-flags) and
