@@ -18,6 +18,6 @@
 
 ## The release
 
-- [ ] Releases > Draft a new release, with the tag `v2.2` on `main` and the title "Flags Revamp 2.2".
+- [ ] Releases > Draft a new release, with the tag `v2.3` on `main` and the title "Flags Revamp 2.3".
 - [ ] The text of `release-notes.md`, and the files in `release/`.
 - [ ] Publish it, then download a zip as a visitor and install from it.

@@ -2,6 +2,7 @@
 import math
 
 import pathops
+import pyclipper
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -133,27 +134,72 @@ def added_up(colours):
     return out
 
 
+class Outline:
+    """Where a path is, to tell whether two of them touch or nearly do."""
+
+    NEAR = 3  # units: edges this close can show through each other
+    GRID = 64
+
+    def __init__(self, path):
+        self.path, self.box = path, path.bounds
+        self.contours = [c.bounds for c in path.contours]
+        self.points = self.wide = None
+
+    def polygons(self):
+        if self.points is None:
+            pen = shapes.Flatten(.5)
+            self.path.draw(pen)
+            self.points = [[(round(x * self.GRID), round(y * self.GRID)) for x, y in c] for c in pen.contours if len(c) > 2]
+        return self.points
+
+    def widened(self):
+        if self.wide is None:
+            offset = pyclipper.PyclipperOffset()
+            rule = pyclipper.PFT_EVENODD if self.path.fillType == pathops.FillType.EVEN_ODD else pyclipper.PFT_NONZERO
+            solid = pyclipper.SimplifyPolygons(self.polygons(), rule)
+            if solid:
+                offset.AddPaths(solid, pyclipper.JT_SQUARE, pyclipper.ET_CLOSEDPOLYGON)
+            self.wide = offset.Execute(self.NEAR * self.GRID) if solid else []
+        return self.wide
+
+    def touches(self, other):
+        n = self.NEAR
+        meet = lambda a, b: a[0] - n <= b[2] and b[0] - n <= a[2] and a[1] - n <= b[3] and b[1] - n <= a[3]
+        if not meet(self.box, other.box):
+            return False
+        if not any(meet(a, b) for a in self.contours if meet(a, other.box) for b in other.contours):
+            return False
+        try:
+            wide, points = self.widened(), other.polygons()
+            if not wide or not points:
+                return True
+            clip = pyclipper.Pyclipper()
+            clip.AddPaths(wide, pyclipper.PT_SUBJECT, True)
+            clip.AddPaths(points, pyclipper.PT_CLIP, True)
+            return bool(clip.Execute(pyclipper.CT_INTERSECTION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO))
+        except pyclipper.ClipperException:
+            return True
+
+
 class Stack:
     """Shapes painted in order, in as few layers as they allow."""
 
     def __init__(self):
-        self.layers = []  # [colour, [paths], [bounds]]
+        self.layers = []  # [colour, [paths], [Outline]]
 
     def add(self, colour, p):
         # Join the lowest reachable layer of this colour: a path may move down past layers that it does not
         # touch. Paths that may overlap stay apart, because uniting them is where skia-pathops goes wrong.
-        b = p.bounds
-        touches = lambda layer: any(b[0] <= o[2] and o[0] <= b[2] and b[1] <= o[3] and o[1] <= b[3] for o in layer[2])
-        target = None
+        outline, target = Outline(p), None
         for layer in reversed(self.layers):
-            if touches(layer):
+            if any(map(outline.touches, layer[2])):
                 break
             if close(layer[0], colour):
                 target = layer
         if target:
-            target[1].append(p); target[2].append(b)
+            target[1].append(p); target[2].append(outline)
         else:
-            self.layers.append([colour, [p], [b]])
+            self.layers.append([colour, [p], [outline]])
 
     def glyphs(self, place):
         """[(rgba, glyph, svg path)] with every point moved by an affine transform."""

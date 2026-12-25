@@ -26,7 +26,7 @@ const assert = require('assert'), dist = path.join(__dirname, '../dist'), out = 
   for (const [q, want] of Object.entries({ 'brazil': 'Brazil', 'BRASIL': 'Brazil', 'us-oh': 'Ohio', 'baviera': 'Bavaria', 'coração vermelho': 'red heart',
     'coracao vermelho': 'red heart', 'levantino': 'Levant (proposed, for Levantine Arabic)', 'gt': 'Guatemala', 'pirate': 'pirate flag', 'são tomé': 'São Tomé & Príncipe',
     'sao tome': 'São Tomé & Príncipe', '🔥': 'fire', '❤': 'red heart', '🇵🇹': 'Portugal', 'genebra': 'Geneva', 'fire': 'fire', 'ussr': 'Soviet Union',
-    'pizza': 'pizza', 'fogo': 'fire', 'alemanha': 'Germany', 'suiça': 'Switzerland', 'zzzz': null, '<b>"': null })) {
+    'pizza': 'pizza', 'fogo': 'fire', 'foguete': 'rocket', 'foguetão': 'rocket', 'vietnã': 'Vietnam', 'vietname': 'Vietnam', 'polônia': 'Poland', 'alemanha': 'Germany', 'suiça': 'Switzerland', 'zzzz': null, '<b>"': null })) {
     const got = await first(q);
     console.log(got === want ? 'ok ' : 'BAD', q, '→', got); if (got !== want) process.exitCode = 1;
   }

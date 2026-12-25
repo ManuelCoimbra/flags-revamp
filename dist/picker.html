@@ -69,8 +69,8 @@ const find = new Map(ITEMS.map((i, n) => [bare(i[0]), n]));
 let recent = (Array.isArray(saved.recent) ? saved.recent : []).filter(t => find.has(untone(String(t))));
 let tab = TABS.includes(saved.tab) ? saved.tab : TABS[0], timer;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({tab, tone, recent})) } catch {} };
-// Each entry's words, and its names in English and Portuguese
-const index = ITEMS.map(i => ({names: [plain(i[1]), plain(i[4])], words: plain(`${i[1]} ${i[3]} ${i[3].split("-").pop()} ${i[4]} ${i[5]}`).split(/[\s,:()]+/)}));
+// Each entry's words, and its names in English and in the Portuguese of Portugal and Brazil
+const index = ITEMS.map(i => ({names: [i[1], i[4], i[7] || ""].map(plain), words: plain(`${i[1]} ${i[3]} ${i[3].split("-").pop()} ${i[4]} ${i[7] || ""} ${i[5]}`).split(/[\s,:()]+/)}));
 
 const cell = (n, text = spell(n)) => {
   const [, name, group, code] = ITEMS[n], flag = group === "Countries" || group === "Regions";

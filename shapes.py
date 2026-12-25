@@ -135,6 +135,8 @@ def stroke(commands, cap, join, width, miterlimit, tolerance, dash_array=(), das
     if width <= 0:  # nothing to see, but skia-pathops would fill the shape
         return iter(())
     path = svg_pathops.skia_path(commands, "nonzero")
+    if any(True for _ in path.contours):  # some drawings count in millions, and shrink them in a transform
+        tolerance = max(tolerance, max(map(abs, path.bounds)) / 50000)
     path.stroke(width, svg_pathops._SVG_TO_SKIA_LINE_CAP[cap], svg_pathops._SVG_TO_SKIA_LINE_JOIN[join],
                 miterlimit, dash_array, dash_offset)
     path.convertConicsToQuads(tolerance)

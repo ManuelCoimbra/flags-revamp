@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Written by portuguese.py -->
+<html lang="pt"><head><meta charset="utf-8">
+<title>Tipo de letra Flags Revamp</title>
+<meta name="claude:search" content="Portuguese website of the Flags Revamp font, a type specimen with a text field to try it. Shows a wall of country flags, glossy emojis in every skin tone, and greetings in many scripts, with downloads and install steps. Bright yellow header, large type. Also a font landing page, flag font, emoji font.">
+<meta name="description" content="Um tipo de letra com as bandeiras de todos os países, todos os emojis em todos os tons de pele e texto em mais de 25 escritas.">
+<link rel="alternate" hreflang="en" href="index.html">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#635c49,#b8af97);--card:light-dark(#efe9d8,#2c281d);--link:light-dark(#b3161b,#ff9a8f);--sun:#ffcb1f;--night:#1d1a12;--red:#d8262c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,5vw,64px) max(4vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin-block:0 12px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin-block:0 12px}h3{font-size:19px;margin:0 0 4px}
+p{max-width:68ch;margin-block:0 16px}.lead{font-size:20px}
+section>p,header>p{max-width:1240px}section>p>span,header>p>span{display:block;max-width:62ch}
+a{color:var(--link)}
+header{background:var(--sun);color:#1d1a12;padding-bottom:clamp(20px,3vw,36px)}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:clamp(20px,4vw,44px)}nav a{color:inherit;min-height:44px;display:flex;align-items:center}
+#type{background:#fff;color:#1d1a12;border-radius:16px;padding:18px 22px;min-height:3.2em;line-height:1.35;overflow-wrap:anywhere;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}
+button,.get{font:inherit;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:#fff4c9;color:#1d1a12;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover{background:#fff}#styles [aria-pressed=true]{background:#1d1a12;color:#fff}
+label{display:flex;gap:10px;align-items:center;margin-left:auto}input{accent-color:var(--red);width:150px;height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#flags{background:var(--night);color:#f6f0df}#flags a{color:var(--sun)}
+.wall{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:clamp(30px,4.4vw,50px);line-height:1.12;justify-content:space-between}
+.wall span{content-visibility:auto;contain-intrinsic-size:auto 1.6em auto 1.12em;white-space:nowrap}
+#emojis .wall{font-size:clamp(38px,5.4vw,60px);line-height:1.25}
+#emojis button{background:var(--card);font-size:28px;padding:4px 8px}#emojis [aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}#tones{gap:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
+.cards li{background:var(--card);border-radius:12px;padding:12px 16px;font-size:25px;line-height:1.4}.cards small{display:block;font-size:15px;color:var(--soft)}
+#get{background:var(--card)}#get .cards li{background:var(--bg);font-size:16px;line-height:1.5}
+.get{background:var(--red);color:#fff;font-weight:700;margin:6px 0}
+pre{overflow-x:auto;background:var(--night);color:#f6f0df;border-radius:12px;padding:16px;font-size:15px}
+footer{color:var(--soft);font-size:15px}
+.wall::after,#people::after{content:"";flex:1000 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#emojis button{background:#efe9d8}
+</style></head><body>
+<header><nav><a href="picker-pt.html">Procurar e copiar</a><a href="#get">Transferir</a><a href="test-pt.html">Testar o dispositivo</a><a href="index.html" hreflang="en" lang="en">English</a></nav>
+<h1>Flags Revamp</h1>
+<p class="lead"><span>As bandeiras de todos os países, todos os emojis e texto em mais de 25 escritas, num só tipo de letra. Experimente:</span></p>
+<div id="type" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto para experimentar o tipo de letra" spellcheck="false">Olá, São Tomé! 🇸🇹 Guatemala 🇬🇹 Ohio 🏴󠁵󠁳󠁯󠁨󠁿 😀🔥👍🏽</div>
+<div class="row" id="styles"><button data-s="400 normal">Normal</button><button data-s="700 normal">Negrito</button><button data-s="400 italic">Itálico</button><button data-s="700 italic">Negrito itálico</button>
+<label>Tamanho <input id="size" type="range" min="18" max="96" value="44"></label></div></header>
+
+<section id="flags"><h2>Bandeiras que os outros deixam de fora</h2>
+<p><span id="count"></span></p><div class="wall" id="countries"></div>
+<h2 style="margin-top:40px">Também estados, províncias e cantões</h2>
+<p><span>Todos os dos Estados Unidos, do Canadá, do Brasil, da Alemanha, da Áustria e da Suíça, a maior parte de Espanha e de Itália, e outras regiões, como os Açores e o Curdistão. <a href="picker-pt.html">Ver com os nomes</a>.</span></p><div class="wall" id="regions"></div></section>
+
+<section id="emojis"><h2>Emojis brilhantes, em todos os tons de pele</h2>
+<p><span>Todos os 1665 emojis, desenhados a partir do Noto 3D da Google, e mais 2040 para os tons de pele, casais incluídos.</span></p>
+<div class="row" id="tones" style="padding-bottom:16px" role="group" aria-label="Tom de pele"></div><div class="wall" id="people"></div></section>
+
+<section><h2>O texto que o mundo escreve</h2>
+<p><span>Noto Sans para mais de 25 escritas, com negrito e itálico verdadeiros. Chinês, japonês e coreano não estão incluídos.</span></p>
+<ul class="cards" id="scripts"></ul></section>
+
+<section id="get"><h2>Obter</h2>
+<ul class="cards">
+<li><h3>Windows, Mac e Linux</h3><a class="get" href="FlagsRevamp.ttf" download>Normal, 33 MB</a><br>Abra o ficheiro e escolha Instalar. Para negrito e itálico verdadeiros, junte <a href="FlagsRevamp-Bold.ttf" download>Negrito</a>, <a href="FlagsRevamp-Italic.ttf" download>Itálico</a> e <a href="FlagsRevamp-BoldItalic.ttf" download>Negrito itálico</a>. Depois escolha Flags Revamp no seu programa.</li>
+<li><h3>Telemóveis</h3>Os telemóveis quase só usam os seus próprios tipos de letra. Este funciona em sites e em aplicações que deixam juntar um ficheiro de tipo de letra.</li>
+<li><h3>Só as bandeiras</h3><a class="get" href="FlagsRevampOnly.ttf" download>Bandeiras, 5 MB</a><br>Para juntar a um tipo de letra que já usa, por exemplo no seu próprio programa.</li>
+<li><h3>Sites</h3>Copie a pasta <code>web</code> para o seu site. O navegador só vai buscar o que a página usa: cerca de 80 KB para um texto em português.</li></ul>
+<pre><code>&lt;link rel="stylesheet" href="web/flags-revamp.css"&gt;
+&lt;style&gt;body { font-family: "Flags Revamp", sans-serif }&lt;/style&gt;</code></pre></section>
+
+<section><h2>Bom saber</h2>
+<p><span>As outras pessoas só veem estas bandeiras se tiverem o tipo de letra, ou se a sua página ou programa o trouxer. Numa mensagem, veem o que o dispositivo delas desenha.</span></p>
+<p><span>Programas mais antigos mostram cerca de metade dos tons de pele em amarelo, como os dos casais; as mãos e as caras têm sempre os seus. Onde os tipos de letra a cores não funcionam, as bandeiras e os emojis ficam a preto e branco.</span></p></section>
+<footer><p>Baseado no BabelStone Flags de Andrew West, que não fez nem apoia esta versão. Licença SIL Open Font License 1.1. Texto dos tipos de letra Noto da Google, emojis traçados a partir das imagens Noto 3D da Google, bandeiras acrescentadas da Wikimedia Commons.</p></footer>
+<script src="picker.js"></script>
+<script>
+{
+const COUNTRY = new Map(ITEMS.filter(i => i[2] === "Countries").map(i => [i[1], i[4]]));
+for (const i of ITEMS) {
+  if (i[4]) [i[1], i[4]] = [i[4], i[1]];
+  if (i[2] === "Regions") i[6] = COUNTRY.get(i[6]) || i[6];
+}
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), of = g => ITEMS.filter(i => i[2] === g);
+const span = (text, name) => `<span title="${name.replace(/"/g, "&quot;")}">${text}</span>`;
+const countries = of("Countries"), regions = of("Regions");
+$("count").textContent = `${countries.length} países e territórios, alguns deles já extintos. O Windows não tem bandeiras para nenhum, só letras.`;
+$("countries").innerHTML = countries.map(i => span(i[0], i[1])).join("");
+$("regions").innerHTML = regions.map(i => span(i[0], `${i[1]}, ${i[6]}`)).join("");
+
+const PLACES = [["🇪🇹","ኢትዮጵያ","Etiópia"],["🇬🇷","Ελλάδα","Grécia"],["🇺🇦","Україна","Ucrânia"],["🇸🇦","السعودية","Arábia Saudita"],["🇮🇱","ישראל","Israel"],["🇮🇳","भारत","Índia"],["🇧🇩","বাংলাদেশ","Bangladeche"],["🇱🇰","ශ්‍රී ලංකාව · இலங்கை","Sri Lanca"],["🇹🇭","ประเทศไทย","Tailândia"],["🇱🇦","ປະເທດລາວ","Laos"],["🇰🇭","កម្ពុជា","Camboja"],["🇲🇲","မြန်မာ","Mianmar"],["🇦🇲","Հայաստան","Arménia"],["🇬🇪","საქართველო","Geórgia"],["🇲🇻","ދިވެހިރާއްޖެ","Maldivas"],["🇧🇹","འབྲུག་ཡུལ","Butão"],["🇻🇳","Việt Nam","Vietname"],["🏴󠁣󠁡󠁮󠁵󠁿","ᓄᓇᕗᑦ","Nunavut"]];
+$("scripts").innerHTML = PLACES.map(([f, n, e]) => `<li>${f} <bdi>${n}</bdi><small>${e}</small></li>`).join("");
+
+const TONES = ["", "🏻", "🏼", "🏽", "🏾", "🏿"], NAMES = ["Amarelo", "Claro", "Médio-claro", "Médio", "Médio-escuro", "Escuro"];
+const PEOPLE = "👋 👍 👏 🙏 💪 🫶 ✌ 🤞 👌 🤝 👶 🧒 👩 👨 🧔 👵 👮 👷 💂 🥷 🤴 👸 🦸 🧙 🧚 🧜 🧝 🤷 🙋 💃 🕺 🏃 🏄 🏋 🚴 🛀 👩~🚀 👨~🍳 🧑~💻 👩~🎤 👨~🚒 🧑~🎨 👫 💑 💏".split(" ");
+const bases = new Set(TONE_BASES);
+const wear = (text, t) => [...text].map(c => c === "~" ? "\u200d" : bases.has(c) ? c + t : c).join("");
+const others = "😀 😂 🥰 😎 🥳 😭 🤯 👻 ❤️ 🔥 ✨ 🎉 🐶 🦊 🦄 🦋 🌻 🍕 🍓 🧋 ⚽ 🎮 🎸 🚀 🌈 🌙 💎 🫧".split(" ");
+const dress = t => {
+  $("tones").innerHTML = TONES.map((x, i) => `<button data-t="${x}" aria-label="${NAMES[i]}" title="${NAMES[i]}" aria-pressed="${x === t}">✋${x}</button>`).join("");
+  $("people").innerHTML = PEOPLE.map(p => `<span>${wear(p, t)}</span>`).concat(others.map(o => `<span>${o}</span>`)).join("");
+};
+$("tones").onclick = e => { const t = e.target.dataset.t; if (t !== undefined) { dress(t); $("tones").querySelector("[aria-pressed=true]").focus({preventScroll: true}) } };
+
+const type = $("type"), look = s => {
+  [type.style.fontWeight, type.style.fontStyle] = s.split(" ");
+  for (const b of $("styles").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.s === s);
+};
+$("styles").onclick = e => e.target.dataset.s && look(e.target.dataset.s);
+const size = () => type.style.fontSize = $("size").value + "px";
+$("size").oninput = size;
+type.addEventListener("paste", e => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")) });
+window.claude?.hot?.snapshot?.(() => ({text: type.textContent, size: $("size").value}));
+const start = d => { if (d?.text) { type.textContent = d.text; $("size").value = d.size } look("400 normal"); size(); dress("🏽") };
+if (innerWidth < 600) $("size").value = 32;
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script></body></html>

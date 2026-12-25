@@ -30,11 +30,12 @@ import emoji
 import painting
 import shapes
 import text_font
+from slim import slim_font
 
 ROOT = Path(__file__).resolve().parent
 FAMILY = "Flags Revamp"
 STYLES = ("Regular", "Bold", "Italic", "BoldItalic")
-VERSION = "2.200"
+VERSION = "2.300"
 
 # The original font's flag box: 1800 units high, 100 units of space each side.
 BOTTOM, TOP, SIDE = -100, 1700, 100
@@ -99,6 +100,8 @@ def normalised_svg(path):
     text = path.read_bytes()
     # picosvg takes plain numbers only.
     text = re.sub(rb"""(?<=[:"'\s])(-?[\d.]+(?:e-?\d+)?)px(?=[;"'\s,])""", rb"\1", text)
+    # In a transform, numbers may touch: rotate(18 0-7).
+    text = re.sub(rb"""(?<=ransform=")[^"]*""", lambda m: re.sub(rb"(?<=[\d.])(?=-)", b" ", m[0]), text)
     text = re.sub(rb"""(?<=[:"'\s])(-?[\d.]+)pt(?=[;"'\s,])""", lambda m: b"%g" % (float(m[1]) * 4 / 3), text)
     parser = etree.XMLParser(resolve_entities="internal", no_network=True, remove_comments=True, remove_pis=True)
     root = etree.fromstring(text, parser)
@@ -118,6 +121,13 @@ def normalised_svg(path):
         ratio = w / h
     sy = HEIGHT / h
     sx = HEIGHT * ratio / w
+    for el in root.iter("{*}rect", "{*}circle", "{*}ellipse", "{*}line", "{*}image"):
+        for key, whole in (("x", w), ("width", w), ("cx", w), ("y", h), ("height", h), ("cy", h)):
+            if el.get(key, "").endswith("%"):
+                el.set(key, f"{float(el.get(key)[:-1]) / 100 * whole:g}")
+    for el in root.iter("{*}linearGradient", "{*}radialGradient", "{*}use"):
+        if el.get("href"):
+            el.set("{http://www.w3.org/1999/xlink}href", el.attrib.pop("href"))
     group = etree.Element("{http://www.w3.org/2000/svg}g")
     group.set("transform", f"matrix({sx} 0 0 {sy} {-x * sx} {-y * sy})")
     for key in list(root.attrib):  # presentation attributes set on the root
@@ -241,7 +251,7 @@ def cached(job):
 class Fallback:
     """Builds waving-flag glyphs from the parts of the original ones."""
 
-    def __init__(self, font, countries):
+    def __init__(self, font, countries, digits):
         self.glyf, self.hmtx = font["glyf"], font["hmtx"]
         self.letters = {}
         for code, name in countries.items():
@@ -255,6 +265,17 @@ class Fallback:
                 base = 852 if contours is letters[0] else 362
                 mid = (min(xs) + max(xs)) / 2
                 self.letters[char] = [([(x - mid, y - base) for x, y in pts], fl) for pts, fl in contours]
+
+        # Digits come from the small ones below the letters of Austria's states.
+        for char, name in digits.items():
+            coords, ends, flags = self.glyf[name].getCoordinates(self.glyf)
+            starts = [0] + [e + 1 for e in ends]
+            parts = [(coords[i:e + 1], list(flags[i:e + 1])) for i, e in zip(starts, ends)]
+            parts = [(pts, fl) for pts, fl in parts if max(y for _, y in pts) < 150]
+            xs = [x for pts, _ in parts for x, _ in pts]
+            mid = (min(xs) + max(xs)) / 2
+            self.letters[char] = [([(x - mid, (y + 272) / .6) for x, y in pts], fl) for pts, fl in parts]
+        self.letters["0"] = [([(x * .9, y) for x, y in pts], fl) for pts, fl in self.letters["O"]]
 
     def split(self, name):
         coords, ends, flags = self.glyf[name].getCoordinates(self.glyf)
@@ -357,6 +378,7 @@ class Builder:
         self.colours, self.toned = {}, {}
         for i, c in enumerate(self.palettes[0]):
             self.colours.setdefault((c.red, c.green, c.blue, c.alpha), i)
+        self.shared, self.free = {}, []  # {shape: glyph} of our flags, and glyphs whose shapes are gone
         self.docs, self.characters = {}, set(self.font.getBestCmap().values())
         self.has_svg = "SVG " in self.font
 
@@ -375,18 +397,27 @@ class Builder:
         self.font["hmtx"][name] = (advance, glyph.xMin)
 
     def add_layers(self, base, shapes, advance, free=()):
-        layers = []
+        layers, free = [], list(free)
         for i, (c, glyph, _) in enumerate(shapes):
-            name, glyph = f"{base}.{i}", copy.deepcopy(glyph)
-            if i < len(free):
-                name = free[i]
-                glyph.recalcBounds(self.font["glyf"])
-                self.font["glyf"].glyphs[name] = glyph
-                self.font["hmtx"][name] = (advance, glyph.xMin)
-            else:
-                self.add_glyph(name, glyph, advance)
-            layers.append(LayerRecord(name, self.colour(c)))
+            key = advance, tuple(glyph.coordinates), tuple(glyph.endPtsOfContours), bytes(glyph.flags)
+            if key not in self.shared:
+                name, glyph = f"{base}.{i}", copy.deepcopy(glyph)
+                if free:
+                    name = free.pop(0)
+                    glyph.recalcBounds(self.font["glyf"])
+                    self.font["glyf"].glyphs[name] = glyph
+                    self.font["hmtx"][name] = (advance, glyph.xMin)
+                else:
+                    self.add_glyph(name, glyph, advance)
+                self.shared[key] = name
+            layers.append(LayerRecord(self.shared[key], self.colour(c)))
+        self.free += free
         return layers
+
+    def taken(self):
+        """The glyphs that can take new shapes; what is left of them comes back."""
+        free, self.free = self.free, []
+        return free
 
     def redraw(self, name, base, width, shapes, waving):
         """Give a flag of the original font other layers, and its waving flag without colour the new width."""
@@ -694,7 +725,7 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
         for seq, g in ligs.items():
             if len(seq) == 2 and seq[0] in rev:
                 two[rev[seq[0]] + rev[seq[1]]] = g
-    fallback = Fallback(font, two)
+    fallback = Fallback(font, two, {str(i): existing(f"AT-{i}") for i in range(1, 10)})
     have = set() if mapped else {seq for seq in ligs}
     made = {}
     for code, flag in flags.items():
@@ -725,7 +756,7 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
             width, shapes = art[code]
             advance = width + 2 * SIDE
             docs = [(c, d) for c, _, d in shapes]
-            layers = b.add_layers(base, shapes, advance)
+            layers = b.add_layers(base, shapes, advance, b.taken())
         country, _, sub = code.partition("-")
         b.add_glyph(base, fallback.make(country, sub, advance), advance)
         b.colr[base] = layers
@@ -775,6 +806,9 @@ def without_text(source, out, name, emojis=False):
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=keep)
     subsetter.subset(font)
+    if emojis:
+        # Not visible up to about 100 pixels; the arms on the flags have finer lines than the emojis
+        slim_font(font, lambda glyph: 8 if font["hmtx"][glyph][0] == emoji.ADVANCE else 3)
     family = f"{FAMILY} {name}"
     for rec in font["name"].names:
         if rec.nameID in (1, 3, 4, 6, 16):
@@ -807,7 +841,7 @@ def main():
             print(c, f"width {w}", f"{len(l)} layers", f"{sum(len(g.coordinates) for _, g, _ in l)} points")
         return
     # First free code point after each country's block; Germany's has no room, so it continues at E440.
-    extra, nxt = {}, {"US": 0xE40D, "CA": 0xE333, "CH": 0xE349, "DE": 0xE440}
+    extra, nxt = {}, {"US": 0xE40D, "CA": 0xE333, "CH": 0xE349, "DE": 0xE440, "BR": 0xE500, "ES": 0xE540, "IT": 0xE560, "PT": 0xE580}
     for code, f in flags.items():
         if "-" in code and code not in PRIVATE and not f.get("same_glyph") and not f.get("redrawn"):
             extra[code] = nxt[code[:2]]

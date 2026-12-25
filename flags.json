@@ -1166,5 +1166,317 @@
   "source": "Wikimedia Commons",
   "commons": "File:Flag of Thuringia.svg",
   "licence": "Public domain"
+ },
+ "BR-AC": {
+  "name": "Acre",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Acre.svg",
+  "licence": "Public domain"
+ },
+ "BR-AL": {
+  "name": "Alagoas",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Alagoas.svg",
+  "licence": "Public domain"
+ },
+ "BR-AP": {
+  "name": "Amapá",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Amapá.svg",
+  "licence": "Public domain"
+ },
+ "BR-AM": {
+  "name": "Amazonas",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Amazonas.svg",
+  "licence": "Public domain"
+ },
+ "BR-BA": {
+  "name": "Bahia",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira da Bahia.svg",
+  "licence": "Public domain"
+ },
+ "BR-CE": {
+  "name": "Ceará",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Ceará.svg",
+  "licence": "Public domain"
+ },
+ "BR-DF": {
+  "name": "Distrito Federal",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Distrito Federal (Brasil).svg",
+  "licence": "Public domain"
+ },
+ "BR-ES": {
+  "name": "Espírito Santo",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Espírito Santo.svg",
+  "licence": "Public domain"
+ },
+ "BR-GO": {
+  "name": "Goiás",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Goiás.svg",
+  "licence": "Public domain"
+ },
+ "BR-MA": {
+  "name": "Maranhão",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Maranhão.svg",
+  "licence": "Public domain"
+ },
+ "BR-MT": {
+  "name": "Mato Grosso",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Mato Grosso.svg",
+  "licence": "Public domain"
+ },
+ "BR-MS": {
+  "name": "Mato Grosso do Sul",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Mato Grosso do Sul.svg",
+  "licence": "Public domain"
+ },
+ "BR-MG": {
+  "name": "Minas Gerais",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Minas Gerais.svg",
+  "licence": "Public domain"
+ },
+ "BR-PA": {
+  "name": "Pará",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Pará.svg",
+  "licence": "Public domain"
+ },
+ "BR-PB": {
+  "name": "Paraíba",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira da Paraíba.svg",
+  "licence": "Public domain"
+ },
+ "BR-PR": {
+  "name": "Paraná",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Paraná.svg",
+  "licence": "Public domain"
+ },
+ "BR-PE": {
+  "name": "Pernambuco",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Pernambuco.svg",
+  "licence": "Public domain"
+ },
+ "BR-PI": {
+  "name": "Piauí",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Piauí.svg",
+  "licence": "Public domain"
+ },
+ "BR-RJ": {
+  "name": "Rio de Janeiro",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do estado do Rio de Janeiro.svg",
+  "licence": "Public domain"
+ },
+ "BR-RN": {
+  "name": "Rio Grande do Norte",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Rio Grande do Norte.svg",
+  "licence": "Public domain"
+ },
+ "BR-RS": {
+  "name": "Rio Grande do Sul",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Rio Grande do Sul.svg",
+  "licence": "Public domain"
+ },
+ "BR-RO": {
+  "name": "Rondônia",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Rondônia.svg",
+  "licence": "Public domain"
+ },
+ "BR-RR": {
+  "name": "Roraima",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Roraima.svg",
+  "licence": "Public domain"
+ },
+ "BR-SC": {
+  "name": "Santa Catarina",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Santa Catarina.svg",
+  "licence": "Public domain"
+ },
+ "BR-SP": {
+  "name": "São Paulo",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do estado de São Paulo.svg",
+  "licence": "Public domain"
+ },
+ "BR-SE": {
+  "name": "Sergipe",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira de Sergipe.svg",
+  "licence": "Public domain"
+ },
+ "BR-TO": {
+  "name": "Tocantins",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandeira do Tocantins.svg",
+  "licence": "Public domain"
+ },
+ "ES-CM": {
+  "name": "Castile-La Mancha",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Castile-La Mancha.svg",
+  "licence": "Public domain"
+ },
+ "ES-CN": {
+  "name": "Canary Islands",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of the Canary Islands.svg",
+  "licence": "Public domain"
+ },
+ "ES-EX": {
+  "name": "Extremadura",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Extremadura, Spain (with coat of arms).svg",
+  "licence": "Public domain"
+ },
+ "ES-GA": {
+  "name": "Galicia",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Galicia.svg",
+  "licence": "Public domain"
+ },
+ "ES-IB": {
+  "name": "Balearic Islands",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of the Balearic Islands.svg",
+  "licence": "CC0"
+ },
+ "ES-MC": {
+  "name": "Murcia",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of the Region of Murcia.svg",
+  "licence": "CC0"
+ },
+ "ES-MD": {
+  "name": "Madrid",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of the Community of Madrid.svg",
+  "licence": "CC0"
+ },
+ "ES-NC": {
+  "name": "Navarre",
+  "source": "hata 1.37.0",
+  "commons": "File:Bandera de Navarra.svg",
+  "licence": "Public domain"
+ },
+ "ES-VC": {
+  "name": "Valencia",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of the Land of Valencia (official).svg",
+  "licence": "Public domain"
+ },
+ "IT-65": {
+  "name": "Abruzzo",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Abruzzo.svg",
+  "licence": "Public domain"
+ },
+ "IT-77": {
+  "name": "Basilicata",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Basilicata.svg",
+  "licence": "Public domain"
+ },
+ "IT-78": {
+  "name": "Calabria",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Calabria.svg",
+  "licence": "Public domain"
+ },
+ "IT-72": {
+  "name": "Campania",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Campania.svg",
+  "licence": "Public domain"
+ },
+ "IT-36": {
+  "name": "Friuli-Venezia Giulia",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Friuli-Venezia Giulia.svg",
+  "licence": "Public domain"
+ },
+ "IT-62": {
+  "name": "Lazio",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Lazio.svg",
+  "licence": "Public domain"
+ },
+ "IT-42": {
+  "name": "Liguria",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Liguria.svg",
+  "licence": "Public domain"
+ },
+ "IT-25": {
+  "name": "Lombardy",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Lombardy.svg",
+  "licence": "Public domain"
+ },
+ "IT-57": {
+  "name": "Marche",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Marche.svg",
+  "licence": "Public domain"
+ },
+ "IT-67": {
+  "name": "Molise",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Molise.svg",
+  "licence": "Public domain"
+ },
+ "IT-21": {
+  "name": "Piedmont",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Piedmont.svg",
+  "licence": "Public domain"
+ },
+ "IT-82": {
+  "name": "Sicily",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Sicily (revised).svg",
+  "licence": "Public domain"
+ },
+ "IT-32": {
+  "name": "Trentino-South Tyrol",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Trentino-South Tyrol.svg",
+  "licence": "Public domain"
+ },
+ "IT-55": {
+  "name": "Umbria",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Umbria.svg",
+  "licence": "Public domain"
+ },
+ "IT-23": {
+  "name": "Aosta Valley",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of Valle d'Aosta.svg",
+  "licence": "Public domain"
+ },
+ "PT-20": {
+  "name": "Azores",
+  "source": "hata 1.37.0",
+  "commons": "File:Flag of the Azores.svg",
+  "licence": "Public domain"
  }
 }
