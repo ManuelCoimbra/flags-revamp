@@ -8,20 +8,32 @@ flags = json.loads((ROOT / "flags.json").read_text())
 card = lambda c, f: (f'<li><span class="f">{"".join(f"&#x{x:X};" for x in sequence(c))}</span>'
                      f'<b>{c}</b> {f["name"]}</li>')
 part = lambda title, pick: f"<h2>{title}</h2><ul>{''.join(card(c, f) for c, f in flags.items() if pick(c))}</ul>"
+PLACES = {
+    "ST": "São Tomé e Príncipe", "CI": "Côte d’Ivoire", "VN": "Việt Nam", "GR": "Ελλάδα", "UA": "Україна",
+    "SA": "السعودية", "PK": "پاکستان", "IL": "ישראל", "IN": "भारत", "BD": "বাংলাদেশ", "LK": "ශ්‍රී ලංකාව · இலங்கை",
+    "TH": "ประเทศไทย", "LA": "ປະເທດລາວ", "KH": "កម្ពុជា", "MM": "မြန်မာ", "AM": "Հայաստան", "GE": "საქართველო",
+    "ET": "ኢትዮጵያ", "MV": "ދިވެހިރާއްޖެ", "BT": "འབྲུག་ཡུལ", "CA-NU": "ᓄᓇᕗᑦ", "MN": "ᠮᠣᠩᠭᠣᠯ",
+}
+flag = lambda c: "".join(f"&#x{x:X};" for x in sequence(c))
+places = "".join(f'<li class="t">{flag(c)} <bdi>{n}</bdi></li>' for c, n in PLACES.items())
 (ROOT / "dist/index.html").write_text(f"""<!DOCTYPE html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Flags Revamp</title>
 <style>
 @font-face {{ font-family: "Flags Revamp"; src: url(FlagsRevamp.woff2) format("woff2"), url(FlagsRevamp.woff) format("woff"); }}
-body {{ font: 15px/1.4 system-ui, sans-serif; background: #dcd8cc; color: #222; margin: 2rem auto; max-width: 1200px; padding: 0 1rem; }}
+body {{ font: 15px/1.4 "Flags Revamp", sans-serif; background: #dcd8cc; color: #222; margin: 2rem auto; max-width: 1200px; padding: 0 1rem; }}
 ul {{ list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.2rem; }}
+.t {{ font: 26px/1.5 "Flags Revamp"; }}
 .f {{ font: 72px/1.15 "Flags Revamp"; display: block; white-space: nowrap; }}
 </style>
-<h1>Flags Revamp: the {len(flags)} added sequences</h1>
+<h1>Flags Revamp</h1>
+<h2>Flags and text in one font</h2><ul style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))">{places}</ul>
+<h1>The {len(flags)} added flags</h1>
 {part("Countries and territories", lambda c: "-" not in c)}
 {part("United States", lambda c: c.startswith("US-"))}
 {part("Canada", lambda c: c.startswith("CA-"))}
 {part("Germany", lambda c: c.startswith("DE-"))}
 {part("Switzerland", lambda c: c.startswith("CH-"))}
+{part("Proposed", lambda c: c.startswith("XL-"))}
 </html>
 """, "utf-8")

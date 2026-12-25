@@ -41,27 +41,30 @@ assert len(iso) == 259
 missing = [c for c in iso if len(shape(sequence(c))) != 1]
 assert not missing, missing
 
-# 3. What the original font had is unchanged.
-before, after = lookup_glyphs(old)[1], lookup_glyphs(new)[1]
+# 3. The original font's flags and symbols are unchanged. (Its ASCII gave way to Noto Sans.)
+before = lookup_glyphs(old)[1]
+char = {g: cp for cp, g in old.getBestCmap().items()}
 order_old, order_new = old.getGlyphOrder(), new.getGlyphOrder()
-assert order_new[:len(order_old)] == order_old
-assert all(after[k] == v for k, v in before.items())
 def outline(font, g):  # saving corrects rounding in the stored bounding boxes, so compare the points
     points, ends, on_curve = font["glyf"][g].getCoordinates(font["glyf"])
-    return list(points), list(ends), [f & 1 for f in on_curve]
+    return list(points), list(ends), [f & 1 for f in on_curve], font["hmtx"][g]
 
 
-for g in order_old:
-    assert outline(old, g) == outline(new, g) and old["hmtx"][g] == new["hmtx"][g], g
-pairs = lambda f, g: [(l.name, l.colorID) for l in f["COLR"].ColorLayers[g]]
-assert all(pairs(old, g) == pairs(new, g) for g in old["COLR"].ColorLayers)
+# By glyph number: the fonts store no glyph names.
+for i, g in enumerate(order_old):
+    assert outline(old, g) == outline(new, order_new[i]), g
+layers = lambda f, g: [(f.getGlyphID(l.name), l.colorID) for l in f["COLR"].ColorLayers[g]]
+assert all(layers(old, g) == layers(new, order_new[old.getGlyphID(g)]) for g in old["COLR"].ColorLayers)
 assert new["CPAL"].palettes[0][:len(old["CPAL"].palettes[0])] == old["CPAL"].palettes[0]
 oldsvg = {d.startGlyphID: d.data for d in old["SVG "].docList}
 assert all(svg[k] == v for k, v in oldsvg.items())
 
 # 4. Private Use Area edition.
 p_old, p_new = (TTFont(ROOT / p) for p in ("source/BabelStoneFlagsPUA.ttf", "dist/FlagsRevampPUA.ttf"))
-assert all(p_new.getBestCmap()[k] == v for k, v in p_old.getBestCmap().items())
+text_chars = lambda cp: cp < 0x2600 or 0xFE00 <= cp <= 0xFE0F
+assert all(p_new.getGlyphID(p_new.getBestCmap()[k]) == p_old.getGlyphID(v)
+           for k, v in p_old.getBestCmap().items() if not text_chars(k))
+assert set(p_old.getBestCmap()) <= set(p_new.getBestCmap())
 listed = {l.split("\t")[2]: int(l.split("\t")[0].lstrip("\ufeff")[2:], 16)
           for l in (ROOT / "dist/PUA_Mappings.txt").read_text("utf-8").splitlines() if "U+" in l}
 for code, f in flags.items():

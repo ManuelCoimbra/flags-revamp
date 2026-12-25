@@ -113,7 +113,7 @@
  },
  "GS": {
   "name": "South Georgia and the South Sandwich Islands",
-  "source": "svg-country-flags 1.2.10",
+  "source": "svg-country-flags 1.2.10; motto set again as outlines, in Liberation Serif (OFL)",
   "commons": "File:Flag of South Georgia and the South Sandwich Islands.svg",
   "licence": "CC0"
  },
@@ -780,5 +780,202 @@
   "name": "U.S. Virgin Islands",
   "same_as": "VI",
   "same_glyph": true
+ },
+ "XL-LEV": {
+  "name": "Levant (proposed, for Levantine Arabic)",
+  "source": "Redrawn from a picture given by the project owner; a proposal, not an official flag. Designer not known",
+  "codepoint": "10F000"
+ },
+ "CH-AG": {
+  "name": "Aargau",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Aargau.svg",
+  "licence": "Public domain"
+ },
+ "CH-AI": {
+  "name": "Appenzell Innerrhoden",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Appenzell Innerrhoden.svg",
+  "licence": "Public domain"
+ },
+ "CH-AR": {
+  "name": "Appenzell Ausserrhoden",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Appenzell Ausserrhoden.svg",
+  "licence": "Public domain"
+ },
+ "CH-BE": {
+  "name": "Bern",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Bern.svg",
+  "licence": "Public domain"
+ },
+ "CH-BL": {
+  "name": "Basel-Landschaft",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Basel-Landschaft.svg",
+  "licence": "Public domain"
+ },
+ "CH-BS": {
+  "name": "Basel-Stadt",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Basel.svg",
+  "licence": "Public domain"
+ },
+ "CH-GE": {
+  "name": "Geneva",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Geneva.svg",
+  "licence": "Public domain"
+ },
+ "CH-GL": {
+  "name": "Glarus",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Glarus.svg",
+  "licence": "Public domain"
+ },
+ "CH-GR": {
+  "name": "Graubünden",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Graubünden.svg",
+  "licence": "Public domain"
+ },
+ "CH-JU": {
+  "name": "Jura",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Jura.svg",
+  "licence": "Public domain"
+ },
+ "CH-NW": {
+  "name": "Nidwalden",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Nidwalden.svg",
+  "licence": "Public domain"
+ },
+ "CH-OW": {
+  "name": "Obwalden",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Obwalden.svg",
+  "licence": "Public domain"
+ },
+ "CH-SG": {
+  "name": "St. Gallen",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Sankt Gallen.svg",
+  "licence": "Public domain"
+ },
+ "CH-SH": {
+  "name": "Schaffhausen",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Schaffhausen.svg",
+  "licence": "Public domain"
+ },
+ "CH-TG": {
+  "name": "Thurgau",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Thurgau.svg",
+  "licence": "Public domain"
+ },
+ "CH-UR": {
+  "name": "Uri",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Uri.svg",
+  "licence": "Public domain"
+ },
+ "CH-VD": {
+  "name": "Vaud",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Canton of Vaud.svg",
+  "licence": "Public domain"
+ },
+ "DE-BB": {
+  "name": "Brandenburg",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Brandenburg.svg",
+  "licence": "Public domain"
+ },
+ "DE-BE": {
+  "name": "Berlin",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Berlin.svg",
+  "licence": "Public domain"
+ },
+ "DE-BW": {
+  "name": "Baden-Württemberg",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Baden-Württemberg.svg",
+  "licence": "Public domain"
+ },
+ "DE-HB": {
+  "name": "Bremen",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Bremen.svg",
+  "licence": "Public domain"
+ },
+ "DE-HE": {
+  "name": "Hesse",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Hesse.svg",
+  "licence": "Public domain"
+ },
+ "DE-HH": {
+  "name": "Hamburg",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Hamburg.svg",
+  "licence": "Public domain"
+ },
+ "DE-MV": {
+  "name": "Mecklenburg-Western Pomerania",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Mecklenburg-Western Pomerania.svg",
+  "licence": "Public domain"
+ },
+ "DE-NI": {
+  "name": "Lower Saxony",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Lower Saxony.svg",
+  "licence": "Public domain"
+ },
+ "DE-NW": {
+  "name": "North Rhine-Westphalia",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of North Rhine-Westphalia.svg",
+  "licence": "Public domain"
+ },
+ "DE-RP": {
+  "name": "Rhineland-Palatinate",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Rhineland-Palatinate.svg",
+  "licence": "Public domain"
+ },
+ "DE-SH": {
+  "name": "Schleswig-Holstein",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Schleswig-Holstein.svg",
+  "licence": "Public domain"
+ },
+ "DE-SL": {
+  "name": "Saarland",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Saarland.svg",
+  "licence": "Public domain"
+ },
+ "DE-SN": {
+  "name": "Saxony",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Saxony.svg",
+  "licence": "Public domain"
+ },
+ "DE-ST": {
+  "name": "Saxony-Anhalt",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Saxony-Anhalt.svg",
+  "licence": "Public domain"
+ },
+ "DE-TH": {
+  "name": "Thuringia",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of Thuringia.svg",
+  "licence": "Public domain"
  }
 }
