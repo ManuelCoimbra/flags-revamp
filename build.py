@@ -725,18 +725,20 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
     b.finish(family, out, text_font.text_font(ROOT / ".cache", style), emojis)
 
 
-def flags_only(source, out):
-    """A small edition without text, for programs that add it to their own fonts."""
+def without_text(source, out, name, emojis=False):
+    """An edition without text, for programs that add it to their own fonts: the flags, or the emojis, too."""
     font = TTFont(source)
     del font["SVG "]
     options = subset.Options(layout_features=["ccmp"], hinting=False, notdef_outline=True, name_IDs=["*"])
     # The signs that ZWJ sequences (pirate, rainbow, transgender, Aboriginal flags) are made of come along.
     keep = [*range(0x1F1E6, 0x1F200), 0x1F3F3, 0x1F3F4, *range(0xE0020, 0xE0080),
             0x200D, 0xFE0F, 0x2620, 0x26A7, 0x1F308, 0x1F998, *PRIVATE.values()]
+    if emojis:  # with the digits that keycaps are made of
+        keep += set().union(*emoji.wanted(), *(tone[0] for tone in emoji.tones().values()))
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=keep)
     subsetter.subset(font)
-    family = FAMILY + " Only"
+    family = f"{FAMILY} {name}"
     for rec in font["name"].names:
         if rec.nameID in (1, 3, 4, 6, 16):
             rec.string = str(rec).replace(FAMILY.replace(" ", ""), family.replace(" ", "")).replace(FAMILY, family)
@@ -746,7 +748,11 @@ def flags_only(source, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="convert the artwork and report, without writing fonts")
+    ap.add_argument("--pictures", metavar="FILE", type=Path, help="only write the flags and emojis, without text, to FILE")
     args = ap.parse_args()
+    if args.pictures:
+        without_text(ROOT / "dist/FlagsRevamp.ttf", args.pictures, "Pictures", emojis=True)
+        return
     flags = json.loads((ROOT / "flags.json").read_text())
     cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
@@ -780,7 +786,7 @@ def main():
         pool.starmap(text_font.make, [(cache, style) for style in STYLES], chunksize=1)
     with multiprocessing.Pool(min(len(jobs), os.cpu_count())) as pool:
         pool.starmap(build, jobs, chunksize=1)
-    flags_only(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/FlagsRevampOnly.ttf")
+    without_text(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/FlagsRevampOnly.ttf", "Only")
     (ROOT / "dist/PUA_Mappings.txt").write_text(
         (ROOT / "source/Flag_PUA_Mappings.txt").read_text("utf-8-sig").rstrip("\n") + "\n\n# Added by Flags Revamp\n"
         + "".join(f"U+{pua(c, extra):04X}\t\t{c.replace('-', '_')}\t{''.join(map(chr, sequence(c)))}\n" for c in solo), "utf-8")

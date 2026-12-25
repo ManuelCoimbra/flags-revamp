@@ -36,6 +36,9 @@ To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`.
 from [emojibase](https://emojibase.dev) (MIT) and [Unicode CLDR](https://cldr.unicode.org) (Unicode License), and `test_page.py`
 the pictures of how the samples should look. `node tests/test_pages.js DIR` opens the website and the test page.
 
+`python build.py --pictures FILE` writes a font with the flags and emojis but no text (21 MB), for programs that add it to
+their own fonts. It is made from `dist/FlagsRevamp.ttf` and not kept here.
+
 ## What was added to BabelStone Flags
 
 - all 75 "Unsupported ISO 3166-1 Country Codes" listed on the BabelStone page (AI to ZM)
