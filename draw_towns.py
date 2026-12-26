@@ -314,17 +314,18 @@ def mural_crown(towers, metal):
 TYPE = {}
 
 
-def outlines(text, size):
+def outlines(text, size, face="belleza/Belleza-Regular"):
     """(shape of a letter, its advance) for each letter, from Belleza: capitals with flared strokes, as on the arms."""
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.pens.transformPen import TransformPen
     from fontTools.ttLib import TTFont
-    if not TYPE:
-        font = TTFont(ROOT / "source/belleza/Belleza-Regular.ttf")
-        TYPE.update(font=font, glyphs=font.getGlyphSet(), cmap=font.getBestCmap(), em=font["head"].unitsPerEm)
-    k = size / TYPE["em"]
+    if face not in TYPE:
+        font = TTFont(ROOT / f"source/{face}.ttf")
+        TYPE[face] = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
+    glyphs, cmap, em = TYPE[face]
+    k = size / em
     for char in text:
-        glyph, pen = TYPE["glyphs"][TYPE["cmap"][ord(char)]], SVGPathPen(TYPE["glyphs"], ntos=lambda v: f(v))
+        glyph, pen = glyphs[cmap[ord(char)]], SVGPathPen(glyphs, ntos=lambda v: f(v))
         glyph.draw(TransformPen(pen, (k, 0, 0, -k, -glyph.width * k / 2, 0)))
         yield pen.getCommands(), glyph.width * k
 
@@ -697,6 +698,8 @@ TOWNS = {"PT-1511": sesimbra, "PT-151103": quinta_do_conde, "PT-151209": azeitao
          "PT-1006": caldas_da_rainha}
 
 if __name__ == "__main__":
+    import portugal  # it uses this file
+    TOWNS |= {f"PT-{code}": draw for code, draw in portugal.T.items()}
     names = json.loads((ROOT / "towns.json").read_text())
     assert set(names) == set(TOWNS), set(names) ^ set(TOWNS)
     OUT.mkdir(exist_ok=True)

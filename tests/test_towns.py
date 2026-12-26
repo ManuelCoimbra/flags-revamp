@@ -41,7 +41,7 @@ for code, town in towns.items():
     assert len(code) == {"municipality": 7, "parish": 9}[town["kind"]], code
 cmap = font.getBestCmap()
 known = {c.replace("-", "").lower() for c in towns}
-for code in ("PT-20", "PT-30", "PT-15", "PT-1501", "GB-ENG", "US-TX"):  # not ours: a missing glyph somewhere
+for code in ("PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX"):  # not ours: a missing glyph somewhere
     text = sequence(code)
     assert ".notdef" in shape(text), code
 assert shape("\U0001F3F4") == ["flag"]

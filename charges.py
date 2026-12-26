@@ -1538,3 +1538,287 @@ def vine(points, fruit=PURPLE, leaf=GREEN, stem=None, bunches=(.35, .7), size=1.
             due.pop(0)
             out += group(bunch(fruit, leaf, 0, stem or leaf, False), p[0] - side * 3 * size, p[1] + 5 * size, high / 26 * size)
     return out
+
+
+def mallet(fill=BLACK, light=GOLD):
+    """A tanner's: a thick head seen a little from its end, and a handle that widens below. 26 wide, 38 high."""
+    out = path("M-9 -34H8V-24H-9C-11.500 -25 -11.500 -33 -9 -34z", fill, width=.4) + f'<ellipse cx="9" cy="-29" rx="4" ry="5" fill="{fill}" stroke="{light}" stroke-width=".7"/>' + circle(9, -29, 2, "none", .6, light) + path("M-8.500 -31.500H4", line=light, width=.6)
+    return out + path("M-1.700 -24H1.700L2 -14C3.500 -8 3.500 -3 1.500 3H-1.500C-3.500 -3 -3.500 -8 -2 -14z", fill, light, .6)
+
+
+def bugle(fill=RED, lining=BLACK):
+    """A thin horn of one round turn, its bell low at the left. 30 wide, 24 high."""
+    ring_ = lambda w, c: path("M-11 7C-3 5 -3 -3 -1 -7C1 -12 9 -13 12 -8C15 -2 11 5 5 4C0 3 0 -3 3 -7L11 -13", line=c, width=w)
+    return ring_(3.600, BLACK) + ring_(2.600, fill) + piece(fill, [(-15, 1), (-9, 2), (-4, 1)], [(-4, 1), (-5, 7), (-11, 12)], [(-11, 12), (-16, 8), (-15, 1)], width=.5) + f'<g transform="translate(-13 6.500) rotate(-30)"><ellipse rx="3.200" ry="6.200" fill="{lining}" stroke="{BLACK}" stroke-width=".4"/></g>'
+
+
+def sheep(fill=GOLD, look=False):
+    """It walks to the left, its wool in curls. 44 wide, 32 high."""
+    line = ink(fill)
+    leg = lambda x, bend: tube([(x, -12), (x + bend, -6), (x + bend * .4, -1)], [4, 2.400, 2], fill, .4)[0] + path(f"M{f(x + bend * .4 - 1.600)} 0l.4 -1.500h2.200l.4 1.500z", BLACK, width=.2)
+    out = leg(-9, -1.500) + leg(14, 1.500) + piece(fill, [(-15, -22), (-8, -27), (4, -27), (14, -27), (20, -22), (19, -13), (12, -9), (0, -8.500), (-10, -9), (-16, -14), (-15, -22)], width=.6)
+    out += tube([(18, -23), (22, -18), (21.500, -9)], [3, 4.500, 2], fill, .45)[0]
+    r = random.Random(4)
+    out += path("".join(f"M{f(x + r.uniform(-.8, .8))} {f(y)}q1.500 -2 3 0q.8 1.500 -.8 1.900" for i, y in enumerate((-23.500, -20, -16.500, -13)) for x in [-13 + 4.200 * j + 2 * (i % 2) for j in range(7)]), line=line, width=.5)
+    out += leg(-12, .5) + leg(11, -1)
+    out += piece(fill, [(-9, -26), (-13, -31), (-19, -31), (-24, -25), (-26, -21)], [(-26, -21), (-24, -18.500), (-20, -20)], [(-20, -20), (-17, -17), (-11, -18), (-9, -26)], width=.6)
+    return out + path("M-17 -29C-13 -33 -8 -29 -10 -24C-13 -22 -15 -25 -13.500 -27", fill, width=.6) + circle(-20, -26, .8, BLACK, 0) + strokes([(-25.500, -20.800), (-23.500, -21)], line=line, width=.4)
+
+
+def lizard(fill=GREEN):
+    """It crawls to the left, its tail curled back below. 78 wide, 36 high."""
+    def paw_(x, y, a):
+        return "".join(turned(tube([(0, 0), (3, .6), (6, 0)], [1.400, 1, .4], fill, .3)[0], a + t, x, y) for t in (-40, -14, 12, 38))
+    out = tube([(8, -4), (18, -8), (25, -13)], [6, 4, 3], fill, .4)[0] + paw_(25, -13, -20) + tube([(-16, 0), (-20, 6), (-24, 9)], [5, 4, 3], fill, .4)[0] + paw_(-24, 9, 170)
+    out += tube([(-37, -8), (-32, -10), (-24, -8), (-12, -4), (4, -1), (18, -1), (29, 3), (34, 11), (28, 19), (12, 22), (-8, 22.500), (-27, 24)], [3, 8, 9, 11, 13, 10, 8, 5.500, 3.500, 2.200, 1.300, .4], fill, .6)[0]
+    out += tube([(-8, 1), (-4, 8), (-11, 11)], [6, 4, 3], fill, .4)[0] + paw_(-11, 11, 160) + tube([(12, 2), (6, 8), (0, 13)], [7, 5, 3], fill, .4)[0] + paw_(0, 13, 150)
+    return out + circle(-32, -11, 1.300, WHITE, .4) + circle(-32, -11, .6, BLACK, 0) + strokes([(-37, -7), (-31, -6.500), (-27, -7)], [(-24, -11), (-23, -5)], [(-14, -7), (0, -5), (14, -4), (28, 2)], [(-10, -2), (2, 2)], width=.5)
+
+
+def barge(sail_fill=SILVER, flag=RED):
+    """A flat boat of the Tejo: one leaning sail and a high mast. 60 wide, 86 high."""
+    out = path("M2 0V-86", line=BLACK, width=3) + path("M2 0V-86", line=GOLD, width=2) + path("M2 -66L28 -4M4 -64L34 -30", line=BLACK, width=1.800) + path("M2 -66L28 -4", line=GOLD, width=.9)
+    out += piece(sail_fill, [(20, -58), (4, -42), (-10, -28), (-20, -8)], [(-20, -8), (-10, -4), (4, -5)], [(4, -5), (12, -20), (16, -40), (20, -58)], width=.6) + strokes([(8, -44), (0, -26), (-2, -6)], [(14, -46), (10, -24), (3, -5)], [(-8, -28), (-10, -14), (-12, -6)], width=.4) + path("M2 -5V-86", line=GOLD, width=1.500)
+    out += path("M2 -72C-3 -73 -4 -68 -11 -71L-8 -66.500C-4 -66 -2 -68 2 -67z", flag, width=.4)
+    out += piece(BLACK, [(-25, -9), (-16, -5), (0, -3), (18, -5), (29, -10)], [(29, -10), (27, -2), (20, 4)], [(20, 4), (0, 6), (-18, 4)], [(-18, 4), (-23, -2), (-25, -9)], width=.5) + strokes([(-23, -4), (0, 1), (26, -5)], [(-20, 0), (0, 4), (23, 0)], line=GOLD, width=.7)
+    return out + "".join(path(f"M{x} {y}l2.500 -4h3.500l-1 5z", GOLD, width=.3) for x, y in ((-14, -4), (-6, -3), (4, -3), (13, -4)))
+
+
+def cask(fill=SILVER):
+    return piece(fill, [(-6, -10), (0, -10.800), (6, -10)], [(6, -10), (7.600, -5), (7.600, 5), (6, 10)], [(6, 10), (0, 10.800), (-6, 10)], [(-6, 10), (-7.600, 5), (-7.600, -5), (-6, -10)], width=.6) + path("M-6.500 -7.500H6.500M-7.400 -3.500H7.400M-7.400 3.500H7.400M-6.500 7.500H6.500", line=BLACK, width=1.300) + path("M-2.500 -10V10M2.500 -10V10", width=.4)
+
+
+def armillary(fill=GOLD):
+    """The sphere of the kings. 26 wide."""
+    rings = ""
+    for w, c in ((2.600, BLACK), (1.700, fill)):
+        rings += circle(0, 0, 11.600, "none", w, c) + "".join(path(f"M{f(-math.sqrt(134 - y * y))} {y}H{f(math.sqrt(134 - y * y))}", line=c, width=w) for y in (-6.500, 0, 6.500)) + f'<ellipse rx="4.500" ry="11.500" fill="none" stroke="{c}" stroke-width="{w * .8}"/>'
+    return rings + path("M-10.500 -7.500L7.500 10.500L10.500 7.500L-7.500 -10.500z", fill, width=.6) + strokes([(-7, -7), (7, 7)], width=.4)
+
+
+def muleta(sail=RED, boat=BLACK, trim=GOLD):
+    """The fishing boat of the Tejo: a big slanting sail, and a small round one before the prow. 70 wide, 46 high."""
+    out = path("M1 -4V-36M1 -34L-34 -20M1 -34L-26 -4M1 -34L24 -5M-14 -8L-34 -30M-17 -5L-35 -16M-20 -5L-36 -9", line=BLACK, width=.8) + path("M1 -4V-35", line=BLACK, width=2)
+    out += piece(sail, [(-10, -8), (6, -24), (20, -38), (36, -48)], [(36, -48), (30, -36), (31, -18), (28, -7)], [(28, -7), (10, -7), (-10, -8)], width=.6) + strokes([(12, -29), (16, -18), (15, -8)], [(24, -40), (24, -22), (22, -8)], width=.4) + path("M-13 -5L37 -49", line=BLACK, width=1.100)
+    out += piece(sail, [(-28, -35), (-34, -28), (-33, -18), (-22, -10), (-12, -8)], [(-12, -8), (-20, -13), (-27, -20), (-28, -35)], width=.6) + piece(sail, [(-35, -20), (-33, -11), (-24, -7), (-15, -6)], [(-15, -6), (-24, -12), (-35, -20)], width=.5)
+    out += piece(boat, [(-23, -9), (-12, -4), (6, -4), (20, -5), (33, -9)], [(33, -9), (31, 0), (27, 4)], [(27, 4), (4, 5), (-16, 4)], [(-16, 4), (-21, -1), (-23, -9)], width=.5) + strokes([(-20, -3), (4, 0), (31, -3)], [(-18, 1), (4, 3), (29, 1)], line=trim, width=.6)
+    return out
+
+
+def rudder(fill=BLACK, iron=GOLD):
+    """With its long tiller to the right. 34 wide, 62 high."""
+    out = path("M-4 -46L22 -58", line=BLACK, width=2) + f'<g transform="translate(24 -59) rotate(-25)"><ellipse rx="4" ry="2" fill="{BLACK}"/></g>'
+    out += path("M-5 -52H4V-14C10 -10 13 -6 12 2C11 8 6 10 0 10H-5z", fill, width=.5)
+    return out + "".join(path(f"M-6 {y}H{w}V{y + 4}H-6z", iron, width=.6) + circle(-3.500, y + 2, .6, BLACK, 0) for y, w in ((-52, 5), (-34, 5), (3, 11)))
+
+
+def fallen(cloth_=SILVER):
+    """A Moor who lies on the ground, his head to the right, his sword before him. 74 wide, 20 high."""
+    out = piece(cloth_, [(-36, 1), (-30, -4), (-20, -6), (-6, -9), (10, -10), (20, -8)], [(20, -8), (22, 0), (18, 4)], [(18, 4), (0, 6), (-16, 5), (-26, 6)], [(-26, 6), (-28, 3), (-36, 1)], width=.6) + strokes([(-26, -2), (-10, -3), (6, -3)], [(-20, 3), (-4, 1), (12, 2)], [(4, -9), (6, -2), (3, 5)], width=.45)
+    out += piece(cloth_, [(12, 0), (22, 5), (30, 9)], [(30, 9), (28, 13), (18, 10), (8, 5)], [(8, 5), (12, 0)], width=.5) + circle(31, 11, 2, SKIN, .4) + turned(piece(SILVER, [(0, -1), (8, -4), (16, -8)], [(16, -8), (11, 1), (2, 2), (0, -1)], width=.5), 18, 32, 11) + path("M31 8l2 6", width=1)
+    out += piece(cloth_, [(20, -6), (28, -4), (34, -1)], [(34, -1), (32, 2), (24, 0), (18, -1)], [(18, -1), (20, -6)], width=.5) + circle(34, .600, 1.600, SKIN, .4)
+    return out + circle(24, -6, 4.300, SKIN, .5) + piece(BLACK, [(24, -4), (28, -5), (27, -.5), (23, -1.500)], [(23, -1.500), (24, -4)], width=.2) + piece(cloth_, [(18, -8), (20, -13), (26, -13), (29, -9), (25, -8), (18, -5)], [(18, -5), (18, -8)], width=.5)
+
+
+def axe(fill=GOLD):
+    """Its edge at the left. 12 wide, 56 high."""
+    return path("M-1.600 26C-2.500 28 -2 30 0 30C2.500 30 2.800 27 1.600 25V-26H-1.600z", fill, width=.6) + piece(fill, [(3, -25), (3, -16)], [(3, -16), (-4, -15.500), (-11, -10)], [(-11, -10), (-10, -20), (-11, -29)], [(-11, -29), (-4, -25.500), (3, -25)], width=.6)
+
+
+def sickle(blade_=SILVER):
+    """A big half moon with a white grip that points down to the right. 40 wide, 84 high."""
+    return piece(blade_, [(-4, -84), (-16, -64), (-18, -40), (-8, -20), (8, -14), (20, -16)], [(20, -16), (18, -20), (8, -20)], [(8, -20), (-6, -28), (-12, -44), (-10, -64), (-4, -84)], width=.7) + turned(path("M-2.300 0H2.300L3.200 17C3.200 20 -3.200 20 -3.200 17z", blade_, width=.7) + path("M-2.500 3H2.500", width=.5), -42, 19, -17)
+
+
+def galleon():
+    """Big round sails, a high carved stern, a lantern, an anchor on the bow. 84 wide, 62 high."""
+    out = path("M-26 -10L-34 -46M-4 -8L-8 -58M22 -14L18 -50M-24 -12L-40 -24", line=BLACK, width=1.600)
+    out += "".join(path(f"M-7 -52L{x} -10", line=BLACK, width=.6) for x in (-12, -4, 4, 12)) + path("M18 -46L10 -12M18 -46L26 -14", line=BLACK, width=.6)
+    out += piece(SILVER, [(-8, -58), (4, -55), (14, -59), (26, -55)], [(26, -55), (14, -53), (4, -51), (-8, -54)], [(-8, -54), (-8, -58)], width=.4) + path("M-34 -46h8l-2 2l2 2h-7z", SILVER, width=.4)
+    out += piece(SILVER, [(-20, -56), (-6, -53), (8, -54)], [(8, -54), (3, -46), (6, -36)], [(6, -36), (-8, -36), (-22, -41)], [(-22, -41), (-17, -48), (-20, -56)], width=.6)
+    out += piece(SILVER, [(-34, -39), (-24, -42), (-14, -36)], [(-14, -36), (-22, -26), (-20, -12)], [(-20, -12), (-32, -12), (-40, -20)], [(-40, -20), (-41, -31), (-34, -39)], width=.6)
+    out += piece(SILVER, [(-22, -37), (-8, -33), (10, -33)], [(10, -33), (2, -22), (6, -9)], [(6, -9), (-8, -9), (-24, -15)], [(-24, -15), (-16, -26), (-22, -37)], width=.7)
+    out += piece(SILVER, [(30, -48), (26, -38), (30, -26), (16, -18)], [(16, -18), (24, -30), (20, -40), (30, -48)], width=.5)
+    out += "".join(turned(quinas_of_old(1, True), 14, 0, 0) for _ in range(0))
+    out += piece(BLACK, [(-36, -14), (-28, -8), (-14, -5), (8, -4), (20, -9), (26, -16), (36, -20)], [(36, -20), (34, -6), (28, 5)], [(28, 5), (0, 7), (-28, 5)], [(-28, 5), (-34, -2), (-36, -14)], width=.4)
+    out += strokes([(-34, -9), (-20, -1), (6, 0), (32, -7)], [(-33, -5), (-18, 3), (6, 4), (30, -1)], [(20, -8), (35, -16)], [(24, -13), (35.500, -18.500)], line=GOLD, width=.8) + "".join(path(f"M{x} {y}h2v2h-2z", GOLD, width=0) for x, y in ((-12, .600), (-4, 1), (4, 1), (12, 0), (20, -2), (24, -5), (28, -11), (32, -13)))
+    return out + path("M35 -20V-25M33 -25H37L38 -30H32z", SILVER, width=.5) + turned(group(anchor(GOLD), 0, 0, .28), -12, -27, 2)
+
+
+def stag(fill=GOLD, horn=SILVER, held=""):
+    """It walks to the left and looks at us, one leg raised; between its horns there is room. 70 wide, 98 high."""
+    leg = lambda pts: tube(pts, [9, 6, 4, 3.400], fill, .5)[0] + path(f"M{f(pts[-1][0] - 2.200)} {f(pts[-1][1] + 2.500)}l.8 -4h3l1 4z", horn, width=.4)
+    out = leg([(28, -32), (22, -22), (30, -13), (26, -1)]) + leg([(-12, -30), (-22, -32), (-24, -22), (-19, -14)])
+    out += tube([(29, -44), (33, -48), (31, -53)], [4, 4, 2], fill, .5)[0]
+    out += piece(fill, [(-18, -56), (-10, -48), (4, -46), (20, -48), (30, -44)], [(30, -44), (33, -34), (28, -28)], [(28, -28), (14, -29), (0, -25), (-10, -24)], [(-10, -24), (-18, -34), (-22, -46), (-18, -56)], width=.6)
+    out += leg([(27, -34), (28, -22), (36, -13), (34, -1)]) + leg([(-10, -30), (-10, -18), (-11, -8), (-11, -1)])
+    out += piece(fill, [(-14, -62), (-10, -50), (-8, -42)], [(-8, -42), (-16, -38), (-22, -44)], [(-22, -44), (-24, -54), (-22, -62)], [(-22, -62), (-14, -62)], width=0) + strokes([(-13, -60), (-10, -50), (-4, -45)], [(-23.500, -58), (-23, -48), (-20, -40)], width=.6)
+    for s in (-1, 1):
+        for p, w in (([(s * 3, -66), (s * 9, -70), (s * 12, -80), (s * 10, -94)], [3, 2.600, 2.200, .6]), ([(s * 11, -76), (s * 17, -82), (s * 18, -90)], [2.200, 1.600, .5]), ([(s * 9, -71), (s * 16, -72), (s * 20, -78)], [2, 1.500, .5])):
+            out += tube([(x - 17, y) for x, y in p], w, horn, .45)[0]
+        out += piece(fill, [(s * 4 - 17, -64), (s * 10 - 17, -67), (s * 15 - 17, -65)], [(s * 15 - 17, -65), (s * 10 - 17, -61), (s * 4 - 17, -61)], [(s * 4 - 17, -61), (s * 4 - 17, -64)], width=.5)
+    out += piece(fill, [(-22.500, -66), (-17, -67.500), (-11.500, -66)], [(-11.500, -66), (-12, -58), (-14, -51)], [(-14, -51), (-17, -49), (-20, -51)], [(-20, -51), (-22, -58), (-22.500, -66)], width=.6)
+    out += "".join(circle(-17 + s * 3, -60, .9, BLACK, 0) + strokes([(-17 + s * 1.500, -62), (-17 + s * 4.500, -61.500)], [(-17 + s * 1.600, -59), (-17 + s * 1.800, -53)], width=.5) for s in (-1, 1)) + path("M-19 -52.500H-15L-17 -50.500z", BLACK, width=.2)
+    return out + group(held, -17, -80)
+
+
+def boar():
+    """Rough and black, with a white tusk, to the left. 48 wide, 28 high."""
+    line = "#8a9099"
+    leg = lambda p: tube(p, [5, 3, 2.200], BLACK, .3)[0]
+    out = leg([(-10, -8), (-13, -4), (-12, 0)]) + leg([(15, -9), (18, -5), (18, 0)]) + piece(BLACK, [(-24, -8), (-20, -13), (-14, -20), (-6, -24), (6, -23), (15, -21), (19, -14)], [(19, -14), (17, -7), (8, -5), (-6, -5), (-12, -5)], [(-12, -5), (-18, -5), (-24, -5)], [(-24, -5), (-25, -6.500), (-24, -8)], width=.3)
+    out += leg([(-6, -8), (-8, -4), (-6, 0)]) + leg([(11, -9), (13, -5), (12, 0)]) + path("M18 -18C22 -22 23 -18 21 -18M-14 -19L-13 -24L-10 -21z", BLACK, BLACK, .8)
+    r = random.Random(1)
+    out += path("".join(f"M{f(x)} {f(y)}l2 .9" for x, y in [(r.uniform(-14, 15), r.uniform(-20, -8)) for _ in range(34)]) + "M-12 -18C-9 -14 -10 -9 -12 -7", line=line, width=.45) + path("".join(f"M{x} {f(-23.300 + abs(x - 1) * .13)}l1.800 -2.200l.6 2.600z" for x in range(-9, 14, 2)), BLACK, width=0)
+    return out + path("M-21 -6C-21.500 -8.500 -20.500 -10 -19 -10.500C-19.500 -9 -19.500 -7.500 -19 -6z", WHITE, width=.2) + circle(-16, -13.500, .8, WHITE, 0)
+
+
+def acor(fill=TAWNY, line=None, held="", k=1.0):
+    """The goshawk of the Azores in flight, seen from the front: long level wings, its head to the left, something in its claws. 88 wide, 34 high."""
+    line = line or (BLACK if fill != BLACK else "#9aa0ab")
+    wing = piece(fill, [(2, -5), (10, -10), (20, -11), (32, -13), (44, -14)], [(44, -14), (41, -11.500)], [(41, -11.500), (43, -10.500)], [(43, -10.500), (38, -8.500)], [(38, -8.500), (40, -7)], [(40, -7), (34, -5.500)], [(34, -5.500), (35.500, -3.500)], [(35.500, -3.500), (28, -3)], [(28, -3), (29, -.5)], [(29, -.5), (21, -.5)], [(21, -.5), (21, 2)], [(21, 2), (14, 1.500)], [(14, 1.500), (13, 4)], [(13, 4), (7, 3), (3, 6)], [(3, 6), (2, -5)], width=.6)
+    wing += strokes([(6, -5), (18, -8), (40, -11.500)], [(8, -2), (20, -5), (38, -8.500)], [(12, -.5), (20, -2.500), (33, -5.500)], [(10, -8), (9, -4), (10, 1)], [(15, -9.500), (14, -5), (15.500, 0)], [(21, -10), (20, -6), (22, -1)], [(27, -11), (26.500, -8), (29, -4)], [(33, -12), (33, -9), (35, -6.500)], line=line, width=.5)
+    tail = "".join(turned(piece(fill, [(-1.500, 0), (-2.400, 13), (0, 15)], [(0, 15), (2.400, 13), (1.500, 0)], [(1.500, 0), (-1.500, 0)], width=.45), a, 0, 5) for a in (34, -34, 22, -22, 11, -11, 0))
+    body = piece(fill, [(-4.500, -7), (-6, 0), (-4, 7), (0, 10)], [(0, 10), (4, 7), (6, 0), (4.500, -7)], [(4.500, -7), (0, -9), (-4.500, -7)], width=.5) + strokes([(-3, -3), (-1.500, -1), (0, -3), (1.500, -1), (3, -3)], [(-3.500, 1), (-1.700, 3), (0, 1), (1.700, 3), (3.500, 1)], line=line, width=.45)
+    head = piece(fill, [(1, -5), (3, -9), (0, -13), (-4.500, -13), (-7, -10)], [(-7, -10), (-5.500, -8.500), (-5, -5)], [(-5, -5), (1, -5)], width=.5) + path("M-6.500 -11.500C-9.500 -11 -10 -9 -9.300 -7.500C-8.500 -9 -7 -9 -6 -8.500z", GOLD, width=.35) + circle(-4, -10.800, .8, GOLD, .3) + circle(-4, -10.800, .35, BLACK, 0)
+    legs = "".join(tube([(s * 2.500, 6), (s * 3.500, 10)], [4, 2.500], fill, .4)[0] for s in (-1, 1))
+    claws = "".join(path(f"M{s * 3.500 + i * 1.700 - .5} 10l-.4 4l1.600 -3.500z", GOLD if fill == BLACK else BLACK, width=.25) for s in (-1, 1) for i in (-1, 0, 1))
+    out = wing + flipped(wing) + tail + body + head
+    return out.replace(f'stroke="{BLACK}"', f'stroke="{line}"') + legs + group(held, 0, 17.500) + claws
+
+
+def leopard(fill=RED, k=1, held=""):
+    """It walks to the left and looks at us, the tail over its back; one paw is raised. 62 wide, 34 high."""
+    line = ink(fill)
+    leg = lambda p, w=(8, 6, 5, 5): tube(p, w, fill, .5)[0] + strokes([(p[-1][0] - 2.500, p[-1][1]), (p[-1][0] - 1.500, p[-1][1] + 2)], [(p[-1][0], p[-1][1]), (p[-1][0] + .5, p[-1][1] + 2)], line=line, width=.4)
+    out = tube([(22, -16), (28, -20), (26, -27), (16, -27), (12, -31), (20, -34), (28, -32)], [3, 3, 2.800, 2.600, 2.600, 3, 5], fill, .5)[0]
+    out += leg([(-6, -11), (-3, -6), (-5, -2)]) + leg([(14, -12), (10, -7), (13, -2)])
+    out += piece(fill, [(-18, -20), (-8, -21), (4, -19), (14, -21), (23, -18), (25, -11)], [(25, -11), (20, -7), (10, -9), (0, -8), (-10, -6), (-18, -10)], [(-18, -10), (-20, -15), (-18, -20)], width=.6)
+    out += leg([(20, -12), (24, -8), (21, -2)]) + leg([(-15, -12), (-22, -8), (-28, -10)] if not held else [(-15, -13), (-23, -13), (-28, -18)])
+    if fill == RED:
+        out += path("".join(turned("M0 -9L2.600 -13L3.600 -8z", 0) if False else f"M{f(-20 + 9 * math.sin(math.radians(a - 9)))} {f(-19 - 9 * math.cos(math.radians(a - 9)))}L{f(-20 + 13 * math.sin(math.radians(a)))} {f(-19 - 13 * math.cos(math.radians(a)))}L{f(-20 + 9 * math.sin(math.radians(a + 9)))} {f(-19 - 9 * math.cos(math.radians(a + 9)))}z" for a in range(0, 360, 24)), fill, line, .4) + circle(-20, -19, 9.500, fill, .4, line)
+    out += "".join(circle(-20 + s * 5.500, -25.500, 2.400, fill, .5, line if fill == RED else BLACK) for s in (-1, 1)) + piece(fill, [(-26.500, -22), (-20, -27), (-13.500, -22)], [(-13.500, -22), (-15, -15), (-20, -11.500), (-25, -15), (-26.500, -22)], width=.5)
+    out += "".join(circle(-20 + s * 2.800, -20.500, .9, WHITE, .3) + circle(-20 + s * 2.800, -20.500, .4, BLACK, 0) for s in (-1, 1)) + path("M-21.500 -17.500H-18.500L-20 -15.800z", BLACK, width=0) + strokes([(-20, -16), (-20, -14.500), (-22.500, -14)], [(-20, -14.500), (-17.500, -14)], line=line, width=.45)
+    return out + strokes([(-10, -18), (-8, -13), (-10, -8)], [(14, -18), (12, -13), (15, -9)], line=line, width=.45) + held
+
+
+def hook(fill=RED):
+    """For fish: its shank up, the point at the left with a barb. 12 wide, 19 high."""
+    return path("M3 -9.500H6V3C6 8 3 9.500 0 9.500C-4 9.500 -6 6.500 -6 0L-1.500 3L-3.500 3.500C-3 6 -1.500 7 0 7C2 7 3 5.500 3 3z", fill, width=.5)
+
+
+def shad(fill=BLUE):
+    """A big scaly fish to the left. 60 wide, 20 high."""
+    line = "#7f93d8" if fill == BLUE else BLACK
+    out = piece(fill, [(20, -2), (26, -8), (31, -10)], [(31, -10), (27, 0), (30, 8)], [(30, 8), (24, 4), (20, 2)], width=.5) + piece(fill, [(-2, -8), (4, -11), (8, -7)], [(8, -7), (-2, -8)], width=.4) + piece(fill, [(-6, 7), (-2, 11), (2, 7)], [(2, 7), (-6, 7)], width=.4) + piece(fill, [(10, 5), (15, 9), (16, 4)], [(16, 4), (10, 5)], width=.4)
+    out += piece(fill, [(-30, 1), (-24, -5), (-12, -8.500), (4, -8), (16, -4), (23, -2)], [(23, -2), (23, 2.500)], [(23, 2.500), (12, 6), (-4, 8), (-18, 7), (-27, 4)], [(-27, 4), (-30, 1)], width=.6)
+    out += strokes([(-17, -7), (-14, 0), (-17, 6.500)], [(-29, 2.500), (-25, 2)], [(-13, 0), (4, .5), (20, 0)], line=line, width=.5) + "".join(strokes([(x, -5.500 + abs(x) * .08), (x + 1.500, -3.500), (x, -1.500)], [(x, 1.500), (x + 1.500, 3.500), (x, 5 - abs(x) * .1)], line=line, width=.4) for x in range(-10, 18, 4))
+    return out + circle(-23, -1.500, 1.500, WHITE, .4) + circle(-23, -1.500, .7, BLACK, 0)
+
+
+def crossbow(fill=RED):
+    """Its bow above, its stock down. 34 wide, 40 high."""
+    out = strokes([(-16, -9), (0, -4), (16, -9)], width=.6) + piece(fill, [(-17, -9), (-10, -15), (0, -18), (10, -15), (17, -9)], [(17, -9), (9, -12), (0, -14.500), (-9, -12), (-17, -9)], width=.5)
+    out += piece(fill, [(-2.600, -19), (2.600, -19)], [(2.600, -19), (3, -4), (2, 12), (1.500, 20)], [(1.500, 20), (-1.500, 20)], [(-1.500, 20), (-2, 12), (-3, -4), (-2.600, -19)], width=.5)
+    return out + circle(0, -19.500, 2.600, fill, .5) + circle(0, -19.500, 1.100, BLACK, 0) + path("M3 0C7 1 4 8 6 12", line=BLACK, width=1.800) + path("M3 0C7 1 4 8 6 12", line=fill, width=1.100) + strokes([(-2, -2), (2, -2)], [(-1.700, 6), (1.700, 6)], width=.5)
+
+
+def rabelo():
+    """The boat of the Douro, loaded with casks: its long oar, one square sail. 84 wide, 62 high."""
+    out = path("M-8 -6V-56", line=BLACK, width=2.200) + path("M-28 -54L14 -44M-8 -55L-22 -10M-8 -55L28 -14", line=BLACK, width=1.300)
+    out += piece(SILVER, [(-28, -53), (-10, -49), (8, -45)], [(8, -45), (17, -30), (9, -13)], [(9, -13), (0, -12), (-10, -14)], [(-10, -14), (-9, -30), (-28, -53)], width=.7) + strokes([(-14, -48), (-2, -34), (-3, -15)], [(0, -46), (8, -30), (3, -14)], width=.4)
+    out += path("M-42 6C-34 2 -36 -10 -24 -16", line=BLACK, width=2.200) + path("M-42 6C-34 2 -36 -10 -24 -16", line=GOLD, width=1.300)
+    out += path("M-22 -14H-13V-3H-22zM-22 -10H-13M-22 -7H-13M-19 -14V-3M-16 -14V-3", BLACK, width=.6) + "".join(circle(x, y, 3.300, "#3a3a40", .7, "#9aa0ab") for x, y in ((-2, -4), (5, -4), (12, -4), (2, -9.500), (9, -9.500)))
+    out += piece(BLACK, [(-34, -10), (-24, -3), (-8, 0), (14, 0), (30, -6), (42, -18)], [(42, -18), (36, -4), (26, 5)], [(26, 5), (0, 7), (-22, 4)], [(-22, 4), (-30, -2), (-34, -10)], width=.5)
+    return out + piece(GOLD, [(-29, -4), (-14, 1), (6, 2.500), (28, -2)], [(28, -2), (24, 3), (0, 5), (-20, 2.500)], [(-20, 2.500), (-29, -4)], width=.4) + path("M-34 -10H-24V-4", line=GOLD, width=.8)
+
+
+def scales(fill=GOLD):
+    """A balance with two pans. 60 wide, 34 high."""
+    out = path("M-20 0C-12 -5 -6 -3 0 -4C6 -3 12 -5 20 0L18 2C10 -1 6 0 0 0C-6 0 -10 -1 -18 2z", fill, width=.5) + path("M-1.200 -10H1.200V-3H-1.200z", fill, width=.4)
+    for x in (-19, 19):
+        out += path(f"M{x} 1L{x - 11} 23M{x} 1L{x + 11} 23M{x} 1V23", line=BLACK, width=1) + path(f"M{x} 1L{x - 11} 23M{x} 1L{x + 11} 23M{x} 1V23", line=fill, width=.5) + path(f"M{x - 13} 23H{x + 13}C{x + 11} 27 {x + 4} 28 {x} 28C{x - 4} 28 {x - 11} 27 {x - 13} 23z", fill, width=.6) + circle(x, 1, 1.600, fill, .5)
+    return out
+
+
+def seal():
+    """A monk seal that stands on its tail and looks to the right, its hind flippers above its head... as the arms of Câmara de Lobos have it. 40 wide, 100 high."""
+    fur = "#c3c7cd"
+    out = piece(fur, [(-3, 36), (4, 40), (12, 46), (14, 54)], [(14, 54), (8, 50), (4, 50)], [(4, 50), (4, 54), (-2, 48)], [(-2, 48), (-6, 42), (-3, 36)], width=.5) + piece(fur, [(-6, 34), (4, 34), (16, 38), (20, 46)], [(20, 46), (12, 43), (6, 42)], [(6, 42), (-2, 40), (-6, 34)], width=.5)
+    out += piece(fur, [(-12, -28), (-9, -34), (-2, -36), (4, -32), (6, -26)], [(6, -26), (2, -24), (0, -20), (4, -8), (7, 6), (4, 18), (-1, 28), (-1, 38)], [(-1, 38), (-8, 34), (-13, 20), (-16, 2), (-15, -16), (-12, -28)], width=.7)
+    out += piece(fur, [(1, -6), (10, -8), (18, -2), (22, 10)], [(22, 10), (18, 6), (16, 12)], [(16, 12), (12, 6), (10, 12)], [(10, 12), (6, 4), (2, 4)], [(2, 4), (1, -6)], width=.6)
+    r = random.Random(3)
+    out += "".join(f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(r.uniform(.5, 1.100))}" ry="{f(r.uniform(.8, 1.700))}" fill="{BLACK}"/>' for x, y in [(r.uniform(-13, -2) + (y0 + 10) * .04, y0) for y0 in [r.uniform(-20, 26) for _ in range(38)]])
+    return out + circle(-3, -29, 1.100, BLACK, 0) + strokes([(5, -26.500), (1, -25)], [(3, -28), (9, -31)], [(3, -27.500), (10, -28.500)], width=.45) + circle(5.500, -27.500, .9, BLACK, 0)
+
+
+def sugar_loaf():
+    """Gold, wound with purple, its foot purple. 16 wide, 26 high."""
+    d = "M-8 12C-8 0 -6 -13 0 -13C6 -13 8 0 8 12C5 14 -5 14 -8 12z"
+    out = path(d, GOLD, width=.6) + path("M-8 9.500C-4 11.500 4 11.500 8 9.500L8 12C5 14 -5 14 -8 12z", PURPLE, width=.4)
+    return out + "".join(path(f"M{f(-a)} {y}C{f(-a * .3)} {y + 2.500} {f(a * .5)} {y + 3.500} {f(b)} {y + 2.500}L{f(b)} {y + 4.500}C{f(a * .5)} {y + 5.500} {f(-a * .3)} {y + 4.500} {f(-a)} {y + 1.500}z", PURPLE, width=.3) for y, a, b in ((-9, 4.200, 5.800), (-3.500, 6.300, 7), (2, 7.200, 7.700)))
+
+
+def sugar_cane(leaf=GREEN, head=GOLD, stem=None, roots=False):
+    """A cane with long bent leaves and a flower at its top. 44 wide, 84 high."""
+    stem = stem or leaf
+    out = path("M-1.300 42V-28H1.300V42z", stem, width=.5)
+    for i, y in enumerate((30, 20, 10, 0, -9, -17)):
+        s, w = (1 if i % 2 else -1), 21 - i * 1.500
+        for t, dy in ((s, 0), (-s, 5)):
+            out += piece(leaf, [(0, y + dy), (t * w * .4, y + dy - 11), (t * w * .8, y + dy - 11), (t * w, y + dy - 5)], [(t * w, y + dy - 5), (t * w * .75, y + dy - 7), (t * w * .4, y + dy - 6), (0, y + dy + 4)], [(0, y + dy + 4), (0, y + dy)], width=.45)
+    out += piece(head, [(-3.500, -28), (-4.500, -35), (-2, -41), (0, -43)], [(0, -43), (2, -41), (4.500, -35), (3.500, -28)], [(3.500, -28), (-3.500, -28)], width=.5) + strokes([(-4, -34), (4, -34)], [(-3.700, -31), (3.700, -31)], [(-3, -38), (3, -38)], width=.4)
+    if roots:
+        out += "".join(tube([(0, 40), (s * 5, 42), (s * a, 46)], [2, 1.500, .5], stem, .4)[0] for s in (-1, 1) for a in (5, 11))
+    return out
+
+
+def hydrangea(fill=PURPLE, n=21, seed=2):
+    """A ball of little flowers of four petals. 24 wide."""
+    one = "".join(circle(x, y, 1.500, fill, .35) for x, y in ((-1.400, 0), (1.400, 0), (0, -1.400), (0, 1.400))) + circle(0, 0, .5, WHITE, .1)
+    return circle(0, 0, 10.500, fill, .5) + "".join(group(one, x * 1.150, y * 1.150) for x, y in spots(19, 19, n, seed))
+
+
+def dragon_tree(fill=GREEN):
+    """Its thick stem parts in three, with tufts of swords. 76 wide, 70 high."""
+    out = tube([(0, 0), (0, -14), (0, -30)], [13, 9, 10], fill, .6)[0] + "".join(tube([(0, -26), (s * 8, -34), (s * 18, -38), (s * 24, -42)], [8, 7, 6, 5], fill, .5)[0] for s in (-1, 1)) + tube([(0, -26), (0, -40), (0, -54)], [9, 7, 6], fill, .5)[0]
+    out += "".join(tube([(s * 4, -3), (s * 9, 0), (s * a, 3)], [4, 3, 1], fill, .4)[0] for s in (-1, 1) for a in (8, 14)) + path("M-4 -24L4 -24L0 -30z", fill, width=0)
+    tuft = "".join(turned(blade(17 if i % 2 else 14, 1.900, fill), a) for i, a in enumerate(range(-200, 30, 13)))
+    return out + "".join(group(tuft, x, y, k) for x, y, k in ((-24, -43, .92), (24, -43, .92), (-12, -42, .6), (12, -42, .6), (0, -56, 1.050)))
+
+
+def flames(n=5, seed=1, hot=RED):
+    """A fire. 22 wide, 24 high."""
+    out = piece(GOLD, [(-9, 0), (-11, -6), (-8, -12), (-9, -17)], [(-9, -17), (-5, -12)], [(-5, -12), (-3, -17), (-4, -23)], [(-4, -23), (1, -17), (1, -12)], [(1, -12), (4, -16), (4, -21)], [(4, -21), (8, -15), (7, -10)], [(7, -10), (10, -12), (10, -15)], [(10, -15), (12, -8), (9, 0)], [(9, 0), (0, 2), (-9, 0)], width=.5)
+    return out + "".join(piece(hot, [(x, y), (x + b * 1.500, y - h * .5), (x + b, y - h)], [(x + b, y - h), (x + b * 1.500 + 2.500, y - h * .4), (x + 2.500, y)], [(x + 2.500, y), (x, y)], width=.35) for x, y, h, b in ((-8, -1, 9, -.6), (-4, -1, 14, .8), (0, -.5, 10, -.8), (4, -1, 13, 1), (7, -1.500, 7, .6)))
+
+
+def whale(fill=BLACK, line=GOLD):
+    """A sperm whale to the left, its tail up. 88 wide, 38 high."""
+    def shape(w, c):
+        return piece(fill, [(-44, 8), (-44, -6), (-38, -10), (-20, -11), (0, -10), (14, -6)], [(14, -6), (17, -9), (20, -5), (28, -4), (32, -10), (31, -18)], [(31, -18), (24, -21), (20, -26)], [(20, -26), (28, -26), (33, -22)], [(33, -22), (37, -26), (45, -28)], [(45, -28), (42, -20), (36, -16)], [(36, -16), (38, -4), (32, 5), (18, 9), (-4, 10), (-24, 9), (-40, 11)], [(-40, 11), (-42, 9.500), (-44, 8)], width=w).replace(f'stroke="{BLACK}"', f'stroke="{c}"')
+    return shape(1.900, line) + strokes([(-41, 7.500), (-32, 6), (-26, 6.500)], [(-18, 9), (-12, 14), (-8, 9.500)], line=line, width=.9) + circle(-24, 1, .9, line, 0) + strokes([(-38, -11), (-38, -20), (-42, -26)], [(-38, -20), (-36, -25), (-33, -27)], [(-38, -20), (-39, -28)], line=BLACK, width=.7)
+
+
+def volcano():
+    """A black cone, smoke of gold and silver above it. 76 wide, 74 high."""
+    out = path("M-38 0C-22 -6 -12 -18 -9 -36H9C12 -18 22 -6 38 0z", BLACK, width=.4) + path("M-5 -36C-8 -18 -16 -6 -22 -1M5 -36C8 -18 16 -6 22 -1M0 -36V-4", line="#e0e4ea", width=.7)
+    r, puffs = random.Random(5), ""
+    for x, y, w in ((0, -40, 6), (-8, -46, 7), (9, -47, 7), (-1, -50, 7), (-18, -52, 7), (19, -53, 7), (-9, -56, 7), (10, -57, 7), (-27, -57, 6), (28, -58, 6), (0, -59, 6), (-18, -60, 6), (21, -62, 6), (30, -64, 4.500), (-31, -62, 4.500)):
+        c = SILVER if (x + int(y)) % 3 else GOLD
+        puffs += circle(x, y, w, c, .5) + path(f"M{f(x - w * .5)} {y}a{f(w * .5)} {f(w * .5)} 0 1 1 {f(w * .6)} {f(w * .4)}", GOLD if c == SILVER else SILVER, width=.45)
+    return out + puffs
+
+
+def winged_arm(flesh=SKIN):
+    """From the left, a wing at its shoulder; the fist is at 50, 0. 60 wide, 42 high."""
+    out = tube([(8, 2), (20, 12), (28, 12), (40, 3), (47, 0)], [12, 11, 9, 7, 6], flesh, .6)[0]
+    out += "".join(turned(feather(22 - i, 5, GOLD, BLACK), 112 - i * 3, 10 - i * .5, -14 + i * 5) for i in range(5)) if False else "".join(piece(GOLD, [(14 - i * 3, -16 + i * 4), (4 - i * 1.500, -10 + i * 5), (2, 6 + i * 4)], [(2, 6 + i * 4), (8 - i, 4 + i * 4), (15 - i * 3, -10 + i * 4)], [(15 - i * 3, -10 + i * 4), (14 - i * 3, -16 + i * 4)], width=.5) for i in range(4))
+    return piece(GOLD, [(0, -26), (8, -24), (15, -16), (16, -6)], [(16, -6), (10, 4), (2, 16)], [(2, 16), (0, -26)], width=.6) + out + strokes([(0, -20), (8, -18), (13, -10)], [(0, -14), (7, -12), (11, -4)], width=.5) + piece(flesh, [(45, -5), (50, -6), (54, -4)], [(54, -4), (55, 3), (51, 5)], [(51, 5), (46, 4), (45, -5)], width=.5) + strokes([(48, -3), (54, -3)], [(48, -.5), (54.500, -.5)], [(48, 2), (54, 2)], width=.4)
+
+
+def armed_arm(sleeve=SILVER, turn=0, flesh=None):
+    """An arm in armour, bent, that holds a sword aslant to the right. 40 wide, 60 high."""
+    out = turned(sword(SILVER, SILVER), 62, 0, -26)
+    out += tube([(6, 14), (-6, 4), (-10, -4), (-6, -14), (-1, -23)], [12, 11, 10, 8, 6.500], sleeve, .6)[0] + circle(-9, -2, 4, sleeve, .6) + strokes([(0, 13), (6, 6)], [(-6, 8), (0, 2)], [(-12, -9), (-4, -7)], [(-9, -16), (-1, -13)], width=.5)
+    return out + piece(flesh or sleeve, [(-5, -24), (-3, -29), (2, -30), (5, -26)], [(5, -26), (3, -22), (-2, -21), (-5, -24)], width=.5) + strokes([(-2, -28), (0, -24)], [(0, -29), (2, -25)], [(2, -29), (4, -25)], width=.4)

@@ -1,9 +1,1550 @@
 {
+ "PT-0101": {
+  "name": "Águeda",
+  "kind": "municipality",
+  "description": "Diário da República 287, 3rd series A, 14 December 1990"
+ },
+ "PT-0102": {
+  "name": "Albergaria-a-Velha",
+  "kind": "municipality",
+  "description": "Diário da República 203, 2nd series H, 21 October 2011"
+ },
+ "PT-0103": {
+  "name": "Anadia",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0104": {
+  "name": "Arouca",
+  "kind": "municipality",
+  "description": "Diário da República 117, 3rd series A, 22 May 1986"
+ },
+ "PT-0105": {
+  "name": "Aveiro",
+  "kind": "municipality",
+  "description": "Diário do Governo 185, 2nd series, 9 August 1960"
+ },
+ "PT-0106": {
+  "name": "Castelo de Paiva",
+  "kind": "municipality",
+  "description": "Diário da República 37, 1st series, 13 February 1985"
+ },
+ "PT-0107": {
+  "name": "Espinho",
+  "kind": "municipality",
+  "description": "Diário da República 256, 3rd series A, 6 November 1986"
+ },
+ "PT-0108": {
+  "name": "Estarreja",
+  "kind": "municipality",
+  "description": "Diário da República 38, 3rd series A, 22 February 2006"
+ },
+ "PT-0109": {
+  "name": "Santa Maria da Feira",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0110": {
+  "name": "Ílhavo",
+  "kind": "municipality",
+  "description": "Diário da República 139, 2nd series H, 20 July 2007"
+ },
+ "PT-0111": {
+  "name": "Mealhada",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0112": {
+  "name": "Murtosa",
+  "kind": "municipality",
+  "description": "Diário da República 38, 2nd series H, 24 February 2010"
+ },
+ "PT-0113": {
+  "name": "Oliveira de Azeméis",
+  "kind": "municipality",
+  "description": "Diário da República 52, 3rd series A, 4 March 1986"
+ },
+ "PT-0114": {
+  "name": "Oliveira do Bairro",
+  "kind": "municipality",
+  "description": "Diário da República 87, 3rd series A, 13 April 2004"
+ },
+ "PT-0115": {
+  "name": "Ovar",
+  "kind": "municipality",
+  "description": "Diário da República 231, 2nd series H, 25 November 2015"
+ },
+ "PT-0116": {
+  "name": "São João da Madeira",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0117": {
+  "name": "Sever do Vouga",
+  "kind": "municipality",
+  "description": "Diário do Governo 283, 2nd series, 4 December 1953"
+ },
+ "PT-0118": {
+  "name": "Vagos",
+  "kind": "municipality",
+  "description": "Diário do Governo 215, 2nd series, 14 September 1972"
+ },
+ "PT-0119": {
+  "name": "Vale de Cambra",
+  "kind": "municipality",
+  "description": "Diário da República 230, 3rd series A, 4 October 1994"
+ },
+ "PT-0201": {
+  "name": "Aljustrel",
+  "kind": "municipality",
+  "description": "Diário do Governo 278, 1st series, 28 November 1939",
+  "note": "The text of 1939 says green and white; the pictures of the flag are purple and white"
+ },
+ "PT-0202": {
+  "name": "Almodõvar",
+  "kind": "municipality",
+  "description": "Diário do Governo 78, 1st series, 5 April 1938"
+ },
+ "PT-0203": {
+  "name": "Alvito",
+  "kind": "municipality",
+  "description": "Diário do Governo 100, 1st series, 2 May 1938"
+ },
+ "PT-0204": {
+  "name": "Barrancos",
+  "kind": "municipality",
+  "description": "Diário do Governo 91, 1st series, 21 April 1938"
+ },
+ "PT-0205": {
+  "name": "Beja",
+  "kind": "municipality",
+  "description": "Diário do Governo 77, 1st series, 4 April 1938"
+ },
+ "PT-0206": {
+  "name": "Castro Verde",
+  "kind": "municipality",
+  "description": "Diário da República 283, 3rd series A, 10 December 1986"
+ },
+ "PT-0207": {
+  "name": "Cuba",
+  "kind": "municipality",
+  "description": "Diário do Governo 87, 1st series, 16 April 1938"
+ },
+ "PT-0208": {
+  "name": "Ferreira do Alentejo",
+  "kind": "municipality",
+  "description": "Diário do Governo 153, 1st series, 2 July 1936"
+ },
+ "PT-0209": {
+  "name": "Mértola",
+  "kind": "municipality",
+  "description": "Diário da República, 3rd series A, 2 February 1987"
+ },
+ "PT-0210": {
+  "name": "Moura",
+  "kind": "municipality",
+  "description": "Diário da República 267, 3rd series A, 18 November 1988"
+ },
+ "PT-0211": {
+  "name": "Odemira",
+  "kind": "municipality",
+  "description": "Diário do Governo 274, 1st series, 25 November 1935"
+ },
+ "PT-0212": {
+  "name": "Ourique",
+  "kind": "municipality",
+  "description": "Diário da República 38, 1st series, 14 February 1985"
+ },
+ "PT-0213": {
+  "name": "Serpa",
+  "kind": "municipality",
+  "description": "Diário da República 131, 2nd series H, 8 July 2020"
+ },
+ "PT-0214": {
+  "name": "Vidigueira",
+  "kind": "municipality",
+  "description": "Diário do Governo 130, 1st series, 7 June 1938"
+ },
+ "PT-0301": {
+  "name": "Amares",
+  "kind": "municipality",
+  "description": "Diário do Governo 190, 2nd series, 17 August 1951"
+ },
+ "PT-0302": {
+  "name": "Barcelos",
+  "kind": "municipality",
+  "description": "Diário da República 241, 3rd series A, 17 October 2003"
+ },
+ "PT-0303": {
+  "name": "Braga",
+  "kind": "municipality",
+  "description": "Diário da República 69, 3rd series A, 23 March 1989"
+ },
+ "PT-0304": {
+  "name": "Cabeceiras de Basto",
+  "kind": "municipality",
+  "description": "Diário da República 65, 3rd series A, 19 March 1987"
+ },
+ "PT-0305": {
+  "name": "Celorico de Basto",
+  "kind": "municipality",
+  "description": "Diário do Governo 44, 2nd series, 24 February 1948"
+ },
+ "PT-0306": {
+  "name": "Esposende",
+  "kind": "municipality",
+  "description": "Diário da República 98, 3rd series A, 27 April 1995"
+ },
+ "PT-0307": {
+  "name": "Fafe",
+  "kind": "municipality",
+  "description": "Diário da República 19, 3rd series A, 23 January 1987"
+ },
+ "PT-0308": {
+  "name": "Guimarães",
+  "kind": "municipality",
+  "description": "Diário da República 57, 1st series, 9 March 1985"
+ },
+ "PT-0309": {
+  "name": "Póvoa de Lanhoso",
+  "kind": "municipality",
+  "description": "Diário do Governo 171, 1st series, 25 July 1940"
+ },
+ "PT-0310": {
+  "name": "Terras de Bouro",
+  "kind": "municipality",
+  "description": "Diário do Governo 256, 2nd series, 4 November 1955"
+ },
+ "PT-0311": {
+  "name": "Vieira do Minho",
+  "kind": "municipality",
+  "description": "Diário do Governo 97, 1st series, 26 April 1940"
+ },
+ "PT-0312": {
+  "name": "Vila Nova de Famalicão",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0313": {
+  "name": "Vila Verde",
+  "kind": "municipality",
+  "description": "Diário do Governo 199, 1st series, 25 August 1936"
+ },
+ "PT-0314": {
+  "name": "Vizela",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0401": {
+  "name": "Alfândega da Fé",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0402": {
+  "name": "Bragança",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0403": {
+  "name": "Carrazeda de Ansiães",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0404": {
+  "name": "Freixo de Espada à Cinta",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0405": {
+  "name": "Macedo de Cavaleiros",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0406": {
+  "name": "Miranda do Douro",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0407": {
+  "name": "Mirandela",
+  "kind": "municipality",
+  "description": "Diário da República 126, 3rd series A, 3 June 1986"
+ },
+ "PT-0408": {
+  "name": "Mogadouro",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0409": {
+  "name": "Torre de Moncorvo",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0410": {
+  "name": "Vila Flor",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0411": {
+  "name": "Vimioso",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0412": {
+  "name": "Vinhais",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 27 April 1935"
+ },
+ "PT-0501": {
+  "name": "Belmonte",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0502": {
+  "name": "Castelo Branco",
+  "kind": "municipality",
+  "description": "Diário do Governo 229, 1st series, 5 November 1935"
+ },
+ "PT-0503": {
+  "name": "Covilhã",
+  "kind": "municipality",
+  "description": "Diário do Governo 201, 1st series, 29 August 1941"
+ },
+ "PT-0504": {
+  "name": "Fundão",
+  "kind": "municipality",
+  "description": "Diário da República 1, 2nd series H, 1 January 2008"
+ },
+ "PT-0505": {
+  "name": "Idanha-a-Nova",
+  "kind": "municipality",
+  "description": "Diário do Governo 58, 1st series, 13 March 1935"
+ },
+ "PT-0506": {
+  "name": "Oleiros",
+  "kind": "municipality",
+  "description": "Diário do Governo 91, 1st series, 19 April 1940"
+ },
+ "PT-0507": {
+  "name": "Penamacor",
+  "kind": "municipality",
+  "description": "Diário da República 65, 3rd series A, 19 March 1986"
+ },
+ "PT-0508": {
+  "name": "Proença-a-Nova",
+  "kind": "municipality",
+  "description": "Diário do Governo 13, 1st series, 16 January 1934"
+ },
+ "PT-0509": {
+  "name": "Sertã",
+  "kind": "municipality",
+  "description": "Diário do Governo 19, 1st series, 23 January 1936"
+ },
+ "PT-0510": {
+  "name": "Vila de Rei",
+  "kind": "municipality",
+  "description": "Diário do Governo 101, 1st series, 2 May 1939"
+ },
+ "PT-0511": {
+  "name": "Vila Velha de Ródão",
+  "kind": "municipality",
+  "description": "Diário da República 253, 3rd series A, 4 November 1985"
+ },
+ "PT-0601": {
+  "name": "Arganil",
+  "kind": "municipality",
+  "description": "Diário do Governo 115, 1st series, 18 May 1934"
+ },
+ "PT-0602": {
+  "name": "Cantanhede",
+  "kind": "municipality",
+  "description": "Diário da República 38, 3rd series A, 14 February 1992"
+ },
+ "PT-0603": {
+  "name": "Coimbra",
+  "kind": "municipality",
+  "description": "Portaria 6959, Diário do Governo 266, 1st series, 14 November 1930"
+ },
+ "PT-0604": {
+  "name": "Condeixa-a-Nova",
+  "kind": "municipality",
+  "description": "Diário do Governo 138, 1st series, 17 June 1938"
+ },
+ "PT-0605": {
+  "name": "Figueira da foz",
+  "kind": "municipality",
+  "description": "Diário do Governo 257, 2nd series, 4 November 1943"
+ },
+ "PT-0606": {
+  "name": "Góis",
+  "kind": "municipality",
+  "description": "Diário do Governo 76, 1st series, 1 April 1936"
+ },
+ "PT-0607": {
+  "name": "Lousã",
+  "kind": "municipality",
+  "description": "Diário do Governo 151, 1st series, 2 July 1931"
+ },
+ "PT-0608": {
+  "name": "Mira",
+  "kind": "municipality",
+  "description": "Diário do Governo 13, 1st series, 16 January 1934"
+ },
+ "PT-0609": {
+  "name": "Miranda do Corvo",
+  "kind": "municipality",
+  "description": "Diário do Governo 65, 1st series, 21 March 1938"
+ },
+ "PT-0610": {
+  "name": "Montemor-o-Velho",
+  "kind": "municipality",
+  "description": "Diário do Governo 50, 1st series, 2 March 1936"
+ },
+ "PT-0611": {
+  "name": "Oliveira do Hospital",
+  "kind": "municipality",
+  "description": "Diário da República 253, 3rd series A, 31 October 2003"
+ },
+ "PT-0612": {
+  "name": "Pampilhosa da Serra",
+  "kind": "municipality",
+  "description": "Diário da República 65, 3rd series A, 19 March 1986"
+ },
+ "PT-0613": {
+  "name": "Penacova",
+  "kind": "municipality",
+  "description": "Diário da República 85, 3rd series A, 12 April 1986"
+ },
+ "PT-0614": {
+  "name": "Penela",
+  "kind": "municipality",
+  "description": "Diário do Governo 128, 2nd series, 3 June 1950"
+ },
+ "PT-0615": {
+  "name": "Soure",
+  "kind": "municipality",
+  "description": "Diário do Governo 260, 1st series, 9 November 1935"
+ },
+ "PT-0616": {
+  "name": "Tábua",
+  "kind": "municipality",
+  "description": "Diário do Governo 86, 1st series, 14 April 1931"
+ },
+ "PT-0617": {
+  "name": "Vila Nova de Poiares",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0701": {
+  "name": "Alandroal",
+  "kind": "municipality",
+  "description": "Diário do Governo 186, 1st series, 10 August 1936"
+ },
+ "PT-0702": {
+  "name": "Arraiolos",
+  "kind": "municipality",
+  "description": "Diário do Governo 95, 1st series, 26 April 1938"
+ },
+ "PT-0703": {
+  "name": "Borba",
+  "kind": "municipality",
+  "description": "Diário da República 62, 2nd series H, 30 March 2010"
+ },
+ "PT-0704": {
+  "name": "Estremoz",
+  "kind": "municipality",
+  "description": "Diário do Governo 52, 2nd series, 5 March 1951"
+ },
+ "PT-0705": {
+  "name": "Évora",
+  "kind": "municipality",
+  "description": "Diário da República 236, 3rd series A, 12 October 1990",
+  "note": "The text says gold and red; the pictures of the flag have red in the first place"
+ },
+ "PT-0706": {
+  "name": "Montemor-o-Novo",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0707": {
+  "name": "Mora",
+  "kind": "municipality",
+  "description": "Diário do Governo 267, 1st series, 18 November 1935"
+ },
+ "PT-0708": {
+  "name": "Mourão",
+  "kind": "municipality",
+  "description": "Diário do Governo 107, 2nd series, 5 May 1952"
+ },
+ "PT-0709": {
+  "name": "Portel",
+  "kind": "municipality",
+  "description": "Diário do Governo 49, 1st series, 29 February 1936"
+ },
+ "PT-0710": {
+  "name": "Redondo",
+  "kind": "municipality",
+  "description": "Diário do Governo 27, 2nd series, 2 February 1951"
+ },
+ "PT-0711": {
+  "name": "Reguengos de Monsaraz",
+  "kind": "municipality",
+  "description": "Diário da República 62, 2nd series H, 28 March 2019"
+ },
+ "PT-0712": {
+  "name": "Vendas Novas",
+  "kind": "municipality",
+  "description": "Diário da República 22, 3rd series A, 26 January 1995"
+ },
+ "PT-0713": {
+  "name": "Viana do Alentejo",
+  "kind": "municipality",
+  "description": "Diário da República 138, 3rd series A, 19 June 1986"
+ },
+ "PT-0714": {
+  "name": "Vila Viçosa",
+  "kind": "municipality",
+  "description": "Diário do Governo 149, 1st series, 27 June 1934"
+ },
+ "PT-0801": {
+  "name": "Albufeira",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0802": {
+  "name": "Alcoutim",
+  "kind": "municipality",
+  "description": "Diário da República 37, 1st series, 13 February 1985"
+ },
+ "PT-0803": {
+  "name": "Aljezur",
+  "kind": "municipality",
+  "description": "Diário do Governo 39, 1st series, 17 February 1936"
+ },
+ "PT-0804": {
+  "name": "Castro Marim",
+  "kind": "municipality",
+  "description": "Diário do Governo 221, 1st series, 21 September 1937"
+ },
+ "PT-0805": {
+  "name": "Faro",
+  "kind": "municipality",
+  "description": "Diário da República 108, 3rd series A, 12 May 1987"
+ },
+ "PT-0806": {
+  "name": "Lagoa - Algarve",
+  "kind": "municipality",
+  "description": "Diário da República 190, 3rd series A, 19 August 2003"
+ },
+ "PT-0807": {
+  "name": "Lagos",
+  "kind": "municipality",
+  "description": "Diário do Governo 197, 2nd series, 24 August 1967"
+ },
+ "PT-0808": {
+  "name": "Loulé",
+  "kind": "municipality",
+  "description": "Diário da República 154, 2nd series H, 10 August 2022"
+ },
+ "PT-0809": {
+  "name": "Monchique",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0810": {
+  "name": "Olhão",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0811": {
+  "name": "Portimão",
+  "kind": "municipality",
+  "description": "Diário do Governo 66, 1st series, 21 March 1941"
+ },
+ "PT-0812": {
+  "name": "São Brás de Alportel",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0813": {
+  "name": "Silves",
+  "kind": "municipality",
+  "description": "Diário do Governo 236, 2nd series, 9 October 1959"
+ },
+ "PT-0814": {
+  "name": "Tavira",
+  "kind": "municipality",
+  "description": "Diário do Governo 52, 1st series, 6 March 1933"
+ },
+ "PT-0815": {
+  "name": "Vila do Bispo",
+  "kind": "municipality",
+  "description": "Diário do Governo 65, 1st series, 20 March 1941"
+ },
+ "PT-0816": {
+  "name": "Vila Real de Santo António",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0901": {
+  "name": "Aguiar da Beira",
+  "kind": "municipality",
+  "description": "Diário do Governo 46, 1st series, 26 February 1936"
+ },
+ "PT-0902": {
+  "name": "Almeida",
+  "kind": "municipality",
+  "description": "Diário do Governo 185, 2nd series, 9 August 1960"
+ },
+ "PT-0903": {
+  "name": "Celorico da Beira",
+  "kind": "municipality",
+  "description": "Diário do Governo 201, 1st series, 30 August 1935"
+ },
+ "PT-0904": {
+  "name": "Figueira de Castelo Rodrigo",
+  "kind": "municipality",
+  "description": "Diário da República 136, 3rd series A, 11 June 1986"
+ },
+ "PT-0905": {
+  "name": "Fornos de Algodres",
+  "kind": "municipality",
+  "description": "Diário do Governo 8, 1st series, 11 January 1937"
+ },
+ "PT-0906": {
+  "name": "Gouveia",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0907": {
+  "name": "Guarda",
+  "kind": "municipality",
+  "description": "Diário do Governo 170, 2nd series, 23 July 1945"
+ },
+ "PT-0908": {
+  "name": "Manteigas",
+  "kind": "municipality",
+  "description": "Diário do Governo 13, 1st series, 16 January 1933"
+ },
+ "PT-0909": {
+  "name": "Mêda",
+  "kind": "municipality",
+  "description": "Diário da República 138, 2nd series H, 20 July 2009"
+ },
+ "PT-0910": {
+  "name": "Pinhel",
+  "kind": "municipality",
+  "description": "Diário do Governo 124, 1st series, 30 May 1941"
+ },
+ "PT-0911": {
+  "name": "Sabugal",
+  "kind": "municipality",
+  "description": "Diário da República 190, 3rd series A, 3 October 2005"
+ },
+ "PT-0912": {
+  "name": "Seia",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0913": {
+  "name": "Trancoso",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-0914": {
+  "name": "Vila Nova de Foz Côa",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1001": {
+  "name": "Alcobaça",
+  "kind": "municipality",
+  "description": "Diário da República 110, 3rd series A, 13 May 1997"
+ },
+ "PT-1002": {
+  "name": "Alvaiázere",
+  "kind": "municipality",
+  "description": "Diário do República 169, 3rd series A, 25 July 1986"
+ },
+ "PT-1003": {
+  "name": "Ansião",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1004": {
+  "name": "Batalha",
+  "kind": "municipality",
+  "description": "Diário do Governo 134, 1st series, 11 June 1937"
+ },
+ "PT-1005": {
+  "name": "Bombarral",
+  "kind": "municipality",
+  "description": "Diário da República 96, 3rd series A, 23 April 1996"
+ },
+ "PT-1006": {
+  "name": "Caldas da Rainha",
+  "kind": "municipality",
+  "description": "None: the council uses arms that were never approved or published (heraldicacivica.com)",
+  "note": "Arms of Queen Leonor of Viseu, with a pelican and a shrimping net. A proposal of 1934 with other arms was not taken up."
+ },
+ "PT-1007": {
+  "name": "Castanheira de Pera",
+  "kind": "municipality",
+  "description": "Diário do Governo 98, 1st series, 30 April 1935"
+ },
+ "PT-1008": {
+  "name": "Figueiró dos Vinhos",
+  "kind": "municipality",
+  "description": "Diário do Governo 279, 1st series, 27 November 1936"
+ },
+ "PT-1009": {
+  "name": "Leiria",
+  "kind": "municipality",
+  "description": "Diário da República 183, 3rd series A, 11 August 1987"
+ },
+ "PT-1010": {
+  "name": "Marinha Grande",
+  "kind": "municipality",
+  "description": "Diário da República 199, 3rd series A, 28 August 1996"
+ },
+ "PT-1011": {
+  "name": "Nazaré",
+  "kind": "municipality",
+  "description": "Diário do Governo 54, 2nd series, 6 March 1957"
+ },
+ "PT-1012": {
+  "name": "Óbidos",
+  "kind": "municipality",
+  "description": "Diário do Governo 28, 1st series, 4 February 1936"
+ },
+ "PT-1013": {
+  "name": "Pedrógão Grande",
+  "kind": "municipality",
+  "description": "Diário do Governo 110, 2nd series, 9 May 1953"
+ },
+ "PT-1014": {
+  "name": "Peniche",
+  "kind": "municipality",
+  "description": "Diário da República 276, 3rd series A, 25 November 1993"
+ },
+ "PT-1015": {
+  "name": "Pombal",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1016": {
+  "name": "Porto de Mós",
+  "kind": "municipality",
+  "description": "Diário da República 134, 3rd series A, 14 June 1986"
+ },
+ "PT-1101": {
+  "name": "Alenquer",
+  "kind": "municipality",
+  "description": "Diário do Governo 8, 1st series, 10 January 1936"
+ },
+ "PT-1102": {
+  "name": "Arruda dos Vinhos",
+  "kind": "municipality",
+  "description": "Diário do Governo 256, 2nd series, 2 November 1959"
+ },
+ "PT-1103": {
+  "name": "Azambuja",
+  "kind": "municipality",
+  "description": "Diário do Governo 79, 1st series, 6 April 1938"
+ },
+ "PT-1104": {
+  "name": "Cadaval",
+  "kind": "municipality",
+  "description": "Diário do Governo 21, 1st series, 25 January 1936"
+ },
+ "PT-1105": {
+  "name": "Cascais",
+  "kind": "municipality",
+  "description": "Diário do Governo 139, 1st series, 15 June 1934"
+ },
+ "PT-1106": {
+  "name": "Lisboa",
+  "kind": "municipality",
+  "description": "Portaria 9468, Diário do Governo 40, 1st series, 28 February 1940"
+ },
+ "PT-1107": {
+  "name": "Loures",
+  "kind": "municipality",
+  "description": "Diário da República 62, 3rd series A, 14 March 1995"
+ },
+ "PT-1108": {
+  "name": "Lourinhã",
+  "kind": "municipality",
+  "description": "Diário do Governo 258, 1st series, 5 November 1941"
+ },
+ "PT-1109": {
+  "name": "Mafra",
+  "kind": "municipality",
+  "description": "Diário da República 193, 2nd series H, 2 October 2015"
+ },
+ "PT-1110": {
+  "name": "Oeiras",
+  "kind": "municipality",
+  "description": "Diário do Governo 251, 1st series, 28 October 1937"
+ },
+ "PT-1111": {
+  "name": "Sintra",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1112": {
+  "name": "Sobral de Monte Agraço",
+  "kind": "municipality",
+  "description": "Diário da República 37, 1st series, 13 February 1985"
+ },
+ "PT-1113": {
+  "name": "Torres Vedras",
+  "kind": "municipality",
+  "description": "Diário da República 91, 2nd series, 17 April 1984"
+ },
+ "PT-1114": {
+  "name": "Vila Franca de Xira",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1115": {
+  "name": "Amadora",
+  "kind": "municipality",
+  "description": "Diário da República 39, 1st series, 15 February 1984"
+ },
+ "PT-1116": {
+  "name": "Odivelas",
+  "kind": "municipality",
+  "description": "Diário da República 54, 2nd series H, 18 March 2009"
+ },
+ "PT-1201": {
+  "name": "Alter do Chão",
+  "kind": "municipality",
+  "description": "Diário da República 167, 3rd series A, 26 November 1986"
+ },
+ "PT-1202": {
+  "name": "Arronches",
+  "kind": "municipality",
+  "description": "Diário da República 31, 3rd series A, 6 February 1986"
+ },
+ "PT-1203": {
+  "name": "Avis",
+  "kind": "municipality",
+  "description": "Diário do Governo 154, 1st series, 3 July 1934"
+ },
+ "PT-1204": {
+  "name": "Campo Maior",
+  "kind": "municipality",
+  "description": "Diário do Governo 136, 1st series, 12 June 1936"
+ },
+ "PT-1205": {
+  "name": "Castelo de Vide",
+  "kind": "municipality",
+  "description": "Diário do Governo 147, 2nd series, 27 June 1944"
+ },
+ "PT-1206": {
+  "name": "Crato",
+  "kind": "municipality",
+  "description": "Diário do Governo 57, 1st series, 9 March 1940"
+ },
+ "PT-1207": {
+  "name": "Elvas",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República",
+  "note": "The council uses arms that were never approved"
+ },
+ "PT-1208": {
+  "name": "Fronteira",
+  "kind": "municipality",
+  "description": "Diário do Governo 167, 2nd series, 20 July 1955"
+ },
+ "PT-1209": {
+  "name": "Gavião",
+  "kind": "municipality",
+  "description": "Diário do Governo 79, 1st series, 4 April 1936"
+ },
+ "PT-1210": {
+  "name": "Marvão",
+  "kind": "municipality",
+  "description": "Diário do Governo 136, 1st series, 20 June 1933"
+ },
+ "PT-1211": {
+  "name": "Monforte",
+  "kind": "municipality",
+  "description": "Diário do Governo 144, 1st series, 24 June 1938"
+ },
+ "PT-1212": {
+  "name": "Nisa",
+  "kind": "municipality",
+  "description": "Diário da República 83, 3rd series A, 9 April 1988"
+ },
+ "PT-1213": {
+  "name": "Ponte de Sor",
+  "kind": "municipality",
+  "description": "Diário da República 279, 3rd series A, 4 December 1986"
+ },
+ "PT-1214": {
+  "name": "Portalegre",
+  "kind": "municipality",
+  "description": "Diário do Governo 161, 1st series, 11 July 1934"
+ },
+ "PT-1215": {
+  "name": "Sousel",
+  "kind": "municipality",
+  "description": "Diário do Governo 1, 1st series, 2 January 1933"
+ },
+ "PT-1301": {
+  "name": "Amarante",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1302": {
+  "name": "Baião",
+  "kind": "municipality",
+  "description": "Diário do Governo 16, 1st series, 20 January 1937"
+ },
+ "PT-1303": {
+  "name": "Felgueiras",
+  "kind": "municipality",
+  "description": "Diário da República 28, 3rd series A, 2 February 1991"
+ },
+ "PT-1304": {
+  "name": "Gondomar",
+  "kind": "municipality",
+  "description": "Diário da República 253, 3rd series A, 31 October 1997"
+ },
+ "PT-1305": {
+  "name": "Lousada",
+  "kind": "municipality",
+  "description": "Diário do Governo 83, 1st series, 11 April 1939"
+ },
+ "PT-1306": {
+  "name": "Maia",
+  "kind": "municipality",
+  "description": "Diário da República 16, 2nd series H, 23 January 2009"
+ },
+ "PT-1307": {
+  "name": "Marco de Canaveses",
+  "kind": "municipality",
+  "description": "Diário da República 47, 3rd series A, 25 February 1994"
+ },
+ "PT-1308": {
+  "name": "Matosinhos",
+  "kind": "municipality",
+  "description": "Diário da República 68, 3rd series A, 22 March 1986"
+ },
+ "PT-1309": {
+  "name": "Paços de Ferreira",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1310": {
+  "name": "Paredes",
+  "kind": "municipality",
+  "description": "Diário da República 227, 2nd series H, 20 November 2020"
+ },
+ "PT-1311": {
+  "name": "Penafiel",
+  "kind": "municipality",
+  "description": "Diário da República 140, 1st series, 18 June 1984"
+ },
+ "PT-1312": {
+  "name": "Porto",
+  "kind": "municipality",
+  "description": "Portaria 9513, Diário do Governo 96, 1st series, 25 April 1940"
+ },
+ "PT-1313": {
+  "name": "Póvoa de Varzim",
+  "kind": "municipality",
+  "description": "Diário da República 196, 3rd series A, 27 August 1986"
+ },
+ "PT-1314": {
+  "name": "Santo Tirso",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1315": {
+  "name": "Valongo",
+  "kind": "municipality",
+  "description": "Diário da República 116, 2nd series H, 19 June 2007"
+ },
+ "PT-1316": {
+  "name": "Vila do Conde",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1317": {
+  "name": "Vila Nova de Gaia",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1318": {
+  "name": "Trofa",
+  "kind": "municipality",
+  "description": "Diário da República 291, 3rd series A, 19 December 2000"
+ },
+ "PT-1401": {
+  "name": "Abrantes",
+  "kind": "municipality",
+  "description": "Diário da República 35, 3rd series A, 12 February 1986"
+ },
+ "PT-1402": {
+  "name": "Alcanena",
+  "kind": "municipality",
+  "description": "Diário do Governo 52, 1st series, 6 March 1933"
+ },
+ "PT-1403": {
+  "name": "Almeirim",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1404": {
+  "name": "Alpiarça",
+  "kind": "municipality",
+  "description": "Diário do Governo 200, 1st series, 26 August 1936"
+ },
+ "PT-1405": {
+  "name": "Benavente",
+  "kind": "municipality",
+  "description": "Diário do Governo 151, 2nd series, 30 June 1972"
+ },
+ "PT-1406": {
+  "name": "Cartaxo",
+  "kind": "municipality",
+  "description": "Diário da República 21, 3rd series A, 25 January 1996"
+ },
+ "PT-1407": {
+  "name": "Chamusca",
+  "kind": "municipality",
+  "description": "Diário do Governo 108, 1st series, 10 May 1934"
+ },
+ "PT-1408": {
+  "name": "Constância",
+  "kind": "municipality",
+  "description": "Diário do Governo 83, 1st series, 11 April 1939"
+ },
+ "PT-1409": {
+  "name": "Coruche",
+  "kind": "municipality",
+  "description": "Diário do Governo 135, 1st series, 11 June 1934"
+ },
+ "PT-1410": {
+  "name": "Entroncamento",
+  "kind": "municipality",
+  "description": "Diário da República 203, 3rd series A, 3 September 1992"
+ },
+ "PT-1411": {
+  "name": "Ferreira do Zêzere",
+  "kind": "municipality",
+  "description": "Diário do Governo 269, 1st series, 20 November 1935"
+ },
+ "PT-1412": {
+  "name": "Golegã",
+  "kind": "municipality",
+  "description": "Diário do Governo 68, 1st series, 23 March 1936"
+ },
+ "PT-1413": {
+  "name": "Mação",
+  "kind": "municipality",
+  "description": "Diário do Governo 232, 1st series, 8 October 1931"
+ },
+ "PT-1414": {
+  "name": "Rio Maior",
+  "kind": "municipality",
+  "description": "Diário da República 144, 3rd series A, 26 June 1986"
+ },
+ "PT-1415": {
+  "name": "Salvaterra de Magos",
+  "kind": "municipality",
+  "description": "Diário da República 233, 2nd series, 5 December 2006"
+ },
+ "PT-1416": {
+  "name": "Santarém",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1417": {
+  "name": "Sardoal",
+  "kind": "municipality",
+  "description": "Diário do Governo 185, 2nd series, 11 August 1947"
+ },
+ "PT-1418": {
+  "name": "Tomar",
+  "kind": "municipality",
+  "description": "Diário do Governo 168, 2nd series, 20 July 1960"
+ },
+ "PT-1419": {
+  "name": "Torres Novas",
+  "kind": "municipality",
+  "description": "Diário da República 180, 3rd series A, 7 August 1986"
+ },
+ "PT-1420": {
+  "name": "Vila Nova da Barquinha",
+  "kind": "municipality",
+  "description": "Diário do Governo 75, 2nd series, 2 April 1951"
+ },
+ "PT-1421": {
+  "name": "Ourém",
+  "kind": "municipality",
+  "description": "Diário da República 123, 2nd series, 1 July 2019"
+ },
+ "PT-1501": {
+  "name": "Alcácer do Sal",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1502": {
+  "name": "Alcochete",
+  "kind": "municipality",
+  "description": "Diário do Governo 275, 1st series, 26 November 1940"
+ },
+ "PT-1503": {
+  "name": "Almada",
+  "kind": "municipality",
+  "description": "Diário da República 300, 3rd series A, 30 December 1985"
+ },
+ "PT-1504": {
+  "name": "Barreiro",
+  "kind": "municipality",
+  "description": "Diário da República 112, 3rd series A, 16 May 1986"
+ },
+ "PT-1505": {
+  "name": "Grândola",
+  "kind": "municipality",
+  "description": "Diário do Governo 193, 1st series, 18 August 1936"
+ },
+ "PT-1506": {
+  "name": "Moita",
+  "kind": "municipality",
+  "description": "Diário do Governo 110, 1st series, 13 May 1940"
+ },
+ "PT-1507": {
+  "name": "Montijo",
+  "kind": "municipality",
+  "description": "Diário da República 52, 3rd series A, 4 March 1986"
+ },
+ "PT-1508": {
+  "name": "Palmela",
+  "kind": "municipality",
+  "description": "Diário da República 127, 3rd series, 4 June 1986"
+ },
+ "PT-1509": {
+  "name": "Santiago do Cacém",
+  "kind": "municipality",
+  "description": "Diário da República 141, 3rd series A, 25 July 2005"
+ },
+ "PT-1510": {
+  "name": "Seixal",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
  "PT-1511": {
   "name": "Sesimbra",
   "kind": "municipality",
   "description": "Not published in the Diário da República; the description that the town hall uses",
   "note": "The crescents beside the middle tower and the purple cross are as the town hall shows them"
+ },
+ "PT-1512": {
+  "name": "Setúbal",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República; the description that the town hall uses",
+  "note": "The text gives each green wave three fish; the arms in use have three in all"
+ },
+ "PT-1513": {
+  "name": "Sines",
+  "kind": "municipality",
+  "description": "Diário da República 263, 3rd series A, 13 November 1997"
+ },
+ "PT-1601": {
+  "name": "Arcos de Valdevez",
+  "kind": "municipality",
+  "description": "Diário do Governo 84, 1st series, 12 April 1937"
+ },
+ "PT-1602": {
+  "name": "Caminha",
+  "kind": "municipality",
+  "description": "Diário da República 123, 3rd series A, 28 May 2003"
+ },
+ "PT-1603": {
+  "name": "Melgaço",
+  "kind": "municipality",
+  "description": "Diário do Governo 293, 1st series, 17 December 1935"
+ },
+ "PT-1604": {
+  "name": "Monção",
+  "kind": "municipality",
+  "description": "Diário do Governo 146, 2nd series, 24 June 1972"
+ },
+ "PT-1605": {
+  "name": "Paredes de Coura",
+  "kind": "municipality",
+  "description": "Diário do Governo 144, 1st series, 24 June 1940"
+ },
+ "PT-1606": {
+  "name": "Ponte da Barca",
+  "kind": "municipality",
+  "description": "Diário da República 59, 1st series, 12 March 1985"
+ },
+ "PT-1607": {
+  "name": "Ponte de Lima",
+  "kind": "municipality",
+  "description": "Diário do Governo 145, 1st series, 25 June 1938"
+ },
+ "PT-1608": {
+  "name": "Valença",
+  "kind": "municipality",
+  "description": "Diário da República 115, 2nd series H, 16 June 2010"
+ },
+ "PT-1609": {
+  "name": "Viana do Castelo",
+  "kind": "municipality",
+  "description": "Diário do Governo 203, 1st series, 3 September 1931"
+ },
+ "PT-1610": {
+  "name": "Vila Nova de Cerveira",
+  "kind": "municipality",
+  "description": "Diário do Governo 39, 2nd series, 16 February 1972"
+ },
+ "PT-1701": {
+  "name": "Alijó",
+  "kind": "municipality",
+  "description": "Diário do Governo 183, 1st series, 6 August 1932"
+ },
+ "PT-1702": {
+  "name": "Boticas",
+  "kind": "municipality",
+  "description": "Diário do Governo 90, 2nd series, 20 April 1949"
+ },
+ "PT-1703": {
+  "name": "Chaves",
+  "kind": "municipality",
+  "description": "Diário da República 260, 3rd series A, 11 November 1987"
+ },
+ "PT-1704": {
+  "name": "Mesão Frio",
+  "kind": "municipality",
+  "description": "Diário do Governo 71, 1st series, 26 March 1936"
+ },
+ "PT-1705": {
+  "name": "Mondim de Basto",
+  "kind": "municipality",
+  "description": "Diário do Governo 82, 1st series, 8 April 1936"
+ },
+ "PT-1706": {
+  "name": "Montalegre",
+  "kind": "municipality",
+  "description": "Diário da República 28, 1st series, 2 February 1984"
+ },
+ "PT-1707": {
+  "name": "Murça",
+  "kind": "municipality",
+  "description": "Diário do Governo 59, 1st series, 12 March 1936"
+ },
+ "PT-1708": {
+  "name": "Peso da Régua",
+  "kind": "municipality",
+  "description": "Diário da República 260, 3rd series A, 11 November 1986"
+ },
+ "PT-1709": {
+  "name": "Ribeira de Pena",
+  "kind": "municipality",
+  "description": "Diário da República 64, 3rd series A, 16 March 2004"
+ },
+ "PT-1710": {
+  "name": "Sabrosa",
+  "kind": "municipality",
+  "description": "Diário do Governo 18, 1st series, 22 January 1934"
+ },
+ "PT-1711": {
+  "name": "Santa Marta de Penaguião",
+  "kind": "municipality",
+  "description": "Diário do Governo 26, 1st series, 1 February 1934"
+ },
+ "PT-1712": {
+  "name": "Valpaços",
+  "kind": "municipality",
+  "description": "Diário da República 26, 3rd series A, 7 February 2005"
+ },
+ "PT-1713": {
+  "name": "Vila Pouca de Aguiar",
+  "kind": "municipality",
+  "description": "Diário do Governo 234, 1st series, 8 October 1940"
+ },
+ "PT-1714": {
+  "name": "Vila Real",
+  "kind": "municipality",
+  "description": "Diário do Governo 26, 2nd series, 31 January 1962"
+ },
+ "PT-1801": {
+  "name": "Armamar",
+  "kind": "municipality",
+  "description": "Diário do Governo 43, 1st series, 22 February 1935"
+ },
+ "PT-1802": {
+  "name": "Carregal do Sal",
+  "kind": "municipality",
+  "description": "Diário do Governo 297, 1st series, 21 December 1935"
+ },
+ "PT-1803": {
+  "name": "Castro Daire",
+  "kind": "municipality",
+  "description": "Diário do Governo 102, 2nd series, 30 April 1953"
+ },
+ "PT-1804": {
+  "name": "Cinfães",
+  "kind": "municipality",
+  "description": "Diário do Governo 152, 1st series, 1 July 1936"
+ },
+ "PT-1805": {
+  "name": "Lamego",
+  "kind": "municipality",
+  "description": "Diário do Governo 53, 1st series, 5 March 1936"
+ },
+ "PT-1806": {
+  "name": "Mangualde",
+  "kind": "municipality",
+  "description": "Diário da República 128, 3rd series A, 1 June 1996"
+ },
+ "PT-1807": {
+  "name": "Moimenta da Beira",
+  "kind": "municipality",
+  "description": "Diário do Governo 96, 1st series, 25 April 1936"
+ },
+ "PT-1808": {
+  "name": "Mortágua",
+  "kind": "municipality",
+  "description": "Diário da República 167, 3rd series A, 23 July 1986"
+ },
+ "PT-1809": {
+  "name": "Nelas",
+  "kind": "municipality",
+  "description": "Diário do Governo 68, 1st series, 25 March 1935"
+ },
+ "PT-1810": {
+  "name": "Oliveira de Frades",
+  "kind": "municipality",
+  "description": "Diário do Governo 62, 1st series, 16 March 1936"
+ },
+ "PT-1811": {
+  "name": "Penalva do Castelo",
+  "kind": "municipality",
+  "description": "Diário da República 45, 3rd series A, 24 February 1986"
+ },
+ "PT-1812": {
+  "name": "Penedono",
+  "kind": "municipality",
+  "description": "Diário do Governo 90, 1st series, 20 April 1935"
+ },
+ "PT-1813": {
+  "name": "Resende",
+  "kind": "municipality",
+  "description": "Diário da República 138, 1st series, 15 June 1984"
+ },
+ "PT-1814": {
+  "name": "Santa Comba Dão",
+  "kind": "municipality",
+  "description": "Diário da República 174, 3rd series A, 30 July 2002"
+ },
+ "PT-1815": {
+  "name": "São João da Pesqueira",
+  "kind": "municipality",
+  "description": "Diário da República 181, 3rd series A, 8 August 1986"
+ },
+ "PT-1816": {
+  "name": "São Pedro do Sul",
+  "kind": "municipality",
+  "description": "Diário da República 23, 2nd series H, 3 February 2010"
+ },
+ "PT-1817": {
+  "name": "Sátão",
+  "kind": "municipality",
+  "description": "Diário do Governo 70, 1st series, 27 March 1935"
+ },
+ "PT-1818": {
+  "name": "Sernancelhe",
+  "kind": "municipality",
+  "description": "Diário do Governo 83, 1st series, 10 April 1937"
+ },
+ "PT-1819": {
+  "name": "Tabuaço",
+  "kind": "municipality",
+  "description": "Diário do Governo 56, 1st series, 11 March 1935"
+ },
+ "PT-1820": {
+  "name": "Tarouca",
+  "kind": "municipality",
+  "description": "Diário da República 135, 3rd series A, 15 July 2005"
+ },
+ "PT-1821": {
+  "name": "Tondela",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-1822": {
+  "name": "Vila Nova de Paiva",
+  "kind": "municipality",
+  "description": "Diário do Governo 69, 1st series, 26 March 1935"
+ },
+ "PT-1823": {
+  "name": "Viseu",
+  "kind": "municipality",
+  "description": "Diário do Governo 135, 1st series, 13 June 1940"
+ },
+ "PT-1824": {
+  "name": "Vouzela",
+  "kind": "municipality",
+  "description": "Diário do Governo 45, 1st series, 24 February 1931"
+ },
+ "PT-3101": {
+  "name": "Calheta (Madeira)",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-3102": {
+  "name": "Câmara de Lobos",
+  "kind": "municipality",
+  "description": "Diário da República 208, 3rd series A, 9 September 1997"
+ },
+ "PT-3103": {
+  "name": "Funchal",
+  "kind": "municipality",
+  "description": "Diário do Governo 69, 1st series, 24 March 1936"
+ },
+ "PT-3104": {
+  "name": "Machico",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-3105": {
+  "name": "Ponta do Sol",
+  "kind": "municipality",
+  "description": "Diário da República 35, 3rd series A, 10 February 1995"
+ },
+ "PT-3106": {
+  "name": "Porto Moniz",
+  "kind": "municipality",
+  "description": "Diário do Governo 94, 1st series, 25 April 1938"
+ },
+ "PT-3107": {
+  "name": "Ribeira Brava",
+  "kind": "municipality",
+  "description": "Diário do Governo 7, 2nd series, 9 January 1961"
+ },
+ "PT-3108": {
+  "name": "Santa Cruz",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-3109": {
+  "name": "Santana",
+  "kind": "municipality",
+  "description": "Diário da República 27, 3rd series A, 1 February 2001"
+ },
+ "PT-3110": {
+  "name": "São Vicente",
+  "kind": "municipality",
+  "description": "Diário do Governo 155, 2nd series, 5 July 1974"
+ },
+ "PT-3201": {
+  "name": "Porto Santo",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-4101": {
+  "name": "Vila do Porto",
+  "kind": "municipality",
+  "description": "Diário da República 174, 3rd series A, 31 July 1987"
+ },
+ "PT-4201": {
+  "name": "Lagoa (Azores)",
+  "kind": "municipality",
+  "description": "Diário da República 101, 2nd series H, 27 May 2013",
+  "note": "The arms in force since 2013"
+ },
+ "PT-4202": {
+  "name": "Nordeste",
+  "kind": "municipality",
+  "description": "Diário do Governo 216, 1st series, 15 September 1937"
+ },
+ "PT-4203": {
+  "name": "Ponta Delgada",
+  "kind": "municipality",
+  "description": "Diário do Governo 284, 2nd series, 24 October 1946"
+ },
+ "PT-4204": {
+  "name": "Povoação",
+  "kind": "municipality",
+  "description": "Diário do Governo 139, 1st series, 16 June 1939"
+ },
+ "PT-4205": {
+  "name": "Ribeira Grande",
+  "kind": "municipality",
+  "description": "Diário da República 135, 3rd series A, 16 June 1986"
+ },
+ "PT-4206": {
+  "name": "Vila Franca do Campo",
+  "kind": "municipality",
+  "description": "Diário do Governo 108, 2nd series, 12 May 1951"
+ },
+ "PT-4301": {
+  "name": "Angra do Heroísmo",
+  "kind": "municipality",
+  "description": "Diário da República 57, 2nd series H, 21 March 2014"
+ },
+ "PT-4302": {
+  "name": "Praia da Vitória",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República"
+ },
+ "PT-4401": {
+  "name": "Santa Cruz da Graciosa",
+  "kind": "municipality",
+  "description": "Diário do Governo 167, 2nd series, 17 July 1962"
+ },
+ "PT-4501": {
+  "name": "Calheta (Azores)",
+  "kind": "municipality",
+  "description": "Jornal Oficial da Região Autónoma dos Açores 2, 1st series, 5 February 1985"
+ },
+ "PT-4502": {
+  "name": "Velas",
+  "kind": "municipality",
+  "description": "Diário do Governo 174, 2nd series, 27 July 1972"
+ },
+ "PT-4601": {
+  "name": "Lajes do Pico",
+  "kind": "municipality",
+  "description": "Diário do Governo 182, 1st series, 8 August 1935"
+ },
+ "PT-4602": {
+  "name": "Madalena",
+  "kind": "municipality",
+  "description": "Diário do Governo 182, 1st series, 8 August 1935"
+ },
+ "PT-4603": {
+  "name": "São Roque do Pico",
+  "kind": "municipality",
+  "description": "Diário do Governo 150, 1st series, 1 July 1940"
+ },
+ "PT-4701": {
+  "name": "Horta",
+  "kind": "municipality",
+  "description": "Diário de Lisboa 139, 27 June 1865"
+ },
+ "PT-4801": {
+  "name": "Lajes das Flores",
+  "kind": "municipality",
+  "description": "Diário do Governo 127, 2nd series, 30 May 1960"
+ },
+ "PT-4802": {
+  "name": "Santa Cruz das Flores",
+  "kind": "municipality",
+  "description": "Diário do Governo 179, 2nd series, 30 July 1952"
+ },
+ "PT-4901": {
+  "name": "Corvo",
+  "kind": "municipality",
+  "description": "Diário do Governo 180, 2nd series, 4 August 1948"
  },
  "PT-151103": {
   "name": "Quinta do Conde",
@@ -15,48 +1556,5 @@
   "kind": "parish",
   "description": "Diário da República 39, 2nd series H, 25 February 2015",
   "official": "Azeitão (São Lourenço e São Simão)"
- },
- "PT-1512": {
-  "name": "Setúbal",
-  "kind": "municipality",
-  "description": "Not published in the Diário da República; the description that the town hall uses",
-  "note": "The text gives each green wave three fish; the arms in use have three in all"
- },
- "PT-1106": {
-  "name": "Lisboa",
-  "kind": "municipality",
-  "description": "Portaria 9468, Diário do Governo 40, 1st series, 28 February 1940"
- },
- "PT-1312": {
-  "name": "Porto",
-  "kind": "municipality",
-  "description": "Portaria 9513, Diário do Governo 96, 1st series, 25 April 1940"
- },
- "PT-0603": {
-  "name": "Coimbra",
-  "kind": "municipality",
-  "description": "Portaria 6959, Diário do Governo 266, 1st series, 14 November 1930"
- },
- "PT-0303": {
-  "name": "Braga",
-  "kind": "municipality",
-  "description": "Diário da República 69, 3rd series A, 23 March 1989"
- },
- "PT-0705": {
-  "name": "Évora",
-  "kind": "municipality",
-  "description": "Diário da República 236, 3rd series A, 12 October 1990",
-  "note": "The text says gold and red; the pictures of the flag have red in the first place"
- },
- "PT-0805": {
-  "name": "Faro",
-  "kind": "municipality",
-  "description": "Diário da República 108, 3rd series A, 12 May 1987"
- },
- "PT-1006": {
-  "name": "Caldas da Rainha",
-  "kind": "municipality",
-  "description": "None: the council uses arms that were never approved or published (heraldicacivica.com)",
-  "note": "Arms of Queen Leonor of Viseu, with a pelican and a shrimping net. A proposal of 1934 with other arms was not taken up."
  }
 }

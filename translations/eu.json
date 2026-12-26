@@ -38,7 +38,8 @@
   "Older programs show about half of the skin tones in yellow, such as those of couples; hands and faces always have theirs. Where colour fonts do not work at all, flags and emojis are black and white.": "Programa zaharrek horiz erakusten dituzte azal-tonuen erdiak inguru, bikoteenak esaterako; eskuek eta aurpegiek beti dute berea. Koloretako letra-tipoek funtzionatzen ez duten lekuetan, banderak eta emojiak zuri-beltzean agertzen dira.",
   "Based on BabelStone Flags by Andrew West, who did not make or endorse this version. SIL Open Font License 1.1. Text from Google’s Noto fonts, emojis traced from Google’s Noto 3D pictures, added flags from Wikimedia Commons.": "Andrew Westen BabelStone Flags letra-tipoan oinarritua; hark ez du bertsio hau egin, ezta babesten ere. SIL Open Font License 1.1 lizentzia. Testua Googleren Noto letra-tipoetatik, emojiak Googleren Noto 3D irudietatik trazatuak, eta gehitutako banderak Wikimedia Commonsetik.",
   "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "herrialde eta lurralde; haietako batzuk jada ez dira existitzen. Windowsek ez du haien banderarik, letrak baizik.",
-  "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Horia\", \"Argia\", \"Erdi-argia\", \"Ertaina\", \"Erdi-iluna\", \"Iluna\"]"
+  "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Horia\", \"Argia\", \"Erdi-argia\", \"Ertaina\", \"Erdi-iluna\", \"Iluna\"]",
+  ">Flag map<": ">Banderen mapa<"
  },
  "picker": {
   "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",
@@ -119,5 +120,31 @@
   "Coloured squares mean that tones are not joined.": "Koloretako karratuak: tonuak ez dira konbinatzen.",
   "All yellow is expected in older programs.": "Dena horiz agertzea normala da programa zaharretan.",
   "Plain digits must stay text.": "Zifra soilek testu izaten jarraitu behar dute."
+ },
+ "map": {
+  "<title>Flag map of Portugal</title>": "<title>Portugalgo banderen mapa</title>",
+  "<h1>Flag map of Portugal</h1>": "<h1>Portugalgo banderen mapa</h1>",
+  "Interactive map of Portugal's 308 municipalities, each filled with its own flag and arms, with district borders, Madeira and the Azores. Search a municipality, zoom in, tap it for the whole flag.": "Portugalgo 308 udalerrien mapa interaktiboa, bakoitza bere banderarekin eta armarriarekin, barrutien mugekin, Madeirarekin eta Azoreekin. Bilatu udalerri bat, hurbildu eta ukitu bandera osoa ikusteko.",
+  "placeholder=\"Search a municipality\"": "placeholder=\"Bilatu udalerri bat\"",
+  "aria-label=\"Clear the search\"": "aria-label=\"Garbitu bilaketa\"",
+  "Map of the 308 municipalities. The list has the same ones.": "308 udalerrien mapa. Zerrendak berberak ditu.",
+  "What the map shows": "Mapak zer erakusten duen",
+  ">Flags<": ">Banderak<",
+  ">Districts<": ">Barrutiak<",
+  "\"Zoom in\"": "\"Hurbildu\"",
+  "\"Zoom out\"": "\"Urrundu\"",
+  "\"Show the whole map\"": "\"Erakutsi mapa osoa\"",
+  "Choose a municipality on the map or in the list.": "Aukeratu udalerri bat mapan edo zerrendan.",
+  ">List</button></p>": ">Zerrenda</button></p>",
+  "list: \"List\"": "list: \"Zerrenda\"",
+  "Borders: <a href=\"https://www.dg": "Mugak: <a href=\"https://www.dg",
+  ", simplified. The islands have the same scale, but are really further away. The flags are our own drawings, in the font Flags Revamp Towns.": ", sinplifikatuak. Uharteak eskala berean daude, baina benetan urrunago daude. Banderak guk marraztuak dira, Flags Revamp Towns letra-tipoan.",
+  "azores: \"Azores\", madeira: \"Madeira\", district: \"District of {}\", copy: \"Copy flag\", copied: \"Copied\", failed: \"Could not copy\", close: \"Close\"": "azores: \"Azoreak\", madeira: \"Madeira\", district: \"Barrutia: {}\", copy: \"Kopiatu bandera\", copied: \"Kopiatuta\", failed: \"Ezin izan da kopiatu\", close: \"Itxi\"",
+  "Pasted elsewhere, it shows only where the font Flags Revamp Towns is used.": "Beste leku batean, Flags Revamp Towns letra-tipoa erabiltzen den lekuan bakarrik ikusten da.",
+  "No publication of its arms in the official journal is known.": "Ez da ezagutzen bere armarriaren argitalpenik aldizkari ofizialean.",
+  "Arms described in: {}": "Armarriaren deskribapena: {}",
+  "No municipality has that name.": "Ez dago izen hori duen udalerririk.",
+  "Close the list": "Itxi zerrenda",
+  "aria-label=\"Search a municipality\"": "aria-label=\"Bilatu udalerri bat\""
  }
 }

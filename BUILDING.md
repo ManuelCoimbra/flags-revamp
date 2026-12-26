@@ -91,13 +91,15 @@ Mongolian, N'Ko and Tifinagh; those use the nearest style.
 
 ## The towns font (a trial)
 
-`FlagsRevampTowns.ttf` is a separate font, because the main one has almost no room left for more glyphs. It has eleven
-Portuguese towns so far, and their look can still change.
+`FlagsRevampTowns.ttf` is a separate font, because the main one has almost no room left for more glyphs. It has the 308
+municipalities of Portugal and two parishes, Quinta do Conde and Azeitão. Their look can still change.
 
 ```sh
 python3 draw_towns.py        # draws towns/*.svg
 python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf
 python3 tests/test_towns.py && node tests/test_towns.js
+python3 town_map.py          # makes dist/map.js and dist/map-arms.webp
+node tests/test_map.js DIR
 ```
 
 - A flag is a black flag with the tag characters of `pt` and the number that the statistics office gives the place:
@@ -106,9 +108,14 @@ python3 tests/test_towns.py && node tests/test_towns.js
   answers a code that it does not know with a black flag.
 - The arms are our own drawings after the official descriptions; `towns.json` names those. They are checked by eye
   against published pictures, which are not in this repository. The descriptions do not fix the shades of the colours.
-- `draw_towns.py` holds the shields, crowns and layouts; `figures.py` the people, animals and things on them; `scrolls.py`
+- `portugal.py` has a line or a function for each municipality, by number. `draw_towns.py` holds the shields, crowns,
+  layouts and the first eleven; `charges.py` and `figures.py` the people, animals and things on them; `scrolls.py`
   the scrolls; `metals.py` the shine of gold and silver.
 - The shine is a gradient (COLR version 1). Programs that only know version 0 show the same shapes in flat gold and silver.
 - Caldas da Rainha uses arms that were never approved, so there is no official description of them.
+- `build_towns.py` needs some ten seconds of computing for each new or changed town and keeps the results in `.cache/`. It
+  also makes `dist/towns/`, a small font for each district, which the map fetches when it shows one of its towns.
+- The map, `dist/map.html`, takes its borders from `source/caop/`, whose readme says where they are from.
+- The gold letters of Horta are from [Cinzel](https://github.com/NDISCOVER/Cinzel), under the same licence as Belleza.
 - The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
   (`source/belleza/OFL.txt`).

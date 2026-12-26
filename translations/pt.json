@@ -38,7 +38,8 @@
   "Older programs show about half of the skin tones in yellow, such as those of couples; hands and faces always have theirs. Where colour fonts do not work at all, flags and emojis are black and white.": "Programas mais antigos mostram cerca de metade dos tons de pele em amarelo, como os dos casais; as mãos e as caras têm sempre os seus. Onde os tipos de letra a cores não funcionam, as bandeiras e os emojis ficam a preto e branco.",
   "Based on BabelStone Flags by Andrew West, who did not make or endorse this version. SIL Open Font License 1.1. Text from Google’s Noto fonts, emojis traced from Google’s Noto 3D pictures, added flags from Wikimedia Commons.": "Baseado no BabelStone Flags de Andrew West, que não fez nem apoia esta versão. Licença SIL Open Font License 1.1. Texto dos tipos de letra Noto da Google, emojis traçados a partir das imagens Noto 3D da Google, bandeiras acrescentadas da Wikimedia Commons.",
   "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "países e territórios, alguns deles já extintos. O Windows não tem bandeiras para nenhum, só letras.",
-  "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Amarelo\", \"Claro\", \"Médio-claro\", \"Médio\", \"Médio-escuro\", \"Escuro\"]"
+  "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Amarelo\", \"Claro\", \"Médio-claro\", \"Médio\", \"Médio-escuro\", \"Escuro\"]",
+  ">Flag map<": ">Mapa de bandeiras<"
  },
  "picker": {
   "<title>Flag and emoji picker</title>": "<title>Bandeiras e emojis para copiar</title>",
@@ -119,5 +120,31 @@
   "Coloured squares mean that tones are not joined.": "Quadrados coloridos: os tons não são combinados.",
   "All yellow is expected in older programs.": "Tudo amarelo é de esperar em programas mais antigos.",
   "Plain digits must stay text.": "Os algarismos simples têm de continuar a ser texto."
+ },
+ "map": {
+  "<title>Flag map of Portugal</title>": "<title>Mapa de bandeiras de Portugal</title>",
+  "<h1>Flag map of Portugal</h1>": "<h1>Mapa de bandeiras de Portugal</h1>",
+  "Interactive map of Portugal's 308 municipalities, each filled with its own flag and arms, with district borders, Madeira and the Azores. Search a municipality, zoom in, tap it for the whole flag.": "Mapa interativo dos 308 municípios de Portugal, cada um com a sua bandeira e o seu brasão, com os limites dos distritos, a Madeira e os Açores. Procure um município, aproxime e toque para ver a bandeira inteira.",
+  "placeholder=\"Search a municipality\"": "placeholder=\"Procurar um município\"",
+  "aria-label=\"Clear the search\"": "aria-label=\"Limpar a procura\"",
+  "Map of the 308 municipalities. The list has the same ones.": "Mapa dos 308 municípios. A lista tem os mesmos.",
+  "What the map shows": "O que o mapa mostra",
+  ">Flags<": ">Bandeiras<",
+  ">Districts<": ">Distritos<",
+  "\"Zoom in\"": "\"Aproximar\"",
+  "\"Zoom out\"": "\"Afastar\"",
+  "\"Show the whole map\"": "\"Mostrar o mapa inteiro\"",
+  "Choose a municipality on the map or in the list.": "Escolha um município no mapa ou na lista.",
+  ">List</button></p>": ">Lista</button></p>",
+  "list: \"List\"": "list: \"Lista\"",
+  "Borders: <a href=\"https://www.dg": "Limites: <a href=\"https://www.dg",
+  ", simplified. The islands have the same scale, but are really further away. The flags are our own drawings, in the font Flags Revamp Towns.": ", simplificados. As ilhas estão à mesma escala, mas ficam na realidade mais longe. As bandeiras são desenhos nossos, no tipo de letra Flags Revamp Towns.",
+  "azores: \"Azores\", madeira: \"Madeira\", district: \"District of {}\", copy: \"Copy flag\", copied: \"Copied\", failed: \"Could not copy\", close: \"Close\"": "azores: \"Açores\", madeira: \"Madeira\", district: \"Distrito de {}\", copy: \"Copiar bandeira\", copied: \"Copiado\", failed: \"Não foi possível copiar\", close: \"Fechar\"",
+  "Pasted elsewhere, it shows only where the font Flags Revamp Towns is used.": "Noutro sítio, só aparece onde se usa o tipo de letra Flags Revamp Towns.",
+  "No publication of its arms in the official journal is known.": "Não se conhece publicação do seu brasão no jornal oficial.",
+  "Arms described in: {}": "Brasão descrito em: {}",
+  "No municipality has that name.": "Nenhum município tem esse nome.",
+  "Close the list": "Fechar a lista",
+  "aria-label=\"Search a municipality\"": "aria-label=\"Procurar um município\""
  }
 }

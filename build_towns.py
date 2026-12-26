@@ -29,6 +29,7 @@ from metals import SHEEN
 ROOT = Path(__file__).resolve().parent
 FAMILY, VERSION = "Flags Revamp Towns", "0.100"
 CANCEL = 0xE007F
+WEB = ROOT / "dist/towns"
 
 
 def tags(code):
@@ -116,8 +117,8 @@ def cached(path):
     return result
 
 
-def main():
-    towns = json.loads((ROOT / "towns.json").read_text())
+def make(art, family):
+    """A font of the towns in art, {code: what cached() gives}, longest codes first."""
     glyphs = {".notdef": polygon([(100, 0), (100, 1400), (900, 1400), (900, 0)], [(200, 100), (800, 100), (800, 1300), (200, 1300)]),
               "space": TTGlyphPen(None).glyph(),
               "flag": polygon([(150, -300), (150, 1700), (250, 1700), (250, -300)], [(250, 500), (250, 1650), (1900, 1650), (1900, 500)])}
@@ -135,10 +136,7 @@ def main():
             colours.append(colour)
         return colours.index(colour)
 
-    codes = sorted(towns, key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
-    with multiprocessing.Pool() as pool:
-        art = pool.map(cached, [ROOT / "towns" / f"{code}.svg" for code in codes], chunksize=1)
-    for code, result in zip(codes, art):
+    for code, result in art.items():
         width, shapes, plain = result
         name, advance = code.replace("-", ""), round(width) + 2 * SIDE
         glyphs[name], wide[name], layers[name] = plain, advance, []
@@ -167,9 +165,9 @@ def main():
     font.setupHorizontalHeader(ascent=2189, descent=-600)  # as in Flags Revamp, so that lines stay as high
     font.setupOS2(version=4, sTypoAscender=2189, sTypoDescender=-600, sTypoLineGap=0, usWinAscent=2189, usWinDescent=600, fsType=0, fsSelection=0xC0, achVendID="    ")
     font.setupPost()
-    ours = "Copyright (c) 2026, the Flags Revamp authors. Letters from Belleza, Copyright (c) 2012, Eduardo Tunni, with Reserved Font Name Belleza"
-    font.setupNameTable({"copyright": ours, "familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": f"{FAMILY}:{VERSION}", "fullName": FAMILY,
-                         "version": f"Version {VERSION}", "psName": FAMILY.replace(" ", ""), "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+    ours = "Copyright (c) 2026, the Flags Revamp authors. Letters from Belleza, Copyright (c) 2012, Eduardo Tunni, with Reserved Font Name Belleza, and Cinzel, Copyright 2020 The Cinzel Project Authors"
+    font.setupNameTable({"copyright": ours, "familyName": family, "styleName": "Regular", "uniqueFontIdentifier": f"{family}:{VERSION}", "fullName": family,
+                         "version": f"Version {VERSION}", "psName": family.replace(" ", ""), "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                          "licenseInfoURL": "https://openfontlicense.org"})
     order = font.font.getReverseGlyphMap(rebuild=True)
     boxes = {name: (SIDE, BOTTOM, wide[name] - SIDE, TOP) for name in paints}
@@ -183,10 +181,31 @@ def main():
         lookup towns {{ {' '.join(rules)} }} towns;
         lookup missing {{ sub flag by .notdef; }} missing;
         feature ccmp {{ lookup towns; sub flag' lookup missing @tags; }} ccmp;""")
-    out = ROOT / "dist/FlagsRevampTowns.ttf"
     font.font["head"].fontRevision = float(VERSION)
-    font.save(out)
-    print(out.name, out.stat().st_size, "bytes,", len(glyphs), "glyphs,", len(colours), "colours,", {k: len(v) for k, v in layers.items()})
+    return font.font, f"{len(glyphs)} glyphs, {len(colours)} colours"
+
+
+def part(job):
+    """One district for the web: a page fetches those that it shows."""
+    district, art = job
+    font, _ = make(art, f"{FAMILY} {district}")
+    font.flavor = "woff2"
+    font.save(WEB / f"{district}.woff2")
+
+
+def main():
+    towns = json.loads((ROOT / "towns.json").read_text())
+    codes = sorted(towns, key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
+    WEB.mkdir(exist_ok=True)
+    with multiprocessing.Pool() as pool:
+        art = dict(zip(codes, pool.map(cached, [ROOT / "towns" / f"{code}.svg" for code in codes], chunksize=1)))
+        parts = pool.map_async(part, [(d, {c: a for c, a in art.items() if c[:5] == d}) for d in sorted({c[:5] for c in codes})], chunksize=1)
+        font, size = make(art, FAMILY)
+        out = ROOT / "dist/FlagsRevampTowns.ttf"
+        font.save(out)
+        parts.get()
+    print(out.name, len(codes), "towns,", out.stat().st_size, "bytes,", size)
+    print("dist/towns/", sum(p.stat().st_size for p in WEB.iterdir()), "bytes")
 
 
 if __name__ == "__main__":

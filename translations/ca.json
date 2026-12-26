@@ -38,7 +38,8 @@
   "Older programs show about half of the skin tones in yellow, such as those of couples; hands and faces always have theirs. Where colour fonts do not work at all, flags and emojis are black and white.": "Els programes més antics mostren en groc prop de la meitat dels tons de pell, com els de les parelles; les mans i les cares sempre tenen el seu. On els tipus de lletra en color no funcionen, les banderes i els emojis surten en blanc i negre.",
   "Based on BabelStone Flags by Andrew West, who did not make or endorse this version. SIL Open Font License 1.1. Text from Google’s Noto fonts, emojis traced from Google’s Noto 3D pictures, added flags from Wikimedia Commons.": "Basat en BabelStone Flags, d’Andrew West, que no ha fet ni avala aquesta versió. Llicència SIL Open Font License 1.1. Text dels tipus de lletra Noto de Google, emojis traçats a partir de les imatges Noto 3D de Google, banderes afegides de Wikimedia Commons.",
   "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "països i territoris, alguns dels quals ja no existeixen. Windows no té bandera per a cap, només lletres.",
-  "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Groc\", \"Clar\", \"Mitjà-clar\", \"Mitjà\", \"Mitjà-fosc\", \"Fosc\"]"
+  "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Groc\", \"Clar\", \"Mitjà-clar\", \"Mitjà\", \"Mitjà-fosc\", \"Fosc\"]",
+  ">Flag map<": ">Mapa de banderes<"
  },
  "picker": {
   "<title>Flag and emoji picker</title>": "<title>Banderes i emojis per copiar</title>",
@@ -119,5 +120,31 @@
   "Coloured squares mean that tones are not joined.": "Quadrats de colors: els tons no es combinen.",
   "All yellow is expected in older programs.": "Tot en groc és el que cal esperar en programes antics.",
   "Plain digits must stay text.": "Les xifres simples han de continuar sent text."
+ },
+ "map": {
+  "<title>Flag map of Portugal</title>": "<title>Mapa de banderes de Portugal</title>",
+  "<h1>Flag map of Portugal</h1>": "<h1>Mapa de banderes de Portugal</h1>",
+  "Interactive map of Portugal's 308 municipalities, each filled with its own flag and arms, with district borders, Madeira and the Azores. Search a municipality, zoom in, tap it for the whole flag.": "Mapa interactiu dels 308 municipis de Portugal, cadascun amb la seva bandera i el seu escut, amb els límits dels districtes, Madeira i les Açores. Cerca un municipi, apropa’t i toca’l per veure la bandera sencera.",
+  "placeholder=\"Search a municipality\"": "placeholder=\"Cerca un municipi\"",
+  "aria-label=\"Clear the search\"": "aria-label=\"Esborra la cerca\"",
+  "Map of the 308 municipalities. The list has the same ones.": "Mapa dels 308 municipis. La llista té els mateixos.",
+  "What the map shows": "Què mostra el mapa",
+  ">Flags<": ">Banderes<",
+  ">Districts<": ">Districtes<",
+  "\"Zoom in\"": "\"Apropa\"",
+  "\"Zoom out\"": "\"Allunya\"",
+  "\"Show the whole map\"": "\"Mostra el mapa sencer\"",
+  "Choose a municipality on the map or in the list.": "Tria un municipi al mapa o a la llista.",
+  ">List</button></p>": ">Llista</button></p>",
+  "list: \"List\"": "list: \"Llista\"",
+  "Borders: <a href=\"https://www.dg": "Límits: <a href=\"https://www.dg",
+  ", simplified. The islands have the same scale, but are really further away. The flags are our own drawings, in the font Flags Revamp Towns.": ", simplificats. Les illes són a la mateixa escala, però en realitat són més lluny. Les banderes són dibuixos nostres, en el tipus de lletra Flags Revamp Towns.",
+  "azores: \"Azores\", madeira: \"Madeira\", district: \"District of {}\", copy: \"Copy flag\", copied: \"Copied\", failed: \"Could not copy\", close: \"Close\"": "azores: \"Açores\", madeira: \"Madeira\", district: \"Districte de {}\", copy: \"Copia la bandera\", copied: \"Copiat\", failed: \"No s’ha pogut copiar\", close: \"Tanca\"",
+  "Pasted elsewhere, it shows only where the font Flags Revamp Towns is used.": "En un altre lloc, només es veu on s’usa el tipus de lletra Flags Revamp Towns.",
+  "No publication of its arms in the official journal is known.": "No es coneix cap publicació del seu escut al diari oficial.",
+  "Arms described in: {}": "Escut descrit a: {}",
+  "No municipality has that name.": "Cap municipi té aquest nom.",
+  "Close the list": "Tanca la llista",
+  "aria-label=\"Search a municipality\"": "aria-label=\"Cerca un municipi\""
  }
 }
