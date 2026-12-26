@@ -19,7 +19,7 @@ header,main{padding-inline:max(4vw,16px)}header>*,main>*{max-width:900px;margin-
 h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin-block:0 8px}h2{font-size:26px;margin-block:36px 4px}p{margin-block:0 12px}
 article{background:var(--card);border-radius:14px;padding:14px 16px;margin-block:12px}
 h3{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:18px;margin:0 0 8px}h3 b{margin-left:auto}.good{color:var(--good)}.bad{color:var(--bad)}
-figure{margin:0}figcaption{font-size:14px;color:var(--soft)}img,canvas{display:block;width:100%;max-width:640px;height:auto;background:#fff;border-radius:6px}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft)}img{display:block;width:100%;max-width:640px;height:auto;background:#fff;border-radius:6px}
 small{font-size:15px}
 textarea{width:100%;height:190px;font:15px/1.5 ui-monospace,monospace;padding:12px;border-radius:10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:700;min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:#d8262c;color:#fff;cursor:pointer;margin-block:8px 40px}
@@ -83,8 +83,9 @@ const run = async (place, family) => {
     const value = differ(pixels(picture, w, h), pixels(drawn, w, h), w, h), good = value <= LIMIT;
     const row = document.createElement("article");
     row.innerHTML = `<h3>${sample.name}<b class="${good ? "good" : "bad"}">${good ? "Igual" : "Distinto"}</b></h3><figure><figcaption>Debe ser</figcaption></figure><figure><figcaption>Este dispositivo</figcaption></figure>${good ? "" : `<small>${sample.hint}</small>`}`;
-    const [a, b] = row.querySelectorAll("figure"); a.append(picture); b.append(drawn);
-    drawn.setAttribute("role", "img"); drawn.setAttribute("aria-label", `${sample.name}, como lo dibuja este dispositivo`);
+    // As a picture, too: browsers shrink a canvas more roughly, which would look like a difference
+    const shown = new Image(); shown.src = drawn.toDataURL(); shown.alt = `${sample.name}, como lo dibuja este dispositivo`; await shown.decode();
+    const [a, b] = row.querySelectorAll("figure"); a.append(picture); b.append(shown);
     $(place).append(row);
     results.push([sample.name, value, good]);
   }
