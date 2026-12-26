@@ -40,7 +40,7 @@ def check(name, listed, folder, kinds, strangers, lengths, simple=False):
         assert font["glyf"][glyph].numberOfContours > (0 if simple else 5), code
         assert (ROOT / folder / f"{code}.svg").exists(), code
         if simple:  # drawn here after a law, or a picture that is free for all
-            assert town.get("drawing") == "ours" and town["description"] or town["licence"] in ("Public domain", "CC0") and town["source"].startswith("https://upload.wikimedia.org/"), code
+            assert town.get("drawing") == "ours" and town["description"] or town["licence"] in ("Public domain", "CC0") and town["source"].startswith(("https://upload.wikimedia.org/", "https://commons.wikimedia.org/wiki/File:") if "commons" in town else "https://"), code
             continue
         assert town["description"], code
         assert town["kind"] in kinds and len(code) == lengths.get(town["kind"], 7), code

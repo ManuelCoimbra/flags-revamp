@@ -126,8 +126,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 
 ### Towns of the former colonies
 
-`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. Where no picture is
-free for all, `draw_regions.py` draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
+`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 88 so far: all of
+Japan, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, and parts of Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
 
 `FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
 Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Mozambique, 2 in São Tomé and Príncipe and
@@ -155,9 +155,13 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
 - The borders are in `source/borders/` and `source/caop/`; their readmes say where they are from. `borders.py` makes the first.
 - `atlas.py` writes `dist/atlas/`: `tree.js` has every place and flag, `names-*.js` the names in each language, and the others the
   borders, which the page loads when it needs them. A new country with parts needs a line in `borders.py` and its file.
+- Every country is divided into its first level of today, except those that have none or are too small, such as Monaco. Regions
+  that ISO 3166-2 does not list yet have codes of our own that begin with `X` after the country: `AO-XIB`.
 - Flags are not stretched to their land. `flag_fit.py` takes each one in the font apart into cloth, which can have any proportions,
   and charges, which keep theirs. The page weaves the cloth anew for each land and puts the largest charge where there is most room.
 - Flags bend with the globe (`lay` in `map-view.js`): across the flag is along the parallels, down is along the meridians. They stand
-  upright, crosses have their middle on the land where there is room (`seat`), and only `TURN` leans a flag: Cuba's.
+  upright, crosses have their middle on the land where there is room (`seat`), and only `TURN` leans a flag, on long lands such as Chile.
+  A field in the corner, such as the Union Jack, stays whole (`settle`): in the land's own corner where there is one, as in South
+  Australia, and otherwise out to the coast.
   In the view of one part of the world, a country that
   goes far beyond it wears its flag on the part that can be seen (`cutOf`): Russia in Europe shows all three stripes.

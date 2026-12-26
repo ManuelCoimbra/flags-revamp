@@ -126,7 +126,8 @@ function shapeOf(part) {
     const box = boxOf(rings[0]), shape = new Path2D();
     for (const points of rings) for (const p of [path, shape]) { points.forEach(([x, y], k) => k ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath() }
     const outer = rings[0], step = Math.ceil(outer.length / 150), n = outer.length;
-    groups.push({box, shape, size: Math.hypot(box[2] - box[0], box[3] - box[1]), rings: [outer.filter((_, i) => i % step === 0)], area: Math.abs(outer.reduce((m, [x, y], i) => m + x * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * y, 0)) / 2});
+    const long = (box[2] - box[0] + box[3] - box[1]) / 30, apiece = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > long;  // the corners of straight borders count too
+    groups.push({box, shape, size: Math.hypot(box[2] - box[0], box[3] - box[1]), rings: [outer.filter((_, i) => i % step === 0 || apiece(outer[i], outer[(i + 1) % n]) || apiece(outer[i], outer[(i + n - 1) % n]))], area: Math.abs(outer.reduce((m, [x, y], i) => m + x * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * y, 0)) / 2});
   }
   // Islands join the nearest large land, or else each other; two large lands only if hardly any sea is between them
   groups.sort((a, b) => b.size - a.size);
@@ -244,6 +245,7 @@ function designOf(code) {
   const [size, kind, cloth, charges, main] = TREE.flags[code], sums = [0, 1].map(a => (cloth || []).flatMap(([, c]) => c.filter((_, i) => i % 2 === a)));
   const d = {W: size[2] - size[0], H: size[3] - size[1], kind: kind?.replace(/[+j]/, ""), jack: kind?.endsWith("j"), cross: kind?.endsWith("+"), cloth, main, stops: sums.map(v => [...new Set(v)].sort((a, b) => a - b).filter((x, i, all) => !i || x - all[i - 1] > 2)),
     charges: (charges || []).map(c => ({path: pathOf(c), box: boxOf(c.filter((_, i) => !(i % 2)).map((x, i) => [x, c[2 * i + 1]]))}))};
+  if (code === "AU-VIC") { const [jack, ...signs] = d.charges, b = [0, 1, 2, 3].map(i => Math[i < 2 ? "min" : "max"](...signs.map(c => c.box[i]))); d.charges = [jack, {box: b, path: pathOf([b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3]])}] }  // the crown over the stars
   designs.set(code, d);
   return d;
 }
@@ -257,12 +259,13 @@ function settle(d, g, fx, fy, u) {
       const big = Math.sqrt((fx(b[2]) - fx(0)) * (fy(b[3]) - fy(0)) / (b[2] * b[3])), a = b[2] / 2, c = b[3] / 2, x = fx(a), y = fy(c), W = x1 - x0, H = y1 - y0, N = 40;
       const land = [], share = (l, t, r, e) => { let on = 0, all = 0; for (let j = Math.max(0, t); j < Math.min(N, e); j++) for (let i = Math.max(0, l); i < Math.min(N, r); i++) { on += land[j * N + i]; all++ } return [on, all] };
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) land.push(g.inside(x0 + W * (i + .5) / N, y0 + H * (j + .5) / N) ? 1 : 0);
+      const [on, all] = share(0, 0, 10, 6), square = on > .850 * all;  // land right into the corner: the field lies in it, as on the flag
       let best = null;
       for (let q = 24; q > 5; q--) for (let i = 2; i < N; i++) for (let j = 2; j < N; j++) {
         const k = big * q / 20, w = a * k, h = c * k, px = x0 + W * i / N, py = y0 + H * j / N, l = Math.round((px - w - x0) / W * N), r = Math.round((px + w - x0) / W * N), t = Math.round((py - h - y0) / H * N), e = Math.round((py + h - y0) / H * N);
         if (r > N + 2 || e > N + 2 || r - l < 2 || e - t < 2) continue;
         const [on] = share(l, t, r, e), cover = on / ((r - l) * (e - t)), beyond = (share(0, 0, l, e)[0] + share(l, 0, r, t)[0]) / (on || 1);
-        const cost = Math.hypot((px + w - fx(b[2])) / W, (py + h - fy(b[3])) / H) + .800 * Math.abs(1 - q / 20) + 3 * Math.max(0, .680 - cover) + .700 * Math.min(1, beyond) + [[0, 0], [.300, 0], [-.300, 0], [0, .400], [0, -.400], [.920, .850], [.920, 0], [0, .900]].filter(([m, o]) => !g.inside(px + m * w, py + o * h)).length * .250;
+        const cost = (square ? 1.500 * Math.hypot((px - w - x0) / W, (py - h - y0) / H) : Math.hypot((px + w - fx(b[2])) / W, (py + h - fy(b[3])) / H)) + .800 * Math.abs(1 - q / 20) + 3 * Math.max(0, .680 - cover) + .700 * Math.min(1, beyond) + [[0, 0], [.300, 0], [-.300, 0], [0, .400], [0, -.400], [.920, .850], [.920, 0], [0, .900]].filter(([m, o]) => !g.inside(px + m * w, py + o * h)).length * .250;
         if (!best || cost < best[0]) best = [cost, px - x, py - y, k / u, px, py, w, h];
       }
       best ||= [0, 0, 0, big * .600 / u, x, y, a * big * .600, c * big * .600];
@@ -358,6 +361,58 @@ function maskOf(rings, [x0, y0, x1, y1]) {
     return i >= 0 && j >= 0 && i < GRID && j < GRID && mask[j * GRID + i] === 1;
   };
 }
+// Flags whose parts belong together are laid over the land as they are, almost without stretching, so that what is most of all
+// the flag (left, top, right, bottom, of 100) is on land. Beyond the flag its edges go on. Then: the part inside a frame
+const LAID = {
+  IR: [36, 30, 64, 70], BA: [12, 8, 96, 92], SI: [15, 8, 38, 70], PS: [0, 0, 52, 100], EH: [0, 0, 68, 100], KM: [0, 4, 46, 96], CV: [20, 24, 57, 100], BI: [22, 12, 78, 88],
+  SZ: [12, 22, 88, 78], MW: [27, 0, 73, 66], GD: [0, 0, 100, 100], IO: [40, 6, 88, 94], DG: [40, 6, 88, 94], LK: [52, 16, 88, 84, 5, 9, 95, 91], ME: [30, 14, 70, 86, 4.500, 8, 95.500, 92], MV: [22, 20, 78, 80],
+  "AU-NT": [4, 6, 88, 94], "AU-ACT": [4, 6, 92, 94], "CA-NL": [0, 0, 100, 100], "CA-PE": [6, 4, 90, 88, 0, 0, 92, 89], "CA-NS": [30, 20, 70, 80], "CA-NT": [28, 10, 72, 90], "US-CA": [6, 8, 94, 80], "US-AK": [10, 4, 90, 96],
+  "US-MD": [10, 10, 90, 90], "US-NC": [2, 10, 36, 90], "US-RI": [16, 12, 84, 90, 5, 6, 95, 94], "US-WV": [22, 12, 78, 90, 8, 13, 92, 87], "US-WY": [22, 20, 78, 80, 10, 14, 90, 86], "US-FL": [28, 16, 72, 84],
+  "BR-PE": [22, 8, 78, 92], "BR-ES": [18, 34, 82, 66], "BR-PI": [0, 0, 48, 55], "BR-RR": [24, 12, 76, 88], "BQ-SE": [18, 14, 82, 86, 4, 6, 96, 94], "GB-FLN": [6, 4, 94, 96], "GB-XCR": [6, 20, 94, 80], "GB-XCA": [0, 0, 80, 100],
+  "GB-SRY": [0, 0, 100, 100], "GB-NBL": [0, 0, 100, 100], "PT-20": [0, 0, 76, 90], "PK-JK": [0, 0, 100, 100],
+};
+const COVER = new Set(["BA", "IO", "DG", "PS", "US-MD", "US-NC", "LK", "GB-NBL", "GB-SRY", "KM"]), PLAIN = new Set(["GD"]);  // cut sooner than going on beyond the edge; and those that go on in one colour
+// Frames follow the coast: colour and width, in hundredths of the land's size, from the outside in
+const FRAME = {NP: [["#003893", 3]], LK: [["#ffbe29", 5]], ME: [["#d3ae3b", 4.500]], "US-RI": [["#ffc20e", 3]], "US-WV": [["#003f73", 4.500]], "CA-PE": [["#ffffff", 2.500], ["#dd4a45", 2.500, 1]], "US-WY": [["#c10e2c", 5], ["#ffffff", 2.500]], "BQ-SE": [["#dc241f", 3.500]]};
+function overlay(p, d, land, g, box, seen) {
+  const laid = LAID[p.code].map(v => v / 100), {W, H} = d, [a0, b0, a1, b1] = laid.length > 4 ? laid.slice(4) : [0, 0, 1, 1], w = (a1 - a0) * W, h = (b1 - b0) * H;
+  const f = [(laid[0] - a0) * W, (laid[1] - b0) * H, (laid[2] - a0) * W, (laid[3] - b0) * H], [x0, y0, x1, y1] = box, LW = x1 - x0, LH = y1 - y0, N = 6;
+  if (!g.over) {
+    let best = null;
+    const low = Math.min(LW / w, LH / h) * .700, high = Math.max(LW / w, LH / h);
+    for (const q of [.780, .880, 1, 1.140, 1.280]) for (let e = 0; e <= 9; e++) {
+      const v = low * (high / low) ** (e / 9), a = v * Math.sqrt(q), c = v / Math.sqrt(q), fw = (f[2] - f[0]) * a, fh = (f[3] - f[1]) * c;
+      if (fw > LW * 1.150 || fh > LH * 1.150) continue;
+      for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) {
+        const x = x0 + LW * i / 12 - fw * i / 12 - f[0] * a, y = y0 + LH * j / 12 - fh * j / 12 - f[1] * c;  // the flag's corner
+        const l = Math.max(x, x0), t = Math.max(y, y0), on = Math.max(0, Math.min(x + w * a, x1) - l) * Math.max(0, Math.min(y + h * c, y1) - t);
+        let cost = (COVER.has(p.code) ? 6 : .550) * (1 - on / (LW * LH)) + .450 * (1 - on / (w * a * h * c)) + .500 * Math.abs(Math.log(q)) + .100 * Math.hypot((x + w * a / 2 - (x0 + x1) / 2) / LW, (y + h * c / 2 - (y0 + y1) / 2) / LH);
+        if (best && cost >= best[0]) continue;
+        let out = 0;
+        for (let m = 0; m <= N; m++) for (let n = 0; n <= N; n++) out += !g.inside(x + (f[0] + (f[2] - f[0]) * m / N) * a, y + (f[1] + (f[3] - f[1]) * n / N) * c);
+        cost += 2.600 * out / (N + 1) ** 2;
+        if (!best || cost < best[0]) best = [cost, x, y, a, c];
+      }
+    }
+    g.over = best || [0, x0, y0, LW / w, LH / h];
+  }
+  const [, x, y, a, c] = g.over, image = picture(p.code, d.H * c * at.k * ratio), kx = image.width / W, ky = image.height / H, X = x + w * a / 2, Y = y + h * c / 2, [ax, ay] = g.go(X, Y), [bx, by] = g.go(X + 1, Y);
+  const from = [a0 * W * kx, b0 * H * ky, w * kx, h * ky], far = Math.max(LW, LH) * 2, e = 1.500 / at.k / ratio, fw = w * a, fh = h * c;
+  ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax)); ctx.translate(-fw / 2, -fh / 2);
+  const n = Math.max(2, Math.round(image.height / 100));  // a little inside, where the colours are pure
+  const xs = [[from[0] + n, 1, -far, far + e], [from[0], from[2], 0, fw], [from[0] + from[2] - n - 1, 1, fw - e, far]], ys = [[from[1] + n, 1, -far, far + e], [from[1], from[3], 0, fh], [from[1] + from[3] - n - 1, 1, fh - e, far]];
+  if (PLAIN.has(p.code)) { for (const [dx, dy, dw, dh] of [[-far, -far, 2 * far + fw, far + e], [-far, fh - e, 2 * far + fw, far], [-far, -e, far + e, fh + 2 * e], [fw - e, -e, far, fh + 2 * e]]) ctx.drawImage(image, from[0] + n, from[1] + n, 1, 1, dx, dy, dw, dh) }
+  for (const [i, j] of PLAIN.has(p.code) ? [[1, 1]] : [[0, 0], [2, 0], [0, 2], [2, 2], [1, 0], [1, 2], [0, 1], [2, 1], [1, 1]]) { const [sx, sw, dx, dw] = xs[i], [sy, sh, dy, dh] = ys[j]; ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh) }
+  ctx.restore();
+}
+function frame(p, land, box) {
+  const size = Math.min(Math.sqrt((box[2] - box[0]) * (box[3] - box[1])), (land.box[2] - land.box[0] + land.box[3] - land.box[1]) * .500) / 100;
+  let deep = FRAME[p.code].reduce((m, [, w]) => m + w, 0);
+  ctx.lineJoin = "round";
+  const rows = [...FRAME[p.code]], dashed = rows.find(q => q[2]);
+  if (dashed) { ctx.strokeStyle = rows[0][0]; ctx.lineWidth = rows[0][1] * size * 2; ctx.stroke(land.shape); ctx.strokeStyle = dashed[0]; ctx.setLineDash([7 * size, 5 * size]); ctx.stroke(land.shape); ctx.setLineDash([]); return }
+  for (const [colour, w] of rows.reverse()) { ctx.strokeStyle = colour; ctx.lineWidth = deep * size * 2; ctx.stroke(land.shape); deep -= w }
+}
 // The colours of the cloth, as they lie on the map: long lines follow the bend, and the edges go a little beyond the coast
 function clothOf(d, g, fx, fy) {
   const {W, H} = d, [x0, y0, x1, y1] = g.box, pad = Math.max(x1 - x0, y1 - y0) * .025, step = Math.max(x1 - x0, y1 - y0) / 30;
@@ -374,14 +429,16 @@ function wear(p, s) {
   let largest = s.groups[0];
   for (const g of s.groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
   let angle = (TURN[p.code] || 0) * Math.PI / 180;
-  if (!angle && largest && largest.upright == null)  // upright in the middle, and bent with the globe from there
-    { const {go, box: b} = lay(largest, 0, null), q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]) }
+  const part = largest && cutOf(largest);
+  if (!angle && largest && (largest.upright == null || largest.of !== part))  // upright in the middle, and bent with the globe from there
+    { const {go, box: a} = lay(largest, 0, null), b = part || a, q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]); largest.of = part }
   angle ||= largest?.upright || 0;
   for (const land of s.groups) {
     if (!visible(land.box)) continue;
     if (across(land.box) < 9 && toneOf(p.code)) { ctx.fillStyle = toneOf(p.code); ctx.fill(land.shape); continue }
     ctx.save(); ctx.clip(land.shape);
     const seen = cutOf(land), g = lay(land, angle, seen), cut = g.cut0, [x0, y0, x1, y1] = cut || g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
+    if (LAID[p.code]) { overlay(p, d, land, g, cut || g.box, seen); if (FRAME[p.code]) frame(p, land, largest.box); ctx.restore(); continue }
     if (!d.cloth) {  // as it is, cut at the edges
       const b = seen || land.box, a = (b[2] - b[0]) / W, c = (b[3] - b[1]) / H, across = Math.max(a, c / 1.500), down = Math.max(c, a / 1.500);  // a little stretched sooner than cut
       ctx.drawImage(picture(p.code, H * down * at.k * ratio), b[0], (b[1] + b[3] - H * down) / 2, W * across, H * down); ctx.restore();
@@ -449,7 +506,7 @@ function wear(p, s) {
     let image;
     for (const [n, {path, box: b}] of d.charges.entries()) {
       const mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, own = rigid && (d.kind === "plain" || (mx > main[0] && mx < main[2] && my > main[1] && my < main[3]));
-      if ((b[3] - b[1] > .700 * H && b[2] - b[0] < .300 * W) || (b[2] - b[0] > .700 * W && b[3] - b[1] < .300 * H)) {  // along a side: as long as the cloth, bent with it
+      if (!d.jack && (b[3] - b[1] > .700 * H && b[2] - b[0] < .300 * W) || (b[2] - b[0] > .700 * W && b[3] - b[1] < .300 * H)) {  // along a side: as long as the cloth, bent with it
         const down = b[3] - b[1] > b[2] - b[0], from = b[down ? 1 : 0], span = b[down ? 3 : 2] - from, n = 12;
         image ||= picture(p.code, H * u * at.k * ratio);
         if (down && d.kind === "plain" && g.shift == null) {  // where the land is high enough to show it
@@ -473,6 +530,7 @@ function wear(p, s) {
       const [ax, ay] = g.go(px, py), [bx, by] = g.go(px + 1, py);
       ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax)); ctx.scale(size, size); ctx.translate(-mx, -my); ctx.clip(path); ctx.drawImage(image, 0, 0, W, H); ctx.restore();
     }
+    if (FRAME[p.code]) frame(p, land, largest.box);
     ctx.restore();
   }
 }

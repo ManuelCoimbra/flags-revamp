@@ -1,4 +1,136 @@
 {
+ "AU-ACT": {
+  "name": "Australian Capital Territory",
+  "commons": "Flag of the Australian Capital Territory",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Australian_Capital_Territory.svg"
+ },
+ "AU-NSW": {
+  "name": "New South Wales",
+  "commons": "Flag of New South Wales",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_New_South_Wales.svg"
+ },
+ "AU-NT": {
+  "name": "Northern Territory",
+  "commons": "Flag of the Northern Territory",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Territory.svg"
+ },
+ "AU-QLD": {
+  "name": "Queensland",
+  "commons": "Flag of Queensland",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Queensland.svg"
+ },
+ "AU-SA": {
+  "name": "South Australia",
+  "commons": "Flag of South Australia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Australia.svg"
+ },
+ "AU-TAS": {
+  "name": "Tasmania",
+  "commons": "Flag of Tasmania",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tasmania.svg"
+ },
+ "AU-VIC": {
+  "name": "Victoria",
+  "commons": "Flag of Victoria (Australia)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Victoria_(Australia).svg"
+ },
+ "AU-WA": {
+  "name": "Western Australia",
+  "commons": "Flag of Western Australia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Western_Australia.svg"
+ },
+ "ET-AA": {
+  "name": "Addis Ababa",
+  "commons": "Flag of Addis Ababa",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Addis_Ababa.svg"
+ },
+ "ET-AF": {
+  "name": "Afar",
+  "commons": "Flag of the Afar Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Afar_Region.svg"
+ },
+ "ET-AM": {
+  "name": "Amhara",
+  "commons": "Flag of the Amhara Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Amhara_Region.svg"
+ },
+ "ET-BE": {
+  "name": "Benishangul-Gumuz",
+  "commons": "Flag of the Benishangul-Gumuz Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Benishangul-Gumuz_Region.svg"
+ },
+ "ET-GA": {
+  "name": "Gambela",
+  "commons": "Flag of the Gambella Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Gambella_Region.svg"
+ },
+ "ET-HA": {
+  "name": "Harari",
+  "commons": "Harari Flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Harari_Flag.svg"
+ },
+ "ET-OR": {
+  "name": "Oromia",
+  "commons": "Flag of the Oromia Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Oromia_Region.svg"
+ },
+ "ET-SI": {
+  "name": "Sidama",
+  "commons": "Flag of Sidama",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sidama.svg"
+ },
+ "ET-SO": {
+  "name": "Somali",
+  "commons": "Flag of the Somali Region (1994-2008, 2018-)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Somali_Region_(1994-2008,_2018-).svg"
+ },
+ "ET-SW": {
+  "name": "Southwest Ethiopia Peoples",
+  "commons": "Flag of South West Ethiopia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_South_West_Ethiopia.svg"
+ },
+ "ET-TI": {
+  "name": "Tigray",
+  "commons": "Flag of the Tigray Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Tigray_Region.svg"
+ },
+ "FR-20R": {
+  "name": "Corse",
+  "commons": "Flag of Corsica",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Corsica.svg"
+ },
+ "FR-NAQ": {
+  "name": "Nouvelle-Aquitaine",
+  "commons": "Flag of Nouvelle-Aquitaine",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nouvelle-Aquitaine.svg"
+ },
+ "FR-NOR": {
+  "name": "Normandie",
+  "commons": "Flag of Normandie",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Normandie.svg"
+ },
  "IT-34": {
   "name": "Veneto",
   "drawing": "ours",
@@ -23,6 +155,288 @@
   "name": "Sardinia",
   "drawing": "ours",
   "description": "Regional law 10 of 15 April 1999"
+ },
+ "JP-01": {
+  "name": "Hokkaidō",
+  "commons": "Flag of Hokkaido Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hokkaido_Prefecture.svg"
+ },
+ "JP-02": {
+  "name": "Aomori",
+  "commons": "Flag of Aomori Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Aomori_Prefecture.svg"
+ },
+ "JP-03": {
+  "name": "Iwate",
+  "commons": "Flag of Iwate Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Iwate_Prefecture.svg"
+ },
+ "JP-04": {
+  "name": "Miyagi",
+  "commons": "Flag of Miyagi Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Miyagi_Prefecture.svg"
+ },
+ "JP-05": {
+  "name": "Akita",
+  "commons": "Flag of Akita Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Akita_Prefecture.svg"
+ },
+ "JP-06": {
+  "name": "Yamagata",
+  "commons": "Flag of Yamagata Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Yamagata_Prefecture.svg"
+ },
+ "JP-07": {
+  "name": "Fukushima",
+  "commons": "Flag of Fukushima Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Fukushima_Prefecture.svg"
+ },
+ "JP-08": {
+  "name": "Ibaraki",
+  "commons": "Flag of Ibaraki Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ibaraki_Prefecture.svg"
+ },
+ "JP-09": {
+  "name": "Tochigi",
+  "commons": "Flag of Tochigi Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tochigi_Prefecture.svg"
+ },
+ "JP-10": {
+  "name": "Gunma",
+  "commons": "Flag of Gunma Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gunma_Prefecture.svg"
+ },
+ "JP-11": {
+  "name": "Saitama",
+  "commons": "Flag of Saitama Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saitama_Prefecture.svg"
+ },
+ "JP-12": {
+  "name": "Chiba",
+  "commons": "Flag of Chiba Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chiba_Prefecture.svg"
+ },
+ "JP-13": {
+  "name": "Tokyo",
+  "commons": "Flag of Tokyo Metropolis",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tokyo_Metropolis.svg"
+ },
+ "JP-14": {
+  "name": "Kanagawa",
+  "commons": "Flag of Kanagawa Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kanagawa_Prefecture.svg"
+ },
+ "JP-15": {
+  "name": "Niigata",
+  "commons": "Flag of Niigata Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Niigata_Prefecture.svg"
+ },
+ "JP-16": {
+  "name": "Toyama",
+  "commons": "Flag of Toyama Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Toyama_Prefecture.svg"
+ },
+ "JP-17": {
+  "name": "Ishikawa",
+  "commons": "Flag of Ishikawa Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ishikawa_Prefecture.svg"
+ },
+ "JP-18": {
+  "name": "Fukui",
+  "commons": "Flag of Fukui Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Fukui_Prefecture.svg"
+ },
+ "JP-19": {
+  "name": "Yamanashi",
+  "commons": "Flag of Yamanashi Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Yamanashi_Prefecture.svg"
+ },
+ "JP-20": {
+  "name": "Nagano",
+  "commons": "Flag of Nagano Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nagano_Prefecture.svg"
+ },
+ "JP-21": {
+  "name": "Gifu",
+  "commons": "Flag of Gifu Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gifu_Prefecture.svg"
+ },
+ "JP-22": {
+  "name": "Shizuoka",
+  "commons": "Flag of Shizuoka Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Shizuoka_Prefecture.svg"
+ },
+ "JP-23": {
+  "name": "Aichi",
+  "commons": "Flag of Aichi Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Aichi_Prefecture.svg"
+ },
+ "JP-24": {
+  "name": "Mie",
+  "commons": "Flag of Mie Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mie_Prefecture.svg"
+ },
+ "JP-25": {
+  "name": "Shiga",
+  "commons": "Flag of Shiga Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Shiga_Prefecture.svg"
+ },
+ "JP-26": {
+  "name": "Kyōto",
+  "commons": "Flag of Kyoto Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyoto_Prefecture.svg"
+ },
+ "JP-27": {
+  "name": "Ōsaka",
+  "commons": "Flag of Osaka Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Osaka_Prefecture.svg"
+ },
+ "JP-28": {
+  "name": "Hyōgo",
+  "commons": "Flag of Hyogo Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hyogo_Prefecture.svg"
+ },
+ "JP-29": {
+  "name": "Nara",
+  "commons": "Flag of Nara Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nara_Prefecture.svg"
+ },
+ "JP-30": {
+  "name": "Wakayama",
+  "commons": "Flag of Wakayama Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Wakayama_Prefecture.svg"
+ },
+ "JP-31": {
+  "name": "Tottori",
+  "commons": "Flag of Tottori Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tottori_Prefecture.svg"
+ },
+ "JP-32": {
+  "name": "Shimane",
+  "commons": "Flag of Shimane Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Shimane_Prefecture.svg"
+ },
+ "JP-33": {
+  "name": "Okayama",
+  "commons": "Flag of Okayama Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Okayama_Prefecture.svg"
+ },
+ "JP-34": {
+  "name": "Hiroshima",
+  "drawing": "John Morris, @johnmorrisdotca/hata",
+  "licence": "CC0",
+  "source": "https://www.npmjs.com/package/@johnmorrisdotca/hata"
+ },
+ "JP-35": {
+  "name": "Yamaguchi",
+  "commons": "Flag of Yamaguchi Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Yamaguchi_Prefecture.svg"
+ },
+ "JP-36": {
+  "name": "Tokushima",
+  "commons": "Flag of Tokushima Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tokushima_Prefecture.svg"
+ },
+ "JP-37": {
+  "name": "Kagawa",
+  "drawing": "John Morris, @johnmorrisdotca/hata",
+  "licence": "CC0",
+  "source": "https://www.npmjs.com/package/@johnmorrisdotca/hata"
+ },
+ "JP-38": {
+  "name": "Ehime",
+  "commons": "Flag of Ehime Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ehime_Prefecture.svg"
+ },
+ "JP-39": {
+  "name": "Kōchi",
+  "commons": "Flag of Kochi Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kochi_Prefecture.svg"
+ },
+ "JP-40": {
+  "name": "Fukuoka",
+  "commons": "Flag of Fukuoka Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Fukuoka_Prefecture.svg"
+ },
+ "JP-41": {
+  "name": "Saga",
+  "commons": "Flag of Saga Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saga_Prefecture.svg"
+ },
+ "JP-42": {
+  "name": "Nagasaki",
+  "commons": "Flag of Nagasaki Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nagasaki_Prefecture.svg"
+ },
+ "JP-43": {
+  "name": "Kumamoto",
+  "commons": "Flag of Kumamoto Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kumamoto_Prefecture.svg"
+ },
+ "JP-44": {
+  "name": "Ōita",
+  "commons": "Flag of Oita Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Oita_Prefecture.svg"
+ },
+ "JP-45": {
+  "name": "Miyazaki",
+  "commons": "Flag of Miyazaki Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Miyazaki_Prefecture.svg"
+ },
+ "JP-46": {
+  "name": "Kagoshima",
+  "commons": "Flag of Kagoshima Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kagoshima_Prefecture.svg"
+ },
+ "JP-47": {
+  "name": "Okinawa",
+  "commons": "Flag of Okinawa Prefecture",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Okinawa_Prefecture.svg"
  },
  "NL-DR": {
   "name": "Drenthe",
@@ -89,5 +503,23 @@
   "commons": "Flag of Zuid-Holland",
   "licence": "Public domain",
   "source": "https://upload.wikimedia.org/wikipedia/commons/3/38/Flag_of_Zuid-Holland.svg"
+ },
+ "PK-BA": {
+  "name": "Balochistan",
+  "commons": "Flag of Balochistan",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Balochistan.svg"
+ },
+ "PK-JK": {
+  "name": "Azad Kashmir",
+  "commons": "Flag of Azad Kashmir",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Azad_Kashmir.svg"
+ },
+ "PK-SD": {
+  "name": "Sindh",
+  "commons": "Flag of Sindh",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sindh.svg"
  }
 }

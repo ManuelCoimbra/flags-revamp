@@ -106,7 +106,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   await page.click('#path [data-open="001"]'); await page.waitForTimeout(200);
   await page.click('#views [data-open="150"]'); await page.waitForTimeout(200);
   await click('DE'); assert.deepEqual(await page.locator('#path button').allTextContents(), ['World', 'Europe']);
-  for (const [word, name] of [['nova lisboa', 'Nova Lisboa'], ['huambo', 'Nova Lisboa'], ['angola', 'Angola'], ['lourenco', 'Lourenço Marques'], ['dili', 'Díli'], ['setubal', 'District of Setúbal'], ['bavaria', 'Bavaria'], ['texas', 'Texas'], ['france', 'France'], ['yorkshire', 'Yorkshire']]) {
+  for (const [word, name] of [['nova lisboa', 'Nova Lisboa'], ['huambo', 'Huambo'], ['angola', 'Angola'], ['lourenco', 'Lourenço Marques'], ['dili', 'Dili'], ['setubal', 'District of Setúbal'], ['bavaria', 'Bavaria'], ['texas', 'Texas'], ['france', 'France'], ['yorkshire', 'Yorkshire']]) {
     await page.fill('#search', word); await page.press('#search', 'Enter'); await page.waitForTimeout(250);
     assert.equal(await page.textContent('#town h2'), name);
   }

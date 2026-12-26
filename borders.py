@@ -19,11 +19,12 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "source/borders"
 PAST = {"AO", "CV", "GW", "IN", "MO", "MZ", "ST", "TL"}  # their towns of colonial times are apart, in XX-past.json: old and new do not mix
 # Countries whose first-level parts in Natural Earth are those of today, and its older codes
-NATURAL = ("AD AE AG AL AM AR AU BA BB BG BJ BN BO BT BY BZ CF CL CM CN CO CR CU DJ DK DM EC EG ER FJ FM GA GD GE GM GY HN HR HT IL IN JM JO JP KM KR KW LI LS LT "
-           "HU MH MN MT MX MY NE NG NI NO NR NZ PE PW PY RO RU RW SA SE SK SM SN SR SS SV SY SZ TG TO TR UA UY UZ VC VE VU WF WS ZM ZW").split()
+NATURAL = ("AD AE AG AL AM AR AU BA BB BG BJ BN BO BT BY BZ CF CL CM CN CO CR CU DJ DK DM EC EG ER FJ FM GA GD GE GM GY HN HR HT IL IN JM JO JP KG KM KR KW LI LS LT "
+           "HU MH MN MT MX MY NE NG NI NO NR NZ PE PW PY RO RU RW SA SE SG SK SM SN SR SS SV SY SZ TG TO TR UA UY UZ VC VE VU WF WS ZM ZW").split()
 CODES = {"IN-UT": "IN-UK", "IN-OR": "IN-OD", "IN-CT": "IN-CG", "IN-TG": "IN-TS", "MX-DIF": "MX-CMX"} | {  # joined or numbered anew since
     "NO-01": "NO-31", "NO-02": "NO-32", "NO-06": "NO-33", "NO-07": "NO-39", "NO-08": "NO-40", "NO-19": "NO-55", "NO-20": "NO-56", "NO-04": "NO-34", "NO-05": "NO-34", "NO-09": "NO-42", "NO-10": "NO-42", "NO-12": "NO-46", "NO-14": "NO-46", "NO-16": "NO-50", "NO-17": "NO-50", "NO-21": "~"} | {  # towns that are apart from their counties in ISO 3166-2 only
     "HU-BC": "HU-BE", "HU-DE": "HU-HB", "HU-DU": "HU-FE", "HU-EG": "HU-HE", "HU-ED": "HU-PE", "HU-ER": "HU-PE", "HU-GY": "HU-GS", "HU-HV": "HU-CS", "HU-KM": "HU-BK", "HU-KV": "HU-SO", "HU-MI": "HU-BZ", "HU-NK": "HU-ZA", "HU-NY": "HU-SZ", "HU-PS": "HU-BA", "HU-SD": "HU-CS", "HU-SF": "HU-FE", "HU-SH": "HU-VA", "HU-SK": "HU-JN", "HU-SN": "HU-GS", "HU-SS": "HU-TO", "HU-ST": "HU-NO", "HU-TB": "HU-KE", "HU-VM": "HU-VE", "HU-ZE": "HU-ZA"}
+SEA = {"AO", "CG", "DZ", "ID", "LY", "MG", "MM", "MR", "MZ", "NA", "OM", "PA", "PH", "SD", "ST", "TL", "TT"}  # whose parts reach far out into the sea there
 GEO = json.loads((OUT / "codes.json").read_text())  # of other countries, from geoBoundaries: {country: {name there: code}}
 FILES = {"AO": "AGO_ADM2", "CV": "CPV_ADM1", "GW": "GNB_ADM2", "MZ": "MOZ_ADM2", "ST": "STP_ADM2", "TL": "TLS_ADM2"}
 DILI = {"Cristo Rei", "Dom Aleixo", "Nain Feto", "Vera Cruz", "Metinaro"}
@@ -212,15 +213,15 @@ def survey(folder, country):
     land = unary_union([shape(f["geometry"]).buffer(0) for f in read(folder, "ne_10m_admin_0_countries") if PART_OF.get(f["properties"]["ADMIN"], f["properties"]["ISO_A2_EH"]) == country])
     if country == "MA":  # Western Sahara is a place of its own here
         found = {c: g.intersection(land) for c, g in found.items() if c != "MA-12"}
-    return [(c, "", tidy(g, 8)) for c, g in sorted(fill(found, land).items())]
+    return [(c, "", tidy(g, 8)) for c, g in sorted(fill(found, land, country in SEA).items())]
 
 
-def fill(found, land):
+def fill(found, land, sea):
     """Every part cut to the land, and land that none has given to the nearest. Islands that Natural Earth does not have stay as they are."""
     out = {}
     for code, g in found.items():
         dry = g.intersection(land)
-        out[code] = dry if dry.area > .250 * g.area else g
+        out[code] = dry if dry.area > (0 if sea else .250) * g.area else g
     left = land.difference(unary_union(list(out.values())).buffer(1e-6))
     extra = {}
     for piece in getattr(left, "geoms", [left]):

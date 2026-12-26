@@ -96,6 +96,19 @@ def apart(code, pieces):
         signs = [[round(v) for x, y in points for v in (x - x0, y1 - y)] for colour, points in pieces if colour == "#ffffff"]
         assert len(signs) == 2, len(signs)
         return [size, "axis", [[red, [0, 0, round(w), 0, round(w), round(h), 0, round(h)]]], signs, 0]
+    if code == "CA-NU":  # the cairn with its black outline, and the star, on gold and white
+        half = round(w / 2)
+        signs = unary_union([Polygon([(x - x0, y1 - y) for x, y in c]).buffer(1) for colour, c in pieces if colour not in ("#ffffff",) and max(p[0] for p in c) - min(p[0] for p in c) < .45 * w])
+        signs = sorted((g for g in signs.geoms if g.area > .001 * w * h), key=lambda g: -g.area)[:2]
+        gold = next(c for c, q in pieces if min(p[0] for p in q) - x0 < 2 and max(p[0] for p in q) - x0 < .6 * w)
+        return [size, "axis", [[gold, [0, 0, half, 0, half, round(h), 0, round(h)]], ["#ffffff", [half, 0, round(w), 0, round(w), round(h), half, round(h)]]],
+                [[round(v) for p in Polygon(g.exterior).simplify(.0035 * h).exterior.coords[:-1] for v in p] for g in signs], 0]
+    if code == "FR-NAQ":  # the lion alone on its white; the waves of the coast stay along the hoist, straight enough to bend
+        waves = [q for q in pieces if q[0] == "#00bfff"]
+        lion = unary_union([Polygon([(x - x0, y1 - y) for x, y in c]).buffer(.022 * h) for colour, c in pieces if colour not in ("#ffffff", "#00bfff") or min(p[0] for p in c) > x0 + .5 * w]).buffer(-.018 * h)
+        lion = max(getattr(lion, "geoms", [lion]), key=lambda g: g.area)
+        line = [[colour, [round(v) for p in Polygon([(x - x0, y1 - y) for x, y in c]).simplify(.004 * h).exterior.coords[:-1] for v in p]] for colour, c in waves]
+        return [size, "free", [["#ffffff", [0, 0, round(w), 0, round(w), round(h), 0, round(h)]], *line], [[round(v) for p in Polygon(lion.exterior).simplify(.0035 * h).exterior.coords[:-1] for v in p]], 0]
     cloth, inside, corner, (wide, deep) = [], [], None, CORNER.get(code, (0, 0))
     for colour, points in pieces:
         if code in CORNER and (middle := Polygon(points).envelope.centroid) and middle.x < x0 + wide * w and middle.y > y1 - deep * h and Polygon(points).envelope.area < .4 * w * h and max(p[0] for p in points) < x0 + .9 * w:
