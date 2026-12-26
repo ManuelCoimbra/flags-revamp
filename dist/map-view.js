@@ -115,14 +115,14 @@ function shapeOf(part) {
     const box = boxOf(rings[0]), shape = new Path2D();
     for (const points of rings) for (const p of [path, shape]) { points.forEach(([x, y], k) => k ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath() }
     const outer = rings[0], step = Math.ceil(outer.length / 150), n = outer.length;
-    groups.push({box, shape, size: Math.hypot(box[2] - box[0], box[3] - box[1]), dots: outer.filter((_, i) => i % step === 0), area: Math.abs(outer.reduce((m, [x, y], i) => m + x * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * y, 0)) / 2});
+    groups.push({box, shape, size: Math.hypot(box[2] - box[0], box[3] - box[1]), rings: [outer.filter((_, i) => i % step === 0)], area: Math.abs(outer.reduce((m, [x, y], i) => m + x * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * y, 0)) / 2});
   }
   // Islands join the nearest large land, or else each other; two large lands only if hardly any sea is between them
   groups.sort((a, b) => b.size - a.size);
   const most = groups[0]?.size || 0, apart = (a, b) => Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3])), found = groups.splice(0), large = q => q.size > most * .200;
   for (const g of found) {
-    const near = groups.map(q => [apart(g.box, q.box), q]).filter(([far, q]) => far < (large(g) && large(q) ? .012 : .060) * most).sort((a, b) => a[0] - b[0])[0]?.[1];
-    if (near) { near.shape.addPath(g.shape); near.dots.push(...g.dots); near.area += g.area; near.reach = join([near.reach || near.box, g.box]) } else groups.push(g);
+    const near = groups.map(q => [apart(g.box, q.box), q]).filter(([far, q]) => far < (large(g) && large(q) ? .030 : .060) * most).sort((a, b) => a[0] - b[0])[0]?.[1];
+    if (near) { near.shape.addPath(g.shape); near.rings.push(...g.rings); near.area += g.area; near.reach = join([near.reach || near.box, g.box]) } else groups.push(g);
   }
   for (const g of groups) if (g.reach) g.box = g.reach;
   const spot = q => { const inset = own && sight.insets.find(({box: b}) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]); return (inset || sight).project(q) };
@@ -159,13 +159,13 @@ function whole(p) {
   const spot = q => { const inset = own && sight.insets.find(({box: b}) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]); return (inset || sight).project(q) };
   for (const [i, n] of count) if (n === 1) uses(outline, parts[0].file, i, own, spot);
   const groups = [];
-  for (const s of found) for (const g of s.groups) groups.push({box: g.box, shape: g.shape, dots: g.dots, area: g.area, size: Math.hypot(g.box[2] - g.box[0], g.box[3] - g.box[1])});
+  for (const s of found) for (const g of s.groups) groups.push({box: g.box, shape: g.shape, rings: g.rings, area: g.area, size: Math.hypot(g.box[2] - g.box[0], g.box[3] - g.box[1])});
   const shape = {path, outline, groups: [], box: join(found.map(s => s.box)), mid: part?.mid[2] ? spot(part.mid) : null, room: part?.mid[2] || 0, fit: part?.fit && spot(part.fit) ? [...spot(part.fit), part.fit[2]] : null};
   // one flag for each group of islands
   const near = (a, b) => a[0] - 25 < b[2] && b[0] - 25 < a[2] && a[1] - 25 < b[3] && b[1] - 25 < a[3];
   for (const g of groups) {
-    const mine = {shape: new Path2D(), box: g.box, dots: [...g.dots], area: g.area}; mine.shape.addPath(g.shape);
-    for (let i; (i = shape.groups.findIndex(h => near(mine.box, h.box))) >= 0;) { const [h] = shape.groups.splice(i, 1); mine.shape.addPath(h.shape); mine.dots.push(...h.dots); mine.area += h.area; mine.box = join([mine.box, h.box]) }
+    const mine = {shape: new Path2D(), box: g.box, rings: [...g.rings], area: g.area}; mine.shape.addPath(g.shape);
+    for (let i; (i = shape.groups.findIndex(h => near(mine.box, h.box))) >= 0;) { const [h] = shape.groups.splice(i, 1); mine.shape.addPath(h.shape); mine.rings.push(...h.rings); mine.area += h.area; mine.box = join([mine.box, h.box]) }
     shape.groups.push(mine);
   }
   made.set(key, shape);
@@ -233,18 +233,19 @@ const bend = stops => v => { let i = 1; while (i < stops.length - 1 && v > stops
 function settle(d, g, fx, fy, u) {
   const [x0, y0, x1, y1] = g.box, cloth = d.cloth.map(([, c]) => { const p = new Path2D(); for (let i = 0; i < c.length; i += 2) p.lineTo(fx(c[i]), fy(c[i + 1])); p.closePath(); return p }), below = (x, y) => cloth.findLastIndex(p => ctx.isPointInPath(p, x, y));
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const moves = d.charges.map(({box: b}) => {
+  const placed = [], moves = d.charges.map(({box: b}) => {
     const x = fx((b[0] + b[2]) / 2), y = fy((b[1] + b[3]) / 2), w = (b[2] - b[0]) * u * .400, h = (b[3] - b[1]) * u * .400;
-    if ((b[2] - b[0]) * (b[3] - b[1]) < .010 * d.W * d.H) return [0, 0];
-    const own = below(x, y), cost = (px, py) => Math.hypot(px - x, py - y) / Math.hypot(x1 - x0, y1 - y0) + [[0, 0], [-w, -h], [w, -h], [-w, h], [w, h]].filter(([a, c]) => !g.inside(px + a, py + c) || below(px + a, py + c) !== own).length * .300;
-    let best = [cost(x, y), 0, 0];
-    if (best[0]) for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) { const px = x0 + (x1 - x0) * i / 30, py = y0 + (y1 - y0) * j / 30, c = cost(px, py); if (c < best[0] - .010) best = [c, px - x, py - y] }
+    if ((b[2] - b[0]) * (b[3] - b[1]) < .010 * d.W * d.H) return [0, 0, 1];
+    const own = below(x, y), cost = (px, py, z) => Math.hypot(px - x, py - y) / Math.hypot(x1 - x0, y1 - y0) + (1 - z) * .500 + placed.filter(([a, c, e]) => Math.hypot(px - a, py - c) < e + w * z * 1.250).length * .400 + [[0, 0], [-w, -h], [w, -h], [-w, h], [w, h], [0, -h * 1.150], [0, h * 1.150], [w * 1.150, 0], [-w * 1.150, 0]].filter(([a, c]) => !g.inside(px + a * z, py + c * z) || below(px + a * z, py + c * z) !== own).length * .250;
+    let best = [cost(x, y, 1), 0, 0, 1];
+    if (best[0]) for (const z of [1, .800, .620]) for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) { const px = x0 + (x1 - x0) * i / 30, py = y0 + (y1 - y0) * j / 30, c = cost(px, py, z); if (c < best[0] - .010) best = [c, px - x, py - y, z] }
+    placed.push([x + best[1], y + best[2], w * best[3] * 1.250]);
     return best.slice(1);
   });
   ctx.restore();
   return moves;
 }
-const TURN = {CU: 20};  // degrees, for a flag that leans with a long land; all others stand upright
+const TURN = {CU: 20, NZ: -75, CL: 80, "US-AK": -35, "US-HI": -40};  // degrees, for a flag that leans with a long land; all others stand upright
 // The place on the land for something of this size, as near as can be to where the flag has it
 function seat(g, [x0, y0, x1, y1], [x, y], w, h, near = 1) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -284,8 +285,24 @@ function lay(land, angle, cut) {
     if (round) { const [a, e] = project.back(q); u = ((a - lon + 540) % 360 - 180) * wide; v = (lat - e) * high }
     return [mid[0] + u * c + v * s, mid[1] - u * s + v * c];
   };
-  const box = boxOf(land.dots.map(back));
-  return land.laid = {cut, angle, go, back, box, cut0: cut && boxOf(land.cut.seen.map(back)), inside: (x, y) => ctx.isPointInPath(land.shape, ...go(x, y))};
+  const rings = land.rings.map(q => q.map(back)), box = boxOf(rings.flat());
+  // Long tails, such as the Aleutians, do not count: the flag lies on the body of the land
+  const body = [...box];
+  for (const a of [0, 1]) {
+    const from = box[1 - a], to = box[3 - a], n = 40, lengths = [], o = 1 - a;
+    for (let i = 0; i < n; i++) {
+      const v = from + (to - from) * (i + .5) / n, hits = [];
+      for (const q of rings) q.forEach((c, k) => { const e = q[(k + 1) % q.length]; if (c[o] > v !== e[o] > v) hits.push(c[a] + (e[a] - c[a]) * (v - c[o]) / (e[o] - c[o])) });
+      hits.sort((x, y) => x - y); let sum = 0; for (let k = 0; k + 1 < hits.length; k += 2) sum += hits[k + 1] - hits[k];
+      lengths.push(sum);
+    }
+    const all = lengths.reduce((x, y) => x + y, 0), limit = [from, to];
+    for (let i = 0, sum = 0; i < n; i++) { sum += lengths[i]; if (sum > all * .025) { limit[0] = from + (to - from) * i / n; break } }
+    for (let i = n - 1, sum = 0; i >= 0; i--) { sum += lengths[i]; if (sum > all * .025) { limit[1] = from + (to - from) * (i + 1) / n; break } }
+    if (all && (to - from) > 1.200 * (limit[1] - limit[0])) [body[o], body[o + 2]] = limit;
+  }
+  const tail = body.some((v, i) => v !== box[i]) ? body : null;
+  return land.laid = {cut, angle, go, back, box, cut0: cut ? boxOf(land.cut.seen.map(back)) : tail, inside: (x, y) => ctx.isPointInPath(land.shape, ...go(x, y))};
 }
 // The colours of the cloth, as they lie on the map: long lines follow the bend, and the edges go a little beyond the coast
 function clothOf(d, g, fx, fy) {
@@ -308,16 +325,35 @@ function wear(p, s) {
     ctx.save(); ctx.clip(land.shape);
     const seen = cutOf(land), g = lay(land, angle, seen), cut = g.cut0, [x0, y0, x1, y1] = cut || g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
     if (!d.cloth) {  // as it is, cut at the edges
-      const b = seen || land.box, u = Math.max((b[2] - b[0]) / W, (b[3] - b[1]) / H);
-      ctx.drawImage(picture(p.code, H * u * at.k * ratio), (b[0] + b[2] - W * u) / 2, (b[1] + b[3] - H * u) / 2, W * u, H * u); ctx.restore();
+      const b = seen || land.box, a = (b[2] - b[0]) / W, c = (b[3] - b[1]) / H, across = Math.max(a, c / 1.500), down = Math.max(c, a / 1.500);  // a little stretched sooner than cut
+      ctx.drawImage(picture(p.code, H * down * at.k * ratio), b[0], (b[1] + b[3] - H * down) / 2, W * across, H * down); ctx.restore();
       continue;
     }
     let fx = v => x0 + v * sx, fy = v => y0 + v * sy, u = Math.min(sx, sy), rigid = null, loose = !main;
     if (main) {
       const mw = main[2] - main[0], mh = main[3] - main[1], mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, own = land === largest && s.fit && g.back(s.fit), home = own && (!cut || (own[0] > x0 && own[0] < x1 && own[1] > y0 && own[1] < y1)) && [...own, s.fit[2]];
+      if (home && !cut && !g.middle) {  // the middle of the box, if there is about as much room: a square state
+        const q = [(x0 + x1) / 2, (y0 + y1) / 2], e = Math.min(home[2] * .880, w * .420, h * .420);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); g.middle = [...Array(12).keys()].every(k => g.inside(q[0] + e * Math.cos(k * Math.PI / 6), q[1] + e * Math.sin(k * Math.PI / 6))) ? q : home; ctx.restore();
+      }
+      if (home && g.middle) [home[0], home[1]] = g.middle;
       const [cx, cy, r] = home || [(x0 + x1) / 2, (y0 + y1) / 2, .4 * Math.min(h, w * mh / mw)];
-      u = Math.min(r * 2.100 / mh, d.kind === "plain" ? Math.max(sx, sy) : Math.sqrt(sx * sy) * 1.400);
+      u = Math.min(r * 1.950 / mh, r * 2.250 / mw, d.kind === "plain" ? Math.max(sx, sy) : Math.sqrt(sx * sy) * 1.120);
       rigid = [mx, my, cx, cy];
+      if (d.kind === "plain" && home && mw < .650 * W) {  // all of it on the land, letters too, near the middle, and smaller if it has to be
+        g.whole ||= (() => {
+          const m = [(x0 + x1) / 2, (y0 + y1) / 2]; let best = null;
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+          for (const z of [1, .900, .800, .700, .600]) {
+            const a = mw * u * z * .520, b = mh * u * z * .520, edge = [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0], [-.500, -1], [.500, -1], [-.500, 1], [.500, 1], [.750, -1], [-.750, -1]];
+            for (let i = 4; i <= 36; i++) for (let j = 4; j <= 36; j++) { const q = [x0 + w * i / 40, y0 + h * j / 40], far = Math.hypot(q[0] - m[0], q[1] - m[1]); if ((!best || far < best[3]) && edge.every(([c, e]) => g.inside(q[0] + a * c, q[1] + b * e))) best = [...q, z, far] }
+            if (best) break;
+          }
+          ctx.restore();
+          return best || [cx, cy, 1];
+        })();
+        u *= g.whole[2]; rigid = [mx, my, g.whole[0], g.whole[1]];
+      }
       if (d.kind === "plain" && Math.hypot(mx / W - .5, my / H - .5) > .140) {
         u = Math.sqrt(sx * sy) * .900;
         const spot = g.seat ||= seat(g, g.box, [x0 + mx * sx, y0 + my * sy], mw * u / 2, mh * u / 2);
@@ -342,10 +378,10 @@ function wear(p, s) {
       const stops = (c, [a, b], m, end, from, to) => bend([[0, Math.min(from, c - (m - a) * u - 1)], ...(b > a ? [[a, c - (m - a) * u], [b, c + (b - m) * u]] : [[m, c]]), [end, Math.max(to, c + (b - m) * u + 1)]]);
       fx = stops(cx, own[0], mx, W, x0, x1); fy = stops(cy, own[1], my, H, y0, y1);
     } else if (d.kind === "free" && !cut) {  // slanted lines: what does not fit is cut off sooner than squeezed
-      const most = d.cross ? 3 : 1.500, tall = sy / sx > most ? sy / most : sx, flat = sx / sy > most ? sx / most : sy;
-      d.hoist ??= d.cloth.some(([, c]) => { const px = c.filter((_, i) => !(i % 2)), py = c.filter((_, i) => i % 2); return Math.min(...px) < 2 && Math.max(...px) < W * .750 && Math.max(...px) > 2 && Math.max(...py) - Math.min(...py) > H * .500 });
+      const own = d.cloth.at(-1)?.[1].filter((_, i) => !(i % 2)) || [], most = d.cross ? 3 : d.cloth.length === 2 && !d.charges.length && Math.min(...own) > 2 ? 9 : 1.500, tall = sy / sx > most ? sy / most : sx, flat = sx / sy > most ? sx / most : sy;
+      d.hoist ??= d.cloth.some(([, c]) => { const px = c.filter((_, i) => !(i % 2)), py = c.filter((_, i) => i % 2); return Math.min(...px) < 2 && Math.max(...px) < W * .750 && Math.max(...py) - Math.min(...py) > H * .500 });
       const left = d.hoist ? x0 : (x0 + x1 - W * tall) / 2, up = (y0 + y1 - H * flat) / 2;
-      fx = v => left + v * tall; fy = v => up + v * flat; u = Math.min(tall, flat);
+      fx = v => left + v * tall; fy = v => up + v * flat; u = Math.min(tall, flat) * .400 + Math.sqrt(tall * flat) * .600;
     }
     if (cut) { const [ex, ey] = [fx, fy]; fx = v => v <= 0 ? Math.min(g.box[0], x0) : v >= W ? Math.max(g.box[2], x1) : ex(v); fy = v => v <= 0 ? Math.min(g.box[1], y0) : v >= H ? Math.max(g.box[3], y1) : ey(v) }
     for (const [colour, path] of g.cloth ||= clothOf(d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
@@ -354,7 +390,24 @@ function wear(p, s) {
     let image;
     for (const [n, {path, box: b}] of d.charges.entries()) {
       const mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, own = rigid && (d.kind === "plain" || (mx > main[0] && mx < main[2] && my > main[1] && my < main[3]));
-      const size = own || !rigid ? u : Math.min(u, (fx(b[2]) - fx(b[0])) / (b[2] - b[0]), (fy(b[3]) - fy(b[1])) / (b[3] - b[1])), [px, py] = own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
+      if ((b[3] - b[1] > .700 * H && b[2] - b[0] < .300 * W) || (b[2] - b[0] > .700 * W && b[3] - b[1] < .300 * H)) {  // along a side: as long as the cloth, bent with it
+        const down = b[3] - b[1] > b[2] - b[0], from = b[down ? 1 : 0], span = b[down ? 3 : 2] - from, n = 12;
+        image ||= picture(p.code, H * u * at.k * ratio);
+        if (down && d.kind === "plain" && g.shift == null) {  // where the land is high enough to show it
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+          const high = x => { let sum = 0; for (let i = 0; i < 30; i++) sum += g.inside(x, y0 + h * (i + .5) / 30); return sum / 30 }, x = fx((b[0] + b[2]) / 2);
+          let best = [high(x), 0]; for (let i = 1; i < 12 && best[0] < .600; i++) { const q = high(x + w * i / 40); if (q > best[0] + .030) best = [q, w * i / 40] }
+          ctx.restore(); g.shift = best[1];
+        }
+        for (let i = 0; i < n; i++) {
+          const v0 = from + span * i / n, v1 = from + span * (i + 1) / n, [q, e, o] = down ? [[b[0], v0], [b[2], v0], [b[0], v1]] : [[v0, b[1]], [v1, b[1]], [v0, b[3]]], [Q, E, O] = [q, e, o].map(([x, y]) => g.go(fx(x) + (g.shift || 0), fy(y)));
+          const wx = e[0] - q[0], wy = o[1] - q[1];
+          ctx.save(); ctx.transform((E[0] - Q[0]) / wx, (E[1] - Q[1]) / wx, (O[0] - Q[0]) / wy, (O[1] - Q[1]) / wy, Q[0], Q[1]); ctx.translate(-q[0], -q[1]);
+          ctx.beginPath(); ctx.rect(q[0] - (down ? 9 : .5), q[1] - (down ? .5 : 9), wx + (down ? 18 : 1), wy + (down ? 1 : 18)); ctx.clip(); ctx.clip(path); ctx.drawImage(image, 0, 0, W, H); ctx.restore();
+        }
+        continue;
+      }
+      const size = (g.moves?.[n][2] || 1) * (own || !rigid ? u : Math.min(u, (fx(b[2]) - fx(b[0])) / (b[2] - b[0]), (fy(b[3]) - fy(b[1])) / (b[3] - b[1]))), [px, py] = own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
       image ||= picture(p.code, H * u * at.k * ratio);
       const [ax, ay] = g.go(px, py), [bx, by] = g.go(px + 1, py);

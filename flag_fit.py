@@ -102,7 +102,9 @@ def apart(code, pieces):
     main, kind = None, "axis" if axis else "free"
     colours = {c for c, _ in out}
     if groups and len(colours) == 1:
-        main, kind = box(*unary_union(groups).bounds), "plain"
+        # an ornament along a whole side stays there: Kazakhstan's
+        side = lambda b: b[3] - b[1] > .7 * h and b[2] - b[0] < .3 * w or b[2] - b[0] > .7 * w and b[3] - b[1] < .3 * h
+        main, kind = box(*unary_union([g for g in groups if not side(g.bounds)] or groups).bounds), "plain"
     elif groups:
         big = max(groups, key=lambda g: g.area)
         m = big.centroid
