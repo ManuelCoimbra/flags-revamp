@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw flags of regions of Finland, Norway, Colombia, Paraguay and Uruguay, after their laws and official descriptions.
+"""Draw flags of regions of Finland, Norway, Argentina, Chile, Colombia, Paraguay, Uruguay and Malaysia, after their laws and official descriptions.
 
 They are our own shapes. draw_regions.py writes them into regions/.
 """
@@ -550,10 +550,262 @@ def salto():
     return w, h, out
 
 
+# ---------------------------------------------------------------- Argentina
+
+def cog(r, teeth, deep, fill, start=0, end=360, width=.55):
+    """A cogwheel, whole or from one angle to another; clockwise from the top."""
+    step = (end - start) / teeth
+    pts = []
+    for i in range(teeth):
+        a = start + i * step
+        for k, q in ((0, r), (width, r), (width, r - deep), (1, r - deep)):
+            pts.append((q, a + k * step))
+    if end - start < 360:
+        pts.append((r - deep, end))
+    d, last = "", None
+    for q, a in pts:
+        x, y = q * math.sin(math.radians(a)), -q * math.cos(math.radians(a))
+        d += f"{'L' if d else 'M'}{f(x)} {f(y)}" if q != last else f"A{f(q)} {f(q)} 0 0 1 {f(x)} {f(y)}"
+        last = q
+    return path(d + ("L0 0z" if end - start < 360 else "z"), fill, width=0)
+
+
+def flame(long, broad, fill, line=None):
+    """A wavy ray from the middle upwards."""
+    return path(f"M{f(-broad)} 0C{f(-broad * 1.800)} {f(-long * .35)} {f(broad * .6)} {f(-long * .55)} {f(-broad * .5)} {f(-long)}C{f(broad * 1.900)} {f(-long * .7)} {f(broad * .1)} {f(-long * .35)} {f(broad)} 0z", fill, line or fill, .5 if line else 0)
+
+
+def laurel(n, r, start, end, size, fill, line=None, stem=None):
+    """Leaves in pairs along an arc round 0,0; the angles clockwise from the top."""
+    leaf = lambda a: c.turned(path(f"M0 0C{f(-size * .34)} {f(-size * .3)} {f(-size * .3)} {f(-size * .75)} 0 {f(-size)}C{f(size * .3)} {f(-size * .75)} {f(size * .34)} {f(-size * .3)} 0 0z", fill, line or fill, .4 if line else 0), a)
+    out, way = "", 1 if end > start else -1
+    pts = [(r * math.sin(math.radians(start + (end - start) * i / 20)), -r * math.cos(math.radians(start + (end - start) * i / 20))) for i in range(21)]
+    out += path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts), line=stem or fill, width=size * .09)
+    for i in range(n):
+        a = start + (end - start) * (i + .3) / n
+        x, y = r * math.sin(math.radians(a)), -r * math.cos(math.radians(a))
+        out += "".join(group(leaf(a + way * 90 + k), x, y) for k in (-38, 38))
+    return out + group(leaf(end + way * 90), *pts[-1])
+
+
+def buenos_aires():
+    """Blue and green, a red line between them; sun and sunflower, half a cogwheel and laurel."""
+    w, h, blue, green, yellow, red = 700, 450, "#0a3fc4", "#008a3c", "#fff200", "#e2001a"
+    out = rect(0, 0, w, h / 2, blue) + rect(0, h / 2, w, h / 2, green) + rect(0, h / 2 - h * .012, w, h * .024, red)
+    k = h * .0043
+    wheel = '<clipPath id="a"><path d="M-110 -3H110V110H-110z"/></clipPath><g clip-path="url(#a)">' + cog(100, 14, 21, blue, -90 / 14, 360 - 90 / 14, .5) + "</g>"
+    wreath = laurel(6, 80, 88, 14, 26, green) + laurel(6, 80, -88, -14, 26, green)
+    sun = "".join(c.turned(flame(66 if i % 2 else 58, 8, yellow), -86 + 172 * i / 10) for i in range(11)) + "".join(c.turned(path("M-14 0C-22 -36 -9 -54 0 -66C9 -54 22 -36 14 0z", yellow, width=0), a) for a in (108, 144, 180, 216, 252))
+    sun += circle(0, 0, 40, yellow) + path("M-31 0A31 31 0 0 0 31 0z", red, width=0)
+    return w, h, out + group(wheel + wreath + sun, w / 2, h / 2, k)
+
+
+def cordoba():
+    """Red, white and light blue; the sun of the Jesuits, a ring with 16 straight and 16 wavy rays."""
+    w, h, gold = 720, 480, "#907449"
+    out = rect(0, 0, w / 3 + .5, h, "#9a0c21") + rect(w / 3, 0, w / 3 + .5, h, WHITE) + rect(w * 2 / 3, 0, w / 3, h, "#7bacdf")
+    rays = "".join(c.turned(group(path("M-2.700 0L0 -25L2.700 0z", gold, width=0) if i % 2 else flame(22, 1.500, gold), 0, -30), 360 * i / 32) for i in range(32))
+    return w, h, out + group(rays + circle(0, 0, 29, "none", 3, gold), w / 2, h / 2, h * .0043)
+
+
+def catamarca():
+    """Light blue and white over red, a gold edge, the sun between two branches of olive with 16 leaves each."""
+    w, h, e = 800, 400, 16
+    out = rect(0, 0, w, h, "#ffd42a") + rect(e, e, w / 2 - e, h / 2 - e, "#80b3ff") + rect(w / 2, e, w / 2 - e, h / 2 - e, WHITE) + rect(e, h / 2, w - 2 * e, h / 2 - e, "#dd2a1b")
+    olive = "#2f4a24"
+    branch = path("M-6 40C24 34 46 14 58 -36", line="#594a27", width=2)
+    at = [(12, 36), (21, 31.500), (29, 26), (36, 19), (42, 11), (47, 2), (51, -8), (54.500, -19)]
+    for i, (x, y) in enumerate(at[:8]):
+        a = 68 - i * 7.500
+        leaf = path("M0 0C-4 -5 -4 -14 0 -20C4 -14 4 -5 0 0z", olive, width=0)
+        out_ = [c.turned(leaf, a - 42, x, y), c.turned(leaf, a + 42, x, y)]
+        branch += "".join(out_)
+    return w, h, out + group(branch + c.flipped(branch) + sun_of_may(29), w / 2, h / 2, h * .0036)
+
+
+def plough():
+    """A wooden plough with its wheel in front, to the left, brown. 96 wide."""
+    brown = "#a8611f"
+    out = tube([(-34, 6), (-10, -2), (12, 0), (28, -6)], [5, 6, 7, 6], brown, .8)[0] + tube([(8, 24), (22, 8), (34, -10), (47, -18)], [9, 6.500, 5, 4], brown, .8)[0] + tube([(16, 10), (36, 2), (48, -4)], [5, 4.500, 4], brown, .8)[0]
+    out += path("M-20 25C-8 25 -2 12 4 8L16 14C14 22 8 27 -2 27z", brown, width=.8) + tube([(-34, 6), (-42, -10), (-36, -20)], [4.500, 4, 3], brown, .8)[0]
+    return out + circle(-38, 17, 8.500, WHITE, 3, brown) + path("M-38 9V25M-46 17H-30", line=brown, width=1.500) + circle(-38, 17, 2.200, brown)
+
+
+def chaco():
+    w, h, gold = 720, 480, "#fcbf49"
+    out = rect(0, 0, w / 3 + .5, h, "#008a4b") + rect(w / 3, 0, w / 3 + .5, h, WHITE) + rect(w * 2 / 3, 0, w / 3, h, "#56b9f2")
+    stars = "".join(group(star(5, gold), 46 * math.sin(2 * math.pi * i / 25), -46 * math.cos(2 * math.pi * i / 25)) for i in range(25))
+    return w, h, out + group(sun_of_may(31, fill="#f0a830"), w / 2, h * .235, h * .0048) + group(stars + put(plough(), 0, 3, wide=68), w / 2, h * .685, h * .0049)
+
+
+def formosa():
+    """The Tropic of Capricorn as a line of laurel, nine stars in the white triangle."""
+    w, h, green = 880, 480, "#017934"
+    out = rect(0, 0, w, h, "#75acdc") + path(f"M{w * .485} 0H{w * .905}L{w * .695} {h}z", WHITE, width=0)
+    y, x0 = h * .27, w * .695
+    n = 14
+    s = (x0 - w * .06) / n
+    pair = lambda x, k: "".join(path(f"M{f(x)} {f(y + q * h * .004)}C{f(x + k * s * .2)} {f(y + q * h * .03)} {f(x + k * s * .7)} {f(y + q * h * .036)} {f(x + k * s * 1.050)} {f(y + q * h * .024)}C{f(x + k * s * .9)} {f(y + q * h * .008)} {f(x + k * s * .5)} {f(y + q * h * .003)} {f(x)} {f(y + q * h * .004)}z", green, width=0) for q in (-1, 1))
+    out += "".join(pair(i * s, 1) for i in range(n)) + "".join(pair(w - i * s, -1) for i in range(6))
+    return w, h, out + "".join(group(star(h * .024, "#fcc147"), x0 + h * .085 * math.sin(2 * math.pi * i / 9), y - h * .085 * math.cos(2 * math.pi * i / 9)) for i in range(9))
+
+
+def la_pampa():
+    """The national colours with the arms: a caldén, a rider, two lances and ears of wheat under a rising sun."""
+    w, h, sky = 700, 450, "#75aadb"
+    form = "M-28 -30Q0 -36 28 -30V4C28 24 14 34 0 40C-14 34 -28 24 -28 4z"
+    tree = tube([(1, 4), (0, -6), (-1, -12)], [4, 3, 3], "#5a3a1a", .5)[0] + path("M-19 -11C-22 -18 -14 -23 -9 -21C-5 -27 6 -27 9 -22C15 -24 22 -18 19 -11C14 -8 8 -9 4 -10C0 -8 -4 -9 -8 -9C-12 -8 -16 -8 -19 -11z", "#1b6b2e", width=.7)
+    rider = silhouette(limb([(-8, 18), (2, 18), (8, 17)], [6, 6, 7]), limb([(-8, 17), (-14, 11)], [5, 3]), limb([(-14, 11), (-18, 14)], [3.600, 2.400]), limb([(-7, 19), (-13, 24), (-17, 23)], [3, 2, 1.500]), limb([(-6, 19), (-9, 26), (-13, 28)], [3, 2, 1.500]), limb([(9, 18), (13, 24), (17, 27)], [4, 2, 1.500]), limb([(8, 19), (9, 26), (14, 29)], [4, 2, 1.500]), limb([(11, 16), (17, 15), (19, 20)], [2, 2, 1]), limb([(1, 16), (0, 8)], [3.500, 4])) + circle(-.5, 4.500, 2.200, BLACK) + path("M-14 6L10 14", line=BLACK, width=.9)
+    inside = rect(-30, -38, 60, 42, "#5db3ea") + rect(-30, 4, 60, 40, "#2e8b45") + tree + rider
+    arms = f'<clipPath id="a"><path d="{form}"/></clipPath><g clip-path="url(#a)">{inside}</g>' + path(form, line="#a87400", width=2)
+    lances = "".join(path(f"M{s * 38} -40L{-s * 30} 52", line="#7a4b1c", width=2) + c.turned(path("M-2.400 0L0 -13L2.400 0z", SILVER, width=.6), s * 36, s * 38, -40) + path(f"M{s * 37} -38l{s * 6} 5l{-s * 3} 1l{s * 3} 4l{-s * 9} -4z", RED, width=0) for s in (-1, 1))
+    ears = "".join(put(wheat(1), s * 36, 8, 62, flip=s < 0, turn=6) for s in (-1, 1))
+    water = "".join(path(f"M{-20 + i * 2} {44 + i * 4}q5 -3 10 0t10 0t10 0t{10 - i * 4} 0", line="#58b6e8", width=2.400) for i in range(3))
+    rays = "".join(c.turned(path("M-2 -11L0 -20L2 -11z", "#ffcc00", width=0), a, 0, -32) for a in range(-80, 90, 16)) + path("M-12 -32A12 12 0 0 1 12 -32z", "#ffcc00", "#a87400", .8)
+    return w, h, bands(w, h, (1, sky), (1, WHITE), (1, sky)) + group(lances + rays + ears + arms + water, w / 2, h / 2 + 2, h * .0027)
+
+
+def rio_negro_ar():
+    w, h = 720, 480
+    out = bands(w, h, (1, "#0063be"), (1, WHITE), (1, "#009a3b")) + rect(0, 0, w / 3, h / 3, BLACK)
+    return w, h, out + "".join(group(star(h * .023, WHITE), w / 6 + h * .108 * math.sin(2 * math.pi * i / 13), h / 6 - h * .108 * math.cos(2 * math.pi * i / 13)) for i in range(13))
+
+
+def salta():
+    """The poncho of Salta, red and black; the arms, a silver star of six points with the sun, amid 23 gold spur wheels."""
+    w, h, red = 705, 500, "#8f0f2b"
+    out = bands(w, h, (1, red), (1, "#1c1a1a"), (6, red), (1, "#1c1a1a"), (1, red))
+    six = star(31, "#e9edf2", points=6, inner=.56)
+    arms = '<ellipse cx="0" cy="0" rx="33" ry="42" fill="#62bdf0" stroke="#e8b51e" stroke-width="3.200"/>' + six + sun_of_may(15)
+    spur = star(6.200, "#f2c01e", points=6, inner=.55) + circle(0, 0, 1.700, red)
+    spurs = "".join(group(c.turned(spur, 360 * i / 23), 48 * math.sin(2 * math.pi * i / 23), -56 * math.cos(2 * math.pi * i / 23)) for i in range(23))
+    return w, h, out + group(arms + spurs, w / 2, h / 2, h * .0040)
+
+
+def neuquen():
+    """Light blue, white, light blue; a monkey puzzle before the Lanín, sixteen stars, laurel and the federal star."""
+    w, h, sky, green = 790, 480, "#00a3e0", "#0f7a3c"
+    out = rect(0, 0, w, h, sky) + rect(w / 3, 0, w / 3, h, WHITE)
+    mark = f'<clipPath id="a"><path d="M-46 -6A46 46 0 0 1 46 -6z"/></clipPath><g clip-path="url(#a)">{rect(-50, -56, 100, 60, sky)}{path("M-50 2C-26 -6 -14 -26 -4 -38Q0 -41 4 -38C14 -26 26 -6 50 2V10H-50z", WHITE, "#8fb6cc", .8)}</g>'
+    mark += "".join(group(star(5.200, "#f0b323"), 54 * math.sin(math.radians(a)), -6 - 54 * math.cos(math.radians(a))) for a in [-90 + 12 * i for i in range(16)])
+    tree = tube([(0, 42), (0, 0), (0, -38)], [5, 3.600, 3], green, 0)[0]
+    for s in (-1, 1):
+        for y, x, up in ((-38, 20, 3), (-33, 27, 2), (-27, 32, 3), (-19, 29, 5), (-10, 19, 6)):
+            tree += tube([(0, y), (s * x * .55, y - 1), (s * x, y + up)], [3.500, 4, 1.500], green, 0)[0] + path("".join(f"M{f(s * x * q)} {f(y - 1 + up * q * q)}l{s * 1.500} {4.500}" for q in (.35, .5, .65, .8)), line=green, width=1.500)
+    tree += path("M-15 -40C-10 -47 10 -47 15 -40C8 -37 -8 -37 -15 -40z", green, width=0)
+    wreath = laurel(5, 50, 100, 163, 17, green, "#e8c14a") + laurel(5, 50, -100, -163, 17, green, "#e8c14a")
+    federal = star(9, "#d2232a", points=8, inner=.45)
+    return w, h, out + group(mark + tree + group(wreath, 0, 2) + group(federal, 0, 53), w / 2, h / 2, h * .0036)
+
+
+def santa_cruz():
+    """The sun rises from the sea, with mount Chaltén and the Southern Cross."""
+    w, h, blue = 720, 480, "#1b1fb0"
+    out = rect(0, 0, w, h, "#3cb8ee")
+    x, y, r = w / 2, h * .70, h * .30
+    sun = "".join(c.turned(group(flame(r * .72 if i % 2 == 0 else r * .56, r * .1, "#f5f100", "#f5ca00"), 0, -r * .95), -88 + 176 * i / 20) for i in range(21)) + circle(0, 0, r * 1.040, "#f5ca00") + circle(0, 0, r, "#73c5ee") + circle(0, 0, r * .95, "#3f5f9a")
+    peaks = path("M-150 20L-128 -32L-104 -46L-84 -44L-62 -72L-48 -80L-42 -112L-28 -138L-14 -146L-2 -132L8 -96L20 -66L34 -40L52 -56L66 -44L84 -30L104 -26L150 20z", "#a14a22", "#5e2410", 1.500)
+    peaks += path("M-42 -112L-28 -138L-14 -146L-2 -132L4 -108L-6 -120L-12 -104L-20 -122L-28 -104zM-104 -46L-84 -44L-62 -72L-52 -76L-58 -56L-72 -42L-86 -30L-98 -34L-116 -28zM40 -46L52 -56L66 -44L84 -30L104 -26L88 -18L70 -26L58 -34L48 -32zM-30 -30L-8 -44L10 -30L-4 -22L-20 -20z", WHITE, width=0) + path("M-30 -96L-36 -60L-50 -30M-10 -96L-6 -56M6 -90L10 -50L24 -26", line="#5e2410", width=3)
+    out += f'<clipPath id="c"><path d="M0 0H{w}V{f(h * .8)}H0z"/></clipPath><g clip-path="url(#c)">{group(sun, x, y)}</g><clipPath id="a"><circle cx="{x}" cy="{y}" r="{f(r * .95)}"/></clipPath><g clip-path="url(#a)">{group(peaks, x, y, h * .00190)}</g>' + starred(((x + r * .30, y - r * .72), (x + r * .52, y - r * .60), (x + r * .28, y - r * .42), (x + r * .45, y - r * .36)), h * .018, WHITE)
+    n = 4
+    s = w * 1.080 / n
+
+    def wave(top, colour):
+        return path(f"M{f(-w * .04)} {f(top)}" + "".join(f"q{f(s / 4)} {f(-h * .07)} {f(s / 2)} 0t{f(s / 2)} 0" for _ in range(n)) + f"V{h}H{f(-w * .04)}z", colour, width=0)
+    waves = "".join(wave(h * q, col) for q, col in ((.70, WHITE), (.765, blue), (.85, WHITE), (.905, blue)))
+    return w, h, out + f'<clipPath id="b"><path d="M0 0H{w}V{h}H0z"/></clipPath><g clip-path="url(#b)">{waves}</g>'
+
+
+def chubut():
+    """A blue cogwheel with the dam and an ear of wheat, a rising sun; the mountains, the steppe and the sea as lines."""
+    w, h, blue, yellow = 800, 400, "#19649b", "#e5d21f"
+    out = rect(0, 0, w, h, "#60b2d5") + rect(0, h * .49, w, h * .026, yellow)
+    pts = [(w * (.07 + .1425 * (i - 1)), h * (.25 if i % 2 else .405)) for i in range(9)]
+    out += path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts), line=WHITE, width=h * .055)
+    out += path(f"M{-w * .03} {h * .79}" + "".join(f"q{f(w * .0875)} {f(h * .12 * (1 if i % 2 == 0 else -1))} {f(w * .175)} 0" for i in range(6)), line=WHITE, width=h * .05)
+    out = f'<clipPath id="b"><path d="M0 0H{w}V{h}H0z"/></clipPath><g clip-path="url(#b)">{out}</g>'
+    sun = "".join(c.turned(path("M-1.500 -18L-3.200 -46H3.200L1.500 -18z", yellow, width=0), -90 + 180 * i / 15, 0, -44) for i in range(16)) + circle(0, -44, 20, yellow)
+    wheel = cog(60, 16, 9, blue) + circle(0, 0, 40, "#60b2d5")
+    dam = path("M-19 5H19V24L10 36C2 32 -12 26 -19 20z", WHITE, blue, 1.200) + path("M-19 9H19M-13 9V22M-7 9V25M-1 9V29M5 9V32M11 9V34", line=blue, width=1.300)
+    ear = path("M0 6V-20", line=WHITE, width=2) + "".join(path(f"M0 {f(-10 - i * 7)}C{s * 2} {f(-12 - i * 7)} {s * 7} {f(-15 - i * 7)} {s * 6} {f(-23 - i * 7)}C{s * 2} {f(-20 - i * 7)} 0 {f(-16 - i * 7)} 0 {f(-10 - i * 7)}z", WHITE, blue, .9) for i in range(6) for s in (-1, 1)) + path("M0 -49C-3 -54 -2 -60 0 -66C2 -60 3 -54 0 -49z", WHITE, blue, .9)
+    return w, h, out + group(sun + wheel + dam + ear, w / 2, h * .575, h * .0052)
+
+
+# ---------------------------------------------------------------- Chile
+
+def los_lagos():
+    w, h = 720, 480
+    return w, h, bands(w, h, (1, "#1a9a1a"), (1, "#0a1fe0")) + starred(((w * .09, h * .155), (w * .25, h * .125), (w * .11, h * .355), (w * .355, h * .355)), h * .072, WHITE)
+
+
+def los_rios():
+    """Three wavy stripes that leave a circle free; twelve stars, one for each commune."""
+    w, h = 720, 480
+    out, n, s, t = rect(0, 0, w, h, WHITE), 2, w / 2.450, h * .072
+    x0 = -s * .06
+    for i, colour in enumerate(("#ffcc00", "#0a9a10", "#0a68c8")):
+        y = h * (.375 + .112 * i)
+        out += path(f"M{f(x0)} {f(y)}" + "".join(f"q{f(s / 4)} {f(-h * .085)} {f(s / 2)} 0t{f(s / 2)} 0" for _ in range(3)) + f"v{f(t)}" + "".join(f"q{f(-s / 4)} {f(h * .085)} {f(-s / 2)} 0t{f(-s / 2)} 0" for _ in range(3)) + "z", colour, width=0)
+    out = f'<clipPath id="b"><path d="M0 0H{w}V{h}H0z"/></clipPath><g clip-path="url(#b)">{out}</g>' + circle(w / 2, h / 2, h * .272, WHITE)
+    return w, h, out + "".join(group(star(h * .034, "#f5b800"), w / 2 + h * .215 * math.sin(math.pi * i / 6), h / 2 - h * .215 * math.cos(math.pi * i / 6)) for i in range(12))
+
+
+def magallanes():
+    """The Southern Cross above six peaks."""
+    w, h = 720, 480
+    n, a, b, t = 6, h * .67, h * .80, h * .045
+    s = w / (n - .1)
+    x0 = -s * .55
+    zig = lambda up: f"M{f(x0)} {f(b - up)}" + "".join(f"L{f(x0 + (i + .5) * s)} {f(a - up)}L{f(x0 + (i + 1) * s)} {f(b - up)}" for i in range(n + 1)) + f"V{h}H{f(x0)}z"
+    low = path(zig(0), WHITE, width=0) + path(zig(-t), "#fdcb00", width=0)
+    out = rect(0, 0, w, h, "#0000cc") + f'<clipPath id="b"><path d="M0 0H{w}V{h}H0z"/></clipPath><g clip-path="url(#b)">{low}</g>'
+    return w, h, out + starred(((w * .225, h * .145), (w * .57, h * .12), (w * .125, h * .43), (w * .34, h * .51)), h * .082, WHITE, turn=-14) + group(star(h * .037, WHITE, turn=-14), w * .39, h * .215)
+
+
+# ---------------------------------------------------------------- Malaysia
+
+def crescent(r, shift, r2, fill=WHITE):
+    """The horns to the right: a disc of radius r less one of radius r2, whose centre is shifted."""
+    x = (r * r - r2 * r2 + shift * shift) / (2 * shift)
+    y = math.sqrt(r * r - x * x)
+    return path(f"M{f(x)} {f(-y)}A{r} {r} 0 1 0 {f(x)} {f(y)}A{r2} {r2} 0 {int(x > shift)} 1 {f(x)} {f(-y)}z", fill, width=0)
+
+
+def sarawak():
+    w, h, k = 800, 400, 400 / 36
+    d = lambda *p: path("M" + "L".join(f"{f(x * k)} {f(y * k)}" for x, y in p) + "z", "@", width=0)
+    out = rect(0, 0, w, h, "#ffcc00") + d((0, 0), (21, 0), (72, 25.500), (72, 36)).replace("@", BLACK) + d((0, 0), (72, 36), (51, 36), (0, 10.500)).replace("@", "#cc0000")
+    return w, h, out + group(star(7.500 * k, "#ffcc00", points=9, inner=.4, turn=180), w / 2, h / 2)
+
+
+def terengganu():
+    w, h = 800, 400
+    k = h * 2 / 3 * 5 / 6 / 120
+    return w, h, rect(0, 0, w, h, WHITE) + rect(h / 6, h / 6, w - h / 3, h * 2 / 3, BLACK) + group(crescent(60, 20, 59) + group(star(40, WHITE, turn=90), 30, 0), w / 2 - 5 * k, h / 2, k)
+
+
+def selangor():
+    w, h, red, yellow = 800, 400, "#cc0000", "#ffcc00"
+    out = rect(0, 0, w, h, yellow) + rect(0, 0, w / 2, h / 2, red) + rect(w / 2, h / 2, w / 2, h / 2, red)
+    return w, h, out + group(crescent(29, 11, 28) + group(star(17, WHITE, turn=90), 17, 0), w / 2 * .49, h / 4, h / 144)
+
+
+def kelantan():
+    """Two spears and two krises, a star and a crescent, white on red."""
+    w, h = 800, 400
+    out = c.turned(crescent(56, 19, 51), -90)
+    for s in (-1, 1):
+        out += path(f"M{s * 34 - 2.200} 10V-72H{s * 34 + 2.200}V10L{s * 34} 14z", WHITE, width=0) + path(f"M{s * 34} -106C{s * 34 - 8} -94 {s * 34 - 7} -88 {s * 34 - 3} -82L{s * 34 - 5} -76H{s * 34 + 5}L{s * 34 + 3} -82C{s * 34 + 7} -88 {s * 34 + 8} -94 {s * 34} -106z", WHITE, width=0)
+        out += path(f"M0 -4C{s * 14} -10 {s * 22} -20 {s * 38} -26L{s * 50} -38L{s * 44} -44C{s * 50} -46 {s * 56} -52 {s * 56} -60L{s * 54} -70C{s * 62} -70 {s * 68} -62 {s * 76} -64C{s * 84} -66 {s * 92} -70 {s * 101} -66C{s * 96} -62 {s * 92} -60 {s * 93} -56C{s * 88} -56 {s * 86} -54 {s * 86} -48C{s * 78} -52 {s * 72} -46 {s * 68} -40C{s * 64} -34 {s * 58} -30 {s * 52} -30C{s * 34} -14 {s * 18} -6 0 -4z", WHITE, "#cc0000", 1.200)
+    return w, h, rect(0, 0, w, h, "#cc0000") + group(out + group(star(27, WHITE), 0, -52), w / 2, h / 2 + h * .085, h * .0036)
+
+
 DRAWN = {
     "FI-03": southern_ostrobothnia, "FI-05": kainuu, "FI-07": central_ostrobothnia, "FI-08": central_finland, "FI-09": kymenlaakso, "FI-13": north_karelia, "FI-15": northern_savonia, "FI-16": paijanne, "FI-17": satakunta, "FI-18": uusimaa,
     "NO-11": rogaland, "NO-15": more_og_romsdal, "NO-18": nordland, "NO-42": agder, "NO-50": trondelag,
     "CO-AMA": amazonas, "CO-CAQ": caqueta, "CO-CAS": casanare, "CO-CUN": cundinamarca, "CO-GUV": guaviare, "CO-MAG": magdalena, "CO-NSA": norte_de_santander, "CO-RIS": risaralda, "CO-SUC": sucre, "CO-VAU": vaupes,
     "PY-5": caaguazu, "PY-11": central, "PY-13": amambay,
+    "AR-B": buenos_aires, "AR-X": cordoba, "AR-K": catamarca, "AR-H": chaco, "AR-P": formosa, "AR-L": la_pampa, "AR-R": rio_negro_ar, "AR-A": salta, "AR-Q": neuquen, "AR-Z": santa_cruz, "AR-U": chubut,
+    "CL-LL": los_lagos, "CL-LR": los_rios, "CL-MA": magallanes, "MY-13": sarawak, "MY-11": terengganu, "MY-10": selangor, "MY-03": kelantan,
     "UY-AR": artigas, "UY-CO": colonia, "UY-PA": paysandu, "UY-RN": rio_negro, "UY-RO": rocha, "UY-SA": salto,
 }

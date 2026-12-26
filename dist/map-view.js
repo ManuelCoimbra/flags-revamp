@@ -387,7 +387,8 @@ function maskOf(rings, [x0, y0, x1, y1]) {
 // Flags whose parts belong together are laid over the land as they are, almost without stretching, so that what is most of all
 // the flag (left, top, right, bottom, of 100) is on land. Beyond the flag its edges go on. Then: the part inside a frame
 const LAID = {
-  "NO-18": [10, 10, 90, 92],
+  "NO-18": [10, 10, 90, 92], "AR-K": [28, 14, 72, 86, 3, 5, 97, 95], "AR-P": [54, 4, 88, 60], "AR-R": [2, 2, 60, 98], "AR-Z": [18, 16, 82, 98], "CL-LL": [2, 2, 48, 90], "CL-MA": [8, 4, 64, 92],
+  "MY-10": [10, 0, 80, 100], "MY-11": [30, 22, 70, 78, 9, 18, 91, 82],
   IR: [36, 30, 64, 70], BA: [12, 8, 96, 92], SI: [15, 8, 38, 70], PS: [0, 0, 52, 100], EH: [0, 0, 68, 100], KM: [0, 4, 46, 96], CV: [20, 24, 57, 100], BI: [22, 12, 78, 88],
   SZ: [12, 22, 88, 78], MW: [27, 0, 73, 66], GD: [0, 0, 100, 100], IO: [40, 6, 88, 94], DG: [40, 6, 88, 94], LK: [52, 16, 88, 84, 5, 9, 95, 91], ME: [30, 14, 70, 86, 4.500, 8, 95.500, 92], MV: [22, 20, 78, 80],
   "CA-PE": [6, 4, 90, 88, 0, 0, 92, 89], "CA-NS": [30, 20, 70, 80], "CA-NT": [28, 10, 72, 90], "US-AK": [10, 4, 90, 96],
@@ -398,7 +399,7 @@ const LAID = {
 const CUT = new Set(["CA-NL", "US-CA", "SE-G", "SE-Y"]);
 const COVER = new Set(["BA", "IO", "DG", "PS", "US-MD", "NL-UT", "IT-21", "LK", "GB-NBL", "GB-SRY", "KM"]), PLAIN = new Set(["GD"]);  // cut sooner than going on beyond the edge; and those that go on in one colour
 // Frames follow the coast: colour and width, in hundredths of the land's size, from the outside in
-const FRAME = {"IT-21": [["#003f98", 4]], NP: [["#003893", 3]], LK: [["#ffbe29", 5]], ME: [["#d3ae3b", 4.500]], "US-RI": [["#ffc20e", 3]], "US-WV": [["#003f73", 4.500]], "CA-PE": [["#ffffff", 2.500], ["#dd4a45", 2.500, 1]], "US-WY": [["#c10e2c", 5], ["#ffffff", 2.500]], "BQ-SE": [["#dc241f", 3.500]]};
+const FRAME = {"AR-K": [["#ffd42a", 3]], "MY-11": [["#ffffff", 9]], "IT-21": [["#003f98", 4]], NP: [["#003893", 3]], LK: [["#ffbe29", 5]], ME: [["#d3ae3b", 4.500]], "US-RI": [["#ffc20e", 3]], "US-WV": [["#003f73", 4.500]], "CA-PE": [["#ffffff", 2.500], ["#dd4a45", 2.500, 1]], "US-WY": [["#c10e2c", 5], ["#ffffff", 2.500]], "BQ-SE": [["#dc241f", 3.500]]};
 function overlay(p, d, land, g, box, seen) {
   const laid = LAID[p.code].map(v => v / 100), {W, H} = d, [a0, b0, a1, b1] = laid.length > 4 ? laid.slice(4) : [0, 0, 1, 1], w = (a1 - a0) * W, h = (b1 - b0) * H;
   const f = [(laid[0] - a0) * W, (laid[1] - b0) * H, (laid[2] - a0) * W, (laid[3] - b0) * H], [x0, y0, x1, y1] = box, LW = x1 - x0, LH = y1 - y0, N = 6;
@@ -425,7 +426,8 @@ function overlay(p, d, land, g, box, seen) {
   const from = [a0 * W * kx, b0 * H * ky, w * kx, h * ky], far = Math.max(LW, LH) * 2, e = 1.500 / at.k / ratio, fw = w * a, fh = h * c;
   ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax)); ctx.scale(g.wide, 1); ctx.translate(-fw / 2, -fh / 2);
   const n = Math.max(2, Math.round(image.height / 100));  // a little inside, where the colours are pure
-  const xs = [[from[0] + n, 1, -far, far + e], [from[0], from[2], 0, fw], [from[0] + from[2] - n - 1, 1, fw - e, far]], ys = [[from[1] + n, 1, -far, far + e], [from[1], from[3], 0, fh], [from[1] + from[3] - n - 1, 1, fh - e, far]];
+  const ux = fw / from[2], uy = fh / from[3], ex = e + ux, ey = e + uy;  // without the outermost pixels, which are half see-through
+  const xs = [[from[0] + n, 1, -far, far + ex], [from[0] + 1, from[2] - 2, ux, fw - 2 * ux], [from[0] + from[2] - n - 1, 1, fw - ex, far]], ys = [[from[1] + n, 1, -far, far + ey], [from[1] + 1, from[3] - 2, uy, fh - 2 * uy], [from[1] + from[3] - n - 1, 1, fh - ey, far]];
   if (PLAIN.has(p.code)) { for (const [dx, dy, dw, dh] of [[-far, -far, 2 * far + fw, far + e], [-far, fh - e, 2 * far + fw, far], [-far, -e, far + e, fh + 2 * e], [fw - e, -e, far, fh + 2 * e]]) ctx.drawImage(image, from[0] + n, from[1] + n, 1, 1, dx, dy, dw, dh) }
   for (const [i, j] of PLAIN.has(p.code) ? [[1, 1]] : [[0, 0], [2, 0], [0, 2], [2, 2], [1, 0], [1, 2], [0, 1], [2, 1], [1, 1]]) { const [sx, sw, dx, dw] = xs[i], [sy, sh, dy, dh] = ys[j]; ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh) }
   ctx.restore();

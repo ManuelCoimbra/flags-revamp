@@ -1,4 +1,59 @@
 {
+ "AR-A": {
+  "name": "Salta",
+  "drawing": "ours",
+  "description": "Law 6.946 of 1997; 23 stars shaped like spurs"
+ },
+ "AR-B": {
+  "name": "Buenos Aires Province",
+  "drawing": "ours",
+  "description": "Law 11.997 of 12 August 1997; 9:14"
+ },
+ "AR-H": {
+  "name": "Chaco",
+  "drawing": "ours",
+  "description": "Approved on 19 September 2007; a sun, a plough and 25 stars"
+ },
+ "AR-K": {
+  "name": "Catamarca",
+  "drawing": "ours",
+  "description": "Law 5231 of 2007, decree 1210 of 25 August 2011"
+ },
+ "AR-L": {
+  "name": "La Pampa",
+  "drawing": "ours",
+  "description": "Law 1513 of 10 August 1994"
+ },
+ "AR-P": {
+  "name": "Formosa",
+  "drawing": "ours",
+  "description": "Resolution 36 of the Constituent Convention, 15 May 1991"
+ },
+ "AR-Q": {
+  "name": "Neuquén",
+  "drawing": "ours",
+  "description": "Decree 2766 of 1989"
+ },
+ "AR-R": {
+  "name": "Río Negro",
+  "drawing": "ours",
+  "description": "Adopted by the legislature on 4 June 2009"
+ },
+ "AR-U": {
+  "name": "Chubut",
+  "drawing": "ours",
+  "description": "Law 5292, 6 January 2005; 1:2"
+ },
+ "AR-X": {
+  "name": "Córdoba",
+  "drawing": "ours",
+  "description": "Law 9.806 of 2010, colours of law 10.193 of 2014"
+ },
+ "AR-Z": {
+  "name": "Santa Cruz",
+  "drawing": "ours",
+  "description": "Adopted on 12 October 2000"
+ },
  "AU-ACT": {
   "name": "Australian Capital Territory",
   "commons": "Flag of the Australian Capital Territory",
@@ -46,6 +101,21 @@
   "commons": "Flag of Western Australia",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Western_Australia.svg"
+ },
+ "CL-LL": {
+  "name": "Los Lagos",
+  "drawing": "ours",
+  "description": "Adopted by the Regional Council on 23 October 2013"
+ },
+ "CL-LR": {
+  "name": "Los Ríos",
+  "drawing": "ours",
+  "description": "Adopted by the Regional Government on 22 December 2008"
+ },
+ "CL-MA": {
+  "name": "Magallanes Region",
+  "drawing": "ours",
+  "description": "Resolution 42 of the Regional Council, 15 October 1996"
  },
  "CO-AMA": {
   "name": "Amazonas",
@@ -537,6 +607,26 @@
   "commons": "Flag of Okinawa Prefecture",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Okinawa_Prefecture.svg"
+ },
+ "MY-03": {
+  "name": "Kelantan",
+  "drawing": "ours",
+  "description": "State flag of 1924; 1:2"
+ },
+ "MY-10": {
+  "name": "Selangor",
+  "drawing": "ours",
+  "description": "State flag of 30 January 1965; 1:2"
+ },
+ "MY-11": {
+  "name": "Terengganu",
+  "drawing": "ours",
+  "description": "State flag of 1953; 1:2"
+ },
+ "MY-13": {
+  "name": "Sarawak",
+  "drawing": "ours",
+  "description": "State flag of 31 August 1988; 1:2"
  },
  "NL-DR": {
   "name": "Drenthe",
