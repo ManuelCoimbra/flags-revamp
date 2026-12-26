@@ -394,7 +394,7 @@ const LAID = {
   "BR-PE": [22, 8, 78, 92], "BR-ES": [18, 34, 82, 66], "BR-RR": [24, 12, 76, 88], "BQ-SE": [18, 14, 82, 86, 4, 6, 96, 94], "GB-FLN": [6, 4, 94, 96], "GB-XCR": [6, 20, 94, 80], "GB-XCA": [0, 0, 80, 100],
   "GB-SRY": [0, 0, 100, 100], "GB-NBL": [0, 0, 100, 100], "PT-20": [0, 0, 76, 90], "ES-MC": [6, 6, 94, 94], "NL-ZE": [24, 2, 76, 98], "PK-JK": [0, 0, 100, 100],
 };
-const CUT = new Set(["CA-NL", "US-CA"]);
+const CUT = new Set(["CA-NL", "US-CA", "SE-G", "SE-Y"]);
 const COVER = new Set(["BA", "IO", "DG", "PS", "US-MD", "NL-UT", "IT-21", "LK", "GB-NBL", "GB-SRY", "KM"]), PLAIN = new Set(["GD"]);  // cut sooner than going on beyond the edge; and those that go on in one colour
 // Frames follow the coast: colour and width, in hundredths of the land's size, from the outside in
 const FRAME = {"IT-21": [["#003f98", 4]], NP: [["#003893", 3]], LK: [["#ffbe29", 5]], ME: [["#d3ae3b", 4.500]], "US-RI": [["#ffc20e", 3]], "US-WV": [["#003f73", 4.500]], "CA-PE": [["#ffffff", 2.500], ["#dd4a45", 2.500, 1]], "US-WY": [["#c10e2c", 5], ["#ffffff", 2.500]], "BQ-SE": [["#dc241f", 3.500]]};

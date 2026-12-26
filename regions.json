@@ -521,5 +521,110 @@
   "commons": "Flag of Sindh",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sindh.svg"
+ },
+ "SE-AB": {
+  "name": "Stockholm",
+  "drawing": "ours",
+  "description": "Arms granted in 1968; banner of the arms"
+ },
+ "SE-AC": {
+  "name": "Västerbotten",
+  "drawing": "ours",
+  "description": "Arms granted on 18 June 1949; banner of the arms"
+ },
+ "SE-BD": {
+  "name": "Norrbotten",
+  "drawing": "ours",
+  "description": "Arms granted in 1949; banner of the arms"
+ },
+ "SE-C": {
+  "name": "Uppsala",
+  "drawing": "ours",
+  "description": "Arms of Uppland, granted on 17 November 1939; banner of the arms"
+ },
+ "SE-D": {
+  "name": "Södermanland",
+  "drawing": "ours",
+  "description": "Arms granted on 20 September 1940; banner of the arms"
+ },
+ "SE-E": {
+  "name": "Östergötland",
+  "drawing": "ours",
+  "description": "Arms granted in 1972; banner of the arms"
+ },
+ "SE-F": {
+  "name": "Jönköping",
+  "drawing": "ours",
+  "description": "Arms granted on 12 June 1942; banner of the arms"
+ },
+ "SE-G": {
+  "name": "Kronoberg",
+  "drawing": "ours",
+  "description": "Arms granted on 6 October 1944; banner of the arms"
+ },
+ "SE-H": {
+  "name": "Kalmar",
+  "drawing": "ours",
+  "description": "Arms granted on 6 October 1944; banner of the arms"
+ },
+ "SE-I": {
+  "name": "Gotland",
+  "drawing": "ours",
+  "description": "Arms granted on 15 May 1936; banner of the arms"
+ },
+ "SE-K": {
+  "name": "Blekinge",
+  "drawing": "ours",
+  "description": "Arms granted on 14 September 1944; banner of the arms"
+ },
+ "SE-M": {
+  "name": "Skåne",
+  "drawing": "ours",
+  "description": "Arms taken in 1997; banner of the arms"
+ },
+ "SE-N": {
+  "name": "Halland",
+  "drawing": "ours",
+  "description": "Arms granted on 7 February 1941; banner of the arms"
+ },
+ "SE-O": {
+  "name": "Västra Götaland",
+  "drawing": "ours",
+  "description": "Arms taken when the county was formed, 1997 to 1998; banner of the arms"
+ },
+ "SE-S": {
+  "name": "Värmland",
+  "drawing": "ours",
+  "description": "Arms granted on 19 June 1936; banner of the arms"
+ },
+ "SE-T": {
+  "name": "Örebro",
+  "drawing": "ours",
+  "description": "Arms of Närke, Värmland and Västmanland; banner of the arms"
+ },
+ "SE-U": {
+  "name": "Västmanland",
+  "drawing": "ours",
+  "description": "Arms granted on 30 June 1943; banner of the arms"
+ },
+ "SE-W": {
+  "name": "Dalarna",
+  "drawing": "ours",
+  "description": "Arms granted on 15 May 1936; banner of the arms"
+ },
+ "SE-X": {
+  "name": "Gävleborg",
+  "drawing": "ours",
+  "description": "Arms granted on 14 October 1938; banner of the arms"
+ },
+ "SE-Y": {
+  "name": "Västernorrland",
+  "drawing": "ours",
+  "description": "Arms granted on 5 December 1941; banner of the arms"
+ },
+ "SE-Z": {
+  "name": "Jämtland",
+  "drawing": "ours",
+  "description": "Arms granted on 23 May 1935; banner of the arms"
  }
 }

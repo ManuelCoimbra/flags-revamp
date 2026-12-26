@@ -3,7 +3,7 @@
 # Flags Revamp
 
 **The whole world in a font.**<br>
-1,045 flags · every emoji in every skin tone · text in more than 25 scripts
+1,066 flags · every emoji in every skin tone · text in more than 25 scripts
 
 <img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag">
 
@@ -21,7 +21,7 @@ down to every town hall.
 | | |
 | --- | --- |
 | 🌍 **Countries** | Every country and territory, and flags such as the rainbow and pirate flags |
-| 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, and more in Ethiopia, the United Kingdom, France, Pakistan and elsewhere |
+| 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, the 21 counties of Sweden, and more in Ethiopia, the United Kingdom, France, Pakistan and elsewhere |
 | 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
 | 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
 | ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included |
@@ -87,7 +87,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | --- | --- |
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
-| `FlagsRevampRegions.ttf` | 88 more regions: Japan, Australia, the Netherlands, Ethiopia and others. The main font has no room left |
+| `FlagsRevampRegions.ttf` | 109 more regions: Japan, Sweden, Australia, the Netherlands, Ethiopia and others. The main font has no room left |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
