@@ -88,3 +88,23 @@ Mongolian, N'Ko and Tifinagh; those use the nearest style.
 - NC shows the FLNKS (Kanak) flag. New Caledonia also flies the flag of France.
 - A stray vowel mark or joiner outside a word may be placed slightly differently than in the Noto fonts.
 - Letters that come from two of the web files, such as "Če", lose their kerning.
+
+## The towns font (a trial)
+
+`FlagsRevampTowns.ttf` is a separate font, because the main one has almost no room left for more glyphs. It has ten
+Portuguese towns so far, and their look can still change.
+
+```sh
+python3 draw_towns.py        # draws towns/*.svg
+python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf
+python3 tests/test_towns.py && node tests/test_towns.js
+```
+
+- A flag is a black flag with the tag characters of `pt` and the number that the statistics office gives the place:
+  `pt1512` is Setúbal, and `pt151103`, a parish, is Quinta do Conde. Unicode does not list these, so other fonts show a black flag.
+- Where both fonts are used, name this one first: `font-family: "Flags Revamp Towns", "Flags Revamp"`. Flags Revamp
+  answers a code that it does not know with a black flag.
+- The arms are our own drawings after the official descriptions; `towns.json` names those. They are checked by eye
+  against published pictures, which are not in this repository. The descriptions do not fix the shades of the colours.
+- The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
+  (`source/belleza/OFL.txt`).

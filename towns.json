@@ -1,0 +1,56 @@
+{
+ "PT-1511": {
+  "name": "Sesimbra",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República; the description that the town hall uses",
+  "note": "The crescents beside the middle tower and the purple cross are as the town hall shows them"
+ },
+ "PT-151103": {
+  "name": "Quinta do Conde",
+  "kind": "parish",
+  "description": "Diário da República 111, 3rd series A, 13 May 1999"
+ },
+ "PT-151209": {
+  "name": "Azeitão",
+  "kind": "parish",
+  "description": "Diário da República 39, 2nd series H, 25 February 2015",
+  "official": "Azeitão (São Lourenço e São Simão)"
+ },
+ "PT-1512": {
+  "name": "Setúbal",
+  "kind": "municipality",
+  "description": "Not published in the Diário da República; the description that the town hall uses",
+  "note": "The text gives each green wave three fish; the arms in use have three in all"
+ },
+ "PT-1106": {
+  "name": "Lisboa",
+  "kind": "municipality",
+  "description": "Portaria 9468, Diário do Governo 40, 1st series, 28 February 1940"
+ },
+ "PT-1312": {
+  "name": "Porto",
+  "kind": "municipality",
+  "description": "Portaria 9513, Diário do Governo 96, 1st series, 25 April 1940"
+ },
+ "PT-0603": {
+  "name": "Coimbra",
+  "kind": "municipality",
+  "description": "Portaria 6959, Diário do Governo 266, 1st series, 14 November 1930"
+ },
+ "PT-0303": {
+  "name": "Braga",
+  "kind": "municipality",
+  "description": "Diário da República 69, 3rd series A, 23 March 1989"
+ },
+ "PT-0705": {
+  "name": "Évora",
+  "kind": "municipality",
+  "description": "Diário da República 236, 3rd series A, 12 October 1990",
+  "note": "The text says gold and red; the pictures of the flag have red in the first place"
+ },
+ "PT-0805": {
+  "name": "Faro",
+  "kind": "municipality",
+  "description": "Diário da República 108, 3rd series A, 12 May 1987"
+ }
+}
