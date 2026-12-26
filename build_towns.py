@@ -5,8 +5,11 @@ A town is typed like a region (black flag, tags, cancel tag), with the number th
 it: Setúbal is pt1512. Unicode does not list these, so other fonts show a black flag, and so does Flags Revamp:
 where both are named, this one has to come first. It gives up a sequence that it does not know, so that the other gets it.
 """
+import hashlib
+import inspect
 import json
 import multiprocessing
+import pickle
 import string
 from pathlib import Path
 
@@ -14,9 +17,14 @@ import pathops
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.colorLib import builder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib.tables.otTables import PaintFormat
+from picosvg.svg_transform import Affine2D
 
-from build import BOTTOM, SIDE, TOP, cached
+import colr
+from build import BOTTOM, SIDE, TOP, convert, rgba
+from metals import SHEEN
 
 ROOT = Path(__file__).resolve().parent
 FAMILY, VERSION = "Flags Revamp Towns", "0.100"
@@ -47,7 +55,8 @@ def drawn(glyph):
 def black_and_white(layers, advance):
     """What programs without colour show: the dark parts, in a frame."""
     ink = pathops.Path()
-    for (r, g, b, _), glyph, _ in layers:
+    for colour, glyph in layers:
+        r, g, b, _ = rgba(colour[0], 1) if isinstance(colour[0], str) else colour
         dark = .299 * r + .587 * g + .114 * b < 128
         ink = pathops.op(ink, drawn(glyph), pathops.PathOp.UNION if dark else pathops.PathOp.DIFFERENCE)
     outer, inner = (box(SIDE + n, BOTTOM + n, advance - SIDE - n, TOP - n) for n in (0, 40))
@@ -68,10 +77,47 @@ def polygon(*contours):
     return pen.glyph()
 
 
+MARK = 254  # the opacity of a colour that stands for a gradient
+
+
+def town(path):
+    """(width, [((r, g, b, opacity) or (metal, x0, x1), glyph)]): the shapes of a town, with their gradients left whole."""
+    metals = []
+
+    def split(root):
+        found = {}
+        for el in root.iter("{*}linearGradient"):
+            place = Affine2D.fromstring(el.get("gradientTransform", ""))
+            ends = [place.map_point((float(el.get(f"x{i}")), float(el.get(f"y{i}")))) for i in (1, 2)]
+            assert abs(ends[0].y - ends[1].y) < 1, "metal shines from left to right"
+            first = el.find("{*}stop").get("stop-color")
+            metal = next(m for m, stops in SHEEN.items() if stops[0][1] == first)
+            key = metal, round(ends[0].x + SIDE), round(ends[1].x + SIDE)
+            if key not in metals:
+                metals.append(key)
+            i = metals.index(key)
+            found[el.get("id")] = lambda p, i=i: [((6 * (i % 40), 6 * (i // 40), 0, 255), p)]
+        return {k: (lambda p, g=g: [((*c[:3], MARK), q) for c, q in g(p)]) for k, g in found.items()}
+
+    width, shapes = convert(path, split)
+    return width, [(metals[c[0] // 6 + 40 * (c[1] // 6)] if c[3] == MARK else c, glyph) for c, glyph, _ in shapes]
+
+
+def cached(path):
+    """The shapes of a town and its form without colour, or what they were before for the same drawing and the same program."""
+    key = hashlib.sha256(b"".join([path.read_bytes(), *(inspect.getsource(f).encode() for f in (town, black_and_white, outline, box, drawn)), repr(SHEEN).encode(), (ROOT / "build.py").read_bytes()])).hexdigest()
+    kept = ROOT / ".cache" / f"town-{key[:32]}"
+    if kept.exists():
+        return pickle.loads(kept.read_bytes())
+    width, shapes = town(path)
+    result = width, shapes, black_and_white(shapes, round(width) + 2 * SIDE)
+    kept.parent.mkdir(exist_ok=True)
+    kept.write_bytes(pickle.dumps(result))
+    return result
+
+
 def main():
     towns = json.loads((ROOT / "towns.json").read_text())
-    cache = ROOT / ".cache"
-    cache.mkdir(exist_ok=True)
     glyphs = {".notdef": polygon([(100, 0), (100, 1400), (900, 1400), (900, 0)], [(200, 100), (800, 100), (800, 1300), (200, 1300)]),
               "space": TTGlyphPen(None).glyph(),
               "flag": polygon([(150, -300), (150, 1700), (250, 1700), (250, -300)], [(250, 500), (250, 1650), (1900, 1650), (1900, 500)])}
@@ -82,24 +128,36 @@ def main():
         cmap[0xE0000 + ord(char)] = f"tag.{char}"
     for name in [f"tag.{c}" for c in letters] + ["cancel"]:
         glyphs[name], wide[name] = TTGlyphPen(None).glyph(), 0
-    layers, colours, shared, rules = {}, [], {}, []
+    layers, paints, colours, shared, rules = {}, {}, [], {}, []
+
+    def number(colour):
+        if colour not in colours:
+            colours.append(colour)
+        return colours.index(colour)
+
     codes = sorted(towns, key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
     with multiprocessing.Pool() as pool:
-        art = pool.map(cached, [(ROOT / "towns" / f"{code}.svg", cache) for code in codes], chunksize=1)
+        art = pool.map(cached, [ROOT / "towns" / f"{code}.svg" for code in codes], chunksize=1)
     for code, result in zip(codes, art):
-        if isinstance(result, str):
-            raise SystemExit(result)
-        width, shapes = result
+        width, shapes, plain = result
         name, advance = code.replace("-", ""), round(width) + 2 * SIDE
-        glyphs[name], wide[name], layers[name] = black_and_white(shapes, advance), advance, []
-        for i, (colour, glyph, _) in enumerate(shapes):
-            if colour not in colours:
-                colours.append(colour)
+        glyphs[name], wide[name], layers[name] = plain, advance, []
+        paints[name] = []
+        for i, (colour, glyph) in enumerate(shapes):
+            metal = colour if isinstance(colour[0], str) else None
+            colour = number(rgba(metal[0], 1) if metal else colour)
             key = advance, tuple(glyph.coordinates), tuple(glyph.endPtsOfContours), bytes(glyph.flags)
             if key not in shared:
                 shared[key] = f"{name}.{i}"
                 glyphs[shared[key]], wide[shared[key]] = glyph, advance
-            layers[name].append((shared[key], colours.index(colour)))
+            layers[name].append((shared[key], colour))
+            if metal:  # new software gets the sheen, other software one colour
+                _, x0, x1 = metal
+                fill = {"Format": PaintFormat.PaintLinearGradient, "x0": x0, "y0": 0, "x1": x1, "y1": 0, "x2": x0, "y2": 100,
+                        "ColorLine": {"Extend": "pad", "ColorStop": [{"StopOffset": at, "PaletteIndex": number(rgba(c, 1)), "Alpha": 1.0} for at, c in SHEEN[metal[0]]]}}
+            else:
+                fill = {"Format": PaintFormat.PaintSolid, "PaletteIndex": colour, "Alpha": 1.0}
+            paints[name].append({"Format": PaintFormat.PaintGlyph, "Glyph": shared[key], "Paint": fill})
         rules.append(f"sub flag {' '.join(f'tag.{c}' for c in tags(code))} cancel by {name};")
     font = FontBuilder(2048, isTTF=True)
     font.setupGlyphOrder(list(glyphs))
@@ -113,7 +171,10 @@ def main():
     font.setupNameTable({"copyright": ours, "familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": f"{FAMILY}:{VERSION}", "fullName": FAMILY,
                          "version": f"Version {VERSION}", "psName": FAMILY.replace(" ", ""), "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                          "licenseInfoURL": "https://openfontlicense.org"})
-    font.setupCOLR(layers, version=0)
+    order = font.font.getReverseGlyphMap(rebuild=True)
+    boxes = {name: (SIDE, BOTTOM, wide[name] - SIDE, TOP) for name in paints}
+    font.font["COLR"] = builder.buildCOLR({n: {"Format": PaintFormat.PaintColrLayers, "Layers": p} for n, p in paints.items()}, version=1, glyphMap=order, clipBoxes=boxes)
+    colr.share(font.font["COLR"].table, layers, order)
     font.setupCPAL([[tuple(v / 255 for v in c) for c in colours]])
     # A sequence of another font: the missing glyph makes programs look for it there
     glyph_classes = "@tags = [" + " ".join(f"tag.{c}" for c in letters) + "];"

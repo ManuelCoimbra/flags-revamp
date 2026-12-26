@@ -52,5 +52,11 @@
   "name": "Faro",
   "kind": "municipality",
   "description": "Diário da República 108, 3rd series A, 12 May 1987"
+ },
+ "PT-1006": {
+  "name": "Caldas da Rainha",
+  "kind": "municipality",
+  "description": "None: the council uses arms that were never approved or published (heraldicacivica.com)",
+  "note": "Arms of Queen Leonor of Viseu, with a pelican and a shrimping net. A proposal of 1934 with other arms was not taken up."
  }
 }

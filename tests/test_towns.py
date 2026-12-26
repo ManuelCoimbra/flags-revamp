@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import uharfbuzz as hb
+from fontTools.colorLib.unbuilder import unbuildColrV1
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +16,10 @@ path = ROOT / "dist/FlagsRevampTowns.ttf"
 font, towns = TTFont(path), json.loads((ROOT / "towns.json").read_text())
 shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
 order = font.getGlyphOrder()
+table = font["COLR"].table
+records = table.LayerRecordArray.LayerRecord
+flat = {r.BaseGlyph: [(l.LayerGlyph, l.PaletteIndex) for l in records[r.FirstLayerIndex:r.FirstLayerIndex + r.NumLayers]] for r in table.BaseGlyphRecordArray.BaseGlyphRecord}
+new = {n: [p["Glyph"] for p in v["Layers"]] for n, v in unbuildColrV1(table.LayerList, table.BaseGlyphList).items()}
 
 
 def shape(text):
@@ -29,7 +34,8 @@ for code, town in towns.items():
     name = code.replace("-", "")
     assert shape(sequence(code)) == [name], (code, shape(sequence(code)))
     assert shape(sequence(code) * 2) == [name, name], code
-    assert len(font["COLR"].ColorLayers[name]) > 20, code
+    assert len(flat[name]) > 20, code
+    assert new[name] == [g for g, _ in flat[name]], code  # both versions draw the same shapes
     assert font["glyf"][name].numberOfContours > 5, code
     assert (ROOT / "towns" / f"{code}.svg").exists() and town["description"], code
     assert len(code) == {"municipality": 7, "parish": 9}[town["kind"]], code

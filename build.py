@@ -193,12 +193,12 @@ def gradients_of(root):
     return {k: v for k, v in found.items() if v}
 
 
-def convert(path):
-    """Return (flag width, [(rgba, glyph, svg path)])."""
+def convert(path, split=None):
+    """Return (flag width, [(rgba, glyph, svg path)]). `split` reads the gradients, in place of gradients_of."""
     text, width = normalised_svg(path)
     pico = SVG.fromstring(text).topicosvg(ndigits=2, allow_text=True)
     root = pico.toetree()
-    gradients = gradients_of(root)
+    gradients = (split or gradients_of)(root)
     box = pathops.Path()
     pen = box.getPen()
     pen.moveTo((0, 0)); pen.lineTo((width, 0)); pen.lineTo((width, HEIGHT)); pen.lineTo((0, HEIGHT)); pen.closePath()
