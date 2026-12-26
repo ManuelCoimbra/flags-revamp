@@ -15,7 +15,7 @@ from shapely.ops import unary_union
 
 FONT = Path(__file__).parent / "dist/FlagsRevamp.ttf"
 # Crosses whose arms have to stay equally thick
-CROSS = set("NO SE DK FI IS FO AX SJ BV GE DO GG GB-ENG GB-ORK GB-ZET GB-PEM GB-DEV GB-CON GB-XCA GB-NBL IT-42 CH DM".split())
+CROSS = set("GB NO SE DK FI IS FO AX SJ BV GE DO GG GB-ENG GB-ORK GB-ZET GB-PEM GB-DEV GB-CON GB-XCA GB-NBL IT-42 CH DM".split())
 WHOLE = {"NP", "IT-34"}  # not a rectangle; ornaments from edge to edge
 
 

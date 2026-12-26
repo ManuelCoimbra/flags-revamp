@@ -152,6 +152,7 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
   borders, which the page loads when it needs them. A new country with parts needs a line in `borders.py` and its file.
 - Flags are not stretched to their land. `flag_fit.py` takes each one in the font apart into cloth, which can have any proportions,
   and charges, which keep theirs. The page weaves the cloth anew for each land and puts the largest charge where there is most room.
-- Where that fits a land better, the flag also turns (`turnOf` in `map-view.js`): crosses and slanted lines most readily, plain
-  stripes last, because upright stripes that lie down can be another country's flag. In the view of one part of the world, a country that
+- Flags bend with the globe (`lay` in `map-view.js`): across the flag is along the parallels, down is along the meridians. They stand
+  upright, crosses have their middle on the land where there is room (`seat`), and only `TURN` leans a flag: Cuba's.
+  In the view of one part of the world, a country that
   goes far beyond it wears its flag on the part that can be seen (`cutOf`): Russia in Europe shows all three stripes.
