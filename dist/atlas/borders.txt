@@ -1,0 +1,18 @@
+Where the borders of the map come from. All were simplified, and some joined or cut.
+
+| File | From | Licence |
+| --- | --- | --- |
+| `AO-past.js` | [geoBoundaries](https://www.geoboundaries.org/) AGO ADM2 (2006), and ADM3 (2014, Instituto Nacional de Estatística) for the communes of Nsosso, Massangano and Viana | Public domain; CC BY 3.0 |
+| `CV-past.js`, `GW-past.js`, `ST-past.js` | geoBoundaries CPV ADM1, GNB ADM2, STP ADM2 (2017), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| `MO-past.js` | © OpenStreetMap contributors, December 2026 | ODbL 1.0 |
+| `MZ-past.js` | geoBoundaries MOZ ADM2 (2019), Instituto Nacional de Estatística, OCHA ROSEA | CC BY 3.0 IGO |
+| `TL-past.js` | geoBoundaries TLS ADM2 (2020), WHO, OCHA ROAP; the posts of Dili joined | CC BY 3.0 IGO |
+| `IN-past.js` | geoBoundaries IND ADM1 (2011), DataMeet India community: the state of Goa and the districts of Daman and Diu | CC BY 2.5 IN |
+| `BH.js`, `BW.js`, `CD.js`, `CV.js`, `CY.js`, `EE.js`, `FI.js`, `GH.js`, `GQ.js`, `GT.js`, `GW.js`, `IR.js`, `IS.js`, `KH.js`, `KI.js`, `KN.js`, `LA.js`, `LK.js`, `LU.js`, `MA.js`, `MU.js`, `MV.js`, `MW.js`, `PL.js`, `RS.js`, `SO.js`, `TH.js`, `TJ.js`, `TN.js`, `TV.js`, `TW.js`, `UG.js`, `YE.js` | geoBoundaries ADM1, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL 1.0 |
+| `AF.js`, `BD.js`, `BI.js`, `DO.js`, `KE.js`, `LB.js`, `LC.js`, `PK.js`, `SB.js`, `TM.js`, `VN.js` | geoBoundaries ADM1, after Wikimedia Commons, Natural Earth (`DO`, `SB`) and RCMRD (`KE`); the 5 provinces of Burundi (2025) and the 34 of Vietnam (2025) are joined from the older ones | Public domain, CC0 |
+| `BS.js`, `CI.js`, `CZ.js`, `LV.js`, `QA.js`, `SC.js`, `TD.js`, `TZ.js` | geoBoundaries ADM1: Haiti GeoPortal; World Bank and OCHA Côte d’Ivoire; Czech Office for Surveying; Geoportal of Latvia; Qatar Open Data Portal; Simple Maps; UNHCR; Tanzania National Bureau of Statistics | CC BY 4.0 |
+| `GN.js`, `LR.js`, `MD.js`, `NP.js`, `PG.js`, `ZA.js` | geoBoundaries ADM1: World Food Programme and OCHA ROWCA; UNMIL and OCHA ROWCA; UNHCR and OCHA FISS; Survey Department of Nepal; National Statistics Office of Papua New Guinea and OCHA ROAP; Municipal Demarcation Board and OCHA ROSEA | CC BY 3.0 IGO |
+| `GL.js` | geoBoundaries GRL ADM1 (2020), after Wikipedia | CC BY-SA 3.0 |
+| `places.js` | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
+
+Without a line here: Natural Earth, public domain.

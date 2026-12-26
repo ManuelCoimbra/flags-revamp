@@ -1,6 +1,8 @@
-// node tests/test_map.js DIR: opens every place of dist/map.html, clicks each one on the map, tries each language and pictures them in DIR.
+// node tests/test_map.js DIR [N/M]: opens every place of dist/map.html, clicks each one on the map, tries each language and pictures them in DIR.
+// With N/M only the Nth of M parts of the places, so that parts can run beside each other; the other checks are in part 1.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const assert = require('assert'), dist = path.join(__dirname, '../dist'), out = process.argv[2];
+const assert = require('assert'), dist = path.join(__dirname, '../dist'), out = process.argv[2], [part, parts] = (process.argv[3] || '1/1').split('/').map(Number);
+assert(part >= 1 && part <= parts, 'part');
 const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f)));
 const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join('') : '\u{1f3f4}' + [...code.replace('-', '').toLowerCase()].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join('') + '\u{e007f}';
 (async () => {
@@ -26,7 +28,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   for (const [code, name] of all) if (towns[code] && !code.startsWith('PT')) assert.equal(name, towns[code].name);
 
   // Every place, a few pages at a time: choose it, then a click on its middle has to find it, unless something smaller lies there
-  const share = async part => {
+  const share = async codes => {
     const p = await open('map.html', wide);
     const wrong = await p.evaluate(async codes => {
       const { places, choose, spot, state, hit } = MAPS, wrong = [], box = document.getElementById('canvas').getBoundingClientRect(), frame = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -43,12 +45,19 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
         if (found !== place) wrong.push([code, 'click finds', found?.code]);
       }
       return wrong;
-    }, part);
+    }, codes);
     await p.context().close();
     return wrong;
   };
-  const codes = all.map(p => p[0]), parts = [0, 1, 2, 3].map(n => codes.slice(Math.floor(n * codes.length / 4), Math.floor((n + 1) * codes.length / 4)));
-  const every = Promise.all(parts.map(share)).then(wrong => wrong.flat(), error => [String(error)]);  // goes on during the other checks
+  const codes = all.map(p => p[0]).filter((c, i) => i % parts === part - 1), pages = parts > 1 ? 2 : 4;
+  const every = Promise.all(Array.from({ length: pages }, (_, n) => share(codes.filter((c, i) => i % pages === n)))).then(wrong => wrong.flat(), error => [String(error)]);  // goes on during the other checks
+  const done = async what => {
+    assert.deepEqual(await every, []);
+    assert.deepEqual(errors, []);
+    console.log(`${codes.length} of ${all.length} places opened and found by click${what}: all checks passed`);
+    await browser.close(); server.close();
+  };
+  if (part > 1) return done('');
 
   // The map is drawn while the file of the chosen town is still on the way
   const slow = await open('map.html', wide);
@@ -123,8 +132,5 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     if (lang) assert(!/Tap a place|Zoom in|Copy flag|Today:|Show all|Borders,|Disputed|colonies have/.test(await phone.content().then(t => t.replace(/<!--[\s\S]*?-->/g, ''))), lang);
     await phone.context().close();
   }));
-  assert.deepEqual(await every, []);
-  assert.deepEqual(errors, []);
-  console.log(`${all.length} places opened and found by click, six languages: all checks passed`);
-  await browser.close(); server.close();
+  await done(', six languages');
 })().catch(e => { console.error(e); process.exit(1); });

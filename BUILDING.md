@@ -101,7 +101,7 @@ python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf, FlagsRevampOvers
 python3 tests/test_towns.py && node tests/test_towns.js
 python3 atlas.py             # makes dist/atlas/, dist/map-arms.webp and dist/map-overseas.webp
 python3 translate.py
-node tests/test_map.js DIR
+node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DIR 1/6, 2/6 …
 ```
 
 - A flag is a black flag with the tag characters of `pt` and the number that the statistics office gives the place:

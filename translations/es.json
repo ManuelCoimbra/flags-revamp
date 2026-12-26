@@ -144,6 +144,8 @@
     "; British counties: this map made use of data provided by the ": "; condados británicos: este mapa ha usado datos proporcionados por el ",
     "; Cabo Verde, Guinea-Bissau, Macau, São Tomé and Príncipe: ": "; Cabo Verde, Guinea-Bisáu, Macao, Santo Tomé y Príncipe: ",
     "; Mozambique and East Timor: ": "; Mozambique y Timor Oriental: ",
+    "; many other countries: geoBoundaries, OpenStreetMap contributors and others, ": "; muchos otros países: geoBoundaries, colaboradores de OpenStreetMap y otros, ",
+    "with their licences here": "con sus licencias aquí",
     ". Positions: ": ". Posiciones: ",
     "district: \"District of {}\"": "district: \"Distrito de {}\"",
     "today: \"Today: {}\"": "today: \"Hoy: {}\"",

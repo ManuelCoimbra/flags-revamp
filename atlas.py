@@ -43,6 +43,7 @@ WITHIN = {
     "019": "AG AI AR AW BB BL BM BO BQ BR BS BZ CA CL CO CR CU CW DM DO EC FK GD GF GL GP GS GT GY HN HT JM KN KY LC MF MQ MS MX NI PA PE PM PR PY SR SV SX TC TT US UY VC VE VG VI",
     "009": "AS AU CC CK CX FJ FM GU KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS"}
 ENGLISH_PARTS = picker.subdivisions("en")
+NEWER = json.loads((ROOT / "source/borders/names.json").read_text("utf-8"))  # parts that Unicode's names do not have yet, or have under a code that means another now
 CELL, COLUMNS = (112, 136), 20
 CROP = (182, 14, 386, 469)  # of the drawing: the arms with the crown and scroll
 MONTHS = "January February March April May June July August September October November December".split()
@@ -227,9 +228,11 @@ def names_in(lang, codes):
         if code in known:
             text, name, pt, more = known[code]
             out[code] = {"en": name, "pt": pt, "pt-BR": more[1] if len(more) > 1 else pt}.get(lang) or local.get(text, [name])[0]
-        elif "-" in code and (found := parts.get(code.replace("-", ""))):
+        elif newer := NEWER["every language"].get(code) or NEWER.get(lang, {}).get(code):
+            out[code] = newer
+        elif "-" in code and (found := parts.get(NEWER["code in Unicode"].get(code, code).replace("-", ""))):
             out[code] = picker.clean(lang, found)
-        elif "-" in code and lang != "en" and (found := ENGLISH_PARTS.get(code.replace("-", ""))):
+        elif "-" in code and lang != "en" and (found := ENGLISH_PARTS.get(NEWER["code in Unicode"].get(code, code).replace("-", ""))):
             out[code] = picker.clean("en", found)
     for code in VIEWS:
         out[code] = lands[code] if lands else ENGLISH[code]
@@ -246,10 +249,12 @@ def compact(data):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    sources = (ROOT / "source/borders/README.md").read_text("utf-8")
+    write("borders.txt", "Where the borders of the map come from. All were simplified, and some joined or cut.\n\n" + sources[sources.index("| File"):sources.index("\n\n`codes.json`")].replace(".json`", ".js`") + "\n\nWithout a line here: Natural Earth, public domain.\n")
     boxes = flags_of_font()
     towns = {c: t | {"font": "Flags Revamp Towns"} for c, t in json.loads((ROOT / "towns.json").read_text()).items()} | json.loads((ROOT / "overseas.json").read_text())
     draw = {f"PT-{c}": d for c, d in portugal.T.items()} | {c: d for c, d in draw_towns.TOWNS.items() if len(c) == 7} | {c: d for c, d in overseas.T.items() if towns[c]["kind"] != "territory"}
-    files = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "source/borders").glob("*.json")) if p.stem != "places"} | {"PT": portuguese()}
+    files = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "source/borders").glob("*.json")) if p.stem not in ("places", "codes", "names")} | {"PT": portuguese()}
     for c in PAST:  # today's provinces are not those of colonial times: the towns are parts of the colony itself
         files[f"{c}-past"]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[f"{c}-past"]["parts"] if polygons]
     pages, tree, drawn = {"PT": [], "": []}, [], set()

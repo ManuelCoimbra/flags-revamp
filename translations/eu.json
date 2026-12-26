@@ -144,6 +144,8 @@
     "; British counties: this map made use of data provided by the ": "; konderri britainiarrak: mapa honek proiektu honen datuak erabili ditu: ",
     "; Cabo Verde, Guinea-Bissau, Macau, São Tomé and Príncipe: ": "; Cabo Verde, Ginea Bissau, Macau, Sao Tome eta Principe: ",
     "; Mozambique and East Timor: ": "; Mozambike eta Ekialdeko Timor: ",
+    "; many other countries: geoBoundaries, OpenStreetMap contributors and others, ": "; beste herrialde asko: geoBoundaries, OpenStreetMap-eko laguntzaileak eta beste batzuk, ",
+    "with their licences here": "lizentziak hemen",
     ". Positions: ": ". Kokapenak: ",
     "district: \"District of {}\"": "district: \"Barrutia: {}\"",
     "today: \"Today: {}\"": "today: \"Gaur: {}\"",
