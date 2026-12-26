@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Make dist/FlagsRevampTowns.ttf from towns/, and dist/FlagsRevampOverseasTowns.ttf from towns-overseas/: fonts of their own, as Flags Revamp has no room for more glyphs.
+"""Make dist/FlagsRevampTowns.ttf from towns/, dist/FlagsRevampOverseasTowns.ttf from towns-overseas/, and dist/FlagsRevampRegions.ttf from regions/: fonts of their own, as Flags Revamp has no room for more glyphs.
 
 A town is typed like a region (black flag, tags, cancel tag), with the number that its country's statistics office gives
 it: Setúbal is pt1512. The towns of the former colonies have four letters of their name of then: Nova Lisboa is aonlis. Unicode does not list these, so other fonts show a black flag, and so does Flags Revamp:
 where both are named, this one has to come first. It gives up a sequence that it does not know, so that the other gets it.
+Names of folders after the command make only their fonts.
 """
 import hashlib
 import inspect
@@ -11,6 +12,7 @@ import json
 import multiprocessing
 import pickle
 import string
+import sys
 from pathlib import Path
 
 import pathops
@@ -187,28 +189,30 @@ def make(art, family):
 
 def part(job):
     """One district for the web: a page fetches those that it shows."""
-    district, art = job
-    font, _ = make(art, f"{FAMILY} {district}")
+    family, district, art = job
+    font, _ = make(art, f"{family} {district}")
     font.flavor = "woff2"
     font.save(WEB / f"{district}.woff2")
 
 
 # The font, its list, its drawings, and how much of a code names the part of it that a page can fetch
-FONTS = ((FAMILY, "towns.json", "towns", 5), ("Flags Revamp Overseas Towns", "overseas.json", "towns-overseas", 2))
+FONTS = ((FAMILY, "towns.json", "towns", 5), ("Flags Revamp Overseas Towns", "overseas.json", "towns-overseas", 2), ("Flags Revamp Regions", "regions.json", "regions", 2))
 
 
 def main():
     WEB.mkdir(exist_ok=True)
     with multiprocessing.Pool() as pool:
         for family, names, folder, n in FONTS:
+            if sys.argv[1:] and folder not in sys.argv[1:]:
+                continue
             codes = sorted(json.loads((ROOT / names).read_text()), key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
             art = dict(zip(codes, pool.map(cached, [ROOT / folder / f"{code}.svg" for code in codes], chunksize=1)))
-            parts = pool.map_async(part, [(d, {c: a for c, a in art.items() if c[:n] == d}) for d in sorted({c[:n] for c in codes})], chunksize=1)
+            parts = pool.map_async(part, [(FAMILY if names != "regions.json" else family, d, {c: a for c, a in art.items() if c[:n] == d}) for d in sorted({c[:n] for c in codes})], chunksize=1)
             font, size = make(art, family)
             out = ROOT / f"dist/{family.replace(' ', '')}.ttf"
             font.save(out)
             parts.get()
-            print(out.name, len(codes), "towns,", out.stat().st_size, "bytes,", size)
+            print(out.name, len(codes), "flags,", out.stat().st_size, "bytes,", size)
     print("dist/towns/", sum(p.stat().st_size for p in WEB.iterdir()), "bytes")
 
 

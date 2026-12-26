@@ -28,7 +28,9 @@ SARK = Point(-2.361, 49.433).buffer(.020)  # too small for Natural Earth: only i
 IRELAND = {"IE-C": {"IE-G", "IE-MO", "IE-SO", "IE-RN", "IE-LM"}, "IE-U": {"IE-DL", "IE-CN", "IE-MN"}, "IE-M": {"IE-CO", "IE-KY", "IE-LK", "IE-CE", "IE-TA", "IE-WD"}}
 SPAIN = {"Andalucía": "AN", "Aragón": "AR", "Asturias": "AS", "Canary Is.": "CN", "Cantabria": "CB", "Castilla y León": "CL", "Castilla-La Mancha": "CM", "Cataluña": "CT", "Ceuta": "CE", "Melilla": "ML",
          "Extremadura": "EX", "Foral de Navarra": "NC", "Galicia": "GA", "Islas Baleares": "IB", "La Rioja": "RI", "Madrid": "MD", "Murcia": "MC", "País Vasco": "PV", "Valenciana": "VC"}
-COUNTIES = {"Anglesey": "AGY", "Brecknockshire": "XBR", "Caernarfonshire": "XCR", "Caithness": "XCA", "Cornwall": "CON", "Devon": "DEV", "Dorset": "DOR", "Flintshire": "FLN", "Kirkcudbrightshire": "XKD", "Merionethshire": "XME", "Merioneth": "XME",
+# Those of ISO 3166-2 where a county of today has the same name, else X and two letters, as others do for the counties of Wales
+COUNTIES = {"Aberdeenshire": "ABD", "Banffshire": "XBA", "Bedfordshire": "XBD", "Berkshire": "XBE", "Berwickshire": "XBW", "Buckinghamshire": "BKM", "Cambridgeshire": "CAM", "Cardiganshire": "CGN", "Cheshire": "XCH", "Cumberland": "XCU", "Derbyshire": "DBY", "Durham": "DUR", "East Lothian": "ELN", "Essex": "ESS", "Glamorgan": "XGL", "Gloucestershire": "GLS", "Hampshire": "HAM", "Herefordshire": "HEF", "Hertfordshire": "HRT", "Huntingdonshire": "XHU", "Kent": "KEN", "Lancashire": "LAN", "Leicestershire": "LEC", "Lincolnshire": "LIN", "Middlesex": "XMI", "Morayshire": "MRY", "Norfolk": "NFK", "Northamptonshire": "NTH", "Nottinghamshire": "NTT", "Oxfordshire": "OXF", "Rutland": "RUT", "Shropshire": "SHR", "Somerset": "SOM", "Staffordshire": "STS", "Suffolk": "SFK", "Sussex": "XSX", "Sutherland": "XSU", "Warwickshire": "WAR", "Westmorland": "XWE", "Wiltshire": "WIL", "Worcestershire": "WOR", "Yorkshire": "XYK",
+            "Anglesey": "AGY", "Brecknockshire": "XBR", "Caernarfonshire": "XCR", "Caithness": "XCA", "Cornwall": "CON", "Devon": "DEV", "Dorset": "DOR", "Flintshire": "FLN", "Kirkcudbrightshire": "XKD", "Merionethshire": "XME", "Merioneth": "XME",
             "Monmouthshire": "MON", "Northumberland": "NBL", "Orkney": "ORK", "Pembrokeshire": "PEM", "Shetland": "ZET", "Surrey": "SRY"}
 NATIONS = {"England": "GB-ENG", "Scotland": "GB-SCT", "Wales": "GB-WLS", "Northern Ireland": "GB-NIR"}
 KM = 111.200
@@ -150,8 +152,8 @@ def britain(folder):
     for f in read(folder, "counties"):
         name, g = f["properties"]["NAME"], shape(f["geometry"]).buffer(0)
         code = COUNTIES.get(name)
-        out.append((f"GB-{code}" if code else f"GB.{f['properties']['HCS_CODE']}", NATIONS[biggest(g, nations.items())], tidy(g, 3), *([] if code else [name])))
-    assert sum("." not in c for c, *_ in out) == 20, [c for c, *_ in out if "." not in c]
+        out.append((f"GB-{code}" if code else f"GB.{f['properties']['HCS_CODE']}", NATIONS[biggest(g, nations.items())], tidy(g, 3), *([name] if not code or code[0] == "X" and code not in ("XBR", "XCR", "XCA", "XKD", "XME") else [])))
+    assert sum("." not in c for c, *_ in out) == 62, [c for c, *_ in out if "." not in c]
     return out
 
 

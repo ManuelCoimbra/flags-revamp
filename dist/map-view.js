@@ -20,6 +20,7 @@ const isTown = p => p.code.length > 6 && p.code[2] === "-";
 const country = p => { while (p.up) p = places.get(p.up); return p };
 const path = p => { const out = [p]; while (p.up) out.unshift(p = places.get(p.up)); return out };
 const flagged = p => p.code in TREE.flags;
+const apart = new Set(TREE.apart);  // flags in a font of their own, Flags Revamp Regions: a page fetches one country of it
 const tag = text => "\u{1f3f4}" + [...text.toLowerCase()].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join("") + "\u{e007f}";
 const sequence = code => code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join("") : tag(code.replace("-", ""));
 
@@ -202,8 +203,8 @@ function picture(code, high) {
   const [x0, y0, x1, y1] = TREE.flags[code][0], size = step / (y1 - y0) * 1000, c = document.createElement("canvas"), x = c.getContext("2d");
   c.height = step; c.width = Math.round((x1 - x0) * size / 1000);
   x.fillStyle = code === "NP" ? "#dc143c" : "#fff"; x.fillRect(0, 0, c.width, c.height);
-  x.font = `${size}px "Flags Revamp"`; x.fillStyle = "#000"; x.fillText(sequence(code), -x0 * size / 1000, y1 * size / 1000);
-  if (fontsReady) pictures.set(key, c);
+  x.font = `${size}px ${apart.has(code) ? font(code) : '"Flags Revamp"'}`; x.fillStyle = "#000"; x.fillText(sequence(code), -x0 * size / 1000, y1 * size / 1000);
+  if (apart.has(code) ? loaded.has(code.slice(0, 2)) : fontsReady) pictures.set(key, c);
   return c;
 }
 let fontsReady = false;
@@ -242,7 +243,7 @@ function turned(dots, a, [cx, cy]) {
   for (const [x, y] of dots) { const u = cx + (x - cx) * c + (y - cy) * s, v = cy - (x - cx) * s + (y - cy) * c; if (u < b[0]) b[0] = u; if (u > b[2]) b[2] = u; if (v < b[1]) b[1] = v; if (v > b[3]) b[3] = v }
   return b;
 }
-function turnOf(d, g) {
+function turnOf(d, g, land) {
   if (d.kind === "plain") return 0;
   const middle = [(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], bands = d.bands ??= d.kind === "axis" && !d.cross && d.cloth.every(([, c]) => { const b = boxOf(c.flatMap((x, i) => i % 2 ? [] : [[x, c[i + 1]]])); return b[2] - b[0] > .970 * d.W || b[3] - b[1] > .970 * d.H });
   const centre = d.crossing ??= d.cross ? d.stops.map((v, i) => { const own = v.slice(1, -1); return own.length ? (Math.min(...own) + Math.max(...own)) / 2 / [d.W, d.H][i] : .5 }) : null;
@@ -250,9 +251,9 @@ function turnOf(d, g) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   const cost = a => {
     const b = turned(g.dots, a * Math.PI / 180, middle), w = b[2] - b[0], h = b[3] - b[1], t = Math.abs(a) / 90;
-    return Math.abs(Math.log(w / h * d.H / d.W)) * (bands || d.cross ? .350 : .500) + .900 * Math.log(w * h / g.area) + (bands ? .850 * t * t + (t > .600 ? .500 : 0) : (d.cross ? .300 : .550) * t * t) + (a < -65 ? .080 : 0) + (centre && !onLand(b, a * Math.PI / 180) ? .400 : 0);
+    return Math.abs(Math.log(w / h * d.H / d.W)) * (d.cross ? .700 : bands ? .350 : land ? .700 : .500) + .900 * Math.log(w * h / g.area) + (bands ? .850 * t * t + (t > .600 ? .500 : 0) : (d.cross || land ? .300 : .550) * t * t) + (a < -65 ? .080 : 0) + (centre && !onLand(b, a * Math.PI / 180) ? .400 : 0);
   };
-  let best = [cost(0) - (d.cross ? .160 : .280), 0];
+  let best = [cost(0) - (d.cross || land ? .160 : .280), 0];
   for (let a = -90; a <= 90; a += 5) { const c = cost(a); if (a && c < best[0]) best = [c, a] }
   ctx.restore();
   return best[1];
@@ -278,7 +279,7 @@ function wear(p, s) {
   const d = designOf(p.code), {W, H, main} = d;
   let largest = s.groups[0];
   for (const g of s.groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
-  const turn = largest && !cutOf(largest) ? largest.turn ??= turnOf(d, largest) : 0, angle = turn * Math.PI / 180;
+  const turn = largest && !cutOf(largest) ? largest.turn ??= turnOf(d, largest, !p.up) : 0, angle = turn * Math.PI / 180;
   for (const land of s.groups) {
     if (!visible(land.box)) continue;
     let g = land;
@@ -506,9 +507,9 @@ function bars() {
 }
 
 // ---- The card of a place
-const fonts = new Map(), font = code => {
+const fonts = new Map(), loaded = new Set(), font = code => {
   const id = code.startsWith("PT-") ? code.slice(0, 5) : code.slice(0, 2);
-  if (!fonts.has(id)) { const f = new FontFace(`Towns ${id}`, `url(towns/${id}.woff2)`); document.fonts.add(f); fonts.set(id, f.load().catch(() => fonts.delete(id))) }
+  if (!fonts.has(id)) { const f = new FontFace(`Towns ${id}`, `url(towns/${id}.woff2)`); document.fonts.add(f); fonts.set(id, f.load().then(() => { loaded.add(id); redraw() }, () => fonts.delete(id))) }
   return `"Towns ${id}"`;
 };
 const when = date => { if (!Intl.DateTimeFormat.supportedLocalesOf(lang).length) return date.replace(/-/g, "/"); const parts = date.split("-").map(Number); return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).toLocaleDateString(lang === "en" ? "en-GB" : lang, {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}) };
@@ -523,7 +524,7 @@ function card(p) {
   const town = isTown(p), capital = p.part?.capital, worn = capital || p.code, flag = town || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), count = p.kids.length;
   const note = capital ? T.capital.replace("{}", places.get(capital).name) : town ? (old ? T.historical + " " : "") + cite(p) : flag ? "" : T.flagless;
   const more = (TREE.more[p.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button></figure>`).join("");
-  $("town").innerHTML = (flag ? `<i id="flag"${town || capital ? ` style='font-family:${font(worn)}'` : ""} aria-hidden="true">${sequence(worn)}</i>` : "") +
+  $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(worn) ? ` style='font-family:${font(worn)}'` : ""} aria-hidden="true">${sequence(worn)}</i>` : "") +
     `<h2>${esc(p.up ? district(p) : p.name)}</h2><div>${p.today || up ? `<p>${esc(p.today ? T.today.replace("{}", p.today) : "")}${p.today && up ? "<br>" : ""}${esc(up)}</p>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div>` +
     `<div class="do">${flag ? `<button data-copy="${worn}">${T.copy}</button>` : ""}${count && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", count))}</button>` : ""}</div><small id="note" role="status"></small>` +
     (more ? `<details class="more"><summary>${esc(T.colony)}</summary><div>${more}</div></details>` : "") + `<button id="close" aria-label="${T.close}">×</button>`;
@@ -551,7 +552,7 @@ const within = (p, q) => q.view ? q.kids.includes(country(p)) : path(p).includes
 const mark = () => { for (const b of $("list").querySelectorAll("[data-n]")) b.toggleAttribute("aria-current", chosen?.code === b.dataset.n) };
 
 // ---- The list and the search
-function row(p) { const flag = !isTown(p) && flagged(p); return `<button data-n="${p.code}">${flag ? `<i aria-hidden="true">${sequence(p.code)}</i>` : ""}<span>${esc(p.today ? `${p.name} (${p.today})` : p.name)}</span>${p.kids.length ? `<small>${p.kids.length}</small>` : ""}</button>` }
+function row(p) { const flag = !isTown(p) && flagged(p); return `<button data-n="${p.code}">${flag ? `<i${apart.has(p.code) ? ` style='font-family:${font(p.code)}'` : ""} aria-hidden="true">${sequence(p.code)}</i>` : ""}<span>${esc(p.today ? `${p.name} (${p.today})` : p.name)}</span>${p.kids.length ? `<small>${p.kids.length}</small>` : ""}</button>` }
 function list() {
   const words = plain($("search").value.trim()).split(/\s+/).filter(Boolean), by = (a, b) => sort(a.name, b.name);
   $("clear").hidden = !$("search").value;
@@ -637,7 +638,7 @@ $("town").onclick = async e => {
   if (e.target.id === "close") return choose(null);
   opener(e);
   const code = e.target.dataset.copy;
-  if (code) { const done = await copy(sequence(code)); $("note").textContent = done ? `${T.copied}. ${code.length > 6 ? T.note.replace("{}", code.startsWith("PT-") ? "Flags Revamp Towns" : "Flags Revamp Overseas Towns") : ""}` : T.failed }
+  if (code) { const done = await copy(sequence(code)); $("note").textContent = done ? `${T.copied}. ${code.length > 6 || apart.has(code) ? T.note.replace("{}", apart.has(code) ? "Flags Revamp Regions" : code.startsWith("PT-") ? "Flags Revamp Towns" : "Flags Revamp Overseas Towns") : ""}` : T.failed }
 };
 dark.onchange = redraw;
 new MutationObserver(redraw).observe(document.documentElement, {attributeFilter: ["data-theme"]});

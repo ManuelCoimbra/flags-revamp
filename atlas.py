@@ -24,11 +24,13 @@ import flag_fit
 import overseas
 import picker
 import portugal
+from build_towns import sequence
 from limits import FRAMES, UNIT
 
 ROOT = Path(__file__).resolve().parent
 OUT, KM = ROOT / "dist/atlas", 111.200
 ROWS = [json.loads(line.rstrip(",\n")) for line in (ROOT / "dist/picker.js").read_text("utf-8").splitlines() if line.startswith('["')]
+REGIONS = json.loads((ROOT / "regions.json").read_text())  # those with their flag in Flags Revamp Regions
 # The world and its parts, by their number for the United Nations. What the map shows of each at first: degrees west, south, east, north
 VIEWS = {"001": [], "150": [-24, 34.500, 42, 71.500], "002": [-19, -36, 52, 38], "142": [26, -11, 146, 60], "019": [-168, -56, -34, 72], "009": [111, -48, 180, 12]}
 ENGLISH = {"001": "World", "150": "Europe", "002": "Africa", "142": "Asia", "019": "Americas", "009": "Oceania"}
@@ -199,13 +201,13 @@ def portuguese():
 
 def flags_of_font():
     """{code: its flag taken apart, see flag_fit.py}. Kept in .cache, since it takes half a minute."""
-    mark = hashlib.sha256(b"".join((ROOT / f).read_bytes() for f in ("dist/FlagsRevamp.ttf", "flag_fit.py"))).hexdigest()[:16]
+    mark = hashlib.sha256(b"".join((ROOT / f).read_bytes() for f in ("dist/FlagsRevamp.ttf", "dist/FlagsRevampRegions.ttf", "flag_fit.py"))).hexdigest()[:16]
     cache = ROOT / f".cache/fit-{mark}.json"
     if not cache.exists():
         cache.parent.mkdir(exist_ok=True)
         for old in cache.parent.glob("fit-*.json"):
             old.unlink()
-        cache.write_text(json.dumps(flag_fit.flags([(r[0], r[3]) for r in ROWS if r[2] in ("Countries", "Regions") and r[3]])))
+        cache.write_text(json.dumps(flag_fit.flags([(r[0], r[3]) for r in ROWS if r[2] in ("Countries", "Regions") and r[3]]) | flag_fit.flags([(sequence(c), c) for c in REGIONS], ROOT / "dist/FlagsRevampRegions.ttf")))
     return json.loads(cache.read_text())
 
 
@@ -296,7 +298,7 @@ def main():
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in codes if c in shown}, "files": sorted(set(files) - {"world"}), "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in codes if c in shown}, "apart": sorted(set(REGIONS) & shown), "files": sorted(set(files) - {"world"}), "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
     write("tree.js", "// Written by atlas.py. Every place on the map: code, what it is part of, name, name today. Then the box of each flag in the font.\nconst TREE = " + compact(head) + ";\n")
     for lang in ("en", "pt", "pt-BR", *picker.TRANSLATED):
         names = names_in(lang, codes)

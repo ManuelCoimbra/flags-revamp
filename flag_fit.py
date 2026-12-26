@@ -16,7 +16,7 @@ from shapely.ops import unary_union
 FONT = Path(__file__).parent / "dist/FlagsRevamp.ttf"
 # Crosses whose arms have to stay equally thick
 CROSS = set("NO SE DK FI IS FO AX SJ BV GE DO GG GB-ENG GB-ORK GB-ZET GB-PEM GB-DEV GB-CON GB-XCA GB-NBL IT-42 CH DM".split())
-WHOLE = {"NP"}  # not a rectangle
+WHOLE = {"NP", "IT-34"}  # not a rectangle; ornaments from edge to edge
 
 
 def flat(value):
@@ -41,10 +41,10 @@ def flat(value):
     return [c for c in out if len(c) > 2]
 
 
-def flags(rows):
+def flags(rows, path=FONT):
     """{code: [box in thousandths of the letters' size, cloth, charges, main]} for (text, code) of flags."""
-    font = TTFont(FONT)
-    shaper, order, glyphs, em = hb.Font(hb.Face(hb.Blob.from_file_path(str(FONT)))), font.getGlyphOrder(), font.getGlyphSet(), font["head"].unitsPerEm
+    font = TTFont(path)
+    shaper, order, glyphs, em = hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), font.getGlyphOrder(), font.getGlyphSet(), font["head"].unitsPerEm
     table, palette = font["COLR"].table, font["CPAL"].palettes[0]
     layers = {r.BaseGlyph: table.LayerRecordArray.LayerRecord[r.FirstLayerIndex:r.FirstLayerIndex + r.NumLayers] for r in table.BaseGlyphRecordArray.BaseGlyphRecord}
     out = {}
