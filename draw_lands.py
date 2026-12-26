@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw flags of regions of Finland, Norway, Argentina, Chile, Colombia, Paraguay, Uruguay and Malaysia, after their laws and official descriptions.
+"""Draw flags of regions of Finland, Norway, Argentina, Chile, Colombia, Paraguay, Uruguay, Malaysia and Britain, after their laws and official descriptions.
 
 They are our own shapes. draw_regions.py writes them into regions/.
 """
@@ -788,7 +788,26 @@ def kelantan():
     return w, h, rect(0, 0, w, h, "#cc0000") + group(out + group(star(27, WHITE), 0, -52), w / 2, h / 2 + h * .085, h * .0036)
 
 
+def open_crown(fill, line):
+    """An old open crown of three leaves on tall points, wider above. 77 wide, 56 high, its foot at 0."""
+    out = path("M-26 0L-34 -39L-31 -40L-14 -20L-2.500 -44H2.500L14 -20L31 -40L34 -39L26 0C14 4 -14 4 -26 0z", fill, width=0)
+    for x, y in ((-33, -40), (0, -43), (33, -40)):
+        out += group("".join(circle(a, b, 4.800, fill) for a, b in ((-5.500, -2), (5.500, -2), (0, -8.500))) + path("M-4 -6H4L2.500 4H-2.500z", fill, width=0), x, y)
+    return out + path("M-24.500 -9C-12 -15 12 -15 24.500 -9M-11 -18L0 -13L11 -18", line=line, width=1.600) + group(path("M0 -4.500L4.500 0L0 4.500L-4.500 0z", fill, line, 1.400), 0, -19) + path("M-29 -14L-26 -19M29 -14L26 -19", line=line, width=1.400)
+
+
+def cambridgeshire():
+    """UK Flag Registry, 1 February 2015, by Brady Ells: two wavy bars in Cambridge's light blue between three gold crowns on blue."""
+    blue, out = "#003da5", ""
+    for y in (94, 134):
+        edge = [(x, y - 7.500 * math.cos(math.radians((x - 72) * 360 / 108))) for x in range(0, 361, 6)]
+        out += path("M" + "L".join(f"{x} {f(v - 10)}" for x, v in edge) + "L" + "L".join(f"{x} {f(v + 10)}" for x, v in reversed(edge)) + "z", "#8cb8ad", width=0)
+    crowns = "".join(group(open_crown("#ffd700", blue), x, y) for x, y in ((73, 66), (287, 66), (180, 205)))
+    return 360, 216, rect(0, 0, 360, 216, blue) + out + crowns
+
+
 DRAWN = {
+    "GB-CAM": cambridgeshire,
     "FI-03": southern_ostrobothnia, "FI-05": kainuu, "FI-07": central_ostrobothnia, "FI-08": central_finland, "FI-09": kymenlaakso, "FI-13": north_karelia, "FI-15": northern_savonia, "FI-16": paijanne, "FI-17": satakunta, "FI-18": uusimaa,
     "NO-11": rogaland, "NO-15": more_og_romsdal, "NO-18": nordland, "NO-42": agder, "NO-50": trondelag,
     "CO-AMA": amazonas, "CO-CAQ": caqueta, "CO-CAS": casanare, "CO-CUN": cundinamarca, "CO-GUV": guaviare, "CO-MAG": magdalena, "CO-NSA": norte_de_santander, "CO-RIS": risaralda, "CO-SUC": sucre, "CO-VAU": vaupes,
