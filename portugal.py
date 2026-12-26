@@ -16,14 +16,16 @@ from draw_towns import Arms, gyronny, quarterly, quina, quinas, santiago
 from metals import GOLD, SILVER
 
 T = {}
-SHADES = {"y": GOLD, "w": "#fff", "r": RED, "b": BLUE, "g": GREEN, "p": PURPLE, "k": BLACK}
+SHADES = {"y": GOLD, "w": "#fff", "r": RED, "b": BLUE, "g": GREEN, "p": PURPLE, "k": BLACK, "o": "#f07a14"}
 S, G, R, B, V, P, K = SILVER, GOLD, RED, BLUE, GREEN, PURPLE, BLACK
 M = flipped
 
 
 def cloth(text):
-    """G yg: eight wedges, yellow and green. g: in the older wording. Q: quarters. X: yellow at the sides. y: one colour."""
+    """G yg: eight wedges, yellow and green. g: in the older wording. Q: quarters. X: yellow at the sides. 4 abcd: four quarters. y: one colour."""
     kind, _, two = text.partition(" ")
+    if kind == "4":
+        return "".join(rect(375 * (i % 2), 250 * (i // 2), 375, 250, SHADES[c]) for i, c in enumerate(two))
     if not two:
         return rect(0, 0, 750, 500, SHADES[kind])
     a, b = (SHADES[c] for c in two)

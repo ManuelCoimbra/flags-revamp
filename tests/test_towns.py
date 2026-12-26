@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check dist/FlagsRevampTowns.ttf: every town, its number, and that it leaves other flags to other fonts."""
+"""Check the two fonts of towns: every town, its code, and that they leave other flags to other fonts."""
 import json
 import sys
 from pathlib import Path
@@ -12,40 +12,42 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build_towns import sequence
 
-path = ROOT / "dist/FlagsRevampTowns.ttf"
-font, towns = TTFont(path), json.loads((ROOT / "towns.json").read_text())
-shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
-order = font.getGlyphOrder()
-table = font["COLR"].table
-records = table.LayerRecordArray.LayerRecord
-flat = {r.BaseGlyph: [(l.LayerGlyph, l.PaletteIndex) for l in records[r.FirstLayerIndex:r.FirstLayerIndex + r.NumLayers]] for r in table.BaseGlyphRecordArray.BaseGlyphRecord}
-new = {n: [p["Glyph"] for p in v["Layers"]] for n, v in unbuildColrV1(table.LayerList, table.BaseGlyphList).items()}
 
 
-def shape(text):
-    buffer = hb.Buffer()
-    buffer.add_str(text)
-    buffer.guess_segment_properties()
-    hb.shape(shaper, buffer)
-    return [order[i.codepoint] for i in buffer.glyph_infos]
+def check(name, listed, folder, kinds, strangers, lengths):
+    path, towns = ROOT / f"dist/{name}.ttf", json.loads((ROOT / listed).read_text())
+    font = TTFont(path)
+    shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+    order = font.getGlyphOrder()
+    table = font["COLR"].table
+    records = table.LayerRecordArray.LayerRecord
+    flat = {r.BaseGlyph: [(l.LayerGlyph, l.PaletteIndex) for l in records[r.FirstLayerIndex:r.FirstLayerIndex + r.NumLayers]] for r in table.BaseGlyphRecordArray.BaseGlyphRecord}
+    new = {n: [p["Glyph"] for p in v["Layers"]] for n, v in unbuildColrV1(table.LayerList, table.BaseGlyphList).items()}
+
+    def shape(text):
+        buffer = hb.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        hb.shape(shaper, buffer)
+        return [order[i.codepoint] for i in buffer.glyph_infos]
+
+    for code, town in towns.items():
+        glyph = code.replace("-", "")
+        assert shape(sequence(code)) == [glyph], (code, shape(sequence(code)))
+        assert shape(sequence(code) * 2) == [glyph, glyph], code
+        assert len(flat[glyph]) > 20, code
+        assert new[glyph] == [g for g, _ in flat[glyph]], code  # both versions draw the same shapes
+        assert font["glyf"][glyph].numberOfContours > 5, code
+        assert (ROOT / folder / f"{code}.svg").exists() and town["description"], code
+        assert town["kind"] in kinds and len(code) == lengths.get(town["kind"], 7), code
+    for code in strangers:  # not in this font: a missing glyph somewhere
+        assert ".notdef" in shape(sequence(code)), code
+    assert shape("\U0001F3F4") == ["flag"]
+    for style in ("", "-Bold", "Only"):
+        other = TTFont(ROOT / f"dist/FlagsRevamp{style}.ttf")
+        assert (other["hhea"].ascent, other["hhea"].descent) == (font["hhea"].ascent, font["hhea"].descent), style
+    print(name, len(towns), "towns,", len(order), "glyphs: all checks passed")
 
 
-for code, town in towns.items():
-    name = code.replace("-", "")
-    assert shape(sequence(code)) == [name], (code, shape(sequence(code)))
-    assert shape(sequence(code) * 2) == [name, name], code
-    assert len(flat[name]) > 20, code
-    assert new[name] == [g for g, _ in flat[name]], code  # both versions draw the same shapes
-    assert font["glyf"][name].numberOfContours > 5, code
-    assert (ROOT / "towns" / f"{code}.svg").exists() and town["description"], code
-    assert len(code) == {"municipality": 7, "parish": 9}[town["kind"]], code
-cmap = font.getBestCmap()
-known = {c.replace("-", "").lower() for c in towns}
-for code in ("PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX"):  # not ours: a missing glyph somewhere
-    text = sequence(code)
-    assert ".notdef" in shape(text), code
-assert shape("\U0001F3F4") == ["flag"]
-for style in ("", "-Bold", "Only"):
-    other = TTFont(ROOT / f"dist/FlagsRevamp{style}.ttf")
-    assert (other["hhea"].ascent, other["hhea"].descent) == (font["hhea"].ascent, font["hhea"].descent), style
-print(len(towns), "towns,", len(order), "glyphs: all checks passed")
+check("FlagsRevampTowns", "towns.json", "towns", {"municipality", "parish"}, ("PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX", "AO-NLIS"), {"parish": 9})
+check("FlagsRevampOverseasTowns", "overseas.json", "towns-overseas", {"city", "town", "village"}, ("AO-LUA", "AO-ZZZZ", "MZ-L", "MZ", "PT-1512", "GB-ENG"), {"city": 7})

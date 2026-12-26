@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Make dist/FlagsRevampTowns.ttf from towns/: a font of its own, as Flags Revamp has no room for more glyphs.
+"""Make dist/FlagsRevampTowns.ttf from towns/, and dist/FlagsRevampOverseasTowns.ttf from towns-overseas/: fonts of their own, as Flags Revamp has no room for more glyphs.
 
 A town is typed like a region (black flag, tags, cancel tag), with the number that its country's statistics office gives
-it: Setúbal is pt1512. Unicode does not list these, so other fonts show a black flag, and so does Flags Revamp:
+it: Setúbal is pt1512. The towns of the former colonies have four letters of their name of then: Nova Lisboa is aonlis. Unicode does not list these, so other fonts show a black flag, and so does Flags Revamp:
 where both are named, this one has to come first. It gives up a sequence that it does not know, so that the other gets it.
 """
 import hashlib
@@ -193,18 +193,22 @@ def part(job):
     font.save(WEB / f"{district}.woff2")
 
 
+# The font, its list, its drawings, and how much of a code names the part of it that a page can fetch
+FONTS = ((FAMILY, "towns.json", "towns", 5), ("Flags Revamp Overseas Towns", "overseas.json", "towns-overseas", 2))
+
+
 def main():
-    towns = json.loads((ROOT / "towns.json").read_text())
-    codes = sorted(towns, key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
     WEB.mkdir(exist_ok=True)
     with multiprocessing.Pool() as pool:
-        art = dict(zip(codes, pool.map(cached, [ROOT / "towns" / f"{code}.svg" for code in codes], chunksize=1)))
-        parts = pool.map_async(part, [(d, {c: a for c, a in art.items() if c[:5] == d}) for d in sorted({c[:5] for c in codes})], chunksize=1)
-        font, size = make(art, FAMILY)
-        out = ROOT / "dist/FlagsRevampTowns.ttf"
-        font.save(out)
-        parts.get()
-    print(out.name, len(codes), "towns,", out.stat().st_size, "bytes,", size)
+        for family, names, folder, n in FONTS:
+            codes = sorted(json.loads((ROOT / names).read_text()), key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
+            art = dict(zip(codes, pool.map(cached, [ROOT / folder / f"{code}.svg" for code in codes], chunksize=1)))
+            parts = pool.map_async(part, [(d, {c: a for c, a in art.items() if c[:n] == d}) for d in sorted({c[:n] for c in codes})], chunksize=1)
+            font, size = make(art, family)
+            out = ROOT / f"dist/{family.replace(' ', '')}.ttf"
+            font.save(out)
+            parts.get()
+            print(out.name, len(codes), "towns,", out.stat().st_size, "bytes,", size)
     print("dist/towns/", sum(p.stat().st_size for p in WEB.iterdir()), "bytes")
 
 

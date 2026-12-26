@@ -89,14 +89,15 @@ Mongolian, N'Ko and Tifinagh; those use the nearest style.
 - A stray vowel mark or joiner outside a word may be placed slightly differently than in the Noto fonts.
 - Letters that come from two of the web files, such as "Če", lose their kerning.
 
-## The towns font (a trial)
+## The towns fonts (a trial)
 
 `FlagsRevampTowns.ttf` is a separate font, because the main one has almost no room left for more glyphs. It has the 308
 municipalities of Portugal and two parishes, Quinta do Conde and Azeitão. Their look can still change.
 
 ```sh
 python3 draw_towns.py        # draws towns/*.svg
-python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf
+python3 overseas.py          # draws towns-overseas/*.svg
+python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf and dist/FlagsRevampOverseasTowns.ttf
 python3 tests/test_towns.py && node tests/test_towns.js
 python3 town_map.py          # makes dist/map.js and dist/map-arms.webp
 node tests/test_map.js DIR
@@ -114,9 +115,26 @@ node tests/test_map.js DIR
 - The shine is a gradient (COLR version 1). Programs that only know version 0 show the same shapes in flat gold and silver.
 - Caldas da Rainha uses arms that were never approved, so there is no official description of them.
 - `build_towns.py` needs some ten seconds of computing for each new or changed town and keeps the results in `.cache/`. It
-  also makes `dist/towns/`, a small font for each district, which the map fetches when it shows one of its towns.
+  also makes `dist/towns/`, a small font for each district, which the map fetches when it shows one of its towns, and
+  one for each country overseas, which no page uses yet.
 - The map, `dist/map.html`, takes its borders from `source/caop/`, whose readme says where they are from.
 - The gold letters of Horta are from [Cinzel](https://github.com/NDISCOVER/Cinzel), and those
   around the shield of Elvas from [Libre Bodoni](https://github.com/googlefonts/Libre-Bodoni), under the same licence as Belleza.
 - The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
   (`source/belleza/OFL.txt`).
+
+### Towns of the former colonies
+
+`FlagsRevampOverseasTowns.ttf` has 130 cities, towns and villages that were given arms while Portugal ruled them: 46 in
+Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 2 in India, 2 in Macau, 55 in Mozambique, 2 in São Tomé and Príncipe and
+1 in East Timor.
+
+- These are historical flags. The names and mottoes on the scrolls are those of the time, and many places now have other
+  names and other symbols. `overseas.json` gives both names, and the text that describes the arms.
+- A code is today's country and four letters of the name of then: `aonlis` is Nova Lisboa, today Huambo. The letters are
+  our own choice. ISO 3166-2 has no code of four letters, so none of them is also a province.
+- Where the official text and the published picture differ, the drawing follows the text: the field of Teixeira Pinto
+  is blue, not black. No picture of Ribeira Brava was found, so that one is from the text alone.
+- Four villages in Angola (Cuimba, Santa Cruz, Noqui, Mucaba) use a later version for which no official text was found.
+- `overseas.py` has a line for each town, by code, and `tropics.py` the animals, plants and things on them.
+- To use all three fonts: `font-family: "Flags Revamp Towns", "Flags Revamp Overseas Towns", "Flags Revamp"`.
