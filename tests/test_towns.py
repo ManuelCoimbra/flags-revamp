@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the two fonts of towns: every town, its code, and that they leave other flags to other fonts."""
+"""Check the two fonts of towns and the font of further regions: every town, its code, and that they leave other flags to other fonts."""
 import json
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ from build_towns import sequence
 
 
 
-def check(name, listed, folder, kinds, strangers, lengths):
+def check(name, listed, folder, kinds, strangers, lengths, simple=False):
     path, towns = ROOT / f"dist/{name}.ttf", json.loads((ROOT / listed).read_text())
     font = TTFont(path)
     shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
@@ -35,10 +35,14 @@ def check(name, listed, folder, kinds, strangers, lengths):
         glyph = code.replace("-", "")
         assert shape(sequence(code)) == [glyph], (code, shape(sequence(code)))
         assert shape(sequence(code) * 2) == [glyph, glyph], code
-        assert len(flat[glyph]) > 20, code
+        assert len(flat[glyph]) > (0 if simple else 20), code
         assert new[glyph] == [g for g, _ in flat[glyph]], code  # both versions draw the same shapes
-        assert font["glyf"][glyph].numberOfContours > 5, code
-        assert (ROOT / folder / f"{code}.svg").exists() and town["description"], code
+        assert font["glyf"][glyph].numberOfContours > (0 if simple else 5), code
+        assert (ROOT / folder / f"{code}.svg").exists(), code
+        if simple:  # drawn here after a law, or a picture that is free for all
+            assert town.get("drawing") == "ours" and town["description"] or town["licence"] in ("Public domain", "CC0") and town["source"].startswith("https://upload.wikimedia.org/"), code
+            continue
+        assert town["description"], code
         assert town["kind"] in kinds and len(code) == lengths.get(town["kind"], 7), code
     for code in strangers:  # not in this font: a missing glyph somewhere
         assert ".notdef" in shape(sequence(code)), code
@@ -51,3 +55,4 @@ def check(name, listed, folder, kinds, strangers, lengths):
 
 check("FlagsRevampTowns", "towns.json", "towns", {"municipality", "parish"}, ("PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX", "AO-NLIS"), {"parish": 9})
 check("FlagsRevampOverseasTowns", "overseas.json", "towns-overseas", {"city", "town", "village", "territory"}, ("AO-LUA", "AO-ZZZZ", "MZ-L", "MZ", "PT-1512", "GB-ENG"), {"city": 7})
+check("FlagsRevampRegions", "regions.json", "regions", None, ("NL-FR", "IT-25", "IT", "NL", "GB-ENG", "PT-1512"), {}, simple=True)

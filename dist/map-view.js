@@ -245,7 +245,8 @@ function settle(d, g, fx, fy, u) {
   ctx.restore();
   return moves;
 }
-const TURN = {CU: 20, NZ: -75, CL: 80, "US-AK": -35, "US-HI": -40};  // degrees, for a flag that leans with a long land; all others stand upright
+const TURN = {CU: 20, NZ: -75, CL: 80, "US-HI": -20};  // degrees, for a flag that leans with a long land; all others stand upright
+const UPRIGHT = new Set(["GL", "US-AK"]);  // far to the side of the map, where the globe would tilt them too much
 // The place on the land for something of this size, as near as can be to where the flag has it
 function seat(g, [x0, y0, x1, y1], [x, y], w, h, near = 1) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -307,7 +308,7 @@ function lay(land, angle, cut) {
 // The colours of the cloth, as they lie on the map: long lines follow the bend, and the edges go a little beyond the coast
 function clothOf(d, g, fx, fy) {
   const {W, H} = d, [x0, y0, x1, y1] = g.box, pad = Math.max(x1 - x0, y1 - y0) * .025, step = Math.max(x1 - x0, y1 - y0) / 30;
-  const at = (x, y) => [fx(x) - (x < .5 ? pad : x > W - .5 ? -pad : 0), fy(y) - (y < .5 ? pad : y > H - .5 ? -pad : 0)];
+  const at = (x, y) => [fx(x) - (x < 1.500 ? pad : x > W - 1.500 ? -pad : 0), fy(y) - (y < 1.500 ? pad : y > H - 1.500 ? -pad : 0)];
   return d.cloth.map(([colour, c]) => {
     const path = new Path2D(), points = []; for (let i = 0; i < c.length; i += 2) points.push(at(c[i], c[i + 1]));
     points.forEach(([x, y], i) => { const [a, b] = points[(i + 1) % points.length], n = Math.min(60, Math.ceil(Math.hypot(a - x, b - y) / step)) || 1; for (let k = 0; k < n; k++) path.lineTo(...g.go(x + (a - x) * k / n, y + (b - y) * k / n)) });
@@ -319,7 +320,9 @@ function wear(p, s) {
   const d = designOf(p.code), {W, H, main} = d;
   let largest = s.groups[0];
   for (const g of s.groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
-  const angle = (TURN[p.code] || 0) * Math.PI / 180;
+  let angle = (TURN[p.code] || 0) * Math.PI / 180;
+  if (UPRIGHT.has(p.code) && largest?.upright == null && largest) { const {go, box: b} = lay(largest, 0, null), q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]) }
+  angle ||= largest?.upright || 0;
   for (const land of s.groups) {
     if (!visible(land.box)) continue;
     ctx.save(); ctx.clip(land.shape);
@@ -383,7 +386,8 @@ function wear(p, s) {
       const left = d.hoist ? x0 : (x0 + x1 - W * tall) / 2, up = (y0 + y1 - H * flat) / 2;
       fx = v => left + v * tall; fy = v => up + v * flat; u = Math.min(tall, flat) * .400 + Math.sqrt(tall * flat) * .600;
     }
-    if (cut) { const [ex, ey] = [fx, fy]; fx = v => v <= 0 ? Math.min(g.box[0], x0) : v >= W ? Math.max(g.box[2], x1) : ex(v); fy = v => v <= 0 ? Math.min(g.box[1], y0) : v >= H ? Math.max(g.box[3], y1) : ey(v) }
+    if (cut) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
+    ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
     for (const [colour, path] of g.cloth ||= clothOf(d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
     if (loose && !g.moves && d.charges.length < 7) g.moves = settle(d, g, fx, fy, u);
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];

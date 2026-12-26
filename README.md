@@ -69,8 +69,8 @@ Download the folder `dist/` to open these in a browser:
 - Emojis are made of flat colours, so steps can show when one is very large.
 - ©®™‼⁉ℹ☸⚧ are text, unless a variation selector (U+FE0F) asks for the emoji.
 - The Levantine flag is a proposal, not an official flag. It is at U+10F000, a private character that shows only in this font.
-- Some flags are left out because the licences of their pictures ask for more than this font can keep to: Apulia,
-  Emilia-Romagna, Sardinia, Tuscany and Veneto in Italy.
+- Flags Revamp has no room for more flags. Those of the Dutch provinces and of Apulia, Emilia-Romagna, Sardinia, Tuscany and
+  Veneto in Italy are in a font of their own, `FlagsRevampRegions.ttf`; the map shows them all.
 - Eight flags are our own drawings after the official descriptions: Andalusia, Aragon, Cantabria, Castile and León, Ceuta, Melilla,
   La Rioja and Madeira. Their coats of arms show what the law describes, in shapes that differ from the usual pictures.
 - Some territories share a flag: HM shows Australia's, EA Spain's, and DG that of the British Indian Ocean Territory. NC shows

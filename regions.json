@@ -23,5 +23,71 @@
   "name": "Sardinia",
   "drawing": "ours",
   "description": "Regional law 10 of 15 April 1999"
+ },
+ "NL-DR": {
+  "name": "Drenthe",
+  "commons": "Flag of Drenthe",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Flag_of_Drenthe.svg"
+ },
+ "NL-FL": {
+  "name": "Flevoland",
+  "commons": "Flag of Flevoland",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Flevoland.svg"
+ },
+ "NL-GE": {
+  "name": "Gelderland",
+  "commons": "Flag of Gelderland",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Flag_of_Gelderland.svg"
+ },
+ "NL-GR": {
+  "name": "Groningen",
+  "commons": "Flag of Groningen",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Flag_of_Groningen.svg"
+ },
+ "NL-LI": {
+  "name": "Limburg",
+  "commons": "Flag of Limburg (Netherlands)",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Flag_of_Limburg_%28Netherlands%29.svg"
+ },
+ "NL-NB": {
+  "name": "North Brabant",
+  "commons": "North Brabant-Flag",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a2/North_Brabant-Flag.svg"
+ },
+ "NL-NH": {
+  "name": "North Holland",
+  "commons": "Flag of North Holland",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/51/Flag_of_North_Holland.svg"
+ },
+ "NL-OV": {
+  "name": "Overijssel",
+  "commons": "Flag of Overijssel",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Flag_of_Overijssel.svg"
+ },
+ "NL-UT": {
+  "name": "Utrecht",
+  "commons": "Utrecht (province)-Flag",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Utrecht_%28province%29-Flag.svg"
+ },
+ "NL-ZE": {
+  "name": "Zeeland",
+  "commons": "Flag of Zeeland",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/54/Flag_of_Zeeland.svg"
+ },
+ "NL-ZH": {
+  "name": "South Holland",
+  "commons": "Flag of Zuid-Holland",
+  "licence": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/38/Flag_of_Zuid-Holland.svg"
  }
 }

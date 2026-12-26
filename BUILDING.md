@@ -97,7 +97,7 @@ municipalities of Portugal and two parishes, Quinta do Conde and Azeitão. Their
 ```sh
 python3 draw_towns.py        # draws towns/*.svg
 python3 overseas.py          # draws towns-overseas/*.svg
-python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf and dist/FlagsRevampOverseasTowns.ttf
+python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf, FlagsRevampOverseasTowns.ttf and FlagsRevampRegions.ttf
 python3 tests/test_towns.py && node tests/test_towns.js
 python3 atlas.py             # makes dist/atlas/, dist/map-arms.webp and dist/map-overseas.webp
 python3 translate.py
@@ -125,6 +125,9 @@ node tests/test_map.js DIR
   (`source/belleza/OFL.txt`).
 
 ### Towns of the former colonies
+
+`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. Where no picture is
+free for all, `draw_regions.py` draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
 
 `FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
 Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Mozambique, 2 in São Tomé and Príncipe and

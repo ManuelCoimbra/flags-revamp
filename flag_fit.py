@@ -5,6 +5,7 @@ proportions, as a banner does. The charges are all the others: stars, arms, seal
 proportions, and the largest moves to where the land has most room. Only the outline of a charge is written here; the
 map cuts its picture out of the flag in the font.
 """
+import math
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -72,6 +73,12 @@ def apart(code, pieces):
     size = [round(v) for v in (x0, y0, x1, y1)]
     if code in WHOLE:
         return [size]
+    if code == "GL":  # the disc has the colours of the cloth the other way round, and stays round
+        white, red = "#ffffff", next(c for c, _ in pieces if c != "#ffffff")
+        across, down = round(w), round(h)
+        disc = [round(v) for n in range(48) for v in (w * 7 / 18 + h / 3 * math.cos(n * math.pi / 24), h / 2 + h / 3 * math.sin(n * math.pi / 24))]
+        band = lambda a, b: [0, a, across, a, across, b, 0, b]
+        return [size, "axis", [[white, band(0, down)], [red, band(round(h / 2), down)]], [disc], [min(disc[::2]), min(disc[1::2]), max(disc[::2]), max(disc[1::2])]]
     cloth, inside = [], []
     for colour, points in pieces:
         points = [(x - x0, y1 - y) for x, y in points]
