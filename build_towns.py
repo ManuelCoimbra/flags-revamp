@@ -138,7 +138,9 @@ def cached(path):
     if kept.exists():
         return pickle.loads(kept.read_bytes())
     width, shapes = town(path)
-    result = width, shapes, patient(shapes, round(width) + 2 * SIDE)
+    heavy = sum(len(g.coordinates) for _, g in shapes) > 40000  # without colour, a coarser outline will do; the finer one takes minutes
+    plain = thinner((width, shapes, TTGlyphPen(None).glyph()), least=20, off=2)[1] if heavy else shapes
+    result = width, shapes, patient(plain, round(width) + 2 * SIDE)
     kept.parent.mkdir(exist_ok=True)
     kept.write_bytes(pickle.dumps(result))
     return result
@@ -178,7 +180,7 @@ def thinner(art, most=9000, least=6, off=.5):
         return pen.glyph()
 
     shapes = [(c, thin(g)) for c, g in shapes]
-    return width, [(c, g) for c, g in shapes if g.numberOfContours], thin(plain)
+    return width, [(c, g) for c, g in shapes if g.numberOfContours], thin(plain) if plain.numberOfContours else plain
 
 
 def make(art, family):

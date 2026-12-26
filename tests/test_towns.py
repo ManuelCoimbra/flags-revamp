@@ -22,7 +22,7 @@ def check(name, listed, folder, kinds, strangers, lengths, simple=False):
     table = font["COLR"].table
     records = table.LayerRecordArray.LayerRecord
     flat = {r.BaseGlyph: [(l.LayerGlyph, l.PaletteIndex) for l in records[r.FirstLayerIndex:r.FirstLayerIndex + r.NumLayers]] for r in table.BaseGlyphRecordArray.BaseGlyphRecord}
-    new = {n: [p["Glyph"] for p in v["Layers"]] for n, v in unbuildColrV1(table.LayerList, table.BaseGlyphList).items()}
+    new = {n: [p["Glyph"] for p in v.get("Layers", [v])] for n, v in unbuildColrV1(table.LayerList, table.BaseGlyphList).items()}  # a flag of one colour has no list of layers
 
     def shape(text):
         buffer = hb.Buffer()

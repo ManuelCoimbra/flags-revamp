@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw flags of regions of Finland, Norway, Argentina, Chile, Colombia, Paraguay, Uruguay, Malaysia and Britain, after their laws and official descriptions.
+"""Draw flags of regions of Finland, Norway, Argentina, Chile, Colombia, Paraguay, Uruguay, Malaysia, Britain and Russia, after their laws and official descriptions.
 
 They are our own shapes. draw_regions.py writes them into regions/.
 """
@@ -806,7 +806,72 @@ def cambridgeshire():
     return 360, 216, rect(0, 0, 360, 216, blue) + out + crowns
 
 
+def buryatia():
+    """Law 2324-III of 2 July 2007: blue, white and yellow, 2:1:1; at the hoist on the blue the soyombo of moon, sun and hearth, gold."""
+    gold = "#fcd900"
+    moon = path("M-48 -4C-47 76 47 76 48 -4C36 54 -36 54 -48 -4z", gold, width=0)
+    hearth = path("M0 -37C-14 -37 -19 -46 -18 -55C-17 -62 -13 -65 -13 -71C-9 -68 -8 -63 -8 -58C-6 -64 -4 -70 0 -82C4 -70 6 -64 8 -58C8 -63 9 -68 13 -71C13 -65 17 -62 18 -55C19 -46 14 -37 0 -37z", gold, width=0)
+    hearth += path("M-5 -45C-10 -50 -8 -56 -6 -59C-5 -55 -3 -53 -2 -51C-2 -56 -1 -60 0 -64C1 -60 2 -56 2 -51C3 -53 5 -55 6 -59C8 -56 10 -50 5 -45C2 -43 -2 -43 -5 -45z", "#0039a6", width=0)
+    return 640, 320, bands(640, 320, (2, "#0039a6"), (1, WHITE), (1, gold)) + group(circle(0, 0, 34, gold) + moon + hearth, 160, 94)
+
+
+def mordovia():
+    """Constitutional law of 1995, 2:3 since 20 May 2008: dark red, white and dark blue, 1:2:1; in the middle the sign of the sun, four parts of two rays."""
+    red = "#b31234"
+    ray = path("M0 -5L-25 -30V-75L0 -50L25 -75V-30z", red, width=0)
+    return 600, 400, bands(600, 400, (1, red), (2, WHITE), (1, "#00007f")) + group("".join(c.turned(ray, a) for a in (0, 90, 180, 270)), 300, 200)
+
+
+def murmansk():
+    """Law 491-01-ZMO of 1 July 2004: blue over red, 4:1; on the blue the northern lights, gold, two fifths of the flag wide."""
+    n, out = 23, []
+    for i in range(2 * n + 1):  # tips and the dips between them
+        t = i / n - 1
+        out.append((300 + 199 * t, 107 + 90 * abs(t) ** 1.900) if i % 2 == 0 else (300 + 180 * t, 160 + 82 * abs(t) ** 2.100))
+    low = "L456 264C462 252 440 240 390 240C362 180 238 180 210 240C160 240 138 252 144 264z"
+    return 600, 400, bands(600, 400, (4, "#3b5c9c"), (1, "#d8322a")) + path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in out) + low, "#ffe800", width=0)
+
+
+def imperial_crown(dark="#9a6a00"):
+    """A closed crown of two halves with a high arch between them and a cross. 168 wide, 138 high, its foot at 0."""
+    out = path("M-60 -24C-92 -46 -96 -92 -62 -98C-34 -102 -14 -84 -9 -30zM60 -24C92 -46 96 -92 62 -98C34 -102 14 -84 9 -30z", GOLD, dark, 2.500)
+    out += path("M-11 -26C-16 -62 -12 -96 0 -108C12 -96 16 -62 11 -26z", GOLD, dark, 2.500) + path("M-20 -44C-24 -66 -36 -84 -56 -88M20 -44C24 -66 36 -84 56 -88M-34 -36C-46 -58 -58 -66 -76 -70M34 -36C46 -58 58 -66 76 -70", line=dark, width=2.500)
+    out += "".join(circle(x, y, 4.500, "#ffe27a", 1.500, dark) for x, y in ((-46, -66), (-62, -52), (-34, -82), (46, -66), (62, -52), (34, -82), (0, -84), (0, -64), (0, -45)))
+    out += path("M-66 -26C-24 -36 24 -36 66 -26L60 0C22 -8 -22 -8 -60 0z", GOLD, dark, 2.500) + "".join(circle(x, y, 5.500, fill, 1.500, dark) for x, y, fill in ((-46, -15, "#fff"), (-24, -19, "#d2141e"), (0, -20.500, "#fff"), (24, -19, "#d2141e"), (46, -15, "#fff")))
+    return out + circle(0, -113, 6, GOLD, 2, dark) + path("M-3 -119V-125H-9V-131H-3V-138H3V-131H9V-125H3V-119z", GOLD, dark, 1.800)
+
+
+def kaluga():
+    """Law of 30 January 2004: red, white and green, the white a sixth of the height; on the red the gold crown of the arms of Kaluga."""
+    return 600, 400, bands(600, 400, (5, "#e30000"), (2.200, WHITE), (5, "#00a651")) + group(imperial_crown(), 300, 153, 1)
+
+
+def amur():
+    """Law 145-OZ of 26 April 1999: red, and a third of blue below, between them a white wave like a river's."""
+    edge = lambda y: [(x, y - 11 * math.sin(math.radians((x + 20) * 360 / 172))) for x in range(0, 601, 6)]
+    line = lambda points: "L".join(f"{x} {f(y)}" for x, y in points)
+    return 600, 400, rect(0, 0, 600, 400, "#e30000") + path(f"M{line(edge(267))}L600 400H0z", WHITE, width=0) + path(f"M{line(edge(300))}L600 400H0z", "#0061c8", width=0)
+
+
+def khabarovsk():
+    """Law of 14 July 1994: white over light blue, a green triangle at the hoist, a third of the flag long."""
+    return 600, 400, rect(0, 0, 600, 200, WHITE) + rect(0, 200, 600, 200, "#005bb5") + path("M0 0L200 200L0 400z", "#005c38", width=0)
+
+
+def chukotka():
+    """Law 41-03 of 1997: blue, a white triangle at the hoist, on it a disc of the flag of Russia in a broad gold ring."""
+    disc = path("M-46.500 -17A49.500 49.500 0 0 1 46.500 -17z", WHITE, width=0) + path("M-46.500 -17H46.500A49.500 49.500 0 0 1 46.500 17H-46.500A49.500 49.500 0 0 1 -46.500 -17z", "#0036a7", width=0) + path("M-46.500 17A49.500 49.500 0 0 0 46.500 17z", "#d62718", width=0)
+    return 600, 400, rect(0, 0, 600, 400, "#0036a7") + path("M0 0L345 200L0 400z", WHITE, width=0) + group(circle(0, 0, 83, "#fbd305") + circle(0, 0, 50, WHITE) + disc, 115, 200)
+
+
+def komi():
+    """Law XII-20/3 of 6 June 1994, 2:3 since December 1997: blue, green and white, equal."""
+    return 600, 400, bands(600, 400, (1, "#0000ff"), (1, "#009900"), (1, WHITE))
+
+
 DRAWN = {
+    "RU-MUR": murmansk, "RU-KLU": kaluga, "RU-AMU": amur, "RU-KHA": khabarovsk, "RU-CHU": chukotka, "RU-KO": komi,
+    "RU-BU": buryatia, "RU-MO": mordovia,
     "GB-CAM": cambridgeshire,
     "FI-03": southern_ostrobothnia, "FI-05": kainuu, "FI-07": central_ostrobothnia, "FI-08": central_finland, "FI-09": kymenlaakso, "FI-13": north_karelia, "FI-15": northern_savonia, "FI-16": paijanne, "FI-17": satakunta, "FI-18": uusimaa,
     "NO-11": rogaland, "NO-15": more_og_romsdal, "NO-18": nordland, "NO-42": agder, "NO-50": trondelag,
