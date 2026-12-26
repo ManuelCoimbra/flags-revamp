@@ -551,3 +551,12 @@ U+E56C		IT_32	🏴󠁩󠁴󠀳󠀲󠁿
 U+E56D		IT_55	🏴󠁩󠁴󠀵󠀵󠁿
 U+E56E		IT_23	🏴󠁩󠁴󠀲󠀳󠁿
 U+E580		PT_20	🏴󠁰󠁴󠀲󠀰󠁿
+U+E549		ES_AN	🏴󠁥󠁳󠁡󠁮󠁿
+U+E54A		ES_AR	🏴󠁥󠁳󠁡󠁲󠁿
+U+E54B		ES_AS	🏴󠁥󠁳󠁡󠁳󠁿
+U+E54C		ES_CB	🏴󠁥󠁳󠁣󠁢󠁿
+U+E54D		ES_CE	🏴󠁥󠁳󠁣󠁥󠁿
+U+E54E		ES_CL	🏴󠁥󠁳󠁣󠁬󠁿
+U+E54F		ES_ML	🏴󠁥󠁳󠁭󠁬󠁿
+U+E550		ES_RI	🏴󠁥󠁳󠁲󠁩󠁿
+U+E581		PT_30	🏴󠁰󠁴󠀳󠀰󠁿

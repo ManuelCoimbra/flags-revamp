@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Written by portuguese.py -->
-<html lang="pt"><head><meta charset="utf-8">
+<html lang="pt">
+<!-- Written by translate.py --><head><meta charset="utf-8">
 <title>Teste do Flags Revamp neste dispositivo</title>
-<meta name="claude:search" content="Portuguese test page for the Flags Revamp font. Each row shows how a sample of flags, emojis or text should look above what this device draws, and says whether they match. It ends with a short report to copy. Yellow header, plain rows. Also a font check, emoji support test.">
+<meta name="claude:search" content="Test page for the Flags Revamp font. Each row shows how a sample of flags, emojis or text should look above what this device draws, and says whether they match. It ends with a short report to copy. Yellow header, plain rows. Also a font check, emoji support test.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
 <style>
@@ -24,14 +24,22 @@ small{font-size:15px}
 textarea{width:100%;height:190px;font:15px/1.5 ui-monospace,monospace;padding:12px;border-radius:10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:700;min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:#d8262c;color:#fff;cursor:pointer;margin-block:8px 40px}
 :focus-visible{outline:3px solid #d8262c;outline-offset:2px}
+.languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
+.languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}.languages summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.languages div{position:absolute;z-index:5;top:48px;right:0;min-width:100%;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 24px #0005}
+.languages a{color:inherit;text-decoration:none;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:7px;display:flex;align-items:center;gap:8px}
+.languages a span{width:28px;text-align:center}.languages a:hover{background:#ffe9a3}.languages [aria-current]{font-weight:700}
+header .languages{margin:0 auto 14px max(0px,50% - 450px)}.languages div{right:auto;left:0}
 </style></head><body>
-<header><h1>Funciona neste dispositivo?</h1><p id="sum" role="status">A desenhar as amostras…</p></header>
+<header><!-- languages --><details class="languages"><summary><span aria-hidden="true">🇵🇹</span><span>Português</span></summary><div><a href="test.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="test-pt.html" hreflang="pt" lang="pt" aria-current=page><span aria-hidden="true">🇵🇹</span> Português</a><a href="test-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="test-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="test-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="test-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --><h1>Funciona neste dispositivo?</h1><p id="sum" role="status">A desenhar as amostras…</p></header>
 <main><h2>A partir deste site</h2><p>O navegador vai buscar o tipo de letra. Isto deve funcionar em qualquer telemóvel ou computador.</p><div id="web"></div>
 <h2>Instalado neste dispositivo</h2><p id="note"></p><div id="local"></div>
 <h2>Nos seus programas</h2><p>Com o tipo de letra instalado, escolha Flags Revamp num programa como o Word, cole esta linha e compare-a com as imagens acima:</p>
 <article style="font-family:'Flags Revamp';font-size:26px;overflow-wrap:anywhere">🇬🇹 🏴󠁵󠁳󠁯󠁨󠁿 😀 👍🏽 👩🏻‍❤️‍👨🏿 👩‍🚀 São Tomé</article>
 <h2>Relatório</h2><p>Copie isto e envie-o com qualquer coisa que tenha parecido errada.</p>
-<textarea id="report" readonly aria-label="Relatório"></textarea><button id="copy">Copiar o relatório</button></main>
+<textarea id="report" readonly aria-label="Relatório"></textarea><button id="copy">Copiar o relatório</button>
+</main>
 <script src="test.js"></script>
 <script>
 {
@@ -101,4 +109,8 @@ $("copy").onclick = async () => {
   $("copy").textContent = done ? "Copiado" : "Selecione o texto acima e copie-o";
 };
 }
-</script></body></html>
+</script><script>
+addEventListener("click", e => { const d = document.querySelector(".languages"); if (!d.contains(e.target)) d.open = false });
+addEventListener("keydown", e => { const d = document.querySelector(".languages"); if (e.key === "Escape" && d.open) { d.open = false; d.firstChild.focus() } });
+</script>
+</body></html>

@@ -11,7 +11,7 @@ The first release of Flags Revamp: a font with every country's flag, every emoji
 ## What's in it
 
 - **Flags:** all countries and territories, all states of the US, Brazil, Germany and Austria, Canadian provinces and
-  territories, Swiss cantons, most regions of Spain and Italy, and others. 217 of them are new since BabelStone Flags 4.13, and 27 have
+  territories, Swiss cantons, the regions of Spain, most of Italy's, and others. 226 of them are new since BabelStone Flags 4.13, and 27 have
   their details back, such as the coats of arms of Moldova, Serbia and Spain.
 - **Emojis:** all 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones.
 - **Text:** Noto Sans in more than 25 scripts. Chinese, Japanese and Korean are not included.

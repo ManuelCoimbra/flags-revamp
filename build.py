@@ -414,6 +414,22 @@ class Builder:
         self.free += free
         return layers
 
+    def reuse_replaced(self, new):
+        """Take the original's characters that the text of the Noto fonts replaces for new shapes."""
+        kept = set(self.colr) | {l.name for layers in self.colr.values() for l in layers} | {self.order[0]}
+        texts = set()
+        for code, name in self.font.getBestCmap().items():
+            (texts if code in new and self.from_noto(code) else kept).add(name)
+        for lookup in self.font["GSUB"].table.LookupList.Lookup:
+            for sub in lookup.SubTable:
+                for ligatures in sub.ligatures.values():
+                    kept.update(l.LigGlyph for l in ligatures)
+        self.free += [name for name in self.order if name in texts - kept]
+
+    @staticmethod
+    def from_noto(code):
+        return code < 0x2600 or 0xFE00 <= code <= 0xFE0F
+
     def taken(self):
         """The glyphs that can take new shapes; what is left of them comes back."""
         free, self.free = self.free, []
@@ -451,7 +467,7 @@ class Builder:
         # The original keeps its symbols; text, joiners and variation selectors come from Noto.
         old, new = font.getBestCmap(), text.getBestCmap()
         chars = {cp: g for cp, g in new.items()
-                 if cp not in old or cp < 0x2600 or 0xFE00 <= cp <= 0xFE0F}
+                 if cp not in old or self.from_noto(cp)}
         merged = {**old, **chars}
         table = font["cmap"]
         table.tables = []
@@ -725,6 +741,9 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
         for seq, g in ligs.items():
             if len(seq) == 2 and seq[0] in rev:
                 two[rev[seq[0]] + rev[seq[1]]] = g
+    text = text_font.text_font(ROOT / ".cache", style)
+    if not mapped:
+        b.reuse_replaced(text_font.text_font(ROOT / ".cache", style).getBestCmap())
     fallback = Fallback(font, two, {str(i): existing(f"AT-{i}") for i in range(1, 10)})
     have = set() if mapped else {seq for seq in ligs}
     made = {}
@@ -790,7 +809,7 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
             for s in lk.SubTable:
                 for v in s.ligatures.values():
                     v.sort(key=lambda l: -len(l.Component))
-    b.finish(family, out, text_font.text_font(ROOT / ".cache", style), emojis)
+    b.finish(family, out, text, emojis)
 
 
 def without_text(source, out, name, emojis=False):

@@ -2,7 +2,7 @@
 
 ```sh
 pip install -r requirements.txt
-python build.py && python web.py && python picker.py && python test_page.py && python portuguese.py
+python build.py && python web.py && python picker.py && python test_page.py && python translate.py
 python tests/test_font.py
 python tests/test_styles.py
 python tests/test_emoji.py  # every emoji, in every spelling
@@ -25,7 +25,7 @@ in `source/emoji/Noto3D.zip`. A font can hold pictures, too, but Qt and Pango th
 emojis: no flags and no text. The script needs [potrace](https://potrace.sourceforge.net), SciPy, Pillow and imagequant; building the
 fonts does not.
 
-A font can have 65,535 glyphs, and every colour of a picture takes one. Equal shapes in the flags share theirs, and shapes of one
+A font can have 65,535 glyphs (this one has 26 to spare), and every colour of a picture takes one. Equal shapes in the flags share theirs, and shapes of one
 colour join when nothing between them is in the way (`painting.py`). If more are needed, lower `COLOURS` in
 `trace_emojis.py`. Skin tones take one glyph each: Google draws all tones on the same outlines, so they are the yellow
 emoji's shapes in other colours. COLR version 0 has room for 65,535 layers. It holds the tones of single characters and of
@@ -33,12 +33,13 @@ some other people; `colr.py` puts the others in COLR version 1, with the yellow 
 
 To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`. With `"redrawn": true` it replaces a flag of the
 original font. `GB-WLS.svg` was widened to 5:3, and the tree of `NF.svg` was repaired by hand: the Commons file has a green block among the branches.
+`draw_flags.py` draws eight flags after their official descriptions, with parts of public-domain ones; change them there.
 
 `index.html`, `picker.html` and `test.html` in `dist/` are written by hand. `picker.py` writes the names of the flags and emojis,
 from [emojibase](https://emojibase.dev) (MIT) and [Unicode CLDR](https://cldr.unicode.org) (Unicode License), and `test_page.py`
-the pictures of how the samples should look. `portuguese.py` makes the Portuguese
-pages from the English ones, and stops at any text that it has no translation for. `node tests/test_pages.js DIR` opens the website and the test page
-in both languages.
+the pictures of how the samples should look. `translate.py` makes the pages in Portuguese (of
+Portugal and of Brazil), Spanish, Catalan and Basque from the English ones and `translations/`, and stops at any text that has changed.
+`node tests/test_pages.js DIR` opens the website, the picker and the test page in every language.
 
 `python build.py --pictures FILE` writes a font with the flags and emojis but no text (14 MB), for programs that add it to
 their own fonts. Its outlines have fewer points (`slim.py`), which shows only above some 200 pixels. It is made from
@@ -54,7 +55,8 @@ their own fonts. Its outlines have fewer points (`slim.py`), which shows only ab
 - the 38 US states it lacked, plus US-AS, US-GU, US-MP and US-VI
 - the 10 Canadian provinces and territories it lacked
 - the 15 German states and 17 Swiss cantons it lacked
-- the 27 Brazilian states with the Federal District, 9 regions of Spain, 15 of Italy, and the Azores
+- the 27 Brazilian states with the Federal District, the 15 regions of Spain it lacked with Ceuta and Melilla, 15 of Italy,
+  the Azores and Madeira
 - a proposed flag for the Levant (Levantine Arabic), at the private code point U+10F000. It is not official, and
   its designer is not known; the drawing here is a redrawing
 

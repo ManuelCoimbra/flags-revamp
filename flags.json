@@ -1478,5 +1478,50 @@
   "source": "hata 1.37.0",
   "commons": "File:Flag of the Azores.svg",
   "licence": "Public domain"
+ },
+ "ES-AN": {
+  "name": "Andalusia",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "ES-AR": {
+  "name": "Aragon",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "ES-AS": {
+  "name": "Asturias",
+  "source": "Open Clip Art Library 0.18, spain_asturias.svg by Jose Fco. Hevia, with the official blue and place of the cross",
+  "licence": "Public domain"
+ },
+ "ES-CB": {
+  "name": "Cantabria",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "ES-CE": {
+  "name": "Ceuta",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "ES-CL": {
+  "name": "Castile and León",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "ES-ML": {
+  "name": "Melilla",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "ES-RI": {
+  "name": "La Rioja",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "PT-30": {
+  "name": "Madeira",
+  "source": "Drawn by draw_flags.py after the official description",
+  "licence": "Same as this font, with parts of public-domain flags"
  }
 }

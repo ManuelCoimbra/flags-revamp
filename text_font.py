@@ -42,6 +42,10 @@ def own_scripts(font, main):
             scripts.ScriptRecord, scripts.ScriptCount = own, len(own)
 
 
+OPTIONS = subset.Options(layout_features=["*"], glyph_names=True, hinting=False, notdef_outline=True, name_IDs=["*"],
+                         drop_tables=["STAT", "gasp", "prep", "fpgm", "cvt ", "DSIG", "MATH", "vhea", "vmtx", "VORG"])
+
+
 def prepare(path, out, main, only=None):
     font = TTFont(path)
     own_scripts(font, main)
@@ -51,9 +55,7 @@ def prepare(path, out, main, only=None):
             and (ud.script(cp) != "Deva" if main else not european(cp) or cp == 0x20)}
     if only is not None:
         keep = only
-    options = subset.Options(layout_features=["*"], glyph_names=True, hinting=False, notdef_outline=True,
-                             name_IDs=["*"], drop_tables=["STAT", "gasp", "prep", "fpgm", "cvt ", "DSIG", "MATH", "vhea", "vmtx", "VORG"])
-    sub = subset.Subsetter(options)
+    sub = subset.Subsetter(OPTIONS)
     sub.populate(unicodes=keep)
     sub.subset(font)
     scale_upem(font, UPEM)
@@ -140,6 +142,10 @@ def text_font(cache, style="Regular"):
                 prepare(upright, parts[-1], True, lent)
             font = merge.Merger().merge(parts)
             unify_joiners(font)
+            # The parts share characters, such as a space: only one of each can be reached.
+            sub = subset.Subsetter(OPTIONS)
+            sub.populate(unicodes=font.getBestCmap())
+            sub.subset(font)
             font.save(hit)
     return TTFont(hit)
 

@@ -5,12 +5,12 @@ A font with every country's flag, every emoji in every skin tone, and text in mo
 ![Flags, emojis and text set in Flags Revamp](images/preview.png)
 
 - **Flags:** all countries and territories, all states of the US, Brazil, Germany and Austria, Canadian provinces and
-  territories and Swiss cantons, most regions of Spain and Italy, and others, such as Scotland, the Azores and Kurdistan.
+  territories and Swiss cantons, the regions of Spain, most of Italy's, and others, such as Scotland, Madeira and Kurdistan.
 - **Emojis:** all 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones.
 - **Text:** Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included.
 
 It is a modified version of [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) 4.13 by Andrew West, with the
-217 flags that were missing there, and 27 of its flags drawn anew in full detail.
+226 flags that were missing there, and 27 of its flags drawn anew in full detail.
 
 ## Install
 
@@ -45,7 +45,8 @@ Browsers fetch only the files that a page uses:
 
 Download the folder `dist/` to open these in a browser:
 
-- `index.html`: the website, where you can type with the font. In Portuguese: `pt.html`, `picker-pt.html` and `test-pt.html`.
+- `index.html`: the website, where you can type with the font. Also in Portuguese (`pt.html`, and `pt-br.html` of Brazil),
+  Spanish (`es.html`), Catalan (`ca.html`) and Basque (`eu.html`).
 - `picker.html`: find a flag or an emoji in English or Portuguese, and copy it.
 - `test.html`: checks how the font looks on your device.
 
@@ -67,9 +68,10 @@ Download the folder `dist/` to open these in a browser:
 - Emojis are made of flat colours, so steps can show when one is very large.
 - ©®™‼⁉ℹ☸⚧ are text, unless a variation selector (U+FE0F) asks for the emoji.
 - The Levantine flag is a proposal, not an official flag. It is at U+10F000, a private character that shows only in this font.
-- Some flags are left out because the licences of their pictures ask for more than this font can keep to: Andalusia, Aragon,
-  Asturias, Cantabria, Castile and León, Ceuta, Melilla and La Rioja in Spain; Apulia, Emilia-Romagna, Sardinia, Tuscany and
-  Veneto in Italy; and Madeira.
+- Some flags are left out because the licences of their pictures ask for more than this font can keep to: Apulia,
+  Emilia-Romagna, Sardinia, Tuscany and Veneto in Italy.
+- Eight flags are our own drawings after the official descriptions: Andalusia, Aragon, Cantabria, Castile and León, Ceuta, Melilla,
+  La Rioja and Madeira. Their coats of arms show what the law describes, in shapes that differ from the usual pictures.
 - Some territories share a flag: HM shows Australia's, EA Spain's, and DG that of the British Indian Ocean Territory. NC shows
   the Kanak flag; New Caledonia also flies the flag of France.
 
@@ -93,6 +95,7 @@ since July 2024.) For software without colour fonts there is Google's Noto Emoji
 The pictures in `flags/` come from Wikimedia Commons, directly or through the public-domain packages
 [svg-country-flags](https://github.com/hjnilsson/country-flags) and
 [region-flags](https://github.com/google/region-flags), or for Brazil, Spain, Italy and the Azores through the npm package
-[hata](https://www.npmjs.com/package/hata), which records where each picture is from. `flags.json` gives the source, Commons file and licence of
+[hata](https://www.npmjs.com/package/hata), which records where each picture is from. Asturias comes from the
+[Open Clip Art Library](https://openclipart.org), and `draw_flags.py` draws eight others. `flags.json` gives the source, Commons file and licence of
 each: public domain or CC0, except Mississippi ("copyrighted free use"). Some flags may have legal limits on their
 use that are separate from copyright.

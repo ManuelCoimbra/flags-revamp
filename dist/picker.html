@@ -41,9 +41,18 @@ footer{padding:0 max(4vw,16px) 120px;color:var(--soft);font-size:14px}
 #said.on{transform:none;visibility:visible}
 #said i{flex:none;font-style:normal;font-size:44px;line-height:1.1;white-space:nowrap}#said small{display:block;font-size:14px;color:#ddd3b8}
 @media(prefers-reduced-motion:reduce){#said{transition:none}}
+.languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
+.languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}.languages summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.languages div{position:absolute;z-index:5;top:48px;right:0;min-width:100%;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 24px #0005}
+.languages a{color:inherit;text-decoration:none;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:7px;display:flex;align-items:center;gap:8px}
+.languages a span{width:28px;text-align:center}.languages a:hover{background:#ffe9a3}.languages [aria-current]{font-weight:700}
+.top .languages{order:1;margin-left:auto}.top .languages+#tone{margin-left:-16px}@media(min-width:700px){.top .languages{order:3;margin-left:0}}
+@media(max-width:699px){header .top{column-gap:8px}header .top .languages+#tone{margin-left:0}.top h1{font-size:19px}.languages summary span+span{position:absolute;clip-path:inset(50%)}}
 </style></head><body>
 <header><div class="top"><h1>Flags and emojis</h1>
 <div><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search: heart, coração, Brazil, US-OH" aria-label="Search flags and emojis"><button id="clear" aria-label="Clear the search" hidden>×</button></div>
+<!-- languages --><details class="languages"><summary><span aria-hidden="true">🇺🇸</span><span>English</span></summary><div><a href="picker.html" hreflang="en" lang="en" aria-current=page><span aria-hidden="true">🇺🇸</span> English</a><a href="picker-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="picker-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="picker-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="picker-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="picker-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages -->
 <button id="tone" aria-label="Skin tone" aria-controls="tones" aria-expanded="false" title="Skin tone"></button></div>
 <p id="tones" style="margin-block:0" hidden></p>
 <nav id="tabs" aria-label="Groups"></nav></header>
@@ -164,4 +173,8 @@ const start = d => { if (d?.query) $("search").value = d.query; draw(); show() }
 window.claude?.hot?.snapshot?.(() => ({query: $("search").value}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 }
-</script></body></html>
+</script><script>
+addEventListener("click", e => { const d = document.querySelector(".languages"); if (!d.contains(e.target)) d.open = false });
+addEventListener("keydown", e => { const d = document.querySelector(".languages"); if (e.key === "Escape" && d.open) { d.open = false; d.firstChild.focus() } });
+</script>
+</body></html>

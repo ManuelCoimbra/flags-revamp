@@ -61,8 +61,13 @@ def outline(font, g):  # saving corrects rounding in the stored bounding boxes, 
 wider = []
 used = {l.name for g, found in old["COLR"].ColorLayers.items() if g not in redrawn for l in found} | set(char)
 parts = {l.name for g in redrawn for l in old["COLR"].ColorLayers[g]} - used  # these glyphs have new shapes
+# Characters that Noto's took the place of can have new shapes, too: no text leads to them, and no flag is made of them.
+new_chars = new.getBestCmap()
+replaced = {g for g in char if g not in old["COLR"].ColorLayers and g not in {l.name for v in old["COLR"].ColorLayers.values() for l in v}
+            and all(order_old.index(g) != new.getGlyphID(new_chars[c]) for c, name in old.getBestCmap().items() if name == g)}
+assert all(cp < 0x2600 or 0xFE00 <= cp <= 0xFE0F for cp, g in old.getBestCmap().items() if g in replaced)
 for i, g in enumerate(order_old):
-    if g not in parts and outline(old, g) != outline(new, order_new[i]):
+    if g not in parts and g not in replaced and outline(old, g) != outline(new, order_new[i]):
         assert g in redrawn, g
         wider.append(g)
 assert len(wider) == 3, wider  # Argentina, Arizona and Northern Ireland
