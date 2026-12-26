@@ -13,6 +13,7 @@
 <nav class="bar" id="path" aria-label="Dónde estás"></nav>
 <div class="bar" id="views" role="group" aria-label="Partes del mundo" hidden></div>
 <button class="bar" id="all" aria-pressed="false" hidden>Mostrar todo</button>
+<div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globo</button><button data-z="flat" aria-pressed="false">Plano</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="all" aria-label="Mostrar el mapa entero">⤢</button></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
@@ -51,5 +52,6 @@ const T = {district: "Distrito de {}",
   GOVT: "Gobierno, 1976–1999",
   offline: "No se pudieron cargar los límites. Comprueba la conexión."};
 </script>
+<script src="export.js"></script>
 <script src="map-view.js"></script>
 </body></html>

@@ -14,8 +14,9 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
   }).listen(0);
   const browser = await chromium.launch(), errors = [];
-  const open = async (name, options) => {
-    const page = await (await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], ...options })).newPage();
+  const open = async (name, { globe, ...options }) => {
+    const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], ...options }), page = await context.newPage();
+    if (!globe) await context.addInitScript(() => localStorage.setItem('flat map', 'yes'));
     page.on('pageerror', e => errors.push(`${name} ${e.message}`)); page.on('console', m => m.type() === 'error' && errors.push(`${name} ${m.text()}`));
     await page.goto(`http://localhost:${server.address().port}/${name}`); await page.waitForFunction(() => MAPS.state().shown.length);
     return page;
@@ -57,6 +58,33 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     console.log(`${codes.length} of ${all.length} places opened and found by click${what}: all checks passed`);
     await browser.close(); server.close();
   };
+  if (part === Math.min(2, parts)) {  // the globe: every country is where it says, a finger turns it, a tap opens
+    const ball = await open('map.html', { ...wide, viewport: { width: 412, height: 860 }, hasTouch: true, globe: true });
+    await ball.waitForFunction(() => MAPS.state().still && MAPS.state().globe);
+    assert.deepEqual(await ball.evaluate(async () => {
+      const frame = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))), wrong = [];
+      for (const p of MAPS.views['001'].kids) { if (!p.world) { wrong.push(p.code); continue } MAPS.roll(p.world.mid, 3); await frame(); const [x, y] = MAPS.spot(p), found = MAPS.hit(x, y); if (found !== p && !(found && Math.hypot(...MAPS.spot(found).slice(0, 2).map((v, i) => v - [x, y][i])) < 12)) wrong.push([p.code, found?.code]) }
+      MAPS.roll([8, 24], 1); await frame(); return wrong;
+    }), []);
+    const lon = () => ball.evaluate(() => MAPS.state().globe[0]), was = await lon();
+    await ball.mouse.move(150, 450); await ball.mouse.down(); await ball.mouse.move(250, 450, { steps: 5 }); await ball.mouse.up(); await ball.waitForFunction(() => MAPS.state().still);
+    assert((await lon()) < was - 20, 'the globe turns');
+    await ball.evaluate(() => MAPS.roll(MAPS.places.get('BR').world.mid, 1)); await ball.waitForTimeout(100);
+    const [x, y] = await ball.evaluate(() => MAPS.spot(MAPS.places.get('BR'))), b = await ball.locator('#canvas').boundingBox();
+    await ball.touchscreen.tap(b.x + x, b.y + y); await ball.waitForFunction(() => MAPS.state().open === 'BR');
+    await ball.click('#path [data-open="001"]'); await ball.waitForFunction(() => MAPS.state().globe);
+    // everything on the globe: it stays a globe, and the states are in their places
+    await ball.click('#all'); await ball.evaluate(() => MAPS.roll([-42, -12], 3));
+    await ball.waitForFunction(() => { const [x, y] = MAPS.spot({ world: { mid: [-42, -12] } }); return MAPS.state().still && MAPS.hit(x, y)?.code === 'BR-BA' }, null, { timeout: 60000, polling: 300 });
+    assert(await ball.evaluate(() => MAPS.state().all && !!MAPS.state().globe), 'everything on the globe');
+    await ball.click('#all');
+    await ball.click('#form [data-z=flat]'); assert.equal(await ball.evaluate(() => MAPS.state().globe), false);
+    await ball.reload(); await ball.waitForFunction(() => globalThis.MAPS?.state().shown.length); assert.equal(await ball.evaluate(() => MAPS.state().globe), false);
+    // where one is, on a phone: no words over each other
+    await ball.evaluate(() => MAPS.choose(MAPS.places.get('MZ~'))); await ball.waitForTimeout(300);
+    assert(await ball.evaluate(() => [...document.querySelectorAll('#path > *')].every((e, i, all) => !i || e.getBoundingClientRect().left >= all[i - 1].getBoundingClientRect().right - 1)), 'path');
+    await ball.context().close();
+  }
   if (part > 1) return done('');
 
   // The map is drawn while the file of the chosen town is still on the way

@@ -41,6 +41,7 @@ footer{padding:0 max(4vw,16px) 120px;color:var(--soft);font-size:14px}
 #said{position:fixed;inset:auto 0 0;background:#1d1a12;color:#fff;padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;transform:translateY(110%);transition:transform .15s;visibility:hidden}
 #said.on{transform:none;visibility:visible}
 #said i{flex:none;font-style:normal;font-size:44px;line-height:1.1;white-space:nowrap}#said small{display:block;font-size:14px;color:#ddd3b8}
+#said{flex-wrap:wrap}#said>div:not(.picture){flex:1}#said .picture{flex-basis:100%;margin:0;padding-right:52px}#said .keep{font:inherit;height:44px;padding:0 16px;border:0;border-radius:10px;background:#3b3524;color:#fff;cursor:pointer}#said .shut{position:absolute;right:8px;top:8px;width:44px;height:44px;font:26px/1 system-ui;border:0;background:none;color:#fff;cursor:pointer}#said .picture button,#said .picture select{background:#3b3524;color:#fff}
 @media(prefers-reduced-motion:reduce){#said{transition:none}}
 .languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
 .languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
@@ -73,6 +74,7 @@ for (const i of ITEMS) {
 }
 </script>
 <script>const GROUPS = {"Smileys": "Caras", "People": "Personas", "Nature": "Naturaleza", "Food": "Comida", "Travel": "Viajes", "Activities": "Actividades", "Objects": "Objetos", "Symbols": "Símbolos", "Flags": "Banderas", "Countries": "Países", "Regions": "Regiones"};</script>
+<script src="export.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), TABS = [...new Set(ITEMS.map(i => i[2]))], KEY = "flags-revamp-picker";
@@ -157,9 +159,11 @@ $("list").onclick = async e => {
     : code === "XL-LEV" ? "Una bandera propuesta: solo se ve donde se usa este tipo de letra."
     : group === "Regions" && !["GB-ENG", "GB-SCT", "GB-WLS"].includes(code) ? "La mayoría de las aplicaciones muestran una simple bandera negra, a no ser que usen este tipo de letra." : "";
   $("said").innerHTML = `<i>${text}</i><div>${done ? "Copiado:" : "No se ha podido copiar:"} ${esc(name)}<small>${note}</small></div>`;
+  const id = code || (group === "Flags" ? [...text].map(c => c.codePointAt().toString(16)).join("_") : "");
+  if (id && id !== "XL-LEV") PICTURE.has(id).then(yes => { if (!yes || !$("said").innerHTML.includes(text)) return; const b = document.createElement("button"); b.className = "keep"; b.textContent = PICTURE.SAVE; b.onclick = () => { clearTimeout(timer); b.replaceWith(PICTURE.panel(id, name)); const x = document.createElement("button"); x.className = "shut"; x.textContent = "×"; x.setAttribute("aria-label", "×"); x.onclick = () => $("said").className = ""; $("said").append(x) }; $("said").append(b) });
   $("said").className = "on";
   clearTimeout(timer);
-  timer = setTimeout(() => $("said").className = "", done ? note ? 5000 : 2000 : 15000);
+  timer = setTimeout(() => $("said").className = "", done ? note || id ? 6000 : 2000 : 15000);
   if (done) { recent = [text, ...recent.filter(r => r !== text)].slice(0, 12); save() } // shown at the next change of tab, so nothing moves
 };
 $("tabs").onclick = e => {

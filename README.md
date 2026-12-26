@@ -1,16 +1,45 @@
+<div align="center">
+
 # Flags Revamp
 
-A font with every country's flag, every emoji in every skin tone, and text in more than 25 scripts.
+**The whole world in a font.**<br>
+1,045 flags · every emoji in every skin tone · text in more than 25 scripts
+
+<img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag">
+
+[Install](#install) · [On a website](#use-it-on-a-website) · [The flag map](#the-flag-map) · [What is in it](#what-is-in-it) · [How it is made](BUILDING.md)
+
+</div>
+
+Most fonts stop at the country flags, and Windows shows none at all. This one goes on: to Ohio, Geneva and Hokkaido, and in Portugal
+down to every town hall.
 
 ![Flags, emojis and text set in Flags Revamp](images/preview.png)
 
-- **Flags:** all countries and territories, all states of the US, Brazil, Germany and Austria, Canadian provinces and
-  territories and Swiss cantons, the regions of Spain, most of Italy's, and others, such as Scotland, Madeira and Kurdistan.
-- **Emojis:** all 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones.
-- **Text:** Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included.
+## What is in it
 
-It is a modified version of [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) 4.13 by Andrew West, with the
-226 flags that were missing there, and 27 of its flags drawn anew in full detail.
+| | |
+| --- | --- |
+| 🌍 **Countries** | Every country and territory, and flags such as the rainbow and pirate flags |
+| 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, and more in Ethiopia, the United Kingdom, France, Pakistan and elsewhere |
+| 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
+| 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
+| ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included |
+
+It began as [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) 4.13 by Andrew West, with the 226 flags that were
+missing there and 27 of its flags drawn anew in full detail.
+
+## The flag map
+
+Open `dist/map.html` and turn the world with a finger. Every country wears its flag, and a tap opens its states, then its towns.
+
+![Europe, the United States, Brazil, Australia, Japan and the district of Lisbon, each place filled with its flag](images/maps.webp)
+
+- **Globe or flat**, as you like. Almost every country is divided into its regions of today.
+- **Flags that look right:** upright, with their real proportions, one flag over a land and its islands.
+- **Save flags as pictures:** SVG, PNG, JPEG or WebP, up to 4,096 pixels wide.
+- **Then and now stay apart:** the colonial past has a map of its own.
+- **In six languages**, and made to run on older phones too.
 
 ## Install
 
@@ -43,12 +72,14 @@ Browsers fetch only the files that a page uses:
 
 ## Pages
 
-Download the folder `dist/` to open these in a browser:
+Download the folder `dist/` to open these in a browser. All are also in Portuguese, Brazilian Portuguese, Spanish, Catalan and Basque.
 
-- `index.html`: the website, where you can type with the font. Also in Portuguese (`pt.html`, and `pt-br.html` of Brazil),
-  Spanish (`es.html`), Catalan (`ca.html`) and Basque (`eu.html`).
-- `picker.html`: find a flag or an emoji in English or Portuguese, and copy it.
-- `test.html`: checks how the font looks on your device.
+| Page | What it does |
+| --- | --- |
+| `index.html` | The website, where you can type with the font |
+| `map.html` | The flag map |
+| `picker.html` | Find a flag or an emoji, copy it, or save a flag as a picture |
+| `test.html` | Checks how the font looks on your device |
 
 ## Files in `dist/`
 
@@ -56,10 +87,11 @@ Download the folder `dist/` to open these in a browser:
 | --- | --- |
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
+| `FlagsRevampRegions.ttf` | 88 more regions: Japan, Australia, the Netherlands, Ethiopia and others. The main font has no room left |
+| `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
 | `*.woff2`, `*.woff` | Websites that want one file for each style |
-| `map.html` | A map of the world with every flag, down to the regions, the 308 municipalities of Portugal and 144 towns of its former colonies |
 | `OFL.txt`, `LICENSES.txt` | The licences of the fonts and of the picker's names |
 
 ## Good to know
@@ -69,8 +101,6 @@ Download the folder `dist/` to open these in a browser:
 - Emojis are made of flat colours, so steps can show when one is very large.
 - ©®™‼⁉ℹ☸⚧ are text, unless a variation selector (U+FE0F) asks for the emoji.
 - The Levantine flag is a proposal, not an official flag. It is at U+10F000, a private character that shows only in this font.
-- Flags Revamp has no room for more flags. Those of the Dutch provinces and of Apulia, Emilia-Romagna, Sardinia, Tuscany and
-  Veneto in Italy are in a font of their own, `FlagsRevampRegions.ttf`; the map shows them all.
 - Eight flags are our own drawings after the official descriptions: Andalusia, Aragon, Cantabria, Castile and León, Ceuta, Melilla,
   La Rioja and Madeira. Their coats of arms show what the law describes, in shapes that differ from the usual pictures.
 - Some territories share a flag: HM shows Australia's, EA Spain's, and DG that of the British Indian Ocean Territory. NC shows
@@ -100,3 +130,7 @@ The pictures in `flags/` come from Wikimedia Commons, directly or through the pu
 [Open Clip Art Library](https://openclipart.org), and `draw_flags.py` draws eight others. `flags.json` gives the source, Commons file and licence of
 each: public domain or CC0, except Mississippi ("copyrighted free use"). Some flags may have legal limits on their
 use that are separate from copyright.
+
+The borders on the maps, also in the pictures above, are from Natural Earth, geoBoundaries, the Portuguese Direção-Geral do Território,
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and others.
+[`dist/atlas/borders.txt`](dist/atlas/borders.txt) and the foot of the map give their licences.

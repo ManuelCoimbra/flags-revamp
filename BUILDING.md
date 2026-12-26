@@ -101,6 +101,7 @@ python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf, FlagsRevampOvers
 python3 tests/test_towns.py && node tests/test_towns.js
 python3 atlas.py             # makes dist/atlas/, dist/map-arms.webp and dist/map-overseas.webp
 python3 translate.py
+node tests/test_pictures.js      # every flag saved as a picture against the font, and the buttons for it
 node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DIR 1/6, 2/6 …
 ```
 
@@ -157,11 +158,17 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
   borders, which the page loads when it needs them. A new country with parts needs a line in `borders.py` and its file.
 - Every country is divided into its first level of today, except those that have none or are too small, such as Monaco. Regions
   that ISO 3166-2 does not list yet have codes of our own that begin with `X` after the country: `AO-XIB`.
-- Flags are not stretched to their land. `flag_fit.py` takes each one in the font apart into cloth, which can have any proportions,
-  and charges, which keep theirs. The page weaves the cloth anew for each land and puts the largest charge where there is most room.
-- Flags bend with the globe (`lay` in `map-view.js`): across the flag is along the parallels, down is along the meridians. They stand
+- `flag_fit.py` takes each flag in the font apart into cloth and charges. The page lays the cloth over the land in its own shares (Canada
+  stays 1:2:1) and the charges in their own size; what does not fit is cut at the coast. One flag runs over the mainland and its islands,
+  except where they are very far away (`FAR`). `CUT`, `COVER` and `LAID` list flags that are used as a whole picture, `FRAME` borders.
+  A sign that has no room is left out (end of `settle`), as Georgia's small crosses are: the real flag is on the card.
+- Flags have straight lines, on the globe too; only on lands as large as Russia (`BENT`) they bend with it (`lay`). They stand
   upright, crosses have their middle on the land where there is room (`seat`), and only `TURN` leans a flag, on long lands such as Chile.
   A field in the corner, such as the Union Jack, stays whole (`settle`): in the land's own corner where there is one, as in South
   Australia, and otherwise out to the coast.
   In the view of one part of the world, a country that
-  goes far beyond it wears its flag on the part that can be seen (`cutOf`): Russia in Europe shows all three stripes.
+  goes far beyond it wears its flag on the part that can be seen (`cutOf`): Russia in Europe shows all three stripes, straight.
+- The world opens as a globe that turns under the finger (WebGL 2, "The globe" in `map-view.js`), or flat: "Globe | Flat" chooses, and the
+  browser remembers it. Without WebGL 2 only the flat map is there.
+- `pictures.py` writes every flag as shapes to `dist/pictures/`, and `dist/export.js` makes SVG, PNG, JPEG or WebP of them. Run it
+  after a change to a font.

@@ -13,6 +13,7 @@
 <nav class="bar" id="path" aria-label="On ets"></nav>
 <div class="bar" id="views" role="group" aria-label="Parts del món" hidden></div>
 <button class="bar" id="all" aria-pressed="false" hidden>Mostra-ho tot</button>
+<div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globus</button><button data-z="flat" aria-pressed="false">Pla</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Apropa">+</button><button data-z="out" aria-label="Allunya">−</button><button data-z="all" aria-label="Mostra el mapa sencer">⤢</button></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
@@ -51,5 +52,6 @@ const T = {district: "Districte de {}",
   GOVT: "Govern, 1976–1999",
   offline: "No s’han pogut carregar els límits. Comprova la connexió."};
 </script>
+<script src="export.js"></script>
 <script src="map-view.js"></script>
 </body></html>
