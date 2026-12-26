@@ -618,6 +618,36 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Vichada.svg"
  },
+ "CR-C": {
+  "name": "Cartago",
+  "commons": "Bandera de la Provincia de Cartago",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Cartago.svg"
+ },
+ "CR-G": {
+  "name": "Guanacaste",
+  "commons": "Bandera de la Provincia de Guanacaste",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Guanacaste.svg"
+ },
+ "CR-L": {
+  "name": "Limón",
+  "commons": "Bandera de la Provincia de Limón",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Limón.svg"
+ },
+ "CR-P": {
+  "name": "Puntarenas",
+  "commons": "Bandera de la Provincia de Puntarenas",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Puntarenas.svg"
+ },
+ "CR-SJ": {
+  "name": "San José",
+  "commons": "Bandera de la Provincia de San José",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_San_José.svg"
+ },
  "DK-81": {
   "name": "Northern Denmark",
   "commons": "Flag of Region Nordjylland",
@@ -642,6 +672,126 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Region_Sjælland.svg"
  },
+ "EC-A": {
+  "name": "Azuay",
+  "commons": "Bandera Provincia Azuay",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Azuay.svg"
+ },
+ "EC-B": {
+  "name": "Bolívar",
+  "commons": "Bandera Provincia Bolívar",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Bolívar.svg"
+ },
+ "EC-C": {
+  "name": "Carchi",
+  "commons": "Bandera Provincia Carchi",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Carchi.svg"
+ },
+ "EC-D": {
+  "name": "Orellana",
+  "commons": "Bandera Provincia Orellana",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Orellana.svg"
+ },
+ "EC-E": {
+  "name": "Esmeraldas",
+  "commons": "Bandera Provincia Esmeraldas",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Esmeraldas.svg"
+ },
+ "EC-F": {
+  "name": "Cañar",
+  "commons": "Bandera Provincia Cañar",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Cañar.svg"
+ },
+ "EC-G": {
+  "name": "Guayas",
+  "commons": "Bandera de Guayaquil",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_Guayaquil.svg"
+ },
+ "EC-H": {
+  "name": "Chimborazo",
+  "commons": "Bandera Provincia Chimborazo",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Chimborazo.svg"
+ },
+ "EC-I": {
+  "name": "Imbabura",
+  "commons": "Bandera Provincia Imbabura",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Imbabura.svg"
+ },
+ "EC-L": {
+  "name": "Loja",
+  "commons": "Bandera Provincia Loja",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Loja.svg"
+ },
+ "EC-N": {
+  "name": "Napo",
+  "commons": "Bandera Provincia Napo",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Napo.svg"
+ },
+ "EC-O": {
+  "name": "El Oro",
+  "commons": "Bandera Provincia El Oro",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_El_Oro.svg"
+ },
+ "EC-S": {
+  "name": "Morona-Santiago",
+  "commons": "Bandera Provincia Morona Santiago",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Morona_Santiago.svg"
+ },
+ "EC-SE": {
+  "name": "Santa Elena",
+  "commons": "Bandera Provincia Santa Elena",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Santa_Elena.svg"
+ },
+ "EC-T": {
+  "name": "Tungurahua",
+  "commons": "Bandera Provincia Tungurahua",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Tungurahua.svg"
+ },
+ "EC-U": {
+  "name": "Sucumbíos",
+  "commons": "Bandera Provincia Sucumbíos",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Sucumbíos.svg"
+ },
+ "EC-W": {
+  "name": "Galápagos",
+  "commons": "Bandera Provincia Galápagos",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Galápagos.svg"
+ },
+ "EC-X": {
+  "name": "Cotopaxi",
+  "commons": "Bandera Provincia Cotopaxi",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Cotopaxi.svg"
+ },
+ "EC-Y": {
+  "name": "Pastaza",
+  "commons": "Bandera Provincia Pastaza",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Pastaza.svg"
+ },
+ "EC-Z": {
+  "name": "Zamora-Chinchipe",
+  "commons": "Bandera Provincia Zamora Chinchipe",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Provincia_Zamora_Chinchipe.svg"
+ },
  "EG-BH": {
   "name": "Beheira",
   "commons": "Flag of Behira Govenorate",
@@ -659,6 +809,12 @@
   "commons": "Flag of Gharbia Governorate",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gharbia_Governorate.svg"
+ },
+ "EG-GZ": {
+  "name": "Giza",
+  "commons": "Flag of Giza Governorate",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Giza_Governorate.svg"
  },
  "EG-PTS": {
   "name": "Port Said",
@@ -1002,6 +1158,132 @@
   "commons": "Flag of Olancho Department, Honduras",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Olancho_Department,_Honduras.svg"
+ },
+ "HU-BC": {
+  "name": "Békéscsaba",
+  "commons": "Flag of Békéscsaba",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Békéscsaba.svg"
+ },
+ "HU-BE": {
+  "name": "Békés",
+  "commons": "Flag of Békés megye",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Békés_megye.svg"
+ },
+ "HU-BU": {
+  "name": "Budapest",
+  "commons": "Flag of Budapest (2011-)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Budapest_(2011-).svg"
+ },
+ "HU-DE": {
+  "name": "Debrecen",
+  "commons": "Flag of Debrecen",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Debrecen.svg"
+ },
+ "HU-DU": {
+  "name": "Dunaújváros",
+  "commons": "Flag of Dunaújváros",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Dunaújváros.svg"
+ },
+ "HU-EG": {
+  "name": "Eger",
+  "commons": "Flag of Eger",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Eger.svg"
+ },
+ "HU-ER": {
+  "name": "Érd",
+  "commons": "Flag of Érd",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Érd.svg"
+ },
+ "HU-GY": {
+  "name": "Győr",
+  "commons": "Flag of Győr",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Győr.svg"
+ },
+ "HU-HV": {
+  "name": "Hódmezővásárhely",
+  "commons": "Flag of Hódmezővásárhely",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hódmezővásárhely.svg"
+ },
+ "HU-KM": {
+  "name": "Kecskemét",
+  "commons": "Flag Hungary Town Kecskemét",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_Hungary_Town_Kecskemét.svg"
+ },
+ "HU-KV": {
+  "name": "Kaposvár",
+  "commons": "Flag of Kaposvár",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kaposvár.svg"
+ },
+ "HU-MI": {
+  "name": "Miskolc",
+  "commons": "Flag of Miskolc",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Miskolc.svg"
+ },
+ "HU-NK": {
+  "name": "Nagykanizsa",
+  "commons": "Flag of Nagykanizsa",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nagykanizsa.svg"
+ },
+ "HU-NY": {
+  "name": "Nyíregyháza",
+  "commons": "Flag of Nyíregyháza",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nyíregyháza.svg"
+ },
+ "HU-PS": {
+  "name": "Pécs",
+  "commons": "HUN Pécs flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:HUN_Pécs_flag.svg"
+ },
+ "HU-SD": {
+  "name": "Szeged",
+  "commons": "Flag of Szeged",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Szeged.svg"
+ },
+ "HU-SF": {
+  "name": "Székesfehérvár",
+  "commons": "Flag of Székesfehérvár",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Székesfehérvár.svg"
+ },
+ "HU-SH": {
+  "name": "Szombathely",
+  "commons": "Flag of Szombathely",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Szombathely.svg"
+ },
+ "HU-TB": {
+  "name": "Tatabánya",
+  "commons": "Flag of Tatabánya",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tatabánya.svg"
+ },
+ "HU-VM": {
+  "name": "Veszprém",
+  "commons": "Flag of Veszprém",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Veszprém.svg"
+ },
+ "HU-ZE": {
+  "name": "Zalaegerszeg",
+  "commons": "Flag of Zalaegerszeg",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Zalaegerszeg.svg"
  },
  "IT-34": {
   "name": "Veneto",
@@ -1478,6 +1760,258 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sinoe_County.svg"
  },
+ "LT-AL": {
+  "name": "Alytus County",
+  "commons": "Alytus County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Alytus_County_flag.svg"
+ },
+ "LT-KL": {
+  "name": "Klaipėda County",
+  "commons": "LTU Klaipėdos apskritis flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:LTU_Klaipėdos_apskritis_flag.svg"
+ },
+ "LT-KU": {
+  "name": "Kaunas County",
+  "commons": "LTU Kauno apskritis flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:LTU_Kauno_apskritis_flag.svg"
+ },
+ "LT-MR": {
+  "name": "Marijampolė County",
+  "commons": "Marijampole County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Marijampole_County_flag.svg"
+ },
+ "LT-PN": {
+  "name": "Panevėžys County",
+  "commons": "Panevezys County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Panevezys_County_flag.svg"
+ },
+ "LT-SA": {
+  "name": "Šiauliai County",
+  "commons": "Siauliai County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Siauliai_County_flag.svg"
+ },
+ "LT-TA": {
+  "name": "Tauragė County",
+  "commons": "Taurage County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Taurage_County_flag.svg"
+ },
+ "LT-TE": {
+  "name": "Telšiai County",
+  "commons": "Telšiai County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Telšiai_County_flag.svg"
+ },
+ "LT-UT": {
+  "name": "Utena County",
+  "commons": "Utena County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Utena_County_flag.svg"
+ },
+ "LT-VL": {
+  "name": "Vilnius County",
+  "commons": "Vilnius County flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Vilnius_County_flag.svg"
+ },
+ "LV-007": {
+  "name": "Alūksne",
+  "commons": "Alūksnes novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Alūksnes_novada_karogs.svg"
+ },
+ "LV-011": {
+  "name": "Ādaži",
+  "commons": "Ādažu novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ādažu_novada_karogs.svg"
+ },
+ "LV-015": {
+  "name": "Balvi",
+  "commons": "Balvu novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Balvu_novada_karogs.svg"
+ },
+ "LV-016": {
+  "name": "Bauska",
+  "commons": "Flag of Bauskas novads",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Bauskas_novads.svg"
+ },
+ "LV-022": {
+  "name": "Cēsis",
+  "commons": "Cēsu novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cēsu_novada_karogs.svg"
+ },
+ "LV-041": {
+  "name": "Jelgava Municipality",
+  "commons": "Jelgavas novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jelgavas_novada_karogs.svg"
+ },
+ "LV-052": {
+  "name": "Ķekava",
+  "commons": "Ķekavas novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ķekavas_novada_karogs.svg"
+ },
+ "LV-054": {
+  "name": "Limbaži",
+  "commons": "Limbazu novads karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Limbazu_novads_karogs.svg"
+ },
+ "LV-077": {
+  "name": "Rēzekne Municipality",
+  "commons": "Flag of Rēzeknes novads",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Rēzeknes_novads.svg"
+ },
+ "LV-080": {
+  "name": "Ropaži",
+  "commons": "Ropažu novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ropažu_novada_karogs.svg"
+ },
+ "LV-088": {
+  "name": "Saldus",
+  "commons": "Flag of Saldus novads",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saldus_novads.svg"
+ },
+ "LV-089": {
+  "name": "Saulkrasti",
+  "commons": "Saulkrastu novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Saulkrastu_novada_karogs.svg"
+ },
+ "LV-094": {
+  "name": "Smiltene",
+  "commons": "Smiltenes novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Smiltenes_novada_karogs.svg"
+ },
+ "LV-097": {
+  "name": "Talsi",
+  "commons": "Talsu novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Talsu_novada_karogs.svg"
+ },
+ "LV-106": {
+  "name": "Ventspils Municipality",
+  "commons": "Ventspils novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ventspils_novada_karogs.svg"
+ },
+ "LV-111": {
+  "name": "Augšdaugavas novads",
+  "commons": "Flag of Augšdaugava Municipality",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Augšdaugava_Municipality.svg"
+ },
+ "LV-112": {
+  "name": "Dienvidkurzeme",
+  "commons": "Dienvidkurzemes novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Dienvidkurzemes_novada_karogs.svg"
+ },
+ "LV-113": {
+  "name": "Valmiera",
+  "commons": "Valmieras novada karogs",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Valmieras_novada_karogs.svg"
+ },
+ "LV-DGV": {
+  "name": "Daugavpils",
+  "commons": "Flag of Daugavpils",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Daugavpils.svg"
+ },
+ "LV-JEL": {
+  "name": "Jelgava",
+  "commons": "Jelgava flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jelgava_flag.svg"
+ },
+ "LV-JUR": {
+  "name": "Jūrmala",
+  "commons": "Flag of Jurmala",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Jurmala.svg"
+ },
+ "LV-LPX": {
+  "name": "Liepāja",
+  "commons": "Flag of Liepāja",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Liepāja.svg"
+ },
+ "LV-REZ": {
+  "name": "Rēzekne",
+  "commons": "Flag of Rēzekne",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Rēzekne.svg"
+ },
+ "LV-RIX": {
+  "name": "Riga",
+  "commons": "Flag of Riga",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Riga.svg"
+ },
+ "LV-VEN": {
+  "name": "Ventspils",
+  "commons": "Flag of Ventspils",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ventspils.svg"
+ },
+ "MD-CA": {
+  "name": "Cahul",
+  "commons": "Flag of District Cahul",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_District_Cahul.svg"
+ },
+ "MD-CU": {
+  "name": "Chișinău",
+  "commons": "Flag of Chișinău",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chișinău.svg"
+ },
+ "MD-DU": {
+  "name": "Dubăsari",
+  "commons": "Dubăsari District flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubăsari_District_flag.svg"
+ },
+ "MD-GA": {
+  "name": "Gagauzia",
+  "commons": "Flag of Gagauzia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gagauzia.svg"
+ },
+ "MD-RE": {
+  "name": "Rezina",
+  "commons": "Flag of District Rezina",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_District_Rezina.svg"
+ },
+ "MD-SO": {
+  "name": "Soroca",
+  "commons": "Flag of District Soroca",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_District_Soroca.svg"
+ },
+ "MD-UN": {
+  "name": "Ungheni",
+  "commons": "Flag of District Ungheni",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_District_Ungheni.svg"
+ },
  "ME-08": {
   "name": "Herceg Novi",
   "commons": "Flag of Herceg Novi, Montenegro",
@@ -1507,6 +2041,352 @@
   "commons": "Flag of Tetovo Municipality, North Macedonia",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tetovo_Municipality,_North_Macedonia.svg"
+ },
+ "MM-03": {
+  "name": "Magway",
+  "commons": "Flag of Magway Division",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Magway_Division.svg"
+ },
+ "MM-04": {
+  "name": "Mandalay",
+  "commons": "Flag of Mandalay Region",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mandalay_Region.svg"
+ },
+ "MM-05": {
+  "name": "Tanintharyi",
+  "commons": "Flag of Tanintharyi Region",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanintharyi_Region.svg"
+ },
+ "MM-06": {
+  "name": "Yangon",
+  "commons": "Flag of Yangon Region",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Yangon_Region.svg"
+ },
+ "MM-07": {
+  "name": "Ayeyarwady",
+  "commons": "Flag of Ayeyarwady Region",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ayeyarwady_Region.svg"
+ },
+ "MM-11": {
+  "name": "Kachin",
+  "commons": "Flag of Kachin State",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kachin_State.svg"
+ },
+ "MM-12": {
+  "name": "Kayah",
+  "commons": "Flag of Kayah State",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kayah_State.svg"
+ },
+ "MM-13": {
+  "name": "Kayin",
+  "commons": "Flag of Kayin State",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kayin_State.svg"
+ },
+ "MM-14": {
+  "name": "Chin",
+  "commons": "Flag of Chin State",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chin_State.svg"
+ },
+ "MM-15": {
+  "name": "Mon",
+  "commons": "Flag of Mon State (2018)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mon_State_(2018).svg"
+ },
+ "MM-16": {
+  "name": "Rakhine",
+  "commons": "Flag of Rakhine",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Rakhine.svg"
+ },
+ "MN-037": {
+  "name": "Darkhan-Uul",
+  "commons": "Mn flag darkhan uul aymag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_darkhan_uul_aymag.svg"
+ },
+ "MN-041": {
+  "name": "Khövsgöl",
+  "commons": "Mn flag khövsgöl aimag 2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_khövsgöl_aimag_2014.svg"
+ },
+ "MN-043": {
+  "name": "Khovd",
+  "commons": "Flag of Khovd Aimag (since 2014)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Khovd_Aimag_(since_2014).svg"
+ },
+ "MN-049": {
+  "name": "Selenge",
+  "commons": "Mn flag selenge aimag 1999",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_selenge_aimag_1999.svg"
+ },
+ "MN-051": {
+  "name": "Sükhbaatar",
+  "commons": "Mn flag sükhbaatar aimag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_sükhbaatar_aimag.svg"
+ },
+ "MN-053": {
+  "name": "Ömnögovi",
+  "commons": "Mn flag ömnögovi aimag 2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_ömnögovi_aimag_2011.svg"
+ },
+ "MN-055": {
+  "name": "Övörkhangai",
+  "commons": "Mn flag Ovurhangai aymag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_Ovurhangai_aymag.svg"
+ },
+ "MN-057": {
+  "name": "Zavkhan",
+  "commons": "Mn flag zavkhan aimag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_zavkhan_aimag.svg"
+ },
+ "MN-059": {
+  "name": "Dundgovi",
+  "commons": "Mn flag dundgovi aimag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_dundgovi_aimag.svg"
+ },
+ "MN-064": {
+  "name": "Govisümber",
+  "commons": "Mn flag govisümber aimag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_govisümber_aimag.svg"
+ },
+ "MN-065": {
+  "name": "Govi-Altai",
+  "commons": "Mn flag govi-altai aimag 2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_govi-altai_aimag_2011.svg"
+ },
+ "MN-071": {
+  "name": "Bayan-Ölgii",
+  "commons": "Mn flag bayan olgiy aymag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_bayan_olgiy_aymag.svg"
+ },
+ "MN-073": {
+  "name": "Arkhangai",
+  "commons": "Mn flag arkhangai aimag 2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mn_flag_arkhangai_aimag_2014.svg"
+ },
+ "MN-1": {
+  "name": "Ulaanbaatar",
+  "commons": "Flag of Ulaanbaatar, Mongolia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ulaanbaatar,_Mongolia.svg"
+ },
+ "MT-04": {
+  "name": "Birkirkara",
+  "commons": "Flag of Birkirkara",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Birkirkara.svg"
+ },
+ "MT-06": {
+  "name": "Cospicua",
+  "commons": "Flag of Cospicua (Bormla)",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cospicua_(Bormla).svg"
+ },
+ "MT-08": {
+  "name": "Fgura",
+  "commons": "Flag of Il-Fgura",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Il-Fgura.svg"
+ },
+ "MT-11": {
+  "name": "Gudja",
+  "commons": "Flag of Gudja",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gudja.svg"
+ },
+ "MT-12": {
+  "name": "Gżira",
+  "commons": "Flag of Gżira",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gżira.svg"
+ },
+ "MT-13": {
+  "name": "Għajnsielem",
+  "commons": "Flag of Għajnsielem",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Għajnsielem.svg"
+ },
+ "MT-15": {
+  "name": "Għargħur",
+  "commons": "Flag of Għargħur",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Għargħur.svg"
+ },
+ "MT-16": {
+  "name": "Għasri",
+  "commons": "Flag of Għasri",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Għasri.svg"
+ },
+ "MT-17": {
+  "name": "Għaxaq",
+  "commons": "Flag of Għaxaq",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Għaxaq.svg"
+ },
+ "MT-18": {
+  "name": "Ħamrun",
+  "commons": "Flag of Hamrun",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hamrun.svg"
+ },
+ "MT-21": {
+  "name": "Il-Kalkara",
+  "drawing": "ours",
+  "description": "The blazon of the arms of Kalkara as changed in 2009: per fess Or and Azure, a flame proper, a bordure Vert"
+ },
+ "MT-23": {
+  "name": "Kirkop",
+  "commons": "Flag of Kirkop",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kirkop.svg"
+ },
+ "MT-24": {
+  "name": "Lija",
+  "commons": "Flag of Lija",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Lija.svg"
+ },
+ "MT-27": {
+  "name": "Marsaskala",
+  "commons": "Flag of Marsaskala",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Marsaskala.svg"
+ },
+ "MT-29": {
+  "name": "Mdina",
+  "commons": "Flag of Mdina, Malta",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mdina,_Malta.svg"
+ },
+ "MT-30": {
+  "name": "Mellieħa",
+  "commons": "Flag of Mellieħa",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mellieħa.svg"
+ },
+ "MT-31": {
+  "name": "Mġarr",
+  "commons": "Flag of Mġarr",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mġarr.svg"
+ },
+ "MT-35": {
+  "name": "Imtarfa",
+  "commons": "Flag of Mtarfa",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mtarfa.svg"
+ },
+ "MT-36": {
+  "name": "Munxar",
+  "commons": "Flag of Munxar",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Munxar.svg"
+ },
+ "MT-39": {
+  "name": "Raħal Ġdid (Paola)",
+  "drawing": "ours",
+  "description": "The flag of the local council of Paola since 20 July 1996"
+ },
+ "MT-41": {
+  "name": "Pietà",
+  "commons": "Flag of Pietà",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Pietà.svg"
+ },
+ "MT-42": {
+  "name": "Qala",
+  "commons": "Flag of Qala",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Qala.svg"
+ },
+ "MT-44": {
+  "name": "Qrendi",
+  "commons": "Flag of Qrendi",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Qrendi.svg"
+ },
+ "MT-46": {
+  "name": "Rabat",
+  "commons": "Flag of Rabat",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Rabat.svg"
+ },
+ "MT-48": {
+  "name": "St. Julian’s",
+  "commons": "Flag of San Ġiljan",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Ġiljan.svg"
+ },
+ "MT-49": {
+  "name": "San Ġwann",
+  "commons": "Flag of San Ġwann",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Ġwann.svg"
+ },
+ "MT-50": {
+  "name": "Saint Lawrence",
+  "commons": "Flag of San Lawrenz",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Lawrenz.svg"
+ },
+ "MT-55": {
+  "name": "Siġġiewi",
+  "commons": "Flag of Siġġiewi",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Siġġiewi.svg"
+ },
+ "MT-56": {
+  "name": "Sliema",
+  "commons": "Flag of Sliema",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sliema.svg"
+ },
+ "MT-58": {
+  "name": "Ta’ Xbiex",
+  "commons": "Flag of Ta' Xbiex",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ta'_Xbiex.svg"
+ },
+ "MT-61": {
+  "name": "Xagħra",
+  "commons": "Flag of Xagħra",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Xagħra.svg"
+ },
+ "MT-62": {
+  "name": "Xewkija",
+  "commons": "Flag of Xewkija, Malta",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Xewkija,_Malta.svg"
+ },
+ "MT-65": {
+  "name": "Żebbuġ Gozo",
+  "commons": "Flag of Żebbuġ, Gozo",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Żebbuġ,_Gozo.svg"
  },
  "MX-BCS": {
   "name": "Baja California Sur",
@@ -1633,6 +2513,12 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Penang_(Malaysia).svg"
  },
+ "MY-08": {
+  "name": "Perak",
+  "commons": "Flag of Perak",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Perak.svg"
+ },
  "MY-09": {
   "name": "Perlis",
   "commons": "Flag of Perlis",
@@ -1701,12 +2587,6 @@
   "commons": "Rivers State Flag",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Rivers_State_Flag.svg"
- },
- "NG-ZA": {
-  "name": "Zamfara",
-  "commons": "Zamfara State Flag",
-  "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Zamfara_State_Flag.svg"
  },
  "NI-AS": {
   "name": "Atlántico Sur",
@@ -1835,6 +2715,72 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Otago.svg"
  },
+ "PA-1": {
+  "name": "Bocas del Toro",
+  "commons": "Bandera de la Provincia de Bocas del Toro",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Bocas_del_Toro.svg"
+ },
+ "PA-10": {
+  "name": "West Panamá",
+  "commons": "Bandera de la Provincia de Panamá Oeste",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Panamá_Oeste.svg"
+ },
+ "PA-2": {
+  "name": "Coclé",
+  "commons": "Bandera de la Provincia de Coclé",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Coclé.svg"
+ },
+ "PA-3": {
+  "name": "Colón",
+  "commons": "Bandera de la Provincia de Colón",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Colón.svg"
+ },
+ "PA-4": {
+  "name": "Chiriquí",
+  "commons": "Bandera de la Provincia de Chiriquí",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Chiriquí.svg"
+ },
+ "PA-5": {
+  "name": "Darién",
+  "commons": "Bandera de la Provincia de Darién",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Darién.svg"
+ },
+ "PA-6": {
+  "name": "Herrera",
+  "commons": "Bandera de la Provincia de Herrera",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Herrera.svg"
+ },
+ "PA-7": {
+  "name": "Los Santos",
+  "commons": "Bandera de la Provincia de Los Santos",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Los_Santos.svg"
+ },
+ "PA-9": {
+  "name": "Veraguas",
+  "commons": "Bandera de la Provincia de Veraguas",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Veraguas.svg"
+ },
+ "PA-KY": {
+  "name": "Guna Yala",
+  "commons": "Bandera de la Comarca Guna Yala",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Comarca_Guna_Yala.svg"
+ },
+ "PA-NB": {
+  "name": "Ngöbe-Buglé",
+  "commons": "Bandera de la Comarca Ngäbe-Buglé",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Comarca_Ngäbe-Buglé.svg"
+ },
  "PK-BA": {
   "name": "Balochistan",
   "commons": "Flag of Balochistan",
@@ -1939,6 +2885,11 @@
   "commons": "Flag of Altai Republic",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Altai_Republic.svg"
+ },
+ "RU-ALT": {
+  "name": "Altai Krai",
+  "drawing": "ours",
+  "description": "Law of Altai Krai of 29 June 2000, in the proportions of law 73-ZS of 3 October 2025, in force since 1 January 2026"
  },
  "RU-AMU": {
   "name": "Amur Oblast",
@@ -2050,6 +3001,11 @@
   "commons": "Flag of Krasnodar Krai",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Krasnodar_Krai.svg"
+ },
+ "RU-KEM": {
+  "name": "Kemerovo Oblast – Kuzbass",
+  "drawing": "ours",
+  "description": "Law of Kemerovo Oblast 42-OZ of 7 June 2002, as changed by law 23-OZ of 10 March 2020"
  },
  "RU-KGD": {
   "name": "Kaliningrad",
@@ -2178,6 +3134,11 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nenets_Autonomous_District.svg"
  },
+ "RU-NGR": {
+  "name": "Novgorod Oblast",
+  "drawing": "ours",
+  "description": "Law of Novgorod Oblast 223-OZ of 24 December 2007"
+ },
  "RU-NIZ": {
   "name": "Nizhny Novgorod",
   "commons": "Flag of Nizhny Novgorod Region",
@@ -2214,11 +3175,21 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Perm_Krai.svg"
  },
+ "RU-PNZ": {
+  "name": "Penza Oblast",
+  "drawing": "ours",
+  "description": "Article 15 of the statute of Penza Oblast of 15 April 2022, in force since 1 June 2022"
+ },
  "RU-PRI": {
   "name": "Primorsky Krai",
   "commons": "Flag of Primorsky Krai (large)",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Primorsky_Krai_(large).svg"
+ },
+ "RU-PSK": {
+  "name": "Pskov Oblast",
+  "drawing": "ours",
+  "description": "Law of Pskov Oblast 1916-OZ of 28 December 2018"
  },
  "RU-ROS": {
   "name": "Rostov",
@@ -2298,6 +3269,12 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tambov_Oblast.svg"
  },
+ "RU-TOM": {
+  "name": "Tomsk",
+  "commons": "Flag of Tomsk Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tomsk_Oblast.svg"
+ },
  "RU-TUL": {
   "name": "Tula",
   "commons": "Flag of Tula Oblast (design, Dark color)",
@@ -2352,6 +3329,11 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Vologda_oblast.svg"
  },
+ "RU-VOR": {
+  "name": "Voronezh Oblast",
+  "drawing": "ours",
+  "description": "Law of Voronezh Oblast 50-OZ of 5 July 2005"
+ },
  "RU-YAN": {
   "name": "Yamalo-Nenets Okrug",
   "commons": "Flag of Yamal-Nenets Autonomous District",
@@ -2375,6 +3357,18 @@
   "commons": "Flag of Zabaykalsky Krai",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Zabaykalsky_Krai.svg"
+ },
+ "SB-CT": {
+  "name": "Honiara",
+  "commons": "Flag of Honiara",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Honiara.svg"
+ },
+ "SB-TE": {
+  "name": "Temotu",
+  "commons": "Temotu province flag",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Temotu_province_flag.svg"
  },
  "SD-KN": {
   "name": "North Kurdufan",
@@ -2498,6 +3492,42 @@
   "commons": "Flag of Príncipe Autonomous Region",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Príncipe_Autonomous_Region.svg"
+ },
+ "SV-CH": {
+  "name": "Chalatenango",
+  "commons": "Flag of Chalatenango",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chalatenango.svg"
+ },
+ "SV-LI": {
+  "name": "La Libertad",
+  "commons": "Flag of La Libertad Department (El Salvador)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_La_Libertad_Department_(El_Salvador).svg"
+ },
+ "SV-MO": {
+  "name": "Morazán",
+  "commons": "Flag of Morazán Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Morazán_Department.svg"
+ },
+ "SV-SS": {
+  "name": "San Salvador",
+  "commons": "Flag of San Salvador Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Salvador_Department.svg"
+ },
+ "SV-SV": {
+  "name": "San Vicente",
+  "commons": "Flag of San Vicente Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Vicente_Department.svg"
+ },
+ "SV-US": {
+  "name": "Usulután",
+  "commons": "Flag of Usulatán Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Usulatán_Department.svg"
  },
  "TH-10": {
   "name": "Bangkok",

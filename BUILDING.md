@@ -132,8 +132,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 
 ### Towns of the former colonies
 
-`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 550 so far: all of
-Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, all of Ukraine, Colombia, South Korea, Bolivia and Belarus, nearly all of Russia, Thailand and Malaysia, all provinces of Argentina, and parts of Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay, Uruguay, Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py` and `draw_lands.py`) draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
+`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 723 so far: all of
+Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia and Lithuania, nearly all of Thailand, Ecuador and Panama, all provinces of Argentina, and parts of Myanmar, Mongolia, Malta, Latvia, Moldova, Hungary (with its cities), El Salvador, Costa Rica, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay, Uruguay, Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py`, `draw_russia.py` and `draw_lands.py`) draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
 
 `FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
 Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Mozambique, 2 in São Tomé and Príncipe and

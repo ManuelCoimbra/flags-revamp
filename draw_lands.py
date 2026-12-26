@@ -869,7 +869,36 @@ def komi():
     return 600, 400, bands(600, 400, (1, "#0000ff"), (1, "#009900"), (1, WHITE))
 
 
+def kalkara():
+    """Since 2009: yellow over blue, a flame rising from the line between them, a green border around it. The name means lime kiln."""
+    fire = "#e2231a"
+    tongues = path("M-60 -92C-66 -70 -52 -60 -57 -42C-62 -24 -64 -6 -58 10C-52 26 -20 30 0 36C20 30 52 26 58 10C64 -6 62 -24 57 -42C54 -58 64 -70 60 -90C54 -78 44 -72 44 -54C40 -66 46 -88 40 -112C30 -98 32 -82 26 -66C18 -84 28 -106 20 -128C12 -112 10 -100 8 -88C4 -104 6 -128 0 -146C-6 -126 -4 -110 -10 -92C-14 -104 -10 -116 -20 -130C-28 -108 -16 -88 -26 -68C-32 -82 -30 -98 -40 -110C-46 -90 -38 -70 -44 -54C-46 -70 -54 -80 -60 -92z", fire, "#7a0d08", 2)
+    tongues += path("M-44 -30C-48 -10 -46 6 -34 14C-36 0 -30 -14 -34 -36C-38 -26 -40 -34 -44 -30zM44 -30C48 -10 46 6 34 14C36 0 30 -14 34 -36C38 -26 40 -34 44 -30zM-22 -48C-28 -24 -18 -4 -22 18C-14 22 -10 20 -8 12C-12 -8 -16 -26 -22 -48zM22 -50C28 -26 18 -4 22 18C14 22 10 20 8 12C12 -8 16 -28 22 -50zM0 -66C-8 -44 2 -20 -4 0C-10 16 -6 28 0 29C6 28 10 16 4 0C-2 -20 8 -44 0 -66z", "#ffd800", "#a8480a", 1)
+    return 600, 360, rect(0, 0, 600, 360, "#009a00") + rect(27, 27, 546, 153.500, "#ffe600") + rect(27, 180, 546, 153, "#0a1fe0") + group(tongues, 300, 178)
+
+
+def peacock_in_sheaf():
+    """A blue peacock that spreads its tail, on a yellow sheaf with a red ribbon. 108 wide, 168 high, its middle on 0."""
+    blue, dark, out = "#1033e6", "#06124d", ""
+    for a in (-104, 104, -78, 78, -52, 52, -26, 26, 0):
+        out += c.turned(path("M-5 0L-13 -44C-15 -60 15 -60 13 -44L5 0z", blue, dark, 1.500) + path("M-4.500 -45C-4.500 -52 4.500 -52 4.500 -45C4.500 -37 -4.500 -37 -4.500 -45z", "#f0c419", dark, 1.200) + circle(0, -45, 2.500, dark), a, 0, -28)
+    out += path("M-15 0C-18 -22 -10 -32 -6 -40C-10 -48 -4 -56 2 -54C6 -54 8 -50 7 -46C7 -34 18 -22 15 0z", "#2a52ff", dark, 1.500) + path("M-6 -50L-14 -46L-6 -45z", "#f0c419", dark, .8) + circle(-1, -49, 1.600, WHITE) + strokes([(0, -54), (-3, -61)], [(2, -54), (2, -62)], [(4, -53), (7, -60)], line=dark, width=1.500)
+    straw = path("M-46 6C-46 -4 -38 -6 -34 -2C-32 -9 -22 -10 -18 -5C-15 -12 -5 -12 -2 -7C2 -12 12 -12 16 -6C20 -11 30 -10 33 -3C38 -7 47 -4 46 6C44 20 16 24 14 42C15 54 20 66 24 78H-24C-20 66 -15 54 -14 42C-16 24 -44 20 -46 6z", "#ffe100", "#6b5200", 1.500)
+    straw += strokes([(-32, 6), (-14, 24), (-8, 40), (-12, 76)], [(-12, 4), (-6, 22), (-3, 40), (-4, 76)], [(12, 4), (6, 22), (3, 40), (4, 76)], [(32, 6), (14, 24), (8, 40), (12, 76)], line="#8a6a00", width=1.200)
+    return out + straw + rect(-16, 39, 32, 6, "#e0141c", 1) + group(c.bow("#e0141c"), 0, 42, 1.200)
+
+
+def paola():
+    """Since 20 July 1996: white with three blue peacocks on yellow sheaves; above on red three yellow spirals joined together, as in the Hal Saflieni Hypogeum."""
+    spiral = lambda x, start, turn: [(x + (4 + 35 * t / 60) * math.cos(math.radians(start + turn * t * 18)), 51 + (4 + 35 * t / 60) * math.sin(math.radians(start + turn * t * 18))) for t in range(0, 61)]
+    line = lambda points: path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in points), line="#ffe600", width=5.500)
+    out = rect(0, 0, 600, 360, WHITE) + rect(0, 0, 600, 102, "#ee1c1c") + "".join(line(spiral(x, 90, 1)) for x in (100, 300, 500))
+    out += "".join(path(f"M{x} 90C{x + 60} 90 {x + 130} 12 {x + 200} 12", line="#ffe600", width=5.500) for x in (100, 300))
+    return 600, 360, out + "".join(group(peacock_in_sheaf(), x, y, .98) for x, y in ((127, 200), (473, 200), (300, 274)))
+
+
 DRAWN = {
+    "MT-21": kalkara, "MT-39": paola,
     "RU-MUR": murmansk, "RU-KLU": kaluga, "RU-AMU": amur, "RU-KHA": khabarovsk, "RU-CHU": chukotka, "RU-KO": komi,
     "RU-BU": buryatia, "RU-MO": mordovia,
     "GB-CAM": cambridgeshire,
