@@ -17,6 +17,11 @@ from shapely.ops import polygonize, unary_union
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "source/borders"
+PAST = {"AO", "CV", "GW", "IN", "MO", "MZ", "ST", "TL"}  # their towns of colonial times are apart, in XX-past.json: old and new do not mix
+# Countries whose first-level parts in Natural Earth are those of today, and its older codes
+NATURAL = ("AD AE AG AL AM AR AU BA BB BG BJ BN BO BT BY BZ CF CL CM CN CO CR CU DJ DK DM EC EG ER FJ FM GA GD GE GM GY HN HR HT IL IN JM JO JP KM KR KW LI LS LT "
+           "MH MN MT MX MY NE NG NI NR NZ PE PW PY RO RU RW SA SE SH SK SM SN SR SS SV SY SZ TG TO TR UA UY UZ VC VE VU WF WS ZM ZW").split()
+CODES = {"IN-UT": "IN-UK", "IN-OR": "IN-OD", "IN-CT": "IN-CG", "IN-TG": "IN-TS", "MX-DIF": "MX-CMX"}
 FILES = {"AO": "AGO_ADM2", "CV": "CPV_ADM1", "GW": "GNB_ADM2", "MZ": "MOZ_ADM2", "ST": "STP_ADM2", "TL": "TLS_ADM2"}
 DILI = {"Cristo Rei", "Dom Aleixo", "Nain Feto", "Vera Cruz", "Metinaro"}
 MACAU = {5758868: "MO-ILHA", 5758869: "MO-ILHA", 9506156: "MO-NDEU", 9506168: "MO-NDEU", 12107627: "MO-NDEU", 12107628: "MO-NDEU", 12107629: "MO-NDEU"}
@@ -169,14 +174,40 @@ def former_colony(folder, country, places):
     return [(code, "", None, name) for code, _, _, name in parts] + [(c, biggest(g, where), g) for c, g in found]
 
 
+def natural(country):
+    """Which of a country's parts of today each of Natural Earth's belongs to; None for what has no code, such as some islands."""
+    def key(about):
+        code, name = about["iso_3166_2"], about["name"]
+        if about["region"] == "Repuplika Srpska" and code != "BA-BRC":
+            return "BA-SRP"
+        if code == "HR-12" and shape_at(about, 17.68, 45.33):  # Požega-Slavonia, which has its neighbour's code there
+            return "HR-11"
+        code = {("CO-CUN", "Bogota"): "CO-DC", ("PE-LIM", "Lima Province"): "PE-LMA"}.get((code, name), CODES.get(code, code))
+        return code if "~" not in code and code[:2] == country else None
+    return key
+
+
+def shape_at(about, x, y):
+    return about["latitude"] is not None and math.hypot(about["longitude"] - x, about["latitude"] - y) < .200
+
+
+def regions(folder, country):
+    found = provinces(folder, country, natural(country))
+    if country == "UA":  # Crimea and Sevastopol, as the United Nations see them
+        found += [(c, "", g) for c, _, g in provinces(folder, "RU", lambda p: p["iso_3166_2"] if p["iso_3166_2"][:2] == "UA" else None)]
+    return [(c, p, tidy(g, 8)) for c, p, g in found]
+
+
 def shapes(folder, code, places):
     iso = lambda p: p["iso_3166_2"]
     if code == "world":
         return world(folder)
     if code == "GB":
         return britain(folder)
-    if code in FILES or code in ("IN", "MO"):
-        return former_colony(folder, code, places)
+    if code.endswith("-past"):
+        return former_colony(folder, code[:2], places)
+    if code in NATURAL:
+        return regions(folder, code)
     keys = {
         "BE": lambda p: "BE-" + {"Flemish": "VLG", "Walloon": "WAL"}.get(p["region"], "BRU"),
         "ES": lambda p: "ES-" + SPAIN[p["region"]],
@@ -219,14 +250,14 @@ def write(folder, code, found, places):
     print(f"{code}: {len(found)} parts, {sum(map(len, arcs)) // 2} points, {path.stat().st_size} bytes")
 
 
-ALL = ["world", "AT", "BE", "BQ", "BR", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IQ", "IT", "NL", "US", "AO", "CV", "GW", "IN", "MO", "MZ", "ST", "TL"]
+ALL = ["world", "AT", "BE", "BQ", "BR", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IQ", "IT", "NL", "US", *NATURAL, *(f"{c}-past" for c in sorted(PAST))]
 
 
 def main(folder, codes):
     places = json.loads((OUT / "places.json").read_text())
     for code in codes or ALL:
         found = shapes(folder, code, places)
-        assert not {c for c in places if c[:2] == code} - {f[0] for f in found}
+        assert not {c for c in places if code == f"{c[:2]}-past"} - {f[0] for f in found}
         write(folder, code, found, places)
 
 

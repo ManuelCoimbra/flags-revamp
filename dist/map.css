@@ -29,7 +29,7 @@ aside{width:360px;flex:none;overflow-y:auto;border-left:1px solid light-dark(#00
 #town .do{display:flex;gap:8px;margin-top:12px}#town .do button{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--sun);color:#1d1a12;font-weight:700}#town .do button:hover{background:#ffe07a}
 #close{position:absolute;right:10px;top:206px;width:44px;height:44px;font-size:26px;line-height:1;border:0;background:none;color:inherit}
 #list{padding:4px 12px 24px}#list h3{font-size:15px;margin:16px 8px 2px;color:var(--soft);font-weight:400}
-#list button{display:block;width:100%;text-align:left;min-height:40px;padding:6px 8px;border:0;border-radius:8px;background:none;color:inherit}#list button:hover,#list [aria-current]{background:var(--hit)}
+#list button{content-visibility:auto;contain-intrinsic-size:auto 40px;display:block;width:100%;text-align:left;min-height:40px;padding:6px 8px;border:0;border-radius:8px;background:none;color:inherit}#list button:hover,#list [aria-current]{background:var(--hit)}
 #none{margin:20px 8px}#hint{margin:0;padding:12px 20px 4px;display:flex;align-items:center;gap:12px;justify-content:space-between}#open{display:none}
 footer{padding:0 20px 24px;color:var(--soft);font-size:13px}footer a{color:inherit}
 @media(max-width:760px){

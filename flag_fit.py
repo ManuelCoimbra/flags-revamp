@@ -17,7 +17,10 @@ from shapely.ops import unary_union
 FONT = Path(__file__).parent / "dist/FlagsRevamp.ttf"
 # Crosses whose arms have to stay equally thick
 CROSS = set("GB NO SE DK FI IS FO AX SJ BV GE DO GG GB-ENG GB-ORK GB-ZET GB-PEM GB-DEV GB-CON GB-XCA GB-NBL IT-42 CH DM".split())
-WHOLE = {"NP", "IT-34"}  # not a rectangle; ornaments from edge to edge
+# A field in the corner that stays whole on the land instead of being cut by the coast: {code: how wide and how high, of the flag}
+CORNER = dict.fromkeys("AC AI AU BM CK FJ FK GS KY MS NU NZ PN SH TA TC TV VG US-HI CA-MB CA-ON AU-NSW AU-QLD AU-SA AU-TAS AU-VIC AU-WA".split(), (1 / 2, 1 / 2))
+CORNER |= {"MY": (1 / 2, 4 / 7), "GR": (10 / 27, 5 / 9), "WS": (1 / 2, 1 / 2), "TW": (1 / 2, 1 / 2), "BR-PI": (.385, .385), "BR-SP": (.392, .392), "BR-GO": (.35, .375), "BR-SE": (.35, .5)}
+WHOLE = {"IT-34"}  # not a rectangle; ornaments from edge to edge
 
 
 def flat(value):
@@ -66,6 +69,10 @@ def flags(rows, path=FONT):
     return out
 
 
+def kind_of(axis):
+    return "axis" if axis else "free"
+
+
 def apart(code, pieces):
     xs, ys = [p[0] for _, c in pieces for p in c], [p[1] for _, c in pieces for p in c]
     x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
@@ -79,8 +86,22 @@ def apart(code, pieces):
         disc = [round(v) for n in range(48) for v in (w * 7 / 18 + h / 3 * math.cos(n * math.pi / 24), h / 2 + h / 3 * math.sin(n * math.pi / 24))]
         band = lambda a, b: [0, a, across, a, across, b, 0, b]
         return [size, "axis", [[white, band(0, down)], [red, band(round(h / 2), down)]], [disc], [min(disc[::2]), min(disc[1::2]), max(disc[::2]), max(disc[1::2])]]
-    cloth, inside = [], []
+    if code == "GR":  # nine stripes, and the cross in its corner
+        blue = max({c for c, _ in pieces if c != "#ffffff"}, key=lambda c: sum(q == c for q, _ in pieces))
+        band = lambda n: [0, round(h * n / 9), round(w), round(h * n / 9), round(w), round(h * (n + 1) / 9), 0, round(h * (n + 1) / 9)]
+        a, b = round(w * CORNER[code][0]), round(h * CORNER[code][1])
+        return [size, "axisj", [[blue if n % 2 == 0 else "#ffffff", band(n)] for n in range(9)], [[0, 0, a, 0, a, b, 0, b]], 0]
+    if code == "NP":  # its shape is that of the country here: the moon and the sun on crimson
+        red = max((q for q in pieces if q[0] != "#ffffff"), key=lambda q: int(q[0][1:3], 16))[0]
+        signs = [[round(v) for x, y in points for v in (x - x0, y1 - y)] for colour, points in pieces if colour == "#ffffff"]
+        assert len(signs) == 2, len(signs)
+        return [size, "axis", [[red, [0, 0, round(w), 0, round(w), round(h), 0, round(h)]]], signs, 0]
+    cloth, inside, corner, (wide, deep) = [], [], None, CORNER.get(code, (0, 0))
     for colour, points in pieces:
+        if code in CORNER and (middle := Polygon(points).envelope.centroid) and middle.x < x0 + wide * w and middle.y > y1 - deep * h and Polygon(points).envelope.area < .4 * w * h and max(p[0] for p in points) < x0 + .9 * w:
+            on = [max(p[0] for p in points) - x0, y1 - min(p[1] for p in points)]
+            corner = [max(a, b) for a, b in zip(corner or on, on)]
+            continue
         points = [(x - x0, y1 - y) for x, y in points]
         px, py = [p[0] for p in points], [p[1] for p in points]
         b = min(px), min(py), max(px), max(py)
@@ -105,8 +126,16 @@ def apart(code, pieces):
         out.append([colour, [round(v) for p in (line.exterior.coords[:-1] if line and line.geom_type == "Polygon" and not line.is_empty else points) for v in p]])
     axis = all(abs(c[i] - c[i - 2]) < 2 or abs(c[i + 1] - c[i - 1]) < 2 for _, c in out for i in range(0, len(c), 2))
     charges = [[round(v) for p in part.exterior.coords[:-1] for v in p] for g in groups for part in getattr(g, "geoms", [g])]
+    if corner:
+        assert corner[0] > .8 * wide * w and corner[1] > .8 * deep * h, (code, corner)
+        a, b = round(w * wide), round(h * deep)  # some of its lines go on below the field
+        for _, c in out:  # the corner may move, so the cloth goes on under it
+            for i in range(0, len(c), 2):
+                if abs(c[i] - a) < .02 * w and c[i + 1] <= b + near:
+                    c[i] = 0
+        return [size, kind_of(axis) + "j", out, [[0, 0, a, 0, a, b, 0, b], *charges], 0]
     # The main charge: all of them together on a plain cloth, else a large one or one in the middle
-    main, kind = None, "axis" if axis else "free"
+    main, kind = None, kind_of(axis)
     colours = {c for c, _ in out}
     if groups and len(colours) == 1:
         # an ornament along a whole side stays there: Kazakhstan's

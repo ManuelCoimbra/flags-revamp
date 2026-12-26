@@ -52,7 +52,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
 
   // The map is drawn while the file of the chosen town is still on the way
   const slow = await open('map.html', wide);
-  await slow.route('**/atlas/AO.js', async r => { await new Promise(done => setTimeout(done, 700)); await r.continue() });
+  await slow.route('**/atlas/AO-past.js', async r => { await new Promise(done => setTimeout(done, 700)); await r.continue() });
   await slow.evaluate(async () => { const c = MAPS.choose(MAPS.places.get('AO-NLIS')); document.getElementById('canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: 300, clientY: 300, bubbles: true, cancelable: true })); await c });
   assert.equal(await slow.evaluate(() => MAPS.state().chosen), 'AO-NLIS');
   await slow.context().close();

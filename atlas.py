@@ -251,10 +251,11 @@ def main():
     draw = {f"PT-{c}": d for c, d in portugal.T.items()} | {c: d for c, d in draw_towns.TOWNS.items() if len(c) == 7} | {c: d for c, d in overseas.T.items() if towns[c]["kind"] != "territory"}
     files = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "source/borders").glob("*.json")) if p.stem != "places"} | {"PT": portuguese()}
     for c in PAST:  # today's provinces are not those of colonial times: the towns are parts of the colony itself
-        files[c]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[c]["parts"] if polygons]
+        files[f"{c}-past"]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[f"{c}-past"]["parts"] if polygons]
     pages, tree, drawn = {"PT": [], "": []}, [], set()
     for country in sorted(files, key=lambda c: (c != "world", c)):
-        data = files[country]
+        data, base = files[country], country[:2]
+        whole = "" if country == "world" else f"{base}~" if country.endswith("-past") else country  # what the parts are parts of
         ring = lines_of(data)
         shape_of = {}
         rows = []
@@ -280,12 +281,12 @@ def main():
                 known, pile = towns[code], pages["PT" if country == "PT" else ""]
                 cloth, art = flag_parts(draw[code]) if country == "PT" else overseas_parts(draw[code])
                 row += [cloth, len(pile), source(known["description"])]
-                pile.append(picture(code[3:] if country == "PT" else code, art, (75, -115, 600, 729) if country == "MO" else CROP))
+                pile.append(picture(code[3:] if country == "PT" else code, art, (75, -115, 600, 729) if base == "MO" else CROP))
                 drawn.add(code)
             rows.append(row)
             if code:
                 known = towns.get(code)
-                tree.append([code, parent or ("" if country == "world" else country), known["name"] if known else name[0] if name else 0, *([known["today"]] if known and known.get("today", known["name"]) != known["name"] else [])])
+                tree.append([code, parent or whole, known["name"] if known else name[0] if name else 0, *([known["today"]] if known and known.get("today", known["name"]) != known["name"] else [])])
         if country == "PT":  # districts have no flags: they wear the one of their capital, which has the same name
             for row in rows:
                 if re.fullmatch(r"PT-\d\d", row[0]) and row[0] < "PT-20":

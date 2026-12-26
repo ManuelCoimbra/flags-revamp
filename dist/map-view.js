@@ -1,10 +1,12 @@
 // The map of map.html: the world, its countries, their parts and the towns in them. TREE (atlas/tree.js) has every place, NAMES their
 // names and T the page's texts; the borders come from atlas/, one file for the world and one for each country with parts.
 {
-const $ = id => document.getElementById(id), canvas = $("canvas"), ctx = canvas.getContext("2d"), lang = document.documentElement.lang;
+const $ = id => document.getElementById(id), canvas = $("canvas"), face = canvas.getContext("2d"), lang = document.documentElement.lang;
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[-’']/g, " ");
 const still = matchMedia("(prefers-reduced-motion:reduce)"), dark = matchMedia("(prefers-color-scheme:dark)");
 const {cell: CELL, columns: COLUMNS} = TREE, sort = new Intl.Collator(lang).compare, RAD = Math.PI / 180, R = 6371.007, WORLD = "001";
+
+let ctx = document.createElement("canvas").getContext("2d");  // what is painted on, out of sight: see Drawing
 
 // ---- The places
 const places = new Map();
@@ -17,7 +19,6 @@ for (const [code, up, name, today = ""] of TREE.tree) {
 const PAST = "past";
 for (const [code, year] of Object.entries(TREE.past)) {
   const now = places.get(code), name = T.until.replace("{}", code === "IN" ? T.india : now.name).replace("{}", year), old = {code: `${code}~`, up: "", name, today: "", kids: [], land: [], plain: plain(name), now, year, scattered: code === "IN"};
-  for (const p of places.values()) if (p.up === code) p.up = old.code;
   places.set(old.code, old); now.old = old; TREE.flags[old.code] = TREE.flags.PT;  // the flag that flew there
 }
 TREE.within[PAST] = Object.keys(TREE.past).map(c => `${c}~`);
@@ -40,8 +41,8 @@ globalThis.ATLAS = {got(name, data) {
   const file = {name, lines, land: [], sheet: data.sheet};
   for (const [code, up, polygons, mid, cloth, cell, source, capital] of data.parts) {
     const part = {file, polygons, mid, fit: cell === undefined ? cloth : null, cloth: cell === undefined ? null : cloth, cell, source, capital};
-    const p = places.get(code), around = places.get(up || name);
-    if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") (around.old || around).land.push(part) }
+    const p = places.get(code), around = places.get(up || name.replace("-past", "~"));
+    if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") around.land.push(part) }
   }
   if (data.sheet && !sheets[data.sheet]) { const image = sheets[data.sheet] = new Image(); image.onload = () => redraw(); image.src = data.sheet }
   files.set(name, file);
@@ -53,7 +54,7 @@ const load = name => {
   }));
   return waiting.get(name);
 };
-const fileOf = p => (country(p).now || country(p)).code, hasFile = p => !p.old && TREE.files.includes(fileOf(p));
+const fileOf = p => { const {now, code} = country(p); return now ? `${now.code}-past` : code }, hasFile = p => TREE.files.includes(fileOf(p));
 const ready = p => (p.kids.length || p.land.length) && files.has(fileOf(p));
 
 // ---- Projections, both of true areas: Equal Earth for the world, and Lambert's from the middle of what is open
@@ -187,7 +188,8 @@ let open = views[WORLD], from = WORLD, all = false, chosen = null, over = null;
 let at = {x: 0, y: 0, k: .02}, width = 0, height = 0, ratio = 1, moved = false, flight = 0, home = null;
 const top = () => $("path").offsetHeight + ($("views").hidden ? 0 : $("views").offsetHeight + 8) + 16;
 const fit = (b, pad = 14) => { const up = top(), k = Math.min((width - 2 * pad) / (b[2] - b[0]), (height - up - 2 * pad) / (b[3] - b[1])); return {k, x: width / 2 - k * (b[0] + b[2]) / 2, y: (height + up) / 2 - k * (b[1] + b[3]) / 2} };
-const visible = b => b && b[2] * at.k + at.x > 0 && b[0] * at.k + at.x < width && b[3] * at.k + at.y > 0 && b[1] * at.k + at.y < height;
+const spare = [0, 0];  // how far beyond the screen is painted, too: nothing is missing while a finger moves the map
+const visible = b => b && b[2] * at.k + at.x > -spare[0] && b[0] * at.k + at.x < width + spare[0] && b[3] * at.k + at.y > -spare[1] && b[1] * at.k + at.y < height + spare[1];
 const across = b => Math.hypot(b[2] - b[0], b[3] - b[1]) * at.k;
 // Everything at once: a place opens as soon as its parts have room
 function unfold(p, out) {
@@ -213,27 +215,32 @@ function scene() {
 }
 
 // Flags as pictures, from the font, at the size that is needed
-const pictures = new Map();
+const LITTLE = (navigator.deviceMemory || 8) <= 4;  // a phone with 4 GB of memory or less
+const pictures = new Map(), ROOM = LITTLE ? 5e6 : 16e6;  // in pixels of four bytes: 20 MB there, 64 MB elsewhere
+let held = 0;
 function picture(code, high) {
   const step = high > 260 ? 640 : high > 90 ? 260 : 90, key = code + step;
-  if (pictures.has(key)) return pictures.get(key);
-  if (step === 640 && pictures.size > 900) for (const k of pictures.keys()) if (k.endsWith("640")) pictures.delete(k);
+  const found = pictures.get(key);
+  if (found) { pictures.delete(key); pictures.set(key, found); return found }  // the ones used longest ago go first
   const [x0, y0, x1, y1] = TREE.flags[code][0], size = step / (y1 - y0) * 1000, c = document.createElement("canvas"), x = c.getContext("2d");
   c.height = step; c.width = Math.round((x1 - x0) * size / 1000);
   x.fillStyle = code === "NP" ? "#dc143c" : "#fff"; x.fillRect(0, 0, c.width, c.height);
   x.font = `${size}px ${apart.has(code) ? font(code) : '"Flags Revamp"'}`; x.fillStyle = "#000"; x.fillText(sequence(code), -x0 * size / 1000, y1 * size / 1000);
-  if (apart.has(code) ? loaded.has(code.slice(0, 2)) : fontsReady) pictures.set(key, c);
+  if (apart.has(code) ? loaded.has(code.slice(0, 2)) : fontsReady) {
+    pictures.set(key, c); held += c.width * c.height;
+    for (const [k, old] of pictures) { if (held <= ROOM || old === c) break; held -= old.width * old.height; pictures.delete(k); old.width = 0 }
+  }
   return c;
 }
 let fontsReady = false;
-const wantFonts = async () => { await Promise.all([document.fonts.load('20px "Flags Revamp"', "\u{1f1f5}\u{1f1f9}"), document.fonts.load('20px "Flags Revamp"', tag("esct"))]).catch(() => {}); fontsReady = true; pictures.clear(); redraw() };
+const wantFonts = async () => { await Promise.all([document.fonts.load('20px "Flags Revamp"', "\u{1f1f5}\u{1f1f9}"), document.fonts.load('20px "Flags Revamp"', tag("esct"))]).catch(() => {}); fontsReady = true; pictures.clear(); held = 0; redraw() };
 
 // A flag is not stretched to its land: its cloth is woven anew in other proportions, and what is on it keeps its own (see flag_fit.py)
 const designs = new Map(), pathOf = c => { const p = new Path2D(); for (let i = 0; i < c.length; i += 2) i ? p.lineTo(c[i], c[i + 1]) : p.moveTo(c[i], c[i + 1]); p.closePath(); return p };
 function designOf(code) {
   if (designs.has(code)) return designs.get(code);
   const [size, kind, cloth, charges, main] = TREE.flags[code], sums = [0, 1].map(a => (cloth || []).flatMap(([, c]) => c.filter((_, i) => i % 2 === a)));
-  const d = {W: size[2] - size[0], H: size[3] - size[1], kind: kind?.replace("+", ""), cross: kind?.endsWith("+"), cloth, main, stops: sums.map(v => [...new Set(v)].sort((a, b) => a - b).filter((x, i, all) => !i || x - all[i - 1] > 2)),
+  const d = {W: size[2] - size[0], H: size[3] - size[1], kind: kind?.replace(/[+j]/, ""), jack: kind?.endsWith("j"), cross: kind?.endsWith("+"), cloth, main, stops: sums.map(v => [...new Set(v)].sort((a, b) => a - b).filter((x, i, all) => !i || x - all[i - 1] > 2)),
     charges: (charges || []).map(c => ({path: pathOf(c), box: boxOf(c.filter((_, i) => !(i % 2)).map((x, i) => [x, c[2 * i + 1]]))}))};
   designs.set(code, d);
   return d;
@@ -243,12 +250,28 @@ const bend = stops => v => { let i = 1; while (i < stops.length - 1 && v > stops
 function settle(d, g, fx, fy, u) {
   const [x0, y0, x1, y1] = g.box, cloth = d.cloth.map(([, c]) => { const p = new Path2D(); for (let i = 0; i < c.length; i += 2) p.lineTo(fx(c[i]), fy(c[i + 1])); p.closePath(); return p }), below = (x, y) => cloth.findLastIndex(p => ctx.isPointInPath(p, x, y));
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const placed = [], moves = d.charges.map(({box: b}) => {
+  const placed = [], moves = d.charges.map(({box: b}, n) => {
+    if (n === 0 && d.jack) {  // the Union Jack: upright in its corner and out to the coast, with the middle of its cross on land
+      const big = Math.sqrt((fx(b[2]) - fx(0)) * (fy(b[3]) - fy(0)) / (b[2] * b[3])), a = b[2] / 2, c = b[3] / 2, x = fx(a), y = fy(c), W = x1 - x0, H = y1 - y0, N = 40;
+      const land = [], share = (l, t, r, e) => { let on = 0, all = 0; for (let j = Math.max(0, t); j < Math.min(N, e); j++) for (let i = Math.max(0, l); i < Math.min(N, r); i++) { on += land[j * N + i]; all++ } return [on, all] };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) land.push(g.inside(x0 + W * (i + .5) / N, y0 + H * (j + .5) / N) ? 1 : 0);
+      let best = null;
+      for (let q = 24; q > 5; q--) for (let i = 2; i < N; i++) for (let j = 2; j < N; j++) {
+        const k = big * q / 20, w = a * k, h = c * k, px = x0 + W * i / N, py = y0 + H * j / N, l = Math.round((px - w - x0) / W * N), r = Math.round((px + w - x0) / W * N), t = Math.round((py - h - y0) / H * N), e = Math.round((py + h - y0) / H * N);
+        if (r > N + 2 || e > N + 2 || r - l < 2 || e - t < 2) continue;
+        const [on] = share(l, t, r, e), cover = on / ((r - l) * (e - t)), beyond = (share(0, 0, l, e)[0] + share(l, 0, r, t)[0]) / (on || 1);
+        const cost = Math.hypot((px + w - fx(b[2])) / W, (py + h - fy(b[3])) / H) + .800 * Math.abs(1 - q / 20) + 3 * Math.max(0, .680 - cover) + .700 * Math.min(1, beyond) + [[0, 0], [.300, 0], [-.300, 0], [0, .400], [0, -.400], [.920, .850], [.920, 0], [0, .900]].filter(([m, o]) => !g.inside(px + m * w, py + o * h)).length * .250;
+        if (!best || cost < best[0]) best = [cost, px - x, py - y, k / u, px, py, w, h];
+      }
+      best ||= [0, 0, 0, big * .600 / u, x, y, a * big * .600, c * big * .600];
+      g.jack = best.slice(4);
+      return best.slice(1, 4);
+    }
     const x = fx((b[0] + b[2]) / 2), y = fy((b[1] + b[3]) / 2), w = (b[2] - b[0]) * u * .400, h = (b[3] - b[1]) * u * .400;
     if ((b[2] - b[0]) * (b[3] - b[1]) < .010 * d.W * d.H) return [0, 0, 1];
-    const own = below(x, y), cost = (px, py, z) => Math.hypot(px - x, py - y) / Math.hypot(x1 - x0, y1 - y0) + (1 - z) * .500 + placed.filter(([a, c, e]) => Math.hypot(px - a, py - c) < e + w * z * 1.250).length * .400 + [[0, 0], [-w, -h], [w, -h], [-w, h], [w, h], [0, -h * 1.150], [0, h * 1.150], [w * 1.150, 0], [-w * 1.150, 0]].filter(([a, c]) => !g.inside(px + a * z, py + c * z) || below(px + a * z, py + c * z) !== own).length * .250;
+    const own = below(x, y), cost = (px, py, z) => Math.hypot(px - x, py - y) / Math.hypot(x1 - x0, y1 - y0) + (1 - z) * .500 + (g.jack && Math.abs(px - g.jack[0]) < g.jack[2] + w * z * 1.500 && Math.abs(py - g.jack[1]) < g.jack[3] + h * z * 1.500 ? .800 : 0) + placed.filter(([a, c, e]) => Math.hypot(px - a, py - c) < e + w * z * 1.250).length * .400 + [[0, 0], [-w, -h], [w, -h], [-w, h], [w, h], [0, -h * 1.150], [0, h * 1.150], [w * 1.150, 0], [-w * 1.150, 0]].filter(([a, c]) => !g.inside(px + a * z, py + c * z) || below(px + a * z, py + c * z) !== own).length * .250;
     let best = [cost(x, y, 1), 0, 0, 1];
-    if (best[0]) for (const z of [1, .800, .620]) for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) { const px = x0 + (x1 - x0) * i / 30, py = y0 + (y1 - y0) * j / 30, c = cost(px, py, z); if (c < best[0] - .010) best = [c, px - x, py - y, z] }
+    if (best[0]) for (const z of [1, .800, .620, .480]) for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) { const px = x0 + (x1 - x0) * i / 30, py = y0 + (y1 - y0) * j / 30, c = cost(px, py, z); if (c < best[0] - .010) best = [c, px - x, py - y, z] }
     placed.push([x + best[1], y + best[2], w * best[3] * 1.250]);
     return best.slice(1);
   });
@@ -256,7 +279,6 @@ function settle(d, g, fx, fy, u) {
   return moves;
 }
 const TURN = {CU: 20, NZ: -75, CL: 80, "US-HI": -20};  // degrees, for a flag that leans with a long land; all others stand upright
-const UPRIGHT = new Set(["GL", "US-AK"]);  // far to the side of the map, where the globe would tilt them too much
 // The place on the land for something of this size, as near as can be to where the flag has it
 function seat(g, [x0, y0, x1, y1], [x, y], w, h, near = 1) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -312,8 +334,27 @@ function lay(land, angle, cut) {
     for (let i = n - 1, sum = 0; i >= 0; i--) { sum += lengths[i]; if (sum > all * .025) { limit[1] = from + (to - from) * (i + 1) / n; break } }
     if (all && (to - from) > 1.200 * (limit[1] - limit[0])) [body[o], body[o + 2]] = limit;
   }
+  // Nor do islands beside one large land: Papua New Guinea
+  const sizes = rings.map(q => Math.abs(q.reduce((m, [x, y], i) => m + x * q[(i + 1) % q.length][1] - q[(i + 1) % q.length][0] * y, 0))), most = sizes.indexOf(Math.max(...sizes));
+  if (rings.length > 1 && sizes[most] > .780 * sizes.reduce((x, y) => x + y, 0)) boxOf(rings[most]).forEach((v, i) => { body[i] = i < 2 ? Math.max(body[i], v) : Math.min(body[i], v) });
   const tail = body.some((v, i) => v !== box[i]) ? body : null;
-  return land.laid = {cut, angle, go, back, box, cut0: cut ? boxOf(land.cut.seen.map(back)) : tail, inside: (x, y) => ctx.isPointInPath(land.shape, ...go(x, y))};
+  return land.laid = {cut, angle, go, back, box, cut0: cut ? boxOf(land.cut.seen.map(back)) : tail, inside: maskOf(rings, box)};
+}
+// Whether a point is on the land, from a small picture of it: thousands of questions, while a flag looks for its place
+const small = document.createElement("canvas").getContext("2d", {willReadFrequently: true}), GRID = 128;
+function maskOf(rings, [x0, y0, x1, y1]) {
+  let mask = null;
+  const kx = GRID / (x1 - x0), ky = GRID / (y1 - y0);
+  return (x, y) => {
+    if (!mask) {
+      if (small.canvas.width !== GRID) small.canvas.width = small.canvas.height = GRID;
+      small.clearRect(0, 0, GRID, GRID); small.beginPath();
+      for (const q of rings) { q.forEach(([a, b], i) => i ? small.lineTo((a - x0) * kx, (b - y0) * ky) : small.moveTo((a - x0) * kx, (b - y0) * ky)); small.closePath() }
+      small.fill(); const {data} = small.getImageData(0, 0, GRID, GRID); mask = new Uint8Array(GRID * GRID); for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] > 127 ? 1 : 0;
+    }
+    const i = Math.floor((x - x0) * kx), j = Math.floor((y - y0) * ky);
+    return i >= 0 && j >= 0 && i < GRID && j < GRID && mask[j * GRID + i] === 1;
+  };
 }
 // The colours of the cloth, as they lie on the map: long lines follow the bend, and the edges go a little beyond the coast
 function clothOf(d, g, fx, fy) {
@@ -331,10 +372,12 @@ function wear(p, s) {
   let largest = s.groups[0];
   for (const g of s.groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
   let angle = (TURN[p.code] || 0) * Math.PI / 180;
-  if (UPRIGHT.has(p.code) && largest?.upright == null && largest) { const {go, box: b} = lay(largest, 0, null), q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]) }
+  if (!angle && largest && largest.upright == null)  // upright in the middle, and bent with the globe from there
+    { const {go, box: b} = lay(largest, 0, null), q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]) }
   angle ||= largest?.upright || 0;
   for (const land of s.groups) {
     if (!visible(land.box)) continue;
+    if (across(land.box) < 9 && toneOf(p.code)) { ctx.fillStyle = toneOf(p.code); ctx.fill(land.shape); continue }
     ctx.save(); ctx.clip(land.shape);
     const seen = cutOf(land), g = lay(land, angle, seen), cut = g.cut0, [x0, y0, x1, y1] = cut || g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
     if (!d.cloth) {  // as it is, cut at the edges
@@ -357,10 +400,10 @@ function wear(p, s) {
         g.whole ||= (() => {
           const m = [(x0 + x1) / 2, (y0 + y1) / 2]; let best = null;
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-          for (const z of [1, .900, .800, .700, .600]) {
+          for (const z of sy > 1.400 * sx || sx > 1.400 * sy ? [1.700, 1.500, 1.300, 1.150, 1, .900, .800, .700, .600] : [1, .900, .800, .700, .600]) {  // larger on a long land: the eagle of Albania
             const a = mw * u * z * .520, b = mh * u * z * .520, edge = [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0], [-.500, -1], [.500, -1], [-.500, 1], [.500, 1], [.750, -1], [-.750, -1]];
-            for (let i = 4; i <= 36; i++) for (let j = 4; j <= 36; j++) { const q = [x0 + w * i / 40, y0 + h * j / 40], far = Math.hypot(q[0] - m[0], q[1] - m[1]); if ((!best || far < best[3]) && edge.every(([c, e]) => g.inside(q[0] + a * c, q[1] + b * e))) best = [...q, z, far] }
-            if (best) break;
+            for (let i = 4; i <= 36; i++) for (let j = 4; j <= 36; j++) { const q = [x0 + w * i / 40, y0 + h * j / 40], far = Math.hypot(q[0] - m[0], q[1] - m[1]) / Math.hypot(w, h) + (1 - z) * .350; if ((!best || far < best[3]) && edge.every(([c, e]) => g.inside(q[0] + a * c, q[1] + b * e))) best = [...q, z, far] }
+            if (best?.[3] < .100) break;
           }
           ctx.restore();
           return best || [cx, cy, 1];
@@ -399,7 +442,7 @@ function wear(p, s) {
     if (cut) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
     ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
     for (const [colour, path] of g.cloth ||= clothOf(d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
-    if (loose && !g.moves && d.charges.length < 7) g.moves = settle(d, g, fx, fy, u);
+    if (loose && !g.moves && (d.jack || d.charges.length < 7) && across(land.box) > 22) g.moves = settle(d, g, fx, fy, u);
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];
     let image;
     for (const [n, {path, box: b}] of d.charges.entries()) {
@@ -422,6 +465,7 @@ function wear(p, s) {
         continue;
       }
       const size = (g.moves?.[n][2] || 1) * (own || !rigid ? u : Math.min(u, (fx(b[2]) - fx(b[0])) / (b[2] - b[0]), (fy(b[3]) - fy(b[1])) / (b[3] - b[1]))), [px, py] = own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
+      if (land === largest) (g.placed = n && g.placed || []).push([n, px, py, (b[2] - b[0]) * size, (b[3] - b[1]) * size]);
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
       image ||= picture(p.code, H * u * at.k * ratio);
       const [ax, ay] = g.go(px, py), [bx, by] = g.go(px + 1, py);
@@ -457,68 +501,124 @@ function tint(p) {  // neighbours get different colours
   return tints.get(p.code);
 }
 
-let asked = false, marks = [], drawn = [];
-const redraw = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; draw() }) } };
-function draw() {
+// The map is painted out of sight, a few milliseconds at a time, onto a sheet a little larger than the screen. The screen shows the last
+// sheet, moved and scaled to where the map is now, so that a finger never waits for the flags: a phone could paint them only twice a second.
+let marks = [], drawn = [], sheet = null, job = null, stale = false, asked = false, stirred = 0;
+const night = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : dark.matches, INK = "#1d1a12";
+const show = () => { if (!asked) { asked = true; requestAnimationFrame(tick) } };
+const redraw = () => { stale = true; show() };
+const blank = () => { const c = document.createElement("canvas"); return {canvas: c, ctx: c.getContext("2d", {willReadFrequently: true})} };  // painted at once, not saved up for later: so its time can be shared out
+const spares = [blank(), blank()];
+function begin() {  // a new sheet for the map as it is now
+  stale = false;
+  const mine = spares.find(b => b !== sheet), [w, h] = [Math.round((width + 2 * spare[0]) * ratio), Math.round((height + 2 * spare[1]) * ratio)];
+  if (mine.canvas.width !== w || mine.canvas.height !== h) { mine.canvas.width = w; mine.canvas.height = h }
+  Object.assign(mine, {at, sight, open, size: [width, height], spare: [...spare]});
+  ctx = mine.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
+  job = {sheet: mine, steps: paint(plan())};
+}
+function work(ms) {  // go on with the sheet for so long
+  if (!job) return;
+  const until = performance.now() + ms, now = at, {at: then, spare: [sx, sy]} = job.sheet;
+  at = then; ctx = job.sheet.ctx; ctx.setTransform(ratio * at.k, 0, 0, ratio * at.k, ratio * (at.x + sx), ratio * (at.y + sy)); ctx.lineJoin = "round"; ctx.imageSmoothingQuality = "high";
+  let end = false;
+  while (!end && performance.now() < until) end = job.steps.next().done;
+  at = now;
+  if (end) { sheet = job.sheet; job = null }
+}
+const fits = b => b && b.sight === sight && b.size[0] === width && b.size[1] === height;
+function tick() {
+  asked = false;
   if (!sight || !width) return;
-  const night = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : dark.matches, {x, y, k} = at, ink = "#1d1a12";
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, width, height);
-  ctx.setTransform(ratio * k, 0, 0, ratio * k, ratio * x, ratio * y);
-  ctx.lineJoin = "round"; ctx.imageSmoothingQuality = "high";
-  const sea = night ? "#1c2a33" : "#dbe7ee", land = night ? "#39424a" : "#f4f0e4", coast = night ? "#5f7683" : "#93aab6", line = (path, w, c = ink) => { ctx.strokeStyle = c; ctx.lineWidth = w / k; ctx.stroke(path) };
+  const moving = performance.now() - stirred < 140, last = job?.sheet || sheet, f = last ? at.k / last.at.k : 1;
+  const far = !last || f > 1.900 || f < .600 || Math.abs(at.x - (width / 2 - (width / 2 - last.at.x) * f)) > last.spare[0] || Math.abs(at.y - (height / 2 - (height / 2 - last.at.y) * f)) > last.spare[1];
+  const changed = last && (last.at.k !== at.k || last.at.x !== at.x || last.at.y !== at.y);
+  if (job && (!fits(job.sheet) || job.sheet.open !== open)) job = null, stale = true;
+  if (!job && (stale || !fits(sheet) || (changed && (!moving || far)))) begin();
+  work(moving ? 5 : 22);
+  put();
+  if (job || stale || changed || moving) show(); else settled();
+}
+function put() {  // the last sheet on the screen, and what is chosen
+  const from = fits(sheet) ? sheet : job?.sheet, {k, x, y} = at, now = performance.now();
+  if (from && from === job?.sheet) { if (now - from.shown < 150) return; from.shown = now }  // nothing older to show: how far it is
+  face.setTransform(1, 0, 0, 1, 0, 0); face.clearRect(0, 0, canvas.width, canvas.height);
+  if (!from) return;
+  const f = k / from.at.k, whole1 = f === 1;
+  face.imageSmoothingEnabled = !whole1;
+  const dx = (x - (from.at.x + from.spare[0]) * f) * ratio, dy = (y - (from.at.y + from.spare[1]) * f) * ratio;
+  if (whole1) face.drawImage(from.canvas, Math.round(dx), Math.round(dy)); else face.drawImage(from.canvas, dx, dy, from.canvas.width * f, from.canvas.height * f);
+  face.setTransform(ratio * k, 0, 0, ratio * k, ratio * x, ratio * y); face.lineJoin = "round";
+  const line = (path, w, c = INK) => { face.strokeStyle = c; face.lineWidth = w / k; face.stroke(path) };
+  for (const [p, c, w] of [[over, "#fff", 1.500], [chosen, "#fff", 3.500]]) if (p && p !== open) { const s = whole(p); if (s.box) { line(s.outline, w * 2.200); line(s.outline, w, c); if (across(s.box) < 9) { face.beginPath(); face.arc(...s.mid, 8 / k, 0, 7); face.lineWidth = 5 / k; face.strokeStyle = INK; face.stroke(); face.lineWidth = 2.500 / k; face.strokeStyle = c; face.stroke() } } }
+}
+function draw() {  // at once, as far as that is quick
+  if (!sight || !width) return;
+  begin(); work(30); put(); show();
+}
+// The colour that most of a flag has, for land of a few pixels
+const tones = new Map(), toneOf = code => {
+  if (!tones.has(code)) {
+    const sizes = new Map();
+    for (const [colour, c] of designOf(code).cloth || []) { let a = 0; for (let i = 0, n = c.length; i < n; i += 2) a += c[i] * c[(i + 3) % n] - c[(i + 2) % n] * c[i + 1]; sizes.set(colour, (sizes.get(colour) || 0) + Math.abs(a)) }
+    tones.set(code, [...sizes].sort((a, b) => b[1] - a[1])[0]?.[0] || null);
+  }
+  return tones.get(code);
+};
+let planned = [];
+function plan() {  // what is where: known at once, before it is painted
+  planned = [at, open, sight, all];
+  const {k} = at, {under, shown, over: borders, muted} = scene(), small = [], arms = [], seen = p => { const s = whole(p); return s.box && visible(s.box) ? s : null };
+  const around = muted.map(p => [p, seen(p)]).filter(([, s]) => s), lands = shown.map(p => [p, seen(p)]).filter(([, s]) => s);
+  drawn = [...around.filter(([, s]) => open.code !== PAST && !country(open).now && (!open.view || across(s.box) > 6)), ...lands]; marks = [];
+  for (const [p, s] of lands) if (p.part?.cloth) arms.push([p, s]); else if (flagged(p) && across(s.box) < (width < 500 ? 5 : 9) && !(p.up && open.view)) small.push([p, s]);
+  arms.sort((a, b) => b[1].room - a[1].room);
+  const few = arms.length < 10 && !open.view, least = open.view ? 0 : few ? 24 : 11, r = Math.min(4.500, (width < 500 ? 1.200 : 1.800) * Math.max(1, k / (home?.k || k)));
+  for (const [p, s] of arms) if (across(s.box) < 14 || s.room * k < 6) marks.push([p, s.mid, few ? 14 : Math.min(12, Math.max(5, s.room * k * 1.500))]);
+  for (const [p, s] of small) marks.push([p, s.mid, Math.max(6, r + 5)]);
+  return {under, borders, around, lands, small, arms, few, least, r};
+}
+function* paint({under, borders, around, lands, small, arms, few, least, r}) {
+  const dim = night(), {x, y, k} = at, sea = dim ? "#1c2a33" : "#dbe7ee", land = dim ? "#39424a" : "#f4f0e4", coast = dim ? "#5f7683" : "#93aab6", line = (path, w, c = INK) => { ctx.strokeStyle = c; ctx.lineWidth = w / k; ctx.stroke(path) };
   if (sight.key === WORLD) {  // the edge of the world
     const rim = sight.rim ||= (() => { const p = new Path2D(), q = []; for (let a = -90; a <= 90; a += 2) q.push(equalEarth([180, a])); for (let a = 90; a >= -90; a -= 2) q.push(equalEarth([-180, a])); q.forEach((c, i) => i ? p.lineTo(...c) : p.moveTo(...c)); p.closePath(); return p })();
-    ctx.fillStyle = night ? "#22343f" : "#cddfe9"; ctx.fill(rim);
+    ctx.fillStyle = dim ? "#22343f" : "#cddfe9"; ctx.fill(rim);
   }
-  const {under, shown, over: borders, muted} = scene(), small = [], arms = [];
-  drawn = []; marks = [];
-  const seen = p => { const s = whole(p); return s.box && visible(s.box) ? s : null };
   // what is around, then what lies below the open parts
-  ctx.fillStyle = land;
-  for (const p of muted) { const s = seen(p); if (!s) continue; ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); if (open.code !== PAST && !country(open).now && (!open.view || across(s.box) > 6)) drawn.push([p, s]) }
-  for (const p of under) for (const part of p.up ? [] : [p.world, ...(files.get(fileOf(p))?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } }
+  for (const [, s] of around) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); yield }
+  for (const p of under) for (const part of p.up ? [] : [p.world, ...(files.get(fileOf(p))?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } yield }
   for (const i of sight.insets) { ctx.fillStyle = sea; ctx.strokeStyle = coast; ctx.lineWidth = 1 / k; ctx.beginPath(); ctx.roundRect(i.frame[0], i.frame[1], i.frame[2] - i.frame[0], i.frame[3] - i.frame[1], 5); ctx.fill(); ctx.stroke() }
-  if (sight.insets.length) for (const p of muted) if (fileOf(p) === sight.key) { const s = seen(p); if (s) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast) } }
-  for (const p of under) if (p.up && p.part?.polygons.length) { const s = whole(p); if (flagged(p)) { ctx.globalAlpha = .28; wear(p, s); ctx.globalAlpha = 1 } }
-  for (const p of shown) {
-    const s = seen(p);
-    if (!s) continue;
-    drawn.push([p, s]);
-    if (p.part?.cloth) { dress(p, s); arms.push([p, s]) }
-    else if (flagged(p)) { wear(p, s); if (across(s.box) < (width < 500 ? 5 : 9)) small.push([p, s]) }
+  if (sight.insets.length) for (const [p, s] of around) if (fileOf(p) === sight.key) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast) }
+  for (const p of under) if (p.up && p.part?.polygons.length && flagged(p)) { ctx.globalAlpha = .28; wear(p, whole(p)); ctx.globalAlpha = 1; yield }
+  for (const [p, s] of lands) {
+    if (p.part?.cloth) dress(p, s);
+    else if (flagged(p)) { const tone = across(s.box) < 7 && toneOf(p.code); if (tone) { ctx.fillStyle = tone; ctx.fill(s.path) } else wear(p, s) }
     else { ctx.fillStyle = p.up ? tint(p) : land; ctx.fill(s.path) }
+    yield;
   }
   const thick = Math.min(1.600, Math.max(.8, k / (home?.k || k)));
-  for (const [p, s] of drawn) if (shown.includes(p)) line(s.outline, (borders.length ? .5 : .8) * thick);
-  for (const p of borders) line(whole(p).outline, (open.view ? .900 : p.up ? 1.300 : 1.900) * thick);
+  for (const [, s] of lands) { line(s.outline, (borders.length ? .5 : .8) * thick * Math.min(1, across(s.box) / 9)); yield }
+  for (const p of borders) { line(whole(p).outline, (open.view ? .900 : p.up ? 1.300 : 1.900) * thick); yield }
   // Arms last, the small ones above the large: every town shows its own, even if they are larger than its land
-  const few = arms.length < 10 && !open.view, least = open.view ? 0 : few ? 24 : 11;
-  for (const [p, s] of arms.sort((a, b) => b[1].room - a[1].room)) {
+  for (const [p, s] of arms) {
     const image = sheets[p.part.file.sheet], high = Math.max(s.room * 1.800, (few ? least : Math.min(least, Math.max(7, s.room * 2.400 * k))) / k), wide = high * CELL[0] / CELL[1];
     if (high * k > 4 && image?.complete && image.naturalWidth) ctx.drawImage(image, p.part.cell % COLUMNS * CELL[0], Math.floor(p.part.cell / COLUMNS) * CELL[1], ...CELL, s.mid[0] - wide / 2, s.mid[1] - high / 2, wide, high);
-    if (across(s.box) < 14 || s.room * k < 6) marks.push([p, s.mid, few ? 14 : Math.min(12, Math.max(5, s.room * k * 1.500))]);
+    yield;
   }
-  for (const [p, s] of small) {  // a country too small to see: a dot
-    if (p.up && open.view) continue;
-    const r = Math.min(4.500, (width < 500 ? 1.200 : 1.800) * Math.max(1, k / (home?.k || k)));
-    ctx.beginPath(); ctx.arc(...s.mid, r / k, 0, 7); ctx.fillStyle = "#ffcb1f"; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = .9 / k; ctx.stroke();
-    marks.push([p, s.mid, Math.max(6, r + 5)]);
-  }
-  for (const [p, c, w] of [[over, "#fff", 1.500], [chosen, "#fff", 3.500]]) if (p && p !== open) { const s = whole(p); if (s.box) { line(s.outline, w * 2.200); line(s.outline, w, c); if (across(s.box) < 9) { ctx.beginPath(); ctx.arc(...s.mid, 8 / k, 0, 7); ctx.lineWidth = 5 / k; ctx.strokeStyle = ink; ctx.stroke(); ctx.lineWidth = 2.500 / k; ctx.strokeStyle = c; ctx.stroke() } } }
+  for (const [, s] of small) { ctx.beginPath(); ctx.arc(...s.mid, r / k, 0, 7); ctx.fillStyle = "#ffcb1f"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = .9 / k; ctx.stroke() }  // a country too small to see: a dot
   // Names, for what has no flag
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 4; ctx.font = '13px "Flags Revamp",system-ui,sans-serif';
   const taken = [];
-  for (const p of shown) {
-    if (flagged(p) || p.part?.cloth) continue;
-    const s = seen(p);
-    if (!s?.mid) continue;
-    const wide = ctx.measureText(p.name).width, words = p.name.split(" "), two = wide > s.room * 2.600 * k && words.length > 1, half = Math.ceil(words.length / 2);
-    const rows = two ? [words.slice(0, half).join(" "), words.slice(half).join(" ")] : [p.name];
-    if (Math.max(...rows.map(t => ctx.measureText(t).width)) > s.room * 3.600 * k + 14) continue;
-    const side = Math.max(...rows.map(t => ctx.measureText(t).width)) / 2, [lx, ly] = [s.mid[0] * k + x, s.mid[1] * k + y], label = [lx - side, ly - rows.length * 8, lx + side, ly + rows.length * 8];
-    if (taken.some(b => label[0] < b[2] && b[0] < label[2] && label[1] < b[3] && b[1] < label[3])) continue;
-    taken.push(label);
-    rows.forEach((t, i) => { const py = s.mid[1] * k + y + (i - (rows.length - 1) / 2) * 15; ctx.strokeStyle = "#fff9"; ctx.fillStyle = ink; ctx.strokeText(t, s.mid[0] * k + x, py); ctx.fillText(t, s.mid[0] * k + x, py) });
+  for (const [p, s] of lands) {
+    if (flagged(p) || p.part?.cloth || !s.mid) continue;
+    ctx.save(); ctx.setTransform(ratio, 0, 0, ratio, ratio * spare[0], ratio * spare[1]); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 4; ctx.font = '13px "Flags Revamp",system-ui,sans-serif';
+    const wide = p.wide ||= ctx.measureText(p.name).width, words = p.name.split(" "), two = wide > s.room * 2.600 * k && words.length > 1, half = Math.ceil(words.length / 2);
+    const rows = two ? [words.slice(0, half).join(" "), words.slice(half).join(" ")] : [p.name], long = wide / (two ? 2 : 1) > s.room * 3.600 * k + 14 ? 1e4 : Math.max(...rows.map(t => ctx.measureText(t).width));
+    const side = long / 2, [lx, ly] = [s.mid[0] * k + x, s.mid[1] * k + y], label = [lx - side, ly - rows.length * 8, lx + side, ly + rows.length * 8];
+    if (long <= s.room * 3.600 * k + 14 && !taken.some(b => label[0] < b[2] && b[0] < label[2] && label[1] < b[3] && b[1] < label[3])) {
+      taken.push(label);
+      rows.forEach((t, i) => { const py = ly + (i - (rows.length - 1) / 2) * 15; ctx.strokeStyle = "#fff9"; ctx.fillStyle = INK; ctx.strokeText(t, lx, py); ctx.fillText(t, lx, py) });
+    }
+    ctx.restore(); yield;
   }
 }
 
@@ -530,7 +630,7 @@ const keep = v => {
   const hold = (a, z, size, p) => (z - a) * k < size * .9 ? Math.min(size * .9 - z * k + size * .3, Math.max(size * .1 - a * k - size * .3, p)) : Math.min(size * .6 - a * k, Math.max(size * .4 - z * k, p));
   return {k, x: hold(b[0], b[2], width, v.x), y: hold(b[1], b[3], height, v.y)};
 };
-const go = v => { at = keep(v); redraw() };
+const go = v => { at = keep(v); stirred = performance.now(); show() };
 const zoom = (by, px = width / 2, py = height / 2, was = at) => { const [lo, hi] = limits(), k = Math.min(hi, Math.max(lo, was.k * by)), f = k / was.k; return {k, x: px - (px - was.x) * f, y: py - (py - was.y) * f} };
 function fly(to) {
   cancelAnimationFrame(flight); moved = true;
@@ -538,7 +638,7 @@ function fly(to) {
   if (still.matches) return go(end);
   const step = now => { const s = Math.min(1, Math.max(0, (now - start) / 400)), e = 1 - (1 - s) ** 3, k = was.k * (end.k / was.k) ** e;
     const c = (a, b, size) => { const p = (size / 2 - a) / was.k, q = (size / 2 - b) / end.k; return size / 2 - (p + (q - p) * e) * k };
-    at = s < 1 ? {k, x: c(was.x, end.x, width), y: c(was.y, end.y, height)} : end; redraw(); if (s < 1) flight = requestAnimationFrame(step) };
+    at = s < 1 ? {k, x: c(was.x, end.x, width), y: c(was.y, end.y, height)} : end; stirred = performance.now(); show(); if (s < 1) flight = requestAnimationFrame(step) };
   flight = requestAnimationFrame(step);
 }
 const mainBox = p => {  // what fills the map when a place is open
@@ -555,7 +655,7 @@ function resize() {
   const {clientWidth: w, clientHeight: h} = $("map");
   if (!w || !h || !sight) return;
   const mid = [(width / 2 - at.x) / at.k, (height / 2 - at.y) / at.k], first = !width;
-  width = w; height = h; ratio = Math.min(2, devicePixelRatio || 1);
+  width = w; height = h; spare[0] = Math.round(w * (w < 700 ? .300 : .120)); spare[1] = Math.round(h * (w < 700 ? .250 : .120)); ratio = Math.min(LITTLE ? 1.500 : 2, devicePixelRatio || 1);
   canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
   home = {...home, ...fit(home.box)};
   at = moved && !first ? keep({k: at.k, x: w / 2 - mid[0] * at.k, y: h / 2 - mid[1] * at.k}) : {k: home.k, x: home.x, y: home.y};
@@ -566,7 +666,7 @@ function resize() {
 let turn = 0;
 async function enter(p, then) {
   const mine = ++turn, land = p.view ? null : country(p);
-  try { await load("world"); if (p.code === PAST) await load("IN"); if (land && hasFile(land)) await load(fileOf(land)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
+  try { await load("world"); if (p.code === PAST) await load("IN-past"); if (land && hasFile(land)) await load(fileOf(land)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
   if (mine !== turn) return false;
   const next = look(p), anchor = p.view ? null : land, was = sight && anchor && whole(anchor).box, old = at;
   if (p.view) from = p.code; else if (land.now) from = PAST; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
@@ -586,11 +686,14 @@ async function enter(p, then) {
   if (all) unveil();
   return true;
 }
-async function unveil() {  // every file that the open part of the world needs
-  const mine = turn, need = (open.view ? open.kids : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c));
-  await Promise.all(need.map(c => load(c).then(redraw, () => {})));
-  if (mine === turn) redraw();
+let fetching = 0;
+async function unveil() {  // the files of what is large enough on the screen to show its parts, four at a time
+  if (!all) return;
+  const room = p => { const s = whole(p); return s.box && visible(s.box) ? across(s.box) : 0 };
+  const need = (open.view ? open.kids.map(p => [p, room(p)]).filter(([, a]) => a > 9).sort((a, b) => b[1] - a[1]).map(([p]) => p) : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c) && !waiting.has(c));
+  await Promise.all(Array.from({length: Math.max(0, 4 - fetching)}, async () => { fetching++; for (let c; all && (c = need.shift());) { await load(c).catch(() => {}); redraw() } fetching-- }));
 }
+const settled = () => { if (all && !fetching) unveil() };
 function bars() {
   const steps = open.view ? [views[WORLD], ...(open.code === WORLD ? [] : [open])] : [views[WORLD], ...(from === WORLD ? [] : [views[from]]), ...path(open)];
   $("path").innerHTML = steps.map((p, i) => i < steps.length - 1 ? `<button data-open="${p.code}">${esc(p.name)}</button><span aria-hidden="true">›</span>` : `<b aria-current="location">${esc(p.name)}</b>`).join("");
@@ -652,6 +755,7 @@ function row(p) { const flag = !isTown(p) && flagged(p); return `<button data-n=
 function list() {
   const words = plain($("search").value.trim()).split(/\s+/).filter(Boolean), by = (a, b) => sort(a.name, b.name);
   $("clear").hidden = !$("search").value;
+  if (narrow.matches && !document.body.classList.contains("listing")) { $("list").textContent = ""; return }  // a phone does not see it now
   if (words.length) {
     const found = [...places.values()].filter(p => words.every(w => ` ${p.plain}`.includes(` ${w}`)) || p.code.toLowerCase() === words.join("-"));
     const score = p => (p.plain.startsWith(words.join(" ")) ? 0 : 2) + (p.plain.split(" ")[0] === words[0] ? 0 : 1) + path(p).length / 10;
@@ -665,7 +769,8 @@ function list() {
   }
   mark();
 }
-const listing = on => { document.body.classList.toggle("listing", on); $("open").setAttribute("aria-expanded", on); $("open").textContent = on ? T.hide : T.list; resize() };
+const narrow = matchMedia("(max-width:760px)");
+const listing = on => { document.body.classList.toggle("listing", on); $("open").setAttribute("aria-expanded", on); $("open").textContent = on ? T.hide : T.list; if (on) list(); resize() };
 
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true } catch {}
@@ -679,6 +784,7 @@ async function copy(text) {
 
 // ---- Fingers, mouse and keys
 function hit(px, py) {
+  if ([at, open, sight, all].some((v, i) => v !== planned[i])) plan();  // a tap before the new picture is ready
   const from = m => Math.hypot(m[0] * at.k + at.x - px, m[1] * at.k + at.y - py);
   const near = marks.map(([p, m, r]) => [from(m) - r, p, from(m)]).sort((a, b) => a[0] - b[0])[0];
   const x = (px - at.x) / at.k, y = (py - at.y) / at.k;
@@ -698,7 +804,7 @@ canvas.onpointermove = e => {
   if (!fingers.has(e.pointerId)) {
     if (e.pointerType === "touch" || !home) return;
     const t = hit(...p);
-    if (t !== over) { over = t; canvas.classList.toggle("over", !!t); redraw() }
+    if (t !== over) { over = t; canvas.classList.toggle("over", !!t); show() }
     $("tip").hidden = !t; if (t) { $("tip").textContent = t.today ? `${t.name} (${t.today})` : t.name; $("tip").style.left = `${p[0]}px`; $("tip").style.top = `${Math.max(48, p[1])}px` }
     return;
   }
@@ -715,7 +821,7 @@ canvas.onpointerup = canvas.onpointercancel = e => {
   hold(); canvas.classList.remove("drag");
   if (e.type === "pointerup" && !fingers.size && travelled < 7) { const t = hit(...spot(e)); if (t || chosen) choose(t, false) }
 };
-canvas.onpointerleave = () => { if (over) { over = null; redraw() } $("tip").hidden = true };
+canvas.onpointerleave = () => { if (over) { over = null; show() } $("tip").hidden = true };
 canvas.addEventListener("wheel", e => { e.preventDefault(); if (!home) return; cancelAnimationFrame(flight); moved = true; go(zoom(Math.exp(-e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? .01 : .0018)), ...spot(e))) }, {passive: false});
 const back = () => { const p = open.view ? views[WORLD] : open.up ? places.get(open.up) : views[from]; if (p !== open) { chosen = null; card(null); enter(p).then(address) } };
 canvas.onkeydown = e => {
@@ -738,12 +844,12 @@ $("town").onclick = async e => {
   const code = e.target.dataset.copy;
   if (code) { const done = await copy(sequence(code)); $("note").textContent = done ? `${T.copied}. ${code.length > 6 || apart.has(code) ? T.note.replace("{}", apart.has(code) ? "Flags Revamp Regions" : code.startsWith("PT-") ? "Flags Revamp Towns" : "Flags Revamp Overseas Towns") : ""}` : T.failed }
 };
-dark.onchange = redraw;
+dark.onchange = redraw; narrow.onchange = list;
 new MutationObserver(redraw).observe(document.documentElement, {attributeFilter: ["data-theme"]});
 new ResizeObserver(resize).observe($("map"));
 const there = () => { const h = decodeURIComponent(location.hash.slice(1)); return h.toLowerCase() === "europe" ? views[150] : find(h) || find(h.toUpperCase()) || places.get(`PT-${h}`) || null };
-const begin = async () => { const p = there(); if (p && !p.view) { await enter(p.kids.length ? p : p.up ? places.get(p.up) : views[WORLD], p.kids.length ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
-globalThis.MAPS = {places, views, choose, spot: p => { const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked}), hit};  // for the tests
-addEventListener("hashchange", begin);
-begin(); wantFonts();
+const start = async () => { const p = there(); if (p && !p.view) { await enter(p.kids.length ? p : p.up ? places.get(p.up) : views[WORLD], p.kids.length ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
+globalThis.MAPS = {places, views, choose, spot: p => { const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, check: (code, steps = 26) => { const p = places.get(code), out = []; for (const g of whole(p).groups) if (g.laid?.placed) for (const [n, x, y, w, h] of g.laid.placed) { let on = 0; for (let i = 0; i < steps; i++) for (let j = 0; j < steps; j++) on += g.laid.inside(x + (i / (steps - 1) - .500) * w, y + (j / (steps - 1) - .500) * h); out.push([n, Math.round(100 * on / steps ** 2), Math.round(1000 * w * h / ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]))) / 1000]) } return out }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked && !job}), hit};  // for the tests
+addEventListener("hashchange", start);
+start(); wantFonts();
 }
