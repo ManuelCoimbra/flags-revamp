@@ -13,7 +13,7 @@ from test_page import SAMPLES
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-PAGES = {"site": "index", "picker": "picker", "test": "test", "map": "map"}
+PAGES = {"site": "index", "picker": "picker", "test": "test", "map": "map", "overseas": "map-overseas"}
 region = lambda code: "\U0001F3F4" + "".join(chr(0xE0000 + ord(c)) for c in code) + "\U000E007F"
 LANGUAGES = {"en": ("🇺🇸", "English"), "pt": ("🇵🇹", "Português"), "pt-BR": ("🇧🇷", "Português (Brasil)"), "es": ("🇪🇸", "Español"),
              "ca": (region("esct"), "Català"), "eu": (region("espv"), "Euskara")}
@@ -28,6 +28,7 @@ FIXED = {
                ": grid(tab, mine))": ": grid(GROUPS[tab], mine))"},
     "test": {},
     "map": {},
+    "overseas": {},
 }
 # The language's names go first; the English ones, and Portugal's in Brazil, can still be searched for.
 SWAP = """<script>
@@ -99,7 +100,7 @@ def main():
         scripts = {
             "index": {items: swap},
             "picker": {items: swap + f"<script>const GROUPS = {as_json(texts['groups'])};</script>\n"},
-            "map": {},
+            "map": {}, "map-overseas": {},
             "test": {samples: samples + "<script>\n{\n" + f"const TEXTS = {as_json(texts['samples'])};\n"
                      "for (const s of SAMPLES) [s.name, s.hint] = [TEXTS[s.name], TEXTS[s.hint] || \"\"];\n}\n</script>\n"}}
         countries = territories(lang)

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Flag map of Portugal's former colonies</title>
+<meta name="claude:search" content="Interactive map of the historical flags of 130 towns in Angola, Cabo Verde, Guinea-Bissau, Mozambique, São Tomé and Príncipe, Goa, Damão, Macau and East Timor. Search a town by its old or new name, tap it for the whole flag.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="map.css"></head><body>
+<header><h1>Flag map of the former colonies</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search an old or new name" aria-label="Search an old or new name"><button id="clear" aria-label="Clear the search" hidden>×</button></div>
+<!-- languages --><details class="languages"><summary><span aria-hidden="true">🇺🇸</span><span>English</span></summary><div><a href="map-overseas.html" hreflang="en" lang="en" aria-current=page><span aria-hidden="true">🇺🇸</span> English</a><a href="map-overseas-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-overseas-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-overseas-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-overseas-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-overseas-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Map of the 130 towns. The list has the same ones."></canvas>
+<div class="bar" id="views" data-many role="group" aria-label="Country"><button data-c="AO">🇦🇴<span> Angola</span></button><button data-c="CV">🇨🇻<span> Cabo Verde</span></button><button data-c="GW">🇬🇼<span> Guinea-Bissau</span></button><button data-c="MZ">🇲🇿<span> Mozambique</span></button><button data-c="ST">🇸🇹<span> São Tomé and Príncipe</span></button><button data-c="IN">🇮🇳<span> India</span></button><button data-c="MO">🇲🇴<span> Macau</span></button><button data-c="TL">🇹🇱<span> East Timor</span></button></div>
+<div class="bar" id="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="all" aria-label="Show the whole map">⤢</button></div>
+<div id="tip" hidden></div></div>
+<aside><section id="town" aria-live="polite" hidden></section>
+<p id="hint"><span id="say">Choose a town on the map or in the list. These are flags of colonial times.</span><button id="open" aria-expanded="false">List</button></p>
+<div id="list"></div>
+<p id="maps"><a href="map.html">Map of Portugal</a></p>
+<footer>The flags are historical, with the names and mottoes of colonial times; most of these towns have other symbols now. Each town fills the municipality of today where it lies. Each country has its own scale, and so have Goa and Damão. The flags are our own drawings, in the font Flags Revamp Overseas Towns. Borders, simplified: Cabo Verde, Guinea-Bissau, Macau, São Tomé and Príncipe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique: INE, OCHA, and East Timor: WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Positions: <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer></aside></main>
+<script src="map-overseas.js"></script>
+<script>
+const T = {countries: {AO: "Angola", CV: "Cabo Verde", GW: "Guinea-Bissau", MZ: "Mozambique", ST: "São Tomé and Príncipe", IN: "India", MO: "Macau", TL: "East Timor"},
+  today: "Today: {}", copy: "Copy flag", copied: "Copied", failed: "Could not copy", close: "Close",
+  note: "Pasted elsewhere, it shows only where the font Flags Revamp Overseas Towns is used.", unpublished: "The description of these arms names no official journal.",
+  later: "A later version, of which no official text is known.", published: "Arms described in: {}", none: "No town has that name.", hide: "Close the list", list: "List"};
+</script>
+<script src="map-view.js"></script>
+</body></html>

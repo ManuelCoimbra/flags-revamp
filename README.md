@@ -60,6 +60,7 @@ Download the folder `dist/` to open these in a browser:
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
 | `*.woff2`, `*.woff` | Websites that want one file for each style |
 | `map.html` | A map of the 308 municipalities of Portugal with their flags |
+| `map-overseas.html` | A map of 130 towns of Portugal's former colonies with the flags they had then |
 | `OFL.txt`, `LICENSES.txt` | The licences of the fonts and of the picker's names |
 
 ## Good to know

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="eu">
+<!-- Written by translate.py --><head><meta charset="utf-8">
+<title>Portugalen kolonia ohien banderen mapa</title>
+<meta name="claude:search" content="Angola, Cabo Verde, Ginea Bissau, Mozambike, Sao Tome eta Principe, Goa, Daman, Macau eta Ekialdeko Timorreko 130 herriren bandera historikoen mapa interaktiboa. Bilatu izen zaharra edo gaurkoa eta ukitu bandera osoa ikusteko.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="map.css"></head><body>
+<header><h1>Kolonia ohien banderen mapa</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Bilatu izen zahar edo berri bat" aria-label="Bilatu izen zahar edo berri bat"><button id="clear" aria-label="Garbitu bilaketa" hidden>×</button></div>
+<!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span><span>Euskara</span></summary><div><a href="map-overseas.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="map-overseas-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-overseas-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-overseas-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-overseas-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-overseas-eu.html" hreflang="eu" lang="eu" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="130 herrien mapa. Zerrendak berberak ditu."></canvas>
+<div class="bar" id="views" data-many role="group" aria-label="Herrialdea"><button data-c="AO">🇦🇴<span> Angola</span></button><button data-c="CV">🇨🇻<span> Cabo Verde</span></button><button data-c="GW">🇬🇼<span> Ginea Bissau</span></button><button data-c="MZ">🇲🇿<span> Mozambike</span></button><button data-c="ST">🇸🇹<span> Sao Tome eta Principe</span></button><button data-c="IN">🇮🇳<span> India</span></button><button data-c="MO">🇲🇴<span> Macau</span></button><button data-c="TL">🇹🇱<span> Ekialdeko Timor</span></button></div>
+<div class="bar" id="zoom"><button data-z="in" aria-label="Hurbildu">+</button><button data-z="out" aria-label="Urrundu">−</button><button data-z="all" aria-label="Erakutsi mapa osoa">⤢</button></div>
+<div id="tip" hidden></div></div>
+<aside><section id="town" aria-live="polite" hidden></section>
+<p id="hint"><span id="say">Aukeratu herri bat mapan edo zerrendan. Garai kolonialeko banderak dira.</span><button id="open" aria-expanded="false">Zerrenda</button></p>
+<div id="list"></div>
+<p id="maps"><a href="map-eu.html">Portugalgo mapa</a></p>
+<footer>Banderak historikoak dira, garai kolonialeko izen eta leloekin; herri hauetako gehienek beste ikur batzuk dituzte gaur. Herri bakoitzak gaur dagoen udalerria betetzen du. Herrialde bakoitzak bere eskala du, eta Goak eta Damanek ere bai. Banderak guk marraztuak dira, Flags Revamp Overseas Towns letra-tipoan. Mugak, sinplifikatuak: Cabo Verde, Ginea Bissau, Macau, Sao Tome eta Principe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambike: INE, OCHA, eta Ekialdeko Timor: OME, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Kokapenak: <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer></aside></main>
+<script src="map-overseas.js"></script>
+<script>
+const T = {countries: {AO: "Angola", CV: "Cabo Verde", GW: "Ginea Bissau", MZ: "Mozambike", ST: "Sao Tome eta Principe", IN: "India", MO: "Macau", TL: "Ekialdeko Timor"},
+  today: "Gaur: {}", copy: "Kopiatu bandera", copied: "Kopiatuta", failed: "Ezin izan da kopiatu", close: "Itxi",
+  note: "Beste leku batean, Flags Revamp Overseas Towns letra-tipoa erabiltzen den lekuan bakarrik ikusten da.", unpublished: "Armarri honen deskribapenak ez du aldizkari ofizialik aipatzen.",
+  later: "Geroagoko bertsio bat; ez da testu ofizialik ezagutzen.", published: "Armarriaren deskribapena: {}", none: "Ez dago izen hori duen herririk.", hide: "Itxi zerrenda", list: "Zerrenda"};
+</script>
+<script src="map-view.js"></script>
+</body></html>

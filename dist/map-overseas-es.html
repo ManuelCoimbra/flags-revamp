@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Written by translate.py --><head><meta charset="utf-8">
+<title>Mapa de banderas de las antiguas colonias portuguesas</title>
+<meta name="claude:search" content="Mapa interactivo de las banderas históricas de 130 localidades de Angola, Cabo Verde, Guinea-Bisáu, Mozambique, Santo Tomé y Príncipe, Goa, Damán, Macao y Timor Oriental. Busca por el nombre antiguo o el actual y toca para ver la bandera entera.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="map.css"></head><body>
+<header><h1>Mapa de banderas de las antiguas colonias</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Buscar un nombre antiguo o actual" aria-label="Buscar un nombre antiguo o actual"><button id="clear" aria-label="Borrar la búsqueda" hidden>×</button></div>
+<!-- languages --><details class="languages"><summary><span aria-hidden="true">🇪🇸</span><span>Español</span></summary><div><a href="map-overseas.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="map-overseas-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-overseas-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-overseas-es.html" hreflang="es" lang="es" aria-current=page><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-overseas-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-overseas-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa de las 130 localidades. La lista tiene las mismas."></canvas>
+<div class="bar" id="views" data-many role="group" aria-label="País"><button data-c="AO">🇦🇴<span> Angola</span></button><button data-c="CV">🇨🇻<span> Cabo Verde</span></button><button data-c="GW">🇬🇼<span> Guinea-Bisáu</span></button><button data-c="MZ">🇲🇿<span> Mozambique</span></button><button data-c="ST">🇸🇹<span> Santo Tomé y Príncipe</span></button><button data-c="IN">🇮🇳<span> India</span></button><button data-c="MO">🇲🇴<span> Macao</span></button><button data-c="TL">🇹🇱<span> Timor Oriental</span></button></div>
+<div class="bar" id="zoom"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="all" aria-label="Mostrar el mapa entero">⤢</button></div>
+<div id="tip" hidden></div></div>
+<aside><section id="town" aria-live="polite" hidden></section>
+<p id="hint"><span id="say">Elige una localidad en el mapa o en la lista. Son banderas de la época colonial.</span><button id="open" aria-expanded="false">Lista</button></p>
+<div id="list"></div>
+<p id="maps"><a href="map-es.html">Mapa de Portugal</a></p>
+<footer>Las banderas son históricas, con los nombres y los lemas de la época colonial; la mayoría de estas localidades tiene hoy otros símbolos. Cada localidad ocupa el municipio actual en el que está. Cada país tiene su propia escala, y también Goa y Damán. Las banderas son dibujos nuestros, en la fuente Flags Revamp Overseas Towns. Límites, simplificados: Cabo Verde, Guinea-Bisáu, Macao, Santo Tomé y Príncipe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique: INE, OCHA, y Timor Oriental: OMS, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posiciones: <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer></aside></main>
+<script src="map-overseas.js"></script>
+<script>
+const T = {countries: {AO: "Angola", CV: "Cabo Verde", GW: "Guinea-Bisáu", MZ: "Mozambique", ST: "Santo Tomé y Príncipe", IN: "India", MO: "Macao", TL: "Timor Oriental"},
+  today: "Hoy: {}", copy: "Copiar bandera", copied: "Copiado", failed: "No se pudo copiar", close: "Cerrar",
+  note: "En otro sitio, solo se ve donde se usa la fuente Flags Revamp Overseas Towns.", unpublished: "La descripción de este escudo no indica ningún diario oficial.",
+  later: "Una versión posterior, de la que no se conoce texto oficial.", published: "Escudo descrito en: {}", none: "Ninguna localidad tiene ese nombre.", hide: "Cerrar la lista", list: "Lista"};
+</script>
+<script src="map-view.js"></script>
+</body></html>

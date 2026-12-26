@@ -99,8 +99,9 @@ python3 draw_towns.py        # draws towns/*.svg
 python3 overseas.py          # draws towns-overseas/*.svg
 python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf and dist/FlagsRevampOverseasTowns.ttf
 python3 tests/test_towns.py && node tests/test_towns.js
-python3 town_map.py          # makes dist/map.js and dist/map-arms.webp
-node tests/test_map.js DIR
+python3 town_map.py          # makes dist/map.js, dist/map-overseas.js and their pictures
+python3 translate.py
+node tests/test_map.js DIR && node tests/test_overseas_map.js DIR
 ```
 
 - A flag is a black flag with the tag characters of `pt` and the number that the statistics office gives the place:
@@ -116,7 +117,7 @@ node tests/test_map.js DIR
 - Caldas da Rainha uses arms that were never approved, so there is no official description of them.
 - `build_towns.py` needs some ten seconds of computing for each new or changed town and keeps the results in `.cache/`. It
   also makes `dist/towns/`, a small font for each district, which the map fetches when it shows one of its towns, and
-  one for each country overseas, which no page uses yet.
+  one for each country overseas.
 - The map, `dist/map.html`, takes its borders from `source/caop/`, whose readme says where they are from.
 - The gold letters of Horta are from [Cinzel](https://github.com/NDISCOVER/Cinzel), and those
   around the shield of Elvas from [Libre Bodoni](https://github.com/googlefonts/Libre-Bodoni), under the same licence as Belleza.
@@ -138,3 +139,6 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 2 in India, 2 in Macau, 55 in Moza
 - Four villages in Angola (Cuimba, Santa Cruz, Noqui, Mucaba) use a later version for which no official text was found.
 - `overseas.py` has a line for each town, by code, and `tropics.py` the animals, plants and things on them.
 - To use all three fonts: `font-family: "Flags Revamp Towns", "Flags Revamp Overseas Towns", "Flags Revamp"`.
+- Their map, `dist/map-overseas.html`, shows one country at a time. A town fills today's municipality around it, since borders of
+  colonial times were not found as data. `source/overseas/README.md` says where the borders are from and which
+  licences they have: four of the files are under the ODbL. Both maps use `dist/map-view.js` and `dist/map.css`.
