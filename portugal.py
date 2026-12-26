@@ -282,7 +282,7 @@ def smith():
 
 
 T["0208"] = lambda: arms("g", S, 4, "VILA DE FERREIRA DO ALENTEJO", *[(ear(G, 3, 6, None, 6) + turned(blade(9, 2.600, V), -155) + turned(blade(9, 2.600, V), -25), x, 15, 28) for x in (13, 38, 62, 87)], (tower(K, S, False, windows=1, w=28, tall=48), 50, 69, 72), (santiago(R, blade=46), 18, 66, 55), (shell(G), 18, 52, 9), (smith(), 85, 64, 57))
-T["0209"] = lambda: arms("Q wr", K, 4, "VILA DE MÉRTOLA", (rider(S, K, True, badge=group(santiago(R, blade=30), 0, -2, .4), mantle=S, edge=G), 50, 58, 108, 92), *[(hammer(S), x, 9, 13) for x in (12, 23)])
+T["0209"] = lambda: arms("Q wr", K, 4, "VILA DE MÉRTOLA", (rider(S, K, True, badge=group(santiago(R, blade=34), 0, -4, .46), mantle=S, edge=G, wild=True, kite=True), 51, 59, 112, 97), *[(hammer(S), x, 9, 13) for x in (12, 23)])
 
 
 def dead_woman():
@@ -1447,12 +1447,12 @@ def crato():
 T["1206"] = lambda: arms("Q wr", G, 4, "VILA DO CRATO", (crato(), 50, 38, 70), *pair(branch([(-8, 34), (-6, 20), (-10, 0), (-4, -24), (6, -40)], V, G, V, step=6, long=13), 17, 38, 72), crags([(-2, 90), (10, 80), (22, 74), (36, 72), (50, 73), (64, 72), (78, 74), (90, 80), (102, 90)], K, V, 4, 26, 1.500, 1.300), *[path(ripple(y, 3.500, 1.500) + ripple(y + 6, 3.500, 1.500, start=False, back=True) + "z", c, width=.45) for y, c in ((83, S), (89, B), (95, S))])
 
 
-def around_shield(text, high, at=6.200, start=0, colour=K):
+def around_shield(text, high, at=6.200, start=0, colour=K, face="belleza/Belleza-Regular", capitals=None, narrow=1, edge=.3, corner=0):
     """Letters that go around the shield, from its top middle to the right, their heads outwards."""
-    half, straight = 50 - at, 68 - at
-    parts = [half, straight, math.pi * half, straight, half]
-    size = high / d.CAPITALS
-    signs = [(shape, w, c) for (shape, w), c in zip(d.outlines(text, size), text)]
+    half, straight, round_ = 50 - at - corner, 68 - at - corner, 50 - at
+    parts = [half, straight, math.pi * round_, straight, half]
+    size = high / (capitals or d.CAPITALS)
+    signs = [(shape, w * narrow, c) for (shape, w), c in zip(d.outlines(text, size, face), text)]
     room, wide = sum(parts) - 2 * start, sum(w for _, w, _ in signs)
     gap, s, out = (room - wide) / len(signs), start, ""
     for shape, w, c in signs:
@@ -1463,15 +1463,15 @@ def around_shield(text, high, at=6.200, start=0, colour=K):
         if t < half:
             x, y, a = 50 + t, at, 0
         elif t < half + straight:
-            x, y, a = 100 - at, at + t - half, 90
-        elif t < half + straight + math.pi * half:
-            q = (t - half - straight) / half
-            x, y, a = 50 + half * math.cos(q), 68 + half * math.sin(q), 90 + math.degrees(q)
-        elif t < half + 2 * straight + math.pi * half:
-            x, y, a = at, 68 - (t - half - straight - math.pi * half), 270
+            x, y, a = 100 - at, at + corner + t - half, 90
+        elif t < half + straight + math.pi * round_:
+            q = (t - half - straight) / round_
+            x, y, a = 50 + round_ * math.cos(q), 68 + round_ * math.sin(q), 90 + math.degrees(q)
+        elif t < half + 2 * straight + math.pi * round_:
+            x, y, a = at, 68 - (t - half - straight - math.pi * round_), 270
         else:
-            x, y, a = at + t - half - 2 * straight - math.pi * half, at, 0
-        out += f'<path d="{shape}" fill="{colour}" stroke="{colour}" stroke-width=".3" transform="translate({f(x)} {f(y)}) rotate({f(a)}) translate(0 {f(high / 2)})"/>'
+            x, y, a = at + corner + t - half - 2 * straight - math.pi * round_, at, 0
+        out += f'<path d="{shape}" fill="{colour}" stroke="{colour}" stroke-width="{f(edge)}" transform="translate({f(x)} {f(y)}) rotate({f(a)}) translate(0 {f(high / 2)}) scale({narrow} 1)"/>'
     return out
 
 
@@ -1500,7 +1500,8 @@ def around_part(text, high, at, middle, long, colour=K):
 
 def elvas():
     a = Arms(S, 5, "CIDADE|DE|ELVAS", collar=True)
-    a.add(around_shield("CUSTODI NOS, DOMINE UT PUPILAM OCULI.", 8.800, 6.600, 7) + path("M50 2.500V10.500M46 6.500H54M48.300 2.500H51.700M48.300 10.500H51.700M46 4.800V8.200M54 4.800V8.200", line=K, width=1.300), span=(0, 100))
+    cross = "".join(turned("<path d='M-.550 0V-3.800L-2 -4.600V-5.300H2V-4.600L.550 -3.800V0z' fill='%s'/>".replace("'", '"') % K, t, 50, 6.800) for t in (0, 90, 180, 270))
+    a.add(around_shield("CUSTODI NOS, DOMINE UT PUPILAM OCULI.", 8.800, 6.800, 9, face="bodoni/LibreBodoni-Bold", capitals=.72, narrow=.93, edge=.5, corner=3) + cross, span=(0, 100))
     keep_ = a.inside
     small = a.border(S, [], R, 13.500, 13.500, 73)
     a.inside = keep_
@@ -1638,7 +1639,42 @@ def ferreira():
 
 
 T["1309"] = ferreira
-T["1310"] = lambda: arms("G gp", S, 5, "MUNICÍPIO DE PAREDES", hill(92, V, K, 7), (wide_tree(V, G, K, 90, 40, 58, 5, 18, K, False, size=3.300, bare=True), 50, 51, 92, 96), vine([(42, 95), (52, 84), (60, 70), (54, 56), (44, 48), (32, 44), (18, 48)], P, V, None, (), 1.150, 10) + vine([(60, 72), (66, 58), (78, 48), (84, 50)], P, V, None, (), 1.150, 9), (bunch(P, V, 2, V), 22, 64, 38), (bunch(P, V, 2, V), 80, 62, 38))
+def long_bunch(fruit=P):
+    """A narrow bunch of grapes that hangs from 0, 0. 20 wide, 32 high."""
+    out = path("M0 -3V4", line=V, width=1.300)
+    for y, xs in ((29, (0,)), (25.500, (-1.500, 2)), (22, (-3.500, .500, 4)), (18.500, (-5, -1.200, 3, 6)), (15, (-6.500, -2.500, 1.500, 5.500)), (11.500, (-8, -4, 0, 4, 8)), (8, (-6.500, -2.500, 2, 6)), (4.500, (-4, 0, 4))):
+        for x in xs:
+            out += circle(x, y, 2.500, fruit, .45, BLACK) + path(f"M{f(x - 1.500)} {f(y - .3)}q.1 -1 1.100 -1.300", line="#a878bd", width=.4)
+    return out
+
+
+def paredes():
+    r = random.Random(9)
+    top = 90
+    ground_ = path("M-6 103C10 101 22 97 34 93C44 89.500 56 89.500 66 93C78 97 90 101 106 102V122H-6z", V, width=.8)
+    for i in range(17):  # dark folds that follow the slope
+        x, y = r.uniform(12, 88), r.uniform(94, 113)
+        y += abs(x - 50) * .14
+        k = (x - 50) / 50 * .45
+        w = r.uniform(5, 9)
+        ground_ += tube([(x - w, y - k * w + 1), (x - w * .3, y - k * w * .3 - .8), (x + w * .3, y + k * w * .3 + .6), (x + w, y + k * w)], [.3, r.uniform(1.100, 2), r.uniform(1, 1.700), .2], K, 0)[0]
+    crown_ = group(ragged_crown(93, 39, K, K, random.Random(5), 50, 0), 50, 23) + group(ragged_crown(89, 34, V, V, random.Random(12), 50, 0), 50, 21.500)
+    for x, y in spots(86, 34, 34, 11):  # gaps in the leaves near the edge
+        if (x / 40) ** 2 + (y / 15) ** 2 > .55:
+            crown_ += turned(path("M-2.500 0Q-1 -1.800 .5 -.6Q1.800 -1.500 2.600 .3Q1 1.500 -.3 .8Q-1.500 1.700 -2.500 0z", K, width=0), r.uniform(0, 180), 50 + x, 22 + y)
+    bole = boughs_to([(33, 25, .9), (43, 17, .9), (56, 15, .9), (66, 25, .9)], K, r, 8.500, (50, 95), (50, 42))
+    apples = "".join(circle(x, y, 3, G, .45) for x, y in ((14, 20), (21, 13), (22, 24), (13, 30), (28, 33), (31, 18), (30, 9), (39, 11), (38, 25), (49, 7), (58, 9), (65, 16), (61, 27), (72, 9), (75, 20), (72, 30), (82, 14), (85, 24), (80, 32)))
+    leaf_ = lambda x, y, a, k: group(turned(vine_leaf(V), a), x, y, k)
+    stem_ = lambda points, w=1.700: path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in fig.soft(points, 8)), line=K, width=w + 1) + path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in fig.soft(points, 8)), line=V, width=w)
+    behind = stem_([(56.500, 64), (50, 59), (44, 52), (38, 46.500), (28, 46), (19, 50)])
+    front = stem_([(39, 97), (41, 88), (47, 82.500), (55, 77.500), (58.500, 71), (56, 63.500), (52, 60.500)]) + stem_([(45, 53), (49, 48), (57, 45), (68, 46), (77, 50), (82, 54)])
+    curls = stem_([(34, 46), (31, 40.500), (25, 41), (25.500, 45), (28.500, 43.500)], .8) + stem_([(70, 46.500), (74, 42), (79, 43), (78, 46.500), (75.500, 45)], .8) + stem_([(58.500, 71), (63, 69), (66, 72), (63.500, 74)], .8)
+    leaves_ = leaf_(44, 82, -95, 1.050) + leaf_(57.500, 74.500, 118, 1.100) + leaf_(57, 46, 165, .7) + leaf_(37, 49, 170, .6)
+    ends = "".join(group(long_bunch(), x, 54, .95) + leaf_(x - 3, 51, -118, 1.300) + leaf_(x + 3, 51, 118, 1.300) for x in (20.500, 79.500))
+    return arms("G gp", S, 5, "MUNICÍPIO DE PAREDES", crown_ + behind + bole + apples + ground_ + front + curls + leaves_ + ends)
+
+
+T["1310"] = paredes
 T["1311"] = lambda: arms("G wr", B, 5, "PENAFIEL", (eagle(G, K, K, pose="up"), 50, 57, 106, 96), (cross_of_christ(), 50, 55, 29), *[(sword(S, S), x, 52, 82) for x in (13, 87)])
 T["1313"] = lambda: arms("G wb", B, 5, "PÓVOA DE VARZIM", (rosary_anchor(), 50, 58, 104), (sun(visage=False), 17, 15, 24), (crescent(S, -90), 84, 15, 21), ink=G)
 T["1314"] = lambda: arms("y", B, 5, "SANTO TIRSO", (lion(G, G), 57, 47, 88), (crosier(), 20, 46, 84), path(ripple(92, 4, 1.500) + ripple(107, 4, 1.500, start=False, back=True) + "z", S, width=.6), "".join(path(ripple(y, 3, 2.500), line=B, width=.6) for y in (95.500, 98, 100.500, 103)))
@@ -1923,8 +1959,16 @@ T["1506"] = lambda: arms("Q yg", S, 4, "VILA DA MOITA", *[(on_leaf(), x, 17, 30)
 
 
 def montijo():
-    corn = "".join(turned(ear(G, 14, 6, None, 5), a, x, 0) for a, x in ((-20, -3), (20, 3), (-8, -1), (8, 1), (0, 0))) + "".join(group(turned(blade(18, 5, V), -100), s * 2, 3, s, 1) for s in (1, -1)) + group(bow(R), 0, 1, .8)
-    return arms("G yg", S, 5, "CIDADE DE MONTIJO", path("M-4 92C16 90 26 84 36 74C42 68 46 64 50 63C54 64 58 68 64 74C74 84 84 90 104 92V122H-4z", V, width=.7), *pair(turned(M(rudder()), -42), 30, 35, 58), (santiago(R, blade=42), 50, 33, 55), *[(corn, x, 58, 40) for x in (15, 85)], waves(90, 5.500, [S, B, S, B, S], 3.500, 2.500))
+    corn = "".join(turned(ear(G, 15, 7, None, 6), a, x, 0) for a, x in ((-15, -3), (15, 3), (-7, -1.500), (7, 1.500), (0, 0))) + "".join(path(f"M{x} 2L{x * 1.500} 10", line=G, width=1.100) for x in (-2, 0, 2))
+    corn += "".join(group(turned(blade(17, 4.500, V), -112), s_ * 2, 2.500, s_, 1) for s_ in (1, -1)) + group(bow(R), 0, 2, .75)
+    # a rudder: a straight post at the top that swells into a round blade, three iron bands, and its tiller
+    wood = piece(K, [(20.500, 24), (24.500, 32), (29, 40.500), (29.300, 46), (27.500, 53), (29.800, 60.500), (36, 65), (43.500, 64), (49, 58.500)], [(49, 58.500), (45.500, 54)], [(45.500, 54), (40.500, 51.500), (38.300, 46), (38, 40), (33, 31.500), (28.500, 21)], [(28.500, 21), (20.500, 24)], width=.5)
+    iron = turned(path("M-4.700 4V-1.500C-4.700 -6.500 4.700 -6.500 4.700 -1.500V4z", G, width=.55) + circle(0, -.500, 1.300, G, .45), -26, 24, 20.500)
+    iron += turned(path("M-5.800 -2.600H5.600V2.600H-5.800z", G, width=.55) + circle(-3, 0, .600, K) + circle(2.900, 0, .600, K), -27, 32.500, 37.300) + turned(path("M-5.500 -2.500H5.300V2.500H-5.500z", G, width=.55) + circle(-3, 0, .600, K) + circle(2.700, 0, .600, K), -33, 43, 59.500)
+    tiller = path("M15.500 26.500L42 9.500", line=K, width=1.500) + f'<g transform="translate(43.500 8.500) rotate(-32)"><ellipse rx="3.300" ry="2" fill="{K}"/></g>'
+    one = wood + iron + tiller
+    hill_ = path("M-4 88C18 87 32 82 41 74C45 70 48 65.500 50 65C52 65.500 55 70 59 74C68 82 82 87 104 88V122H-4z", V, width=.9) + path("M12 85.500C22 82 30 82.500 37 82C31 84 24 84 20 86.500zM62 80C70 83 78 85 86 85.500C76 87 68 85 62 80z", K, width=0)
+    return arms("G yg", S, 5, "CIDADE DE MONTIJO", hill_, one, group(one, 100, 0, -1, 1), (santiago(R, blade=42), 50, 33, 56, 34), *[(corn, x, 61, 35) for x in (14.500, 85.500)], waves(91, 5.500, [S, B, S, B, S], 3.500, 2.500))
 
 
 T["1507"] = montijo

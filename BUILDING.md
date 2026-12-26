@@ -116,6 +116,7 @@ node tests/test_map.js DIR
 - `build_towns.py` needs some ten seconds of computing for each new or changed town and keeps the results in `.cache/`. It
   also makes `dist/towns/`, a small font for each district, which the map fetches when it shows one of its towns.
 - The map, `dist/map.html`, takes its borders from `source/caop/`, whose readme says where they are from.
-- The gold letters of Horta are from [Cinzel](https://github.com/NDISCOVER/Cinzel), under the same licence as Belleza.
+- The gold letters of Horta are from [Cinzel](https://github.com/NDISCOVER/Cinzel), and those
+  around the shield of Elvas from [Libre Bodoni](https://github.com/googlefonts/Libre-Bodoni), under the same licence as Belleza.
 - The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
   (`source/belleza/OFL.txt`).

@@ -4,7 +4,7 @@ import re
 
 import charges as c
 from draw_flags import circle, f, group, path
-from figures import piece, strokes, tube
+from figures import piece, soft, strokes, tube
 from metals import GOLD, SILVER
 
 BLACK, RED, GREEN = c.BLACK, c.RED, c.GREEN
@@ -45,7 +45,38 @@ def strap(d, colour, edge, width=1.3):
     return (path(d, line=edge, width=width + 1) if edge else "") + path(d, line=colour, width=width)
 
 
-def horse(fill=SILVER, tack=RED, rear=False, mane=None, tassels=False, edge=None, seat=True):
+def band(points, wide, colour, edge):
+    """A broad strap with two edges and a row of small flames between them."""
+    along_ = soft(points, 8)
+    out = tube(points, [wide + 1.300] * len(points), edge, 0)[0] + tube(points, [wide] * len(points), colour, 0)[0]
+    out += tube(points, [wide - 1] * len(points), edge, 0)[0] + tube(points, [wide - 1.700] * len(points), colour, 0)[0]
+    far, last, side, marks = 1.500, along_[0], 1, ""
+    for p in along_[1:]:
+        far += math.dist(p, last)
+        a = math.degrees(math.atan2(p[1] - last[1], p[0] - last[0]))
+        last = p
+        if far > 2.900:
+            far, side = 0, -side
+            k = (wide - 1.700) / 4.300
+            marks += turned(path(f"M{f(-1.300 * k)} {f(side * 1.300 * k)}Q{f(-.300 * k)} {f(-side * 1.900 * k)} {f(1.300 * k)} {f(-side * .900 * k)}Q{f(.300 * k)} {f(-side * .400 * k)} {f(.500 * k)} {f(side * 1.300 * k)}z", edge, width=0), a, *p)
+    return out + marks
+
+
+def wild_hair(crest, fill, line):
+    """Long locks that the wind lifts from the crest of the neck, in two layers."""
+    out = ""
+    for layer in (1, 0):
+        for i, (x, y) in enumerate(crest):
+            w = math.sin(i * 2.100 + layer * 1.700)
+            long = (1.250 if layer else .95) + .12 * w
+            points = [(x - .500, y + 1.500), (x + .800 * long, y - 3.600 * long), (x + 5 * long, y - 4 * long + w), (x + 7.500 * long, y + 2.200 + w), (x + 7 * long, y + 6.500 * long), (x + 9.500 * long, y + 9.500 * long + w)]
+            out += tube(points, [1.800, 3, 3.300, 3, 2, .3], fill, .45)[0]
+            for o in (-.600, .600):
+                out += strokes([(a + o * .7, b + o) for a, b in points[:5]], line=line, width=.3)
+    return out
+
+
+def horse(fill=SILVER, tack=RED, rear=False, mane=None, tassels=False, edge=None, seat=True, wild=False):
     """To the left, on y = 0; it walks or rears. 66 wide, 58 high. Also returns what puts things on its back."""
     mane, line = mane or fill, c.ink(fill)
     legs = [leg(p, w, h) for p, w, h in zip(LEGS["rear" if rear else "walk"], (8, 11, 9, 13.500), (0, 1, 0, 1))]
@@ -67,6 +98,14 @@ def horse(fill=SILVER, tack=RED, rear=False, mane=None, tassels=False, edge=None
         hair += piece(mane, [(x - 2.300, y + .800), (x + .800, y - 2.200), (x + 3.800, y + .500), (x + 2.600, y + 5.500), (x1 + .500, y1)], [(x1 + .500, y1), (x - .800, y + 7), (x - 2.800, y + 4), (x - 2.300, y + .800)], width=.45)
         hair += strokes([(x - .800, y + .500), (x + .200, y + 4), (x1 - 1, y1 - 2)], [(x + 1.300, y - .800), (x + 2, y + 3), (x + 1.300, y + 7)], line=line, width=.3)
     hair += piece(mane, [(-21, -58), (-25, -58.300), (-28.500, -54.500), (-28, -51)], [(-28, -51), (-26.500, -54), (-24, -54.500), (-22, -52)], [(-22, -52), (-21, -58)], width=.45) + strokes([(-22, -57), (-25.500, -56.500), (-27.800, -53)], line=line, width=.3)
+    if wild:
+        hair = wild_hair(crest[::-1], mane, line)
+        tail = ""
+        for w, (o, long) in enumerate(((2, 1), (-2.500, .92), (4.500, .86), (0, 1.080))):
+            points = [(26, -35.500), (30, -41 + o * .3), (36 + o * .4, -41.500 + o * .3), (39 + o * .6, -35), (36 + o * .8, -28.500), (36 + o, -23), (39.500 + o, -18.500 + o * .5), (42 + o * 1.200, -18 + o)]
+            points = [points[0]] + [(26 + (x - 26) * long, -35.500 + (y + 35.500) * long) for x, y in points[1:]]
+            tail += tube(points, [2.600, 3.800, 4.400, 4.300, 3.800, 3.300, 2.300, .3], mane, .5)[0]
+            tail += "".join(strokes([(x + u, y + u * .4) for x, y in points[:7]], line=line, width=.3) for u in (-.900, 0, .900))
     face = path("M-30.200 -51.200q1.300 -1.300 2.700 -.3q-1.300 1.300 -2.700 .3z", BLACK, width=.3) + strokes([(-31, -52.600), (-29.500, -53.300), (-27.500, -52.300)], [(-34.400, -39.500), (-33.300, -40.200), (-33.500, -39)], [(-34.600, -37.900), (-32.800, -38.300), (-31.800, -39)], [(-22, -50), (-23, -46.500), (-26, -44.500)], [(-30.500, -47), (-31.500, -43.500)], line=line, width=.45)
     muscles = strokes([(-17.500, -36), (-14, -32), (-15, -26)], [(-7, -36), (-6.500, -30), (-9, -25)], [(17, -37), (14.500, -31), (17, -25)], [(-14.500, -44), (-17.500, -39), (-17.500, -35)], [(23, -24), (25.500, -20)], [(10, -21.500), (14, -24.500), (16, -24)], line=line, width=.45)
     straps = saddle = ""
@@ -74,6 +113,11 @@ def horse(fill=SILVER, tack=RED, rear=False, mane=None, tassels=False, edge=None
         s = lambda d, w=1.100: strap(d, tack, edge, w)
         straps = s("M-34 -43L-29.500 -40.500M-31.500 -48.800L-24.500 -46.500M-28.500 -55L-22 -50.500M-24.500 -57L-25.500 -47L-30.500 -41.500", .9) + s("M-31 -41C-26 -35 -14 -35 -3 -43", 1)
         straps += s("M-19.500 -33.500C-15 -30.500 -10 -32 -4 -36", 1.600) + s("M10 -35.500C16 -32.500 22 -31.500 28 -31", 1.600)
+        if wild:
+            straps = s("M-34 -43L-29.500 -40.500M-31.500 -48.800L-24.500 -46.500M-28.500 -55L-22 -50.500M-24.500 -57L-25.500 -47L-30.500 -41.500", 1.300)
+            straps += "".join(circle(x, y, .900, edge or GOLD, .3) for x, y in ((-31, -48.600), (-25.300, -47), (-24.700, -54), (-30.200, -41.300)))
+            straps += s("M-31 -41C-26 -35 -14 -35 -3 -43", 1.100)
+            straps += band([(-20, -37), (-16, -32), (-10, -31), (-3, -35)], 5.600, tack, edge) + band([(10, -36), (15, -32), (21, -30.200), (28.200, -30.500)], 4.400, tack, edge)
         if tassels:
             straps += "".join(path(f"M{x} {y}l-1.100 6.500L{x} {y + 8.500}l1.100 -2z", tack, width=.3) for x, y in ((-17, -32.300), (-13.500, -31.500), (-9.800, -32.500), (13.500, -34), (17.500, -32.700), (21.500, -31.900), (25, -31.400)))
         if seat:
@@ -132,9 +176,9 @@ def arm(points, steel):
     return out, circle(*h, 2, steel, .45, BLACK) + path(f"M{f(h[0] - 1.500)} {f(h[1] - .5)}h3", line=line, width=.35)
 
 
-def rider(fill=SILVER, tack=RED, rear=False, steel=SILVER, badge="", mantle=None, hold="raised", tassels=False, edge=None, cover="", plume=None, lance=""):
+def rider(fill=SILVER, tack=RED, rear=False, steel=SILVER, badge="", mantle=None, hold="raised", tassels=False, edge=None, wild=False, kite=False, cover="", plume=None, lance=""):
     """A knight on a horse. hold: a sword raised, or upright before him, or a lance; with a badge he has a shield."""
-    under, place = horse(fill, tack, rear, tassels=tassels, edge=edge, seat=not cover)
+    under, place = horse(fill, tack, rear, tassels=tassels, edge=edge, seat=not cover, wild=wild)
     lean = -20 if rear else 0
     out = back = ""
     if mantle:
@@ -153,9 +197,10 @@ def rider(fill=SILVER, tack=RED, rear=False, steel=SILVER, badge="", mantle=None
         out += a + fist + circle(3, -56.500, 3.200, steel, .45, BLACK)
     shield = ""
     if badge:
-        shield = turned(path("M-9 -13C-4 -15.500 4 -15.500 9 -13C10.500 -3 7 9 0 16C-7 9 -10.500 -3 -9 -13z", steel, width=.6) + badge, 22, 7, -46)
+        shield = turned(path("M-9.500 -9C-9 -17.500 9 -17.500 9.500 -9C9.500 0 5.500 10 0 20C-5.500 10 -9.500 0 -9.500 -9z", steel, width=.6) + path("M-8.200 -8.700C-7.500 -15.700 7.500 -15.700 8.200 -8.700C8.200 0 4.800 9 0 17.500C-4.800 9 -8.200 0 -8.200 -8.700z", line=c.ink(steel), width=.35) + badge, 66, 9, -47.500) if kite else turned(path("M-9 -13C-4 -15.500 4 -15.500 9 -13C10.500 -3 7 9 0 16C-7 9 -10.500 -3 -9 -13z", steel, width=.6) + badge, 22, 7, -46)
     seated = lambda g: f'<g transform="translate(3 -40) rotate({lean}) translate(-3 40)">{g}</g>' if lean else g
-    return under + place(cover + seated(out)) + place(plate_leg(steel) + seated(shield))
+    back_ = (lambda g: group(g, 5.500, .800)) if wild else lambda g: g  # leaves room for the mane
+    return under + place(back_(cover + seated(out))) + place(back_(plate_leg(steel) + seated(shield)))
 
 
 turned = c.turned

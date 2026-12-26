@@ -165,7 +165,7 @@ def make(art, family):
     font.setupHorizontalHeader(ascent=2189, descent=-600)  # as in Flags Revamp, so that lines stay as high
     font.setupOS2(version=4, sTypoAscender=2189, sTypoDescender=-600, sTypoLineGap=0, usWinAscent=2189, usWinDescent=600, fsType=0, fsSelection=0xC0, achVendID="    ")
     font.setupPost()
-    ours = "Copyright (c) 2026, the Flags Revamp authors. Letters from Belleza, Copyright (c) 2012, Eduardo Tunni, with Reserved Font Name Belleza, and Cinzel, Copyright 2020 The Cinzel Project Authors"
+    ours = "Copyright (c) 2026, the Flags Revamp authors. Letters from Belleza, Copyright (c) 2012, Eduardo Tunni, with Reserved Font Name Belleza, Cinzel, Copyright 2020 The Cinzel Project Authors, and Libre Bodoni, Copyright 2012 The Libre Bodoni Project Authors"
     font.setupNameTable({"copyright": ours, "familyName": family, "styleName": "Regular", "uniqueFontIdentifier": f"{family}:{VERSION}", "fullName": family,
                          "version": f"Version {VERSION}", "psName": family.replace(" ", ""), "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                          "licenseInfoURL": "https://openfontlicense.org"})
