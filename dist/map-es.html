@@ -18,7 +18,7 @@
 <aside><section id="town" aria-live="polite" hidden></section>
 <p id="hint"><span id="say">Toca un lugar para abrir sus partes.</span><button id="open" aria-expanded="false">Lista</button></p>
 <div id="list"></div>
-<footer><p>Cada bandera está redibujada para encajar en su territorio: el paño toma su forma, y las estrellas y los escudos conservan la suya. Toca el lugar para ver la bandera real. Los puntos amarillos son lugares demasiado pequeños para verse. Las islas de Portugal y las Canarias están en realidad más lejos.</p><p>Las localidades de las antiguas colonias llevan sus banderas de la época colonial; la mayoría tiene hoy otros símbolos, y cada una ocupa el municipio actual en el que está.</p><p>Las fronteras en disputa siguen en general a las Naciones Unidas: aquí Crimea está en Ucrania y los Altos del Golán en Siria. Kosovo, Palestina, Taiwán y el Sáhara Occidental tienen sus propias banderas.</p><p><b>Límites, simplificados</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; condados británicos: este mapa ha usado datos proporcionados por el <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guinea-Bisáu, Macao, Santo Tomé y Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique y Timor Oriental: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posiciones: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<footer><p>Cada bandera está redibujada para encajar en su territorio: el paño toma su forma, y las estrellas y los escudos conservan la suya. Toca el lugar para ver la bandera real. Los puntos amarillos son lugares demasiado pequeños para verse. Las islas de Portugal y las Canarias están en realidad más lejos.</p><p>Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en un mapa propio, «Pasado colonial», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos.</p><p>Las fronteras en disputa siguen en general a las Naciones Unidas: aquí Crimea está en Ucrania y los Altos del Golán en Siria. Kosovo, Palestina, Taiwán y el Sáhara Occidental tienen sus propias banderas.</p><p><b>Límites, simplificados</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; condados británicos: este mapa ha usado datos proporcionados por el <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guinea-Bisáu, Macao, Santo Tomé y Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique y Timor Oriental: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posiciones: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
 <script src="atlas/tree.js"></script>
 <script src="atlas/names-es.js"></script>
 <script>
@@ -39,7 +39,13 @@ const T = {district: "Distrito de {}",
   historical: "Bandera de la época colonial.",
   flagless: "Esta fuente aún no tiene su bandera.",
   capital: "El distrito no tiene bandera propia; esta es la de su capital, {}.",
-  colony: "Cuando lo gobernaba Portugal",
+  colony: "Símbolos de la colonia",
+  until: "{}, hasta {}",
+  india: "India portuguesa",
+  past: "Pasado colonial",
+  ruled: "Gobernado por Portugal hasta {}; aquí ondeaba la bandera portuguesa.",
+  before: "Ver antes de {}",
+  now: "Ver hoy",
   ARMS: "Escudo, 1935",
   PROV: "Bandera propuesta en 1965, nunca aprobada",
   GOVT: "Gobierno, 1976–1999",

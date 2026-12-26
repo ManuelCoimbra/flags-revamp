@@ -12,9 +12,18 @@ for (const [code, up, name, today = ""] of TREE.tree) {
   const own = name || NAMES[code];
   places.set(code, {code, up, name: NAMES[code] || own, today, kids: [], land: [], plain: plain(`${NAMES[code] || own} ${name || ""} ${today}`)});
 }
+// Old and new are kept apart: a country that was a colony has a second place, "AO~", for the land as it was until that year. The towns
+// with their arms of those days are parts of that one, never of today's country.
+const PAST = "past";
+for (const [code, year] of Object.entries(TREE.past)) {
+  const now = places.get(code), name = T.until.replace("{}", code === "IN" ? T.india : now.name).replace("{}", year), old = {code: `${code}~`, up: "", name, today: "", kids: [], land: [], plain: plain(name), now, year, scattered: code === "IN"};
+  for (const p of places.values()) if (p.up === code) p.up = old.code;
+  places.set(old.code, old); now.old = old; TREE.flags[old.code] = TREE.flags.PT;  // the flag that flew there
+}
+TREE.within[PAST] = Object.keys(TREE.past).map(c => `${c}~`);
 for (const p of places.values()) if (p.up) places.get(p.up).kids.push(p);
-const order = [WORLD, "150", "002", "142", "019", "009"];
-const views = Object.fromEntries(order.map(code => [code, {code, up: "", view: true, name: NAMES[code], kids: (TREE.within[code] || [...places.keys()].filter(c => !places.get(c).up)).map(c => places.get(c))}]));
+const order = [WORLD, "150", "002", "142", "019", "009", PAST];
+const views = Object.fromEntries(order.map(code => [code, {code, up: "", view: true, name: NAMES[code] || T.past, kids: (TREE.within[code] || [...places.keys()].filter(c => !places.get(c).up && !places.get(c).now)).map(c => places.get(c))}]));
 const find = code => places.get(code) || views[code];
 const isTown = p => p.code.length > 6 && p.code[2] === "-";
 const country = p => { while (p.up) p = places.get(p.up); return p };
@@ -22,7 +31,7 @@ const path = p => { const out = [p]; while (p.up) out.unshift(p = places.get(p.u
 const flagged = p => p.code in TREE.flags;
 const apart = new Set(TREE.apart);  // flags in a font of their own, Flags Revamp Regions: a page fetches one country of it
 const tag = text => "\u{1f3f4}" + [...text.toLowerCase()].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join("") + "\u{e007f}";
-const sequence = code => code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join("") : tag(code.replace("-", ""));
+const sequence = code => code.endsWith("~") ? sequence("PT") : code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join("") : tag(code.replace("-", ""));
 
 // ---- Borders: a file at a time, in degrees
 const files = new Map(), waiting = new Map(), sheets = {};
@@ -31,7 +40,8 @@ globalThis.ATLAS = {got(name, data) {
   const file = {name, lines, land: [], sheet: data.sheet};
   for (const [code, up, polygons, mid, cloth, cell, source, capital] of data.parts) {
     const part = {file, polygons, mid, fit: cell === undefined ? cloth : null, cloth: cell === undefined ? null : cloth, cell, source, capital};
-    if (code) places.get(code)[name === "world" ? "world" : "part"] = part; else { file.land.push(part); if (name !== "world") places.get(up || name).land.push(part) }
+    const p = places.get(code), around = places.get(up || name);
+    if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") (around.old || around).land.push(part) }
   }
   if (data.sheet && !sheets[data.sheet]) { const image = sheets[data.sheet] = new Image(); image.onload = () => redraw(); image.src = data.sheet }
   files.set(name, file);
@@ -43,8 +53,8 @@ const load = name => {
   }));
   return waiting.get(name);
 };
-const hasFile = p => TREE.files.includes(p.code);
-const ready = p => (p.kids.length || p.land.length) && files.has(country(p).code);
+const fileOf = p => (country(p).now || country(p)).code, hasFile = p => !p.old && TREE.files.includes(fileOf(p));
+const ready = p => (p.kids.length || p.land.length) && files.has(fileOf(p));
 
 // ---- Projections, both of true areas: Equal Earth for the world, and Lambert's from the middle of what is open
 const equalEarth = ([lon, lat]) => {
@@ -77,7 +87,7 @@ const join = boxes => boxOf(boxes.flatMap(b => [[b[0], b[1]], [b[2], b[3]]]));
 const edgeOf = ([w, s, e, n], project) => boxOf(Array.from({length: 13}, (_, i) => i / 12).flatMap(t => [[w + (e - w) * t, s], [w + (e - w) * t, n], [w, s + (n - s) * t], [e, s + (n - s) * t]].map(project)).filter(Boolean));
 
 function look(p) {
-  const land = p.view ? null : country(p).code, set = INSETS[land];
+  const land = p.view ? null : fileOf(p), set = INSETS[land];
   if (p.code === WORLD) return {key: WORLD, project: equalEarth, insets: []};
   if (p.view) { const [w, s, e, n] = TREE.views[p.code]; return {key: p.code, project: lambert((w + e) / 2, (s + n) / 2), insets: []} }
   if (set) return {key: land, project: lambert(...set.middle), insets: set.boxes.map(([box, [x, y]]) => {
@@ -144,9 +154,9 @@ function uses(outline, file, i, own, spot) {
   }
 }
 // What is made of others: all their land, and the lines that only one of them has
-const partsOf = p => p.part?.polygons.length ? [p.part] : [...p.kids.flatMap(partsOf), ...p.land];
+const partsOf = p => p.part?.polygons.length ? [p.part] : [...p.kids.flatMap(partsOf), ...p.scattered ? [] : p.land];
 function whole(p) {
-  const part = p.part || p.world, exact = !p.up && ready(p) && (!open.view || all);
+  const part = p.scattered ? p.kids[0].part : p.part || p.world, exact = p.scattered || (!p.up && ready(p) && (!open.view || all));
   if (part?.polygons.length && !exact) return shapeOf(part);
   const key = `whole ${p.code}`, {made} = sight;
   if (made.has(key)) return made.get(key);
@@ -188,10 +198,10 @@ function scene() {
   const out = {under: [], shown: [], over: [], muted: []};
   if (open.view) {
     const inside = new Set(open.kids);
-    out.muted = open.code === WORLD ? [] : views[WORLD].kids.filter(p => !inside.has(p));
+    out.muted = open.code === WORLD ? [] : views[WORLD].kids.filter(p => !inside.has(p) && !(p.old && inside.has(p.old) && !p.old.scattered));
     for (const p of open.kids) all && hasFile(p) ? unfold(p, out) : out.shown.push(p);
   } else {
-    out.muted = views[WORLD].kids.filter(p => p !== country(open));
+    out.muted = views[WORLD].kids.filter(p => p !== country(open) && p !== country(open).now);
     if (!ready(open)) out.shown.push(open);
     else for (const p of path(open)) {
       out.under.push(p);
@@ -465,10 +475,10 @@ function draw() {
   const seen = p => { const s = whole(p); return s.box && visible(s.box) ? s : null };
   // what is around, then what lies below the open parts
   ctx.fillStyle = land;
-  for (const p of muted) { const s = seen(p); if (!s) continue; ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); if (!open.view || across(s.box) > 6) drawn.push([p, s]) }
-  for (const p of under) for (const part of p.up ? [] : [p.world, ...(files.get(p.code)?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } }
+  for (const p of muted) { const s = seen(p); if (!s) continue; ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); if (open.code !== PAST && !country(open).now && (!open.view || across(s.box) > 6)) drawn.push([p, s]) }
+  for (const p of under) for (const part of p.up ? [] : [p.world, ...(files.get(fileOf(p))?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } }
   for (const i of sight.insets) { ctx.fillStyle = sea; ctx.strokeStyle = coast; ctx.lineWidth = 1 / k; ctx.beginPath(); ctx.roundRect(i.frame[0], i.frame[1], i.frame[2] - i.frame[0], i.frame[3] - i.frame[1], 5); ctx.fill(); ctx.stroke() }
-  if (sight.insets.length) for (const p of muted) if (country(p).code === sight.key) { const s = seen(p); if (s) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast) } }
+  if (sight.insets.length) for (const p of muted) if (fileOf(p) === sight.key) { const s = seen(p); if (s) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast) } }
   for (const p of under) if (p.up && p.part?.polygons.length) { const s = whole(p); if (flagged(p)) { ctx.globalAlpha = .28; wear(p, s); ctx.globalAlpha = 1 } }
   for (const p of shown) {
     const s = seen(p);
@@ -535,6 +545,7 @@ const mainBox = p => {  // what fills the map when a place is open
   if (p.code === WORLD) return edgeOf([-180, -58, 180, 84], equalEarth);
   if (p.view) return edgeOf(TREE.views[p.code], sight.project);
   const s = whole(p);
+  if (p.scattered) return s.box;
   if (sight.insets.length && !p.up) return join([...sight.insets.map(i => i.frame), s.box]);
   const large = s.groups.map(g => [g, (g.box[2] - g.box[0]) * (g.box[3] - g.box[1])]).sort((a, b) => b[1] - a[1]);
   const most = large.filter(([, a]) => a > large[0][1] * .015 || large.length < 3).slice(0, p.code === "US" ? 2 : 6).reduce((b, [g]) => join([b, g.box]), large[0][0].box), size = b => (b[2] - b[0]) * (b[3] - b[1]);
@@ -555,10 +566,10 @@ function resize() {
 let turn = 0;
 async function enter(p, then) {
   const mine = ++turn, land = p.view ? null : country(p);
-  try { await load("world"); if (land && hasFile(land)) await load(land.code) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
+  try { await load("world"); if (p.code === PAST) await load("IN"); if (land && hasFile(land)) await load(fileOf(land)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
   if (mine !== turn) return false;
   const next = look(p), anchor = p.view ? null : land, was = sight && anchor && whole(anchor).box, old = at;
-  if (p.view) from = p.code; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
+  if (p.view) from = p.code; else if (land.now) from = PAST; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
   open = p; over = null;
   if (!sight || sight.key !== next.key) {
     sight = {...next, made: new Map()};
@@ -576,7 +587,7 @@ async function enter(p, then) {
   return true;
 }
 async function unveil() {  // every file that the open part of the world needs
-  const mine = turn, need = (open.view ? open.kids : [country(open)]).filter(hasFile).map(p => p.code).filter(c => !files.has(c));
+  const mine = turn, need = (open.view ? open.kids : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c));
   await Promise.all(need.map(c => load(c).then(redraw, () => {})));
   if (mine === turn) redraw();
 }
@@ -586,6 +597,7 @@ function bars() {
   $("path").scrollLeft = 1e4;
   $("views").hidden = !open.view;
   $("views").innerHTML = order.map(c => views[c]).map(v => `<button data-open="${v.code}" aria-pressed="${v === open}">${esc(v.name)}</button>`).join("");
+  const now = $("views").querySelector("[aria-pressed=true]"), room = $("views"); if (now) room.scrollLeft = now.offsetLeft + now.offsetWidth / 2 - room.clientWidth / 2;
   const more = open.view ? open.kids.some(p => p.kids.length) : open.kids.some(p => p.kids.length);
   $("all").hidden = !more; $("all").setAttribute("aria-pressed", all);
 }
@@ -606,11 +618,11 @@ function card(p) {
   $("town").hidden = !p; $("say").hidden = !!p;
   if (!p) return;
   const town = isTown(p), capital = p.part?.capital, worn = capital || p.code, flag = town || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), count = p.kids.length;
-  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town ? (old ? T.historical + " " : "") + cite(p) : flag ? "" : T.flagless;
-  const more = (TREE.more[p.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button></figure>`).join("");
+  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : flag ? "" : T.flagless;
+  const more = (p.now && TREE.more[p.now.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button></figure>`).join("");
   $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(worn) ? ` style='font-family:${font(worn)}'` : ""} aria-hidden="true">${sequence(worn)}</i>` : "") +
     `<h2>${esc(p.up ? district(p) : p.name)}</h2><div>${p.today || up ? `<p>${esc(p.today ? T.today.replace("{}", p.today) : "")}${p.today && up ? "<br>" : ""}${esc(up)}</p>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div>` +
-    `<div class="do">${flag ? `<button data-copy="${worn}">${T.copy}</button>` : ""}${count && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", count))}</button>` : ""}</div><small id="note" role="status"></small>` +
+    `<div class="do">${flag ? `<button data-copy="${worn}">${T.copy}</button>` : ""}${count && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", count))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
     (more ? `<details class="more"><summary>${esc(T.colony)}</summary><div>${more}</div></details>` : "") + `<button id="close" aria-label="${T.close}">×</button>`;
   $("town").classList.toggle("bare", !flag);
   document.body.classList.remove("listing"); $("open").setAttribute("aria-expanded", false); $("open").textContent = T.list;
@@ -622,7 +634,7 @@ async function choose(p, move = true) {
   chosen = p;
   if (p) {
     const target = p.kids.length ? p : p.up ? places.get(p.up) : open.view && open.kids.includes(p) ? open : open.view ? views[WORLD] : p;
-    if (!files.has(p.up ? country(p).code : "world") || (target !== open && !(all && within(p, open)))) {
+    if (!files.has(p.up ? fileOf(p) : "world") || (target !== open && !(all && within(p, open)))) {
       const stay = target.up && !target.view && p !== target;
       if (!await enter(target, p !== target ? () => {} : null)) return;
       move ||= stay || p !== target;

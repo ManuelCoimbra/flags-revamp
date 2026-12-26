@@ -144,7 +144,9 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
 - To use all three fonts: `font-family: "Flags Revamp Towns", "Flags Revamp Overseas Towns", "Flags Revamp"`.
 - The font also has the arms of the eight territories (1935), the flags that F. P. de Almeida Langhans proposed for them in 1965, which
   were never approved, and the flag of Macau's government: `territories.py`.
-- On the map, a town fills today's municipality around it, since borders of colonial times were not found as data.
+- On the map, old and new are kept apart: today's countries have no colonial towns, which are under "Colonial past" (`PAST` in
+  `atlas.py` has the last year of each colony). There a town fills today's municipality around it, since borders of colonial times
+  were not found as data, and no provinces are shown, since today's are not those of that time.
 
 ## The map
 

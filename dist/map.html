@@ -17,7 +17,7 @@
 <aside><section id="town" aria-live="polite" hidden></section>
 <p id="hint"><span id="say">Tap a place to open its parts.</span><button id="open" aria-expanded="false">List</button></p>
 <div id="list"></div>
-<footer><p>Each flag is redrawn to fit its land: the cloth takes its shape, and stars and arms keep theirs. Tap the place to see the real flag. Yellow dots are places too small to see. Portugal’s islands and the Canaries are really further away.</p><p>Towns of the former colonies have their flags of colonial times; most have other symbols now, and each fills today’s municipality around it.</p><p>Disputed borders mostly follow the United Nations: Crimea is in Ukraine here, and the Golan Heights in Syria. Kosovo, Palestine, Taiwan and Western Sahara have their own flags.</p><p><b>Borders, simplified</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; British counties: this map made use of data provided by the <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guinea-Bissau, Macau, São Tomé and Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique and East Timor: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Positions: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<footer><p>Each flag is redrawn to fit its land: the cloth takes its shape, and stars and arms keep theirs. Tap the place to see the real flag. Yellow dots are places too small to see. Portugal’s islands and the Canaries are really further away.</p><p>Former colonies show only their flag of today. Their towns’ flags of colonial times are on a map of their own, “Colonial past”, where each fills today’s municipality around it; most have other symbols now.</p><p>Disputed borders mostly follow the United Nations: Crimea is in Ukraine here, and the Golan Heights in Syria. Kosovo, Palestine, Taiwan and Western Sahara have their own flags.</p><p><b>Borders, simplified</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; British counties: this map made use of data provided by the <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guinea-Bissau, Macau, São Tomé and Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique and East Timor: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Positions: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
 <script src="atlas/tree.js"></script>
 <script src="atlas/names-en.js"></script>
 <script>
@@ -38,7 +38,13 @@ const T = {district: "District of {}",
   historical: "Flag of colonial times.",
   flagless: "This font has no flag for it yet.",
   capital: "The district has no flag of its own; this is the flag of its capital, {}.",
-  colony: "When Portugal ruled it",
+  colony: "Symbols of the colony",
+  until: "{}, until {}",
+  india: "Portuguese India",
+  past: "Colonial past",
+  ruled: "Ruled by Portugal until {}; Portugal’s flag flew here.",
+  before: "See it before {}",
+  now: "See it today",
   ARMS: "Arms, 1935",
   PROV: "Flag proposed in 1965, never approved",
   GOVT: "Government, 1976–1999",

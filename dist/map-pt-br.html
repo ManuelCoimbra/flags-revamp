@@ -18,7 +18,7 @@
 <aside><section id="town" aria-live="polite" hidden></section>
 <p id="hint"><span id="say">Toque em um lugar para abrir suas partes.</span><button id="open" aria-expanded="false">Lista</button></p>
 <div id="list"></div>
-<footer><p>Cada bandeira é redesenhada para caber em seu território: o pano toma a forma da terra, e as estrelas e os brasões mantêm a sua. Toque no lugar para ver a bandeira verdadeira. Os pontos amarelos são lugares pequenos demais para aparecer. As ilhas de Portugal e as Canárias ficam na realidade mais longe.</p><p>As localidades das antigas colônias têm as bandeiras da época colonial; a maioria tem hoje outros símbolos, e cada uma ocupa o município atual onde fica.</p><p>As fronteiras disputadas seguem em geral as Nações Unidas: aqui, a Crimeia está na Ucrânia e as colinas de Golã na Síria. Kosovo, Palestina, Taiwan e Saara Ocidental têm suas próprias bandeiras.</p><p><b>Limites, simplificados</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; condados britânicos: este mapa usou dados fornecidos pelo <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guiné-Bissau, Macau, São Tomé e Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Moçambique e Timor-Leste: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posições: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<footer><p>Cada bandeira é redesenhada para caber em seu território: o pano toma a forma da terra, e as estrelas e os brasões mantêm a sua. Toque no lugar para ver a bandeira verdadeira. Os pontos amarelos são lugares pequenos demais para aparecer. As ilhas de Portugal e as Canárias ficam na realidade mais longe.</p><p>As antigas colônias mostram só sua bandeira atual. As bandeiras das localidades na época colonial estão em um mapa próprio, “Passado colonial”, onde cada uma ocupa o município atual onde fica; a maioria tem hoje outros símbolos.</p><p>As fronteiras disputadas seguem em geral as Nações Unidas: aqui, a Crimeia está na Ucrânia e as colinas de Golã na Síria. Kosovo, Palestina, Taiwan e Saara Ocidental têm suas próprias bandeiras.</p><p><b>Limites, simplificados</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; condados britânicos: este mapa usou dados fornecidos pelo <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guiné-Bissau, Macau, São Tomé e Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Moçambique e Timor-Leste: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posições: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
 <script src="atlas/tree.js"></script>
 <script src="atlas/names-pt-BR.js"></script>
 <script>
@@ -39,7 +39,13 @@ const T = {district: "Distrito de {}",
   historical: "Bandeira da época colonial.",
   flagless: "Esta fonte ainda não tem sua bandeira.",
   capital: "O distrito não tem bandeira própria; esta é a de sua capital, {}.",
-  colony: "Quando era governado por Portugal",
+  colony: "Símbolos da colônia",
+  until: "{}, até {}",
+  india: "Índia Portuguesa",
+  past: "Passado colonial",
+  ruled: "Governado por Portugal até {}; aqui se hasteava a bandeira portuguesa.",
+  before: "Ver antes de {}",
+  now: "Ver hoje",
   ARMS: "Brasão, 1935",
   PROV: "Bandeira proposta em 1965, nunca aprovada",
   GOVT: "Governo, 1976–1999",

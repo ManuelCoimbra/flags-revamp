@@ -57,6 +57,16 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   assert.equal(await slow.evaluate(() => MAPS.state().chosen), 'AO-NLIS');
   await slow.context().close();
 
+  // Old and new are never mixed: a former colony of today has no colonial town, and the colonial map no flag of today
+  const { now, old, mixed } = await page.evaluate(() => {
+    const all = [...MAPS.places.values()], past = MAPS.views.past.kids;
+    return { now: past.map(p => [p.now.code, p.now.kids.length, p.now.land.length]), old: past.map(p => p.kids.length).reduce((a, b) => a + b), mixed: all.filter(p => p.up.endsWith('~') && !(p.code.length > 6)).map(p => p.code).concat(MAPS.views['001'].kids.filter(p => p.now).map(p => p.code)) };
+  });
+  assert.deepEqual(now, ['AO', 'CV', 'GW', 'IN', 'MO', 'MZ', 'ST', 'TL'].map(c => [c, 0, 0]).sort()); assert.equal(old, 144); assert.deepEqual(mixed, []);
+  await page.evaluate(() => MAPS.choose(MAPS.places.get('AO'))); assert.equal(await page.locator('.more').count(), 0);
+  await page.click('#town [data-open="AO~"]'); await page.waitForTimeout(200); assert.equal(await page.evaluate(() => MAPS.state().open), 'AO~');
+  await page.evaluate(() => MAPS.choose(MAPS.places.get('AO~'))); await page.click('#town [data-open="AO"]'); await page.waitForTimeout(200); assert.notEqual(await page.evaluate(() => MAPS.state().open), 'AO~');
+
   // Everything of Portugal at once: each municipality is there with its arms
   await page.evaluate(() => MAPS.choose(MAPS.places.get('PT')));
   await page.click('#all'); await page.waitForTimeout(300);
@@ -87,12 +97,12 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   await page.click('#path [data-open="001"]'); await page.waitForTimeout(200);
   await page.click('#views [data-open="150"]'); await page.waitForTimeout(200);
   await click('DE'); assert.deepEqual(await page.locator('#path button').allTextContents(), ['World', 'Europe']);
-  for (const [word, name] of [['nova lisboa', 'Nova Lisboa'], ['huambo', 'Huambo'], ['lourenco', 'Lourenço Marques'], ['dili', 'Díli'], ['setubal', 'District of Setúbal'], ['bavaria', 'Bavaria'], ['texas', 'Texas'], ['france', 'France'], ['yorkshire', 'Yorkshire']]) {
+  for (const [word, name] of [['nova lisboa', 'Nova Lisboa'], ['huambo', 'Nova Lisboa'], ['angola', 'Angola'], ['lourenco', 'Lourenço Marques'], ['dili', 'Díli'], ['setubal', 'District of Setúbal'], ['bavaria', 'Bavaria'], ['texas', 'Texas'], ['france', 'France'], ['yorkshire', 'Yorkshire']]) {
     await page.fill('#search', word); await page.press('#search', 'Enter'); await page.waitForTimeout(250);
     assert.equal(await page.textContent('#town h2'), name);
   }
   // Each flag is in its font: of the towns, and of the eight territories
-  await page.evaluate(() => MAPS.choose(MAPS.places.get('MO'))); await page.click('.more summary');
+  await page.evaluate(() => MAPS.choose(MAPS.places.get('MO~'))); await page.click('.more summary');
   assert.equal(await page.locator('.more figure').count(), 3);
   const missing = await page.evaluate(async list => {
     const c = document.createElement('canvas').getContext('2d'), bad = [];

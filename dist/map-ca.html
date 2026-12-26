@@ -18,7 +18,7 @@
 <aside><section id="town" aria-live="polite" hidden></section>
 <p id="hint"><span id="say">Toca un lloc per obrir-ne les parts.</span><button id="open" aria-expanded="false">Llista</button></p>
 <div id="list"></div>
-<footer><p>Cada bandera és redibuixada perquè encaixi en el seu territori: la tela en pren la forma, i les estrelles i els escuts conserven la seva. Toca el lloc per veure la bandera real. Els punts grocs són llocs massa petits per veure’s. Les illes de Portugal i les Canàries són en realitat més lluny.</p><p>Les localitats de les antigues colònies porten les banderes de l’època colonial; la majoria té avui altres símbols, i cadascuna ocupa el municipi actual on es troba.</p><p>Les fronteres en disputa segueixen en general les Nacions Unides: aquí Crimea és a Ucraïna i els alts del Golan a Síria. Kosovo, Palestina, Taiwan i el Sàhara Occidental tenen les seves pròpies banderes.</p><p><b>Límits, simplificats</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; comtats britànics: aquest mapa ha fet servir dades proporcionades per l’<a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cap Verd, Guinea Bissau, Macau, São Tomé i Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Moçambic i Timor Oriental: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posicions: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<footer><p>Cada bandera és redibuixada perquè encaixi en el seu territori: la tela en pren la forma, i les estrelles i els escuts conserven la seva. Toca el lloc per veure la bandera real. Els punts grocs són llocs massa petits per veure’s. Les illes de Portugal i les Canàries són en realitat més lluny.</p><p>Les antigues colònies mostren només la bandera actual. Les banderes de les seves localitats a l’època colonial són en un mapa propi, «Passat colonial», on cadascuna ocupa el municipi actual on es troba; la majoria té avui altres símbols.</p><p>Les fronteres en disputa segueixen en general les Nacions Unides: aquí Crimea és a Ucraïna i els alts del Golan a Síria. Kosovo, Palestina, Taiwan i el Sàhara Occidental tenen les seves pròpies banderes.</p><p><b>Límits, simplificats</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; comtats britànics: aquest mapa ha fet servir dades proporcionades per l’<a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cap Verd, Guinea Bissau, Macau, São Tomé i Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Moçambic i Timor Oriental: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posicions: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
 <script src="atlas/tree.js"></script>
 <script src="atlas/names-ca.js"></script>
 <script>
@@ -39,7 +39,13 @@ const T = {district: "Districte de {}",
   historical: "Bandera de l’època colonial.",
   flagless: "Aquest tipus de lletra encara no en té la bandera.",
   capital: "El districte no té bandera pròpia; aquesta és la de la seva capital, {}.",
-  colony: "Quan el governava Portugal",
+  colony: "Símbols de la colònia",
+  until: "{}, fins al {}",
+  india: "Índia Portuguesa",
+  past: "Passat colonial",
+  ruled: "Governat per Portugal fins al {}; aquí onejava la bandera portuguesa.",
+  before: "Mostra abans del {}",
+  now: "Mostra avui",
   ARMS: "Escut, 1935",
   PROV: "Bandera proposada el 1965, mai aprovada",
   GOVT: "Govern, 1976–1999",

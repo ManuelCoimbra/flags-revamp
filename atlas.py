@@ -34,6 +34,8 @@ REGIONS = json.loads((ROOT / "regions.json").read_text())  # those with their fl
 # The world and its parts, by their number for the United Nations. What the map shows of each at first: degrees west, south, east, north
 VIEWS = {"001": [], "150": [-24, 34.500, 42, 71.500], "002": [-19, -36, 52, 38], "142": [26, -11, 146, 60], "019": [-168, -56, -34, 72], "009": [111, -48, 180, 12]}
 ENGLISH = {"001": "World", "150": "Europe", "002": "Africa", "142": "Asia", "019": "Americas", "009": "Oceania"}
+# Former colonies, and the last year of Portugal's rule: their towns' arms are of those days, and the map never shows them as today's
+PAST = {"AO": 1975, "CV": 1975, "GW": 1974, "IN": 1961, "MO": 1999, "MZ": 1975, "ST": 1975, "TL": 1975}
 WITHIN = {
     "150": "AD AL AM AT AX AZ BA BE BG BY CH CQ CY CZ DE DK EE ES FI FO FR GB GE GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM TR UA VA XK",
     "002": "AC AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW IO DG KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TA TD TG TN TZ UG YT ZA ZM ZW",
@@ -248,6 +250,8 @@ def main():
     towns = {c: t | {"font": "Flags Revamp Towns"} for c, t in json.loads((ROOT / "towns.json").read_text()).items()} | json.loads((ROOT / "overseas.json").read_text())
     draw = {f"PT-{c}": d for c, d in portugal.T.items()} | {c: d for c, d in draw_towns.TOWNS.items() if len(c) == 7} | {c: d for c, d in overseas.T.items() if towns[c]["kind"] != "territory"}
     files = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "source/borders").glob("*.json")) if p.stem != "places"} | {"PT": portuguese()}
+    for c in PAST:  # today's provinces are not those of colonial times: the towns are parts of the colony itself
+        files[c]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[c]["parts"] if polygons]
     pages, tree, drawn = {"PT": [], "": []}, [], set()
     for country in sorted(files, key=lambda c: (c != "world", c)):
         data = files[country]
@@ -298,7 +302,9 @@ def main():
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in codes if c in shown}, "apart": sorted(set(REGIONS) & shown), "files": sorted(set(files) - {"world"}), "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in codes if c in shown}, "apart": sorted(set(REGIONS) & shown), "files": sorted(set(files) - {"world"}), "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
+    assert set(PAST) == set(more)
     write("tree.js", "// Written by atlas.py. Every place on the map: code, what it is part of, name, name today. Then the box of each flag in the font.\nconst TREE = " + compact(head) + ";\n")
     for lang in ("en", "pt", "pt-BR", *picker.TRANSLATED):
         names = names_in(lang, codes)
