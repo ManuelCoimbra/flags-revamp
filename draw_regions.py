@@ -13,6 +13,7 @@ from figures import piece, soft, strokes, tube
 from horses import horse
 from draw_towns import outlines
 from metals import GOLD, SILVER
+import draw_lands
 import draw_sweden
 
 OUT = Path(__file__).resolve().parent / "regions"
@@ -258,7 +259,7 @@ def veneto():
     return 750, 500, out
 
 
-DRAWN = {"IT-34": veneto, "IT-45": emilia_romagna, "IT-52": tuscany, "IT-75": puglia, "IT-88": sardinia} | draw_sweden.flags()
+DRAWN = {"IT-34": veneto, "IT-45": emilia_romagna, "IT-52": tuscany, "IT-75": puglia, "IT-88": sardinia} | draw_sweden.flags() | draw_lands.DRAWN
 
 
 def main():

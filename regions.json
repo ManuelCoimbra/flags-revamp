@@ -47,6 +47,56 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Western_Australia.svg"
  },
+ "CO-AMA": {
+  "name": "Amazonas",
+  "drawing": "ours",
+  "description": "Decree 90 of 21 August 1974"
+ },
+ "CO-CAQ": {
+  "name": "Caquetá",
+  "drawing": "ours",
+  "description": "Green and white, with sixteen stars"
+ },
+ "CO-CAS": {
+  "name": "Casanare",
+  "drawing": "ours",
+  "description": "Red and green, with a sun of eight points"
+ },
+ "CO-CUN": {
+  "name": "Cundinamarca",
+  "drawing": "ours",
+  "description": "Colours of the decree of 15 September 1813, with the eagle"
+ },
+ "CO-GUV": {
+  "name": "Guaviare",
+  "drawing": "ours",
+  "description": "Two blue rivers that become one, on white, green at the hoist"
+ },
+ "CO-MAG": {
+  "name": "Magdalena",
+  "drawing": "ours",
+  "description": "Blue and red stripes with thirty stars, since 2004"
+ },
+ "CO-NSA": {
+  "name": "Norte de Santander",
+  "drawing": "ours",
+  "description": "Adopted on 27 November 1978"
+ },
+ "CO-RIS": {
+  "name": "Risaralda",
+  "drawing": "ours",
+  "description": "Adopted on 3 December 1969; fourteen stars, one for each municipality"
+ },
+ "CO-SUC": {
+  "name": "Sucre",
+  "drawing": "ours",
+  "description": "Decree 376 of 2 July 1974"
+ },
+ "CO-VAU": {
+  "name": "Vaupés",
+  "drawing": "ours",
+  "description": "White and green with a black leaf"
+ },
  "ET-AA": {
   "name": "Addis Ababa",
   "commons": "Flag of Addis Ababa",
@@ -112,6 +162,56 @@
   "commons": "Flag of the Tigray Region",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Tigray_Region.svg"
+ },
+ "FI-03": {
+  "name": "Southern Ostrobothnia",
+  "drawing": "ours",
+  "description": "Regional flag of 2000; three silver ermines on blue"
+ },
+ "FI-05": {
+  "name": "Kainuu",
+  "drawing": "ours",
+  "description": "Regional flag of 1998; a green log with an upper edge of firs and a lower one of waves, on gold"
+ },
+ "FI-07": {
+  "name": "Central Ostrobothnia",
+  "drawing": "ours",
+  "description": "Regional flag of 2000; a silver marten between nail crosses, on blue"
+ },
+ "FI-08": {
+  "name": "Central Finland",
+  "drawing": "ours",
+  "description": "Regional flag; a displaying black capercaillie on white"
+ },
+ "FI-09": {
+  "name": "Kymenlaakso",
+  "drawing": "ours",
+  "description": "Banner of the regional arms of 1997; a leaping salmon above a net"
+ },
+ "FI-13": {
+  "name": "North Karelia",
+  "drawing": "ours",
+  "description": "Regional flag of 1997; the arms of Karelia"
+ },
+ "FI-15": {
+  "name": "Northern Savonia",
+  "drawing": "ours",
+  "description": "Regional arms of 1997 without the crown; a drawn gold bow on black"
+ },
+ "FI-16": {
+  "name": "Päijänne Tavastia",
+  "drawing": "ours",
+  "description": "Regional flag of 1998; a mermaid and a cuckoo, gold on blue"
+ },
+ "FI-17": {
+  "name": "Satakunta",
+  "drawing": "ours",
+  "description": "Arms confirmed on 24 January 1963, as a flag"
+ },
+ "FI-18": {
+  "name": "Uusimaa",
+  "drawing": "ours",
+  "description": "Arms confirmed on 18 January 1962, as a flag"
  },
  "FR-20R": {
   "name": "Corse",
@@ -504,6 +604,31 @@
   "licence": "Public domain",
   "source": "https://upload.wikimedia.org/wikipedia/commons/3/38/Flag_of_Zuid-Holland.svg"
  },
+ "NO-11": {
+  "name": "Rogaland",
+  "drawing": "ours",
+  "description": "County arms approved on 11 January 1974, 4:5"
+ },
+ "NO-15": {
+  "name": "Møre og Romsdal",
+  "drawing": "ours",
+  "description": "White with the county arms of 15 March 1978"
+ },
+ "NO-18": {
+  "name": "Nordland",
+  "drawing": "ours",
+  "description": "County arms of 15 January 1965, 1:1"
+ },
+ "NO-42": {
+  "name": "Agder",
+  "drawing": "ours",
+  "description": "County arms chosen on 4 June 2018; a golden oak on red"
+ },
+ "NO-50": {
+  "name": "Trøndelag",
+  "drawing": "ours",
+  "description": "County arms chosen on 27 April 2016; a golden cross on white"
+ },
  "PK-BA": {
   "name": "Balochistan",
   "commons": "Flag of Balochistan",
@@ -521,6 +646,21 @@
   "commons": "Flag of Sindh",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sindh.svg"
+ },
+ "PY-11": {
+  "name": "Central",
+  "drawing": "ours",
+  "description": "Ordinance 4/99; nineteen stars, one for each municipality"
+ },
+ "PY-13": {
+  "name": "Amambay",
+  "drawing": "ours",
+  "description": "Red with a green cross edged white and the department's emblem"
+ },
+ "PY-5": {
+  "name": "Caaguazú",
+  "drawing": "ours",
+  "description": "National colours, 1:2:1, with five green stars"
  },
  "SE-AB": {
   "name": "Stockholm",
@@ -626,5 +766,35 @@
   "name": "Jämtland",
   "drawing": "ours",
   "description": "Arms granted on 23 May 1935; banner of the arms"
+ },
+ "UY-AR": {
+  "name": "Artigas",
+  "drawing": "ours",
+  "description": "Design by Hugo Ferreira Quirós"
+ },
+ "UY-CO": {
+  "name": "Colonia",
+  "drawing": "ours",
+  "description": "Decree 17 of 2023; the arms of 10 January 1978 on white"
+ },
+ "UY-PA": {
+  "name": "Paysandú",
+  "drawing": "ours",
+  "description": "First raised on 2 June 1992"
+ },
+ "UY-RN": {
+  "name": "Río Negro",
+  "drawing": "ours",
+  "description": "Design by Edgardo Cánepa, recognised on 1 February 1995"
+ },
+ "UY-RO": {
+  "name": "Rocha",
+  "drawing": "ours",
+  "description": "Design by Carlos Julio López Nieves, 1992"
+ },
+ "UY-SA": {
+  "name": "Salto",
+  "drawing": "ours",
+  "description": "Decree 5919 of 31 July 1997"
  }
 }

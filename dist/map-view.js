@@ -387,6 +387,7 @@ function maskOf(rings, [x0, y0, x1, y1]) {
 // Flags whose parts belong together are laid over the land as they are, almost without stretching, so that what is most of all
 // the flag (left, top, right, bottom, of 100) is on land. Beyond the flag its edges go on. Then: the part inside a frame
 const LAID = {
+  "NO-18": [10, 10, 90, 92],
   IR: [36, 30, 64, 70], BA: [12, 8, 96, 92], SI: [15, 8, 38, 70], PS: [0, 0, 52, 100], EH: [0, 0, 68, 100], KM: [0, 4, 46, 96], CV: [20, 24, 57, 100], BI: [22, 12, 78, 88],
   SZ: [12, 22, 88, 78], MW: [27, 0, 73, 66], GD: [0, 0, 100, 100], IO: [40, 6, 88, 94], DG: [40, 6, 88, 94], LK: [52, 16, 88, 84, 5, 9, 95, 91], ME: [30, 14, 70, 86, 4.500, 8, 95.500, 92], MV: [22, 20, 78, 80],
   "CA-PE": [6, 4, 90, 88, 0, 0, 92, 89], "CA-NS": [30, 20, 70, 80], "CA-NT": [28, 10, 72, 90], "US-AK": [10, 4, 90, 96],
