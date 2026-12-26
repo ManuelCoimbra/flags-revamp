@@ -55,7 +55,8 @@ def shapes(folder, country, places):
     if country == "IN":
         states = dict(features(folder, "IND_ADM1"))
         daman = max(next(g for n, g in states.items() if n.startswith("Dadra")).geoms, key=lambda p: p.contains(Point(72.840, 20.420)) or p.distance(Point(72.840, 20.420)) < .02)
-        return [("IN-GOAX", states["Goa"]), ("IN-DAMA", daman)]
+        diu = min(next(g for n, g in states.items() if n.startswith("Dadra")).geoms, key=lambda p: p.distance(Point(70.940, 20.720)))
+        return [("IN-GOAX", states["Goa"]), ("IN-DAMA", daman), ("IN-DIUU", diu)]
     land = features(folder, FILES[country])
     if country == "TL":
         land = [("Dili", unary_union([g for n, g in land if n in DILI]))] + [(n, g) for n, g in land if n not in DILI]
@@ -88,7 +89,7 @@ def lines(folder, found, size):
             {"type": "Feature", "properties": {"code": c}, "geometry": {"type": m["type"], "coordinates": flat(m["coordinates"])}}
             for c, g in found for m in [mapping(g)]]}))
         subprocess.run([str(folder / "node_modules/.bin/mapshaper"), str(source), "snap", "-simplify", "visvalingam", "weighted", "keep-shapes", f"interval={SIZE / 1000}",
-                        "-clean", "-filter-islands", "min-vertices=4", "-o", str(made), "format=topojson", "no-quantization"], check=True, capture_output=True)
+                        "-clean", "-filter-islands", "min-vertices=3", "-o", str(made), "format=topojson", "no-quantization"], check=True, capture_output=True)
         topology = json.loads(made.read_text())
     arcs = [[(round(x), round(y)) for x, y in arc] for arc in topology["arcs"]]
     kept = []
@@ -102,7 +103,7 @@ def main(folder):
     places = json.loads((OUT / "places.json").read_text())
     for country in ("AO", "CV", "GW", "IN", "MO", "MZ", "ST", "TL"):
         found = shapes(folder, country, places)
-        parts = [(found, SIZE, 0)] if country != "IN" else [(found[:1], SIZE * .62, 0), (found[1:], SIZE * .34, SIZE * .6)]
+        parts = [(found, SIZE, 0)] if country != "IN" else [(found[:1], SIZE * .62, 0), (found[1:2], SIZE * .34, SIZE * .6), (found[2:], SIZE * .34, SIZE)]
         arcs, land = [], []
         for group, size, left in parts:
             more, kept = lines(folder, group, size)
@@ -113,7 +114,7 @@ def main(folder):
                 arcs.append([v for i, (x, y) in enumerate(points) for v in ((x, y) if not i else (x - points[i - 1][0], y - points[i - 1][1]))])
             move = lambda a: [move(b) for b in a] if isinstance(a, list) else a + first if a >= 0 else a - first
             land += [[code, move(polygons)] for code, polygons in kept]
-        want = {c for c in places if c[:2] == country} | ({"IN-GOAX", "IN-DAMA"} if country == "IN" else {"MO-NDEU", "MO-ILHA"} if country == "MO" else set())
+        want = {c for c in places if c[:2] == country} | ({"IN-GOAX", "IN-DAMA", "IN-DIUU"} if country == "IN" else {"MO-NDEU", "MO-ILHA"} if country == "MO" else set())
         assert {c for c, _ in land if c} == want, want ^ {c for c, _ in land if c}
         path = OUT / f"{country}.json"
         path.write_text(json.dumps({"arcs": arcs, "land": land}, separators=(",", ":")) + "\n")

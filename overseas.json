@@ -778,5 +778,191 @@
   "today": "Vilankulo",
   "kind": "town",
   "description": "Boletim Oficial de Moçambique 30, 1st series, 2nd supplement, 28 July 1964"
+ },
+ "AO-MALA": {
+  "name": "Malange",
+  "today": "Malanje",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 22, 1st series, 1st supplement, 5 June 1954"
+ },
+ "AO-HCAR": {
+  "name": "Henrique de Carvalho",
+  "today": "Saurimo",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-LUSO": {
+  "name": "Luso",
+  "today": "Luena",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-MOCA": {
+  "name": "Moçâmedes",
+  "today": "Moçâmedes",
+  "kind": "city",
+  "description": "Diário do Governo 291, 1st series, 17 December 1966"
+ },
+ "AO-PALE": {
+  "name": "Porto Alexandre",
+  "today": "Tômbwa",
+  "kind": "city",
+  "description": "Diário do Governo 202, 1st series, 30 August 1967"
+ },
+ "AO-SPIN": {
+  "name": "Serpa Pinto",
+  "today": "Menongue",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-TSOU": {
+  "name": "Teixeira de Sousa",
+  "today": "Luau",
+  "kind": "town",
+  "description": "Diário do Governo 104, 1st series, 2 May 1967"
+ },
+ "MZ-IBOO": {
+  "name": "Ibo",
+  "today": "Ibo",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 38, 1st series, 1st supplement, 23 September 1962"
+ },
+ "MZ-MACO": {
+  "name": "Macomia",
+  "today": "Macomia",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MUED": {
+  "name": "Mueda",
+  "today": "Mueda",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MOCI": {
+  "name": "Mocímboa da Praia",
+  "today": "Mocímboa da Praia",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 37, 1st series, 3rd supplement, 18 September 1962"
+ },
+ "MZ-MONT": {
+  "name": "Montepuez",
+  "today": "Montepuez",
+  "kind": "city",
+  "description": "Diário do Governo 7, 1st series, 10 January 1972"
+ },
+ "MZ-PAME": {
+  "name": "Porto Amélia",
+  "today": "Pemba",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "IN-DIUU": {
+  "name": "Diu",
+  "today": "Diu",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-ARMS": {
+  "name": "Angola, arms",
+  "today": "Angola",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "AO-PROV": {
+  "name": "Angola, proposed flag",
+  "today": "Angola",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "CV-ARMS": {
+  "name": "Cabo Verde, arms",
+  "today": "Cabo Verde",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "CV-PROV": {
+  "name": "Cabo Verde, proposed flag",
+  "today": "Cabo Verde",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "GW-ARMS": {
+  "name": "Guiné, arms",
+  "today": "Guinea-Bissau",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "GW-PROV": {
+  "name": "Guiné, proposed flag",
+  "today": "Guinea-Bissau",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "IN-ARMS": {
+  "name": "Estado da Índia, arms",
+  "today": "Goa, Daman and Diu",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "IN-PROV": {
+  "name": "Estado da Índia, proposed flag",
+  "today": "Goa, Daman and Diu",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "MO-ARMS": {
+  "name": "Macau, arms",
+  "today": "Macau",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "MO-PROV": {
+  "name": "Macau, proposed flag",
+  "today": "Macau",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "MZ-ARMS": {
+  "name": "Moçambique, arms",
+  "today": "Mozambique",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "MZ-PROV": {
+  "name": "Moçambique, proposed flag",
+  "today": "Mozambique",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "ST-ARMS": {
+  "name": "São Tomé e Príncipe, arms",
+  "today": "São Tomé and Príncipe",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "ST-PROV": {
+  "name": "São Tomé e Príncipe, proposed flag",
+  "today": "São Tomé and Príncipe",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "TL-ARMS": {
+  "name": "Timor, arms",
+  "today": "East Timor",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "TL-PROV": {
+  "name": "Timor, proposed flag",
+  "today": "East Timor",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "MO-GOVT": {
+  "name": "Macau, government",
+  "today": "Macau",
+  "kind": "territory",
+  "description": "Used by the government of Macau from 1976 to 1999; never published in the official journal"
  }
 }

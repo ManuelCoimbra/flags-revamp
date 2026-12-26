@@ -70,7 +70,7 @@ T["AO-SABA"] = lambda: arms("G by", G, 5, "CIDADE DE SÁ DA BANDEIRA", *[path(sh
 T["AO-SCRU"] = lambda: arms("X yk", R, 3, "POVOAÇÃO DE SANTA CRUZ", (group(templar(G), 0, 0), 50, 57, 100, 84), (templar(K, 3), 50, 57, 93, 77))
 T["AO-MASS"] = lambda: arms("p", G, 4, "VILA DA VITÓRIA|DE|MASSANGANO", (turned(palm(V, 40), -22), 27, 31, 48), (robed(P, B, B, child=True, nimbus=G, trim=S), 52, 60, 106), collar=True)
 T["AO-GFRE"] = lambda: arms("Q wk", V, 4, "VILA GENERAL FREIRE", *[(rect(-14, -9, 28, 18, S, .8) + path("M-1.700 -7H1.700V-1.700H7V1.700H1.700V7H-1.700V1.700H-7V-1.700H-1.700z", K, width=.2), x, y, 19) for x in (28, 71) for y in (24, 54, 84)])
-T["AO-NEGA"] = lambda: arms("G rk", V, 5, "CIDADE DE NEGAGE", pale(26, 76, G), (two_headed_eagle(), 51, 58, 78, 49))
+T["AO-NEGA"] = lambda: arms("G rk", V, 5, "CIDADE DE NEGAGE", pale(26, 76, G), (group(two_headed_eagle(), 0, 0, 1, 1.200), 51, 61, 84, 49))
 T["AO-NOQU"] = lambda: arms("Q rw", S, 3, "VILA DE NOQUI", (M(bend(V, 30, True)), 50, 60, None, 170), (tied_spears(), 24, 30, 44), (up_quinas(), 72, 82, 46))
 T["AO-NRED"] = lambda: arms("Q wg", S, 5, "NÃO PERDOAREI A FADIGA, DESPESA OU AFLIÇÃO", (palm_tree(high=92, thick=6), 50, 42, 78), *[(cannon(), x, 49, 46) for x in (17, 83)], waves(90, 9.500, [V, S, V, S], 3, 2))
 T["AO-SPOM"] = lambda: arms("Q yw", V, 4, "VILA DE SANZA-POMBO", (rice(), 50, 60, 108, 90), *pair(M(pigeon(S)), 25, 62, 32))
@@ -202,57 +202,66 @@ T["IN-DAMA"] = lambda: arms("G br", S, 5, "CIDADE E PRAÇA DE DAMÃO", bar(55, 1
 T["IN-GOAX"] = lambda: arms("w", P, 5, "SENHORA DE TODO O ORIENTE", (wheel_of_knives(S), 50, 57, 84), metal=G, scroll=G)
 T["MO-NDEU"] = lambda: macau()
 T["MO-ILHA"] = lambda: ilhas()
-T["ST-SANT"] = lambda: arms("w", K, 5, "CIDADE DE SANTO ANTÓNIO", *[(c, x, 50, 60, 32) for c, x in ((M(fig.pelican()), 18), (fig.pelican(), 82))], (saint_anthony(), 50, 58, 108))
+T["ST-SANT"] = lambda: arms("w", K, 5, "CIDADE DE SANTO ANTÓNIO", (tall_pelican(), 17, 55, 48), (M(tall_pelican()), 83, 55, 48), (saint_anthony(), 50, 61, 108))
 T["ST-STOM"] = lambda: arms("G bw", R, 5, "CIDADE DE S. TOMÉ", *[(cocoa(), x, y, 47) for x, y in ((20, 28), (80, 28), (50, 56), (20, 85), (80, 85))], border=(S, [(turned(five(), a), x, y, 17 if not a else 20) for x, y, a in ((11, 10, 0), (50, 10, 0), (89, 10, 0), (11, 56, 0), (89, 56, 0), (21, 97, 45), (79, 97, -45))], 18, 19, 65), metal=G)
-T["TL-DILI"] = lambda: arms("G gw", R, 5, "O SOL LOGO EM NASCENDO VÊ PRIMEIRO", (sandal_tree(), 50, 60, 114, 96), *[(trophy(), x, 75, 50) for x in (23, 77)], metal=G)
+T["TL-DILI"] = lambda: arms("G gw", R, 5, "O SOL LOGO EM NASCENDO VÊ PRIMEIRO", (sandal_tree(), 50, 59, 114, 97), *[(trophy(), x, 75, 50) for x in (23, 77)], metal=G)
 
 
 def angel():
-    """An angel on its knees that looks to the right and holds a shield there. From -112 to 0 wide, 0 to 200 high."""
+    """An angel on its knees that looks to the right and holds a shield there. From -118 to 10 wide, 0 to 200 high."""
     line = "#5a6070"
-    def wing(n, x, y, a0, a1, long):
+
+    def wing(root, bend, tip, n, long, spread):
+        """Long feathers that rise from a bone, close to each other; two shorter rows cover their feet."""
+        bone = fig.soft([root, bend, tip], 14)
         out = ""
-        for i in range(n):
-            t = i / (n - 1)
-            out += turned(path(f"M-3 0C-6 {-long * .4} -4.500 {-long * .8} 0 {-long * (1 - .35 * t)}C4.500 {-long * .75} 6 {-long * .4} 3 0z", S, width=.8) + path(f"M0 -4V{f(-long * .55)}", line=line, width=.5), a0 + (a1 - a0) * t, x + t * 5, y + t * 26)
-        return out
-    out = wing(6, -28, 74, -2, -20, 70) + wing(10, -44, 78, -26, -66, 98) + path("M-52 72C-50 62 -36 58 -30 70L-34 108C-44 104 -50 90 -52 72z", S, width=.8) + strokes([(-49, 74), (-42, 84), (-38, 100)], [(-43, 66), (-38, 78), (-35, 92)], line=line, width=.6)
-    out += circle(-24, 36, 18, S, .9, K)
-    # the gown, the legs folded under it
-    out += path("M-70 166C-78 168 -84 178 -88 190L-83 193L-72 181z", S, width=.9) + path("M-83 176L-77 184", line=K, width=.7)
-    gown = "M-40 66C-30 62 -20 62 -14 66C-8 78 -9 92 -11 102C-7 116 -4 140 -5 166C-6 174 -10 180 -16 180C-34 184 -56 182 -74 178C-76 172 -74 164 -66 163C-56 162 -50 158 -48 148C-46 130 -50 112 -44 98C-46 86 -46 74 -40 66z"
+        for row, (share, w) in enumerate(((1, 6.500), (.6, 6), (.32, 5))):
+            for i in range(n):
+                t = i / (n - 1)
+                x, y = bone[round(t * (len(bone) - 1))]
+                out += turned(plume(long * share * (.7 + .3 * t), w, S, K, -4 * (1 - row * .4), .7, line), spread[0] + (spread[1] - spread[0]) * t, x, y)
+        return out + tube([root, bend, tip], [9, 8, 4], S, .8)[0]
+
+    out = wing((-24, 74), (-32, 52), (-32, 26), 8, 50, (128, 166))
+    out += wing((-40, 84), (-56, 66), (-66, 40), 11, 78, (108, 148))
+    out += circle(-20, 36, 19, S, .9, K) + circle(-20, 36, 16.500, "none", .5, line)
+    # feet and gown: she kneels, the cloth spreads on the ground
+    out += path("M-84 171C-92 172 -99 180 -103 190C-102 194 -98 194 -96 190L-86 181z", SKIN, width=.8) + path("M-101 188l2.500 1.500M-99.500 185.500l2.500 1.500", line=K, width=.5)
+    gown = "M-36 67C-28 62 -18 62 -11 67C-5 76 -5 92 -8 102C-4 120 -1 142 1 164C2 174 -1 181 -8 182C-34 187 -62 186 -86 182C-93 181 -94 172 -87 170C-72 167 -58 160 -52 146C-46 130 -46 114 -40 100C-42 88 -42 76 -36 67z"
     out += path(gown, S, width=1)
-    for x, y in ((-36, 76), (-22, 76), (-30, 88), (-18, 92), (-40, 98), (-28, 104), (-40, 116), (-20, 114), (-30, 122), (-14, 128), (-40, 134), (-24, 138), (-12, 146), (-36, 150), (-22, 156), (-44, 164), (-30, 168), (-14, 164), (-56, 170), (-68, 171)):
-        out += circle(x, y, 2.600, G, .4, "#8a6200") + path(f"M{x - 2} {y + 2}q-2 2.500 -4 1.500M{x + 1} {y + 2.500}q2 2.500 4 .5", line="#b98a10", width=1)
-    out += path("M-36 104C-38 126 -36 150 -40 176M-24 106C-24 130 -22 152 -26 180M-14 108C-12 130 -12 156 -14 178M-42 98C-32 103 -20 103 -11 100", line=line, width=.7)
-    # sleeves and hands at the shield
-    for y, x1, y1 in ((74, 0, 84), (108, 3, 116)):
-        out += tube([(-26, y - 2), (-18, y + 14), (-4, y1)], [12, 12, 9], S, .8)[0] + tube([(-5, y1), (3, y1 - 2), (x1 + 8, y1 - 8)], [5, 5, 2.500], SKIN, .7)[0]
-    # head: black hair to the shoulders
-    out += path("M-19 56H-29L-30 68Q-22 72 -16 66z", SKIN, width=.6)
-    out += path("M-38 34C-40 22 -30 16 -22 17C-14 17 -9 24 -10 32L-15 36L-20 44C-20 54 -26 62 -30 70C-36 70 -40 67 -43 64C-38 56 -37 46 -38 34z", "#17110d", width=.7)
-    out += path("M-12 28C-11 32 -10 36 -8.500 40L-11 42L-10.500 45L-12 47C-12.500 52 -15 55 -19 55C-24 53 -27 47 -27 40C-27 34 -24 29 -21 26C-18 24 -14 24 -12 28z", SKIN, width=.7)
-    return out + path("M-15 36Q-13 34.500 -11 35.500M-16 33Q-13 31 -11.500 32.500M-12 47L-15.500 46.500M-23 42Q-22 46 -24 48", line=K, width=.8) + circle(-12.800, 36, 1, K)
+    for x, y, a in ((-32, 77, 0), (-18, 75, 60), (-26, 88, 120), (-13, 90, 30), (-36, 93, 80), (-22, 106, 0), (-35, 110, 45), (-14, 120, 90), (-27, 122, 20), (-39, 128, 70), (-19, 136, 0), (-33, 140, 110), (-8, 142, 40), (-46, 146, 0), (-25, 153, 60), (-12, 158, 10), (-40, 160, 90), (-56, 162, 30), (-28, 170, 0), (-68, 172, 60), (-48, 174, 20), (-10, 173, 80), (-82, 176, 0)):
+        out += turned("".join(turned(path("M0 -.5C-2.200 -1.500 -2 -4.300 0 -4.500C2 -4.300 2.200 -1.500 0 -.5z", G, "#8a6200", .4), t) for t in (0, 72, 144, 216, 288)) + circle(0, 0, 1, "#8a6200") + path("M0 3Q1.500 6 4 6.500", line="#b98a10", width=1), a, x, y)
+    out += strokes([(-34, 104), (-38, 126), (-46, 148), (-60, 166), (-76, 174)], [(-28, 104), (-31, 130), (-38, 158), (-46, 183)], [(-20, 104), (-20, 132), (-24, 160), (-28, 184)], [(-13, 104), (-9, 130), (-10, 158), (-13, 182)], line=line, width=.75)
+    out += path("M-40 99Q-24 105 -8 101L-8.500 104.500Q-24 109 -40 103z", G, width=.7)
+    # neck, hair to the shoulders, a face turned three quarters
+    hair = "#17110d"
+    out += path("M-35 40C-39 22 -30 13 -20 13C-9 13 -3 21 -5 33C-6 44 -5 52 -2 62C-8 67 -14 64 -16 60L-26 60C-28 66 -35 70 -42 66C-36 58 -34 50 -35 40z", hair, width=.7)
+    out += path("M-24 50L-25 66Q-18 72 -10 66L-13 50z", SKIN, width=.6)
+    out += path("M-29 33C-30 45 -25 55 -17 57.500C-10 56 -6.500 47 -6.500 36C-7 24 -12 19 -18 19C-25 19 -28.500 25 -29 33z", SKIN, width=.7)
+    out += path("M-30 38C-31 26 -26 17 -17 17C-9 17 -5 25 -6 36C-8 30 -11 25 -14 21.500C-18 28 -25 30 -30 38z", hair, width=.5)
+    out += path("M-25.500 34Q-22 31.500 -18.500 33.500M-12.500 33.500Q-10 31.800 -7.800 33.500M-13.500 35L-11.500 43.500L-14.500 44.500", line=K, width=.8) + path("M-25 37.500Q-22 34.800 -19 37.500Q-22 39.300 -25 37.500zM-12.500 37.500Q-10 35 -7.700 37.300Q-10 39.200 -12.500 37.500z", WHITE, width=.6)
+    return out + circle(-21.700, 37.200, 1.300, K) + circle(-9.800, 37.100, 1.200, K) + path("M-18.500 49.200Q-14.500 47.200 -11 48.800Q-14 52 -18.500 49.200z", "#c2453c", width=.4)
 
 
 def macau():
     """The arms of the old kingdom held up by two angels, under an open royal crown; a scroll in three parts."""
-    sheen, half = d.Sheen(), ""
+    sheen, half, hands = d.Sheen(), "", ""
     for s, held in ((1, cross_of_christ()), (-1, armillary(G))):
         x0, y0, x1, y1 = d.bounds(held)
         k = 34 / (y1 - y0)
-        stem = "".join(circle(-24, y, 2.300, G, .6, K) for y in (4, 8.500, 13, 17))
-        whole = stem + group(held, -24 - (x0 + x1) / 2 * k, -17 - (y0 + y1) / 2 * k, k) + angel()
+        stem = "".join(circle(-24, y, 2.300, G, .6, K) for y in (0, 4.500, 9, 13))
+        whole = angel() + stem + group(held, -24 - (x0 + x1) / 2 * k, -17 - (y0 + y1) / 2 * k, k)
         half += sheen(group(whole, s * -57, 30, s * .9, .9))
+        hands += sheen(group(arms_of_angel(), s * -57, 30, s * .9, .9))
     shield = "M-58 28H58V106A58 58 0 0 1 -58 106z"
     inner = "M-33 54H33V106A33 33 0 0 1 -33 106z"
     gates_ = "".join(sheen(group(castle(G, B, brick=False, w=44, tall=44), x, y, .4) if not a else f'<g transform="translate({x} {y}) rotate({a}) scale(.4)">{castle(G, B, brick=False, w=44, tall=44)}</g>') for x, y, a in ((-44, 50, 0), (0, 50, 0), (44, 50, 0), (-45, 96, 0), (45, 96, 0), (-29, 148, 40), (29, 148, -40)))
     body = path(shield, R, width=0) + gates_ + sheen(path(inner, S, width=1.300)) + "".join(sheen(group(quina(few=True), x, y, 1.900)) for x, y in ((0, 71), (0, 94), (0, 117), (-20, 94), (20, 94))) + path(shield, width=2)
-    crown_ = sheen(group(fig.open_crown(), 0, 24, .78))
+    crown_ = sheen(group(crown_of_macau(), 0, 12, .8))
     ends = "".join(group(path("M-62 172C-100 184 -140 196 -180 190V212C-140 218 -100 208 -62 194z", WHITE, width=1.300) + path("M-180 190C-188 188 -190 178 -180 176C-174 176 -173 182 -178 183M-180 190V212C-190 210 -192 202 -190 184", line=K, width=1.300) + path("M-62 172L-50 176V186L-62 194z", "#d9dce2", width=1), 0, 0, s, 1) for s in (1, -1))
     middle = path("M-34 172Q0 162 34 172V192Q0 182 -34 192z", WHITE, width=1.300) + path("M-34 192L-34 172L-50 176V186zM34 192L34 172L50 176V186z", "#d9dce2", width=1)
     words = along_line("CIDADE DO NOME DE DEUS", [(-174, 206.500), (-140, 210), (-100, 202), (-66, 188.500)], 11) + along_line("DE MACAU", [(-31, 187), (0, 182), (31, 187)], 11.500) + along_line("NÃO HÁ OUTRA MAIS LEAL", [(66, 188.500), (100, 202), (140, 210), (174, 206.500)], 11)
-    everything = half + body + crown_ + group(ends + middle + words, 0, 11)
+    everything = half + body + hands + crown_ + group(ends + middle + words, 0, 11)
     return cloth("b") + sheen.defs() + group(everything, 375, 104, 1.550)
 
 
@@ -365,7 +374,7 @@ T["MZ-MANJ"] = lambda: arms("Q yb", R, 4, "VILA DE MANJACAZE", (bow_and_quina(),
 T["MZ-DANA"] = lambda: arms("Q ky", S, 4, "VILA DE DONA ANA", (turned(path(ripple(-10, 3, 4, -70, 70) + ripple(10, 3, 4, -70, 70, False, True) + "z", B, width=.6), 90), 50, 60, 140), path("M-2 47H102V69Q50 40 -2 69z", R, width=.7), *[(rail(), x, y, 27) for x in (21, 79) for y in (26, 82)])
 T["MZ-NAMA"] = lambda: arms("Q yb", B, 4, "VILA DA NAMAACHA", path("M41 -2H59V48H102V67H59V124H41V67H-2V48H41z", G, width=.7), (open_book(), 21, 24, 32), "".join(path(f"M{x} 124V{y + 8}C{x} {y - 3} {x + 14} {y - 3} {x + 14} {y + 8}V124z", S, width=.6) for x, y in ((62, 92), (72, 84), (84, 78))))
 T["MZ-NMCU"] = lambda: arms("4 gwwb", G, 4, "VILA DE NAMACURRA", (agave(V), 50, 68, 98, 96), *[(husk(R), x, 22, 30) for x in (18, 82)])
-T["MZ-NPLA"] = lambda: arms("G gw", V, 5, "CIDADE DE NAMPULA", *scattered(cotton(S, G), 19, (0, 16, 35, 53, 71, 90, 108), ((33, 67), (15, 85))), (lady_of_fatima(), 49, 60, 118))
+T["MZ-NPLA"] = lambda: arms("G gw", V, 5, "CIDADE DE NAMPULA", *scattered(cotton(S, G), 19, (0, 16, 35, 53, 71, 90, 108), ((33, 67), (15, 85))), (lady_of_fatima(), 49, 61, 114))
 T["MZ-QUEL"] = lambda: arms("G rw", R, 5, "E AQUI PUSEMOS UM PADRÃO", (saint_martin(), 50, 60, 116), *[(c, x, 55, 44) for c, x in ((M(head_of_lion()), 15), (head_of_lion(), 86))])
 T["MZ-RIBA"] = lambda: arms("Q pw", S, 4, "VILA DE RIBÁUÈ", (tower(R, G, levels=2, w=34, tall=76), 50, 56, 88), *[(tobacco(), x, 56, 60) for x in (17, 83)])
 T["MZ-MOAM"] = lambda: arms("Q wk", V, 4, "VILA DA MOAMBA", path("M-3 -4L50 47L103 -4V20L59 62V124H41V62L-3 20z", S, width=.6), path("M-3 0L50 51L103 0V16L56 60.500V124H44V60.500L-3 16z", B, width=.6), (ox_head(S, G), 50, 20, 36), *[(c, x, 73, 40) for c, x in ((orange(), 21), (M(orange()), 79))], border=(S, [(turned(rail(), a), x, y, 14) for x, y, a in ((10, 11, 0), (50, 11, 0), (90, 11, 0), (10, 58, 0), (90, 58, 0), (24, 101, 40), (76, 101, -40))], 18, 19, 65))
@@ -420,12 +429,31 @@ def slim_fish():
 
 
 def lady_of_fatima():
-    """Our Lady of Fátima: all in white on a cloud, a gold crown, a rosary from her hands."""
-    beads = "".join(circle(x, y, .45, G, .15, K) for x, y in ((-1.200, -37), (-1.500, -34.500), (-1.700, -32), (-1.700, -29.500), (-1.600, -27), (-1.400, -24.500), (-1.200, -22), (1.200, -37), (1.400, -34), (1.200, -31), (.7, -28), (0, -25.500), (-.7, -23.500)))
-    cloud = path("M-14 3C-17 1 -15 -4 -11 -3C-9 -6 -3 -5 -2 -2.500C1 -5 6 -5 7.500 -3C11 -5 16 -2 14 2C12 6 7 5 5 5C2 8 -4 8 -6 5C-9 7 -13 6 -14 3z", S, width=.55)
-    crown_ = "".join(path(f"M{x} -64C{x - 1.800} -66 {x - 1.500} -68.500 {x} -69.500C{x + 1.500} -68.500 {x + 1.800} -66 {x} -64z", G, width=.4) for x in (-4, -2, 2, 4, 0)) + path("M-5 -64.500Q0 -66.500 5 -64.500V-60.500Q0 -62.500 -5 -60.500z", G, width=.5) + circle(0, -70.500, 1, G, .4, K)
-    folds = strokes([(-6, -44), (-9, -30), (-11, -2)], [(-4, -28), (-5.500, -14), (-7.500, 0)], [(4, -28), (5, -14), (5, 0)], [(6, -44), (9.500, -30), (11, -2)], [(-10, -22), (-9, -10), (-9.500, 0)], [(1, -24), (2.500, -12), (2, 0)], [(7, -30), (8.500, -14), (8.500, 0)], [(-2, -20), (-2.500, -10), (-3.500, .5)], line="#4a5266", width=.4)
-    return cloud + group(white_lady() + folds, 0, 0, .9, 1) + crown_ + beads + path("M-1.200 -21V-17M-2.500 -19.500H.1", line=G, width=.8) + star(5, G, 2).replace("<path", '<path transform="translate(2.500 -8)"', 1)
+    """Our Lady of Fátima: slender, all in white, a gold crown with an orb, a long rosary from her hands, a star, a cloud. 40 wide, 118 high."""
+    line = "#4a5266"
+    out = "".join(circle(x, y, r, S, .55, K) for x, y, r in ((-11, 1, 5), (11, 1, 5), (-4, 4, 5.500), (5, 4.500, 5.500), (-14, -1, 3), (14.500, -1, 3))) + path("M-12 1C-6 -4 6 -4 12 1C8 6 -8 6 -12 1z", S, width=0)
+    out += path("M-4 0C-5.500 1.500 -5 3 -3 2.800L-.5 1zM4 0C5.500 1.500 5 3 3 2.800L.5 1z", SKIN, width=.4)
+    # tunic, then the mantle that falls open at both sides from the head
+    out += path("M-6 -68L-9 -30L-10 -1C-6 1.500 -3 0 0 1.500C3 0 6 1.500 10 -1L9 -30L6 -68z", S, width=.55)
+    out += fig.strokes([(-3, -44), (-4.500, -24), (-5, -1)], [(-1, -42), (-1.500, -22), (-1.500, 0)], [(2, -42), (2, -22), (2, 0)], [(4, -44), (5, -24), (5.500, -1)], [(-3, -60), (-2, -54), (0, -51)], [(3, -60), (2, -54), (0, -51)], line=line, width=.35) + path("M-6.500 -45Q0 -42.500 6.500 -45", line=line, width=.5)
+    for s in (-1, 1):
+        out += fig.piece(S, [(0, -91.500), (s * 5.500, -89), (s * 7, -82), (s * 7.500, -74), (s * 12, -66), (s * 13.500, -50), (s * 15.500, -26), (s * 18, -4)], [(s * 18, -4), (s * 14, -2), (s * 11, -4), (s * 8, -2.500)], [(s * 8, -2.500), (s * 8.500, -26), (s * 7, -46)], [(s * 7, -46), (s * 5.500, -56), (s * 3.500, -64)], [(s * 3.500, -64), (s * 4.300, -72), (s * 4, -80), (s * 3.600, -86), (0, -88.500)], width=.6)
+        out += fig.strokes([(s * 5.700, -80), (s * 6, -72), (s * 9.500, -62), (s * 10.500, -46), (s * 11.500, -26), (s * 12, -4)], [(s * 11, -64), (s * 12, -46), (s * 13.500, -24), (s * 15.500, -4)], [(s * 6.500, -66), (s * 9, -54), (s * 9.500, -40), (s * 10, -14)], [(s * 12.700, -54), (s * 13, -38), (s * 15, -20)], [(s * 4.800, -86), (s * 5.200, -80)], line=line, width=.35)
+        gold = fig.soft([(s * 3.500, -64), (s * 5.500, -56), (s * 7, -46), (s * 8.500, -26), (s * 8, -2.500)], 4)
+        out += path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in gold), line="#b98a10", width=.8)
+        out += fig.piece(S, [(s * 7.500, -63), (s * 9, -56), (s * 6, -51)], [(s * 6, -51), (s * 2, -54), (s * .8, -57)], [(s * .8, -57), (s * 4, -60), (s * 7.500, -63)], width=.5)
+    # face and hands
+    out += path("M-3 -74V-70Q0 -67 3 -70V-74z", SKIN, width=.4) + path("M-3.700 -81C-3.800 -77 -2.300 -73.500 0 -72.700C2.300 -73.500 3.800 -77 3.700 -81C3.500 -87.500 -3.500 -87.500 -3.700 -81z", SKIN, width=.45)
+    out += path("M-2.700 -81.500Q-1.700 -82.300 -.8 -81.600M2.700 -81.500Q1.700 -82.300 .8 -81.600M-2.500 -80.200Q-1.700 -79.700 -1 -80.200M2.500 -80.200Q1.700 -79.700 1 -80.200M0 -80L.4 -77.700L-.3 -77.500", line=K, width=.35) + path("M-1.100 -75.800Q0 -76.500 1.100 -75.800Q0 -75 -1.100 -75.800z", "#c2453c", width=0)
+    out += path("M0 -67C-1.300 -66 -1.900 -61 -2 -57L0 -55.500L2 -57C1.900 -61 1.300 -66 0 -67z", SKIN, width=.45) + path("M0 -66.500V-56", line=K, width=.35)
+    # the rosary, and a star near the hem
+    beads = [(-1.500 - 1.700 * math.sin(math.pi * i / 13), -56 + i * 2.300) for i in range(14)] + [(1.500 + 1.700 * math.sin(math.pi * i / 13), -56 + i * 2.300) for i in range(14)]
+    out += "".join(circle(x, y, .62, G, .2, K) for x, y in beads) + path("M-.55 -25V-23.500H-2V-22.300H-.55V-18.500H.55V-22.300H2V-23.500H.55V-25z", G, width=.25)
+    out += star(5, G, 2.200).replace("<path", '<path transform="translate(-4 -11)"', 1)
+    # crown: arches of small leaves under an orb with a cross
+    crown_ = "".join(tube([(x * 5.200, -93), (x * 6.500, -98.500), (x * 3, -103.500), (0, -104.500)], [1.900, 2.100, 1.700, 1.200], G, .4)[0] for x in (-1, 1, -.45, .45)) + path("M-.9 -93.500L-1.200 -99L0 -104.500L1.200 -99L.9 -93.500z", G, width=.35)
+    crown_ += path("M-5.600 -94.500Q0 -91.800 5.600 -94.500L5 -90Q0 -87.500 -5 -90z", G, width=.5) + "".join(circle(x, y, .65, c, .2, K) for x, y, c in ((-3.400, -91.300, R), (0, -90.500, B), (3.400, -91.300, R))) + "".join(circle(x, y, .8, G, .3, K) for x, y in ((-5.600, -95.400), (-2.900, -94.300), (0, -93.800), (2.900, -94.300), (5.600, -95.400)))
+    return out + crown_ + circle(0, -106, 1.700, G, .4, K) + path("M-.4 -107.500V-109H-1.500V-110H-.4V-111.500H.4V-110H1.500V-109H.4V-107.500z", G, width=.25)
 
 
 def up_quinas():
@@ -539,6 +567,43 @@ def silva_porto():
     sides = "".join(path(f"M{x} -2C{i} 20 {i} 70 {x2} 124H{o}V-2z", B, width=.7) for x, i, x2, o in ((-1, 19, 10, -4), (101, 81, 90, 104)))
     return arms("G wp", S, 5, "CIDADE DE SILVA PORTO", (lion(P, P), 50, 24, 48), rect(0, 50, 100, 74, B) + path("M0 50H100", width=.8),
                 *[(quinas(1, True), x, 59, 15) for x in (31, 69)], (group(d.castle_of_porto(G, R), 0, 0), 50, 86, None, 47), (halo(9, G, 16), 50, 63, 29, 20), (d.bracket(G), 50, 82, 6), (fig.virgin_of_porto(), 50, 65, 27), waves(103, 3.500, [V, S, V, S, V, S], 1.200, 5, .35), sides)
+
+
+def arms_of_angel():
+    """Its sleeves and hands, which lie over the edge of the shield."""
+    line, out = "#5a6070", ""
+    for y, x1, y1 in ((78, -4, 82), (108, -2, 116)):
+        out += path(f"M{x1 - 2} {y1 - 3}C{x1 + 3} {y1 - 5} {x1 + 8} {y1 - 6} {x1 + 13} {y1 - 7}C{x1 + 15} {y1 - 6} {x1 + 14} {y1 - 4.500} {x1 + 9} {y1 - 3}L{x1 + 14} {y1 - 2.500}C{x1 + 16} {y1 - 1} {x1 + 14} {y1} {x1 + 9} {y1}L{x1 + 12} {y1 + 1.500}C{x1 + 12} {y1 + 4} {x1 + 5} {y1 + 5} {x1 - 2} {y1 + 4}z", SKIN, width=.7)
+        out += fig.piece(S, [(-30, y - 7), (-18, y - 4), (x1, y1 - 5)], [(x1, y1 - 5), (x1 + 2, y1), (x1, y1 + 5.500)], [(x1, y1 + 5.500), (-14, y1 + 10), (-26, y + 9)], [(-26, y + 9), (-31, y + 1), (-30, y - 7)], width=.8)
+        out += strokes([(-24, y), (-14, y + 3), (x1 - 2, y1 - 1)], [(-24, y + 5), (-14, y1 + 5), (x1 - 4, y1 + 3)], line=line, width=.6) + path(f"M{x1 - .5} {y1 - 5}Q{x1 + 1.500} {y1} {x1 - .5} {y1 + 5.300}", line="#b98a10", width=1.800)
+    return out
+
+
+def crown_of_macau():
+    """A royal crown without arches: five crosses on leaves that lean outwards, points between them, the inside to be seen. 132 wide, 60 high."""
+    lines = "#3d3000"
+    out = '<ellipse cx="0" cy="-3" rx="46" ry="9" fill="#8a6200" stroke="#16161a" stroke-width="1.200"/>' + path("".join(f"M{x} {f(5 - abs(x) * .05)}V{f(-9 + abs(x) * .08)}" for x in range(-42, 43, 4)), line=lines, width=.8)
+    # the wall, wider above, its top line hangs between the leaves
+    top = [(-66, -34), (-52, -19), (-36, -30), (-18, -17), (0, -28), (18, -17), (36, -30), (52, -19), (66, -34)]
+    d_ = f"M-47 1L{top[0][0]} {top[0][1]}" + "".join(f"Q{(a[0] + b[0]) / 2} {max(a[1], b[1]) + 1} {b[0]} {b[1]}" for a, b in zip(top, top[1:])) + "L47 1Q0 21 -47 1z"
+    out += path(d_, G, width=1.300)
+    out += path("M-51 -10Q0 9 51 -10M-48.500 -3Q0 16.500 48.500 -3", line=K, width=1)
+    for x, y, a, c in ((-36, -.8, 14, R), (-18, 3, 8, V), (0, 4.200, 0, R), (18, 3, -8, V), (36, -.8, -14, R)):
+        out += turned(rect(-6, -2, 12, 4, c, .8, K), a, x, y)
+    for x, y, a in ((-52, -20, -26), (-18, -18, -8), (18, -18, 8), (52, -20, 26)):
+        out += turned(path("M-3 2L-1.500 -8H1.500L3 2z", G, width=.8) + circle(0, -10.500, 3, G, .9, K), a, x, y)
+    leaf_ = path("M-4 6C-4 -2 -5 -6 -11 -7C-15 -8 -15.500 -14 -11.500 -15.500C-8.500 -16.500 -5.500 -14 -5 -11.500C-6 -17 -3 -22 0 -25C3 -22 6 -17 5 -11.500C5.500 -14 8.500 -16.500 11.500 -15.500C15.500 -14 15 -8 11 -7C5 -6 4 -2 4 6z", G, width=1.100) + path("M0 4V-19M-3 -4Q-6 -9 -10.500 -11.500M3 -4Q6 -9 10.500 -11.500", line=lines, width=.8)
+    leaf_ += path("M-1.600 -23V-28H-6V-31.500H-1.600V-36H1.600V-31.500H6V-28H1.600V-23z", G, width=.9)
+    for x, y, a, k in ((-65, -35, -38, .72), (65, -35, 38, .72), (-36, -31, -16, .92), (36, -31, 16, .92), (0, -28, 0, 1)):
+        out += turned(group(leaf_, 0, 0, k), a, x, y)
+    return out
+
+
+import overseas_more
+import territories
+
+T.update(overseas_more.T)
+T.update(territories.T)
 
 
 if __name__ == "__main__":

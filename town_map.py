@@ -150,7 +150,7 @@ def colonies():
             middle = centre([join(r) for r in largest(polygons, join)])
             rows.append([code, town["name"], d, flag, middle, move(polygons), source(town["description"]), *([town["today"]] if town["today"] != town["name"] else [])])
             pages.append(picture(code, art, (75, -115, 600, 729) if country == "MO" else CROP))
-    assert {r[0] for r in rows} == set(names)
+    assert {r[0] for r in rows} == {c for c, t in names.items() if t["kind"] != "territory"}
     sheet(pages, ROOT / "dist/map-overseas.webp")
     data = {"cell": CELL, "columns": COLUMNS, "sheet": "map-overseas.webp", "countries": countries, "frames": {}, "arcs": arcs, "land": land, "towns": rows}
     (ROOT / "dist/map-overseas.js").write_text(

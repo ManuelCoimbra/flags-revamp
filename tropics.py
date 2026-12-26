@@ -28,34 +28,37 @@ def light(fill):
 # ---------------------------------------------------------------- animals
 
 def elephant(fill=RED, tusk=SILVER):
-    """It walks to the left on y = 0, its trunk down. 60 wide, 50 high."""
+    """It walks to the left on y = 0, its trunk down and its tip out. 64 wide, 50 high."""
     line = ink(fill)
-    out = tube([(23, -41), (27, -34), (26.500, -20), (27.500, -14)], [2, 1.500, 1.100, 2.600], fill, .5)[0]
+    out = tube([(23, -41), (26.500, -34), (26, -22), (26.500, -13)], [2.200, 1.700, 1.200, 2.600], fill, .5)[0]
     out += fused([limb([(-10, -28), (-12, -15), (-12.500, -.8)], [8, 5.800, 6.200]), limb([(12, -26), (9.500, -13), (9, -.8)], [8, 5.600, 6])], fill)
-    out += fused([ring_(fill, [(-17, -43), (-9, -45), (0, -48), (10, -47.500), (18.500, -44), (23.500, -36), (23, -27), (16.500, -22), (7, -23), (-3, -21), (-11, -24), (-16, -32)], 0),
+    out += fused([ring_(fill, [(-17, -43), (-9, -44.500), (0, -47.500), (10, -48), (18.500, -45), (23.500, -37), (23.500, -27), (16.500, -21), (7, -22), (-3, -20), (-11, -23), (-16, -32)], 0),
                   limb([(-6, -28), (-7, -14), (-7, -.8)], [10, 6.400, 6.800]), limb([(18, -31), (18.500, -15), (17, -.8)], [12, 6.600, 6.800]),
-                  ring_(fill, [(-27, -38), (-25, -46), (-19, -49.500), (-12, -47), (-10, -39), (-13, -31), (-20, -28), (-25, -30)], 0),
-                  limb([(-23.500, -36), (-26, -26), (-26.500, -16), (-26, -8), (-22.500, -4), (-19, -6)], [9, 6.500, 4.600, 3.500, 2.800, 2])], fill)
-    out += strokes(*[[(-28.900 + i * .3, -24 + i * 2.300), (-26.700 + i * .1, -23 + i * 2.300), (-24.200 - i * .05, -23.600 + i * 2.300)] for i in range(7)], line=line, width=.3)
-    out += tube([(-22.500, -30), (-27, -24.500), (-33.500, -23)], [2.900, 2.200, .3], tusk, .5)[0]
-    out += ring_(fill, [(-18.500, -46), (-12, -48.500), (-5.500, -44), (-4.500, -35), (-7, -26), (-12.500, -23.500), (-15.500, -31), (-18, -38)], .7) + strokes([(-12.500, -45), (-8.500, -41), (-8.500, -32)], [(-15.500, -43), (-12.500, -37), (-12, -30)], line=line, width=.35)
-    out += circle(-22, -38.500, 1, WHITE, .35, BLACK) + circle(-22.200, -38.500, .5, BLACK) + strokes([(-24, -40.500), (-22, -41.300), (-20, -40)], line=line, width=.4)
-    out += strokes([(2, -44.500), (0, -36), (1, -27)], [(14, -43), (11, -35), (13, -27)], [(-9, -22.700), (4, -20.700), (12, -22.700)], line=line, width=.4)
+                  ring_(fill, [(-28, -36), (-26.500, -44), (-22, -48.500), (-15, -48), (-10, -41), (-12, -32), (-18, -27.500), (-25, -28.500)], 0),
+                  limb([(-24.500, -34), (-27.500, -25), (-28, -16), (-26, -8.500), (-22, -5), (-18.500, -7.500), (-17.800, -10.500)], [9, 6.500, 4.800, 3.800, 3.200, 2.400, 1.700])], fill)
+    out += strokes(*[[(-30.400 + i * .25, -23.500 + i * 2.300), (-28.200 + i * .1, -22.700 + i * 2.300), (-25.700, -23.300 + i * 2.300)] for i in range(6)], line=line, width=.3)
+    out += tube([(-22.500, -28.500), (-28, -23), (-35.500, -22)], [3.200, 2.500, .3], tusk, .5)[0]
+    out += path("M-15 -47C-10.500 -48.500 -6 -46 -5.200 -41C-4.800 -36 -6.500 -30.500 -10.500 -26.500C-12.500 -25.500 -13.200 -28.500 -13.500 -31.500C-14 -35.500 -16.500 -38 -17.500 -41.500C-18 -44.500 -17 -46.300 -15 -47z", fill, width=.6)
+    out += strokes([(-13, -45), (-8.500, -42), (-8, -35)], [(-14.500, -41), (-11.500, -36), (-11, -29.500)], line=line, width=.35)
+    out += path("M-24.200 -36.800Q-22.500 -39 -20.300 -37.400Q-22 -35.300 -24.200 -36.800z", BLACK, width=.3) + circle(-22.700, -37.500, .4, WHITE) + strokes([(-25, -38.500), (-22.600, -40.300), (-19.800, -38.700)], [(-24.300, -35), (-22, -34), (-20, -35)], [(-26.500, -43), (-23.500, -43.700), (-21, -46)], [(-27, -30.500), (-23.500, -30.800), (-20.500, -29)], line=line, width=.35)
+    out += strokes([(2, -44.500), (0, -36), (1, -27)], [(14, -44), (11, -35), (13, -26)], [(19, -40), (21, -33), (20, -27)], [(-9, -22), (4, -19.700), (12, -21.700)], [(-9, -16), (-7, -15), (-4.500, -16)], [(15.500, -17), (18, -16), (21.500, -17)], line=line, width=.4)
     return out + path("".join(f"M{x} -.3a1 1.200 0 0 1 2 0" for x in (-10.100, -8, -5.900, 13.800, 15.900, 18)), line=line, width=.45)
 
 
 def elephant_head(fill=GOLD, tusk=SILVER):
-    """From the front: wide ears from the top of the head, small eyes at its sides, a long straight trunk. 44 wide, 66 high."""
+    """From the front: a high brow with two domes, wide ears that hang, tusks that go out, a long trunk. 58 wide, 80 high."""
     line, out = ink(fill), ""
     for s in (-1, 1):
-        out += tube([(s * 4.300, 1), (s * 5.500, 10), (s * 9, 19), (s * 15, 26)], [4, 3.600, 2.600, .3], tusk, .6)[0]
-        out += path(f"M{s * 2} -29C{s * 8} -33 {s * 17} -32 {s * 20.500} -25C{s * 23} -18 {s * 21} -10 {s * 17.500} -4C{s * 16} 0 {s * 13} 3 {s * 9} 4.500C{s * 9.500} 1 {s * 7} -2 {s * 6} -6z", fill, width=.7)
-        out += strokes([(s * 9, -26), (s * 15, -24), (s * 17, -17), (s * 14, -7)], [(s * 10, -20), (s * 13, -15), (s * 11, -6)], line=line, width=.4)
-    out += path("M0 -30C4 -30.500 7.500 -28 8.500 -24C9.500 -18 7 -12 6.500 -6C6 0 5 4 4.500 10L3.300 34Q0 36.500 -3.300 34L-4.500 10C-5 4 -6 0 -6.500 -6C-7 -12 -9.500 -18 -8.500 -24C-7.500 -28 -4 -30.500 0 -30z", fill, width=.7)
-    out += strokes(*[[(-3.800 + y * .03, y), (0, y + .9), (3.800 - y * .03, y)] for y in range(3, 33, 4)], line=line, width=.4)
+        out += path(f"M{s * 4} -31C{s * 9} -36 {s * 20} -36 {s * 25} -29C{s * 29} -22 {s * 27} -9 {s * 22} -1C{s * 19} 4.500 {s * 16} 7 {s * 13} 6C{s * 11} 5 {s * 10} 0 {s * 8} -4z", fill, width=.7)
+        out += strokes([(s * 11, -30), (s * 19, -30), (s * 23, -23), (s * 20.500, -8)], [(s * 12, -24), (s * 17, -18), (s * 15.500, -3)], [(s * 22, -4), (s * 24, -11), (s * 25, -18)], line=line, width=.4)
+        out += tube([(s * 5.500, 0), (s * 8, 11), (s * 14.500, 20), (s * 25, 27)], [5, 4.600, 3.300, .3], tusk, .6)[0]
+    out += path("M0 -31C2.500 -34 7 -34 9 -30.500C11 -26 10.500 -20 9.300 -14.500C8.500 -10 8.700 -6 8.300 -2C8 2 6 4 5 8C4.200 16 3.800 28 3.600 40Q0 43 -3.600 40C-3.800 28 -4.200 16 -5 8C-6 4 -8 2 -8.300 -2C-8.700 -6 -8.500 -10 -9.300 -14.500C-10.500 -20 -11 -26 -9 -30.500C-7 -34 -2.500 -34 0 -31z", fill, width=.7)
+    out += strokes(*[[(-w, y), (0, y + 1.200), (w, y)] for y, w in ((-7, 4), (-3.500, 4.600), (0, 5), (3.500, 5), (7, 4.300), (11, 4), (15, 3.800), (19, 3.700), (23, 3.600), (27, 3.500), (31, 3.500), (35, 3.400))], line=line, width=.4)
     for s in (-1, 1):
-        out += path(f"M{s * 8} -17.500Q{s * 6} -20 {s * 3.600} -17.500Q{s * 5.800} -15.500 {s * 8} -17.500z", BLACK, width=.4) + path(f"M{s * 8.800} -21Q{s * 5} -22.500 {s * 2} -19M{s * 7} -13.500Q{s * 4.500} -14 {s * 3} -11.500M{s * 2} -29Q{s * 3} -25 {s * 1.300} -21.500M{s * 2.800} -9Q{s * 3.300} -4 {s * 3} 1", line=line, width=.55)
-    return out + circle(-1.200, 33.200, .7, BLACK) + circle(1.200, 33.200, .7, BLACK)
+        out += path(f"M{s * 8.600} -15.500Q{s * 7} -18 {s * 4.700} -15.300Q{s * 6.500} -13.300 {s * 8.600} -15.500z", BLACK, width=.4) + circle(s * 6.400, -15.900, .45, WHITE)
+        out += strokes([(s * 9.500, -18), (s * 6.500, -20), (s * 3.500, -17)], [(s * 8.500, -12.500), (s * 6, -11.500), (s * 4, -13)], [(s * 6, -30), (s * 6.500, -25.500), (s * 3.500, -22)], [(s * 7.600, -8), (s * 6, -5), (s * 6.500, -1)], line=line, width=.5)
+    out += strokes([(0, -30), (.3, -25), (0, -21)], line=line, width=.4)
+    return out + circle(-1.500, 39.300, .8, BLACK) + circle(1.500, 39.300, .8, BLACK)
 
 
 def guineafowl(fill=BLACK, spot=SILVER, beak=RED):
@@ -90,18 +93,25 @@ def hippo(fill=GOLD):
 
 
 def two_headed_eagle(fill=BLACK, beak=RED, legs=RED):
-    """Displayed: long feathers hang from its raised arms, a head on each side. 40 wide, 66 high."""
-    line = "#aeb3bd" if fill == BLACK else BLACK
-    side = "".join(turned(path(f"M-1.900 0C-2.700 {n * .5} -2.300 {n * .8} 0 {n}C2.300 {n * .8} 2.700 {n * .5} 1.900 0z", fill, line, .4), a, x, y) for x, y, n, a in ((-5, -10, 15, 12), (-8, -14, 19, 14), (-11, -17, 22, 17), (-14, -19, 24, 21), (-16.500, -20, 22, 27), (-18, -21, 18, 37), (-18.500, -23, 13, 52)))
-    side += path("M-3 -12C-7 -15 -11 -20 -15.500 -26C-18 -29 -21 -27 -20.500 -24C-20 -20 -16 -16.500 -11 -12.500C-8 -10 -5 -7 -3 -5z", fill, line, .45)
-    out = group(side + flipped(side), 0, 1, .82, 1.300)
-    for s in (-1, 1):
-        out += tube([(s * 3, 9), (s * 7, 15), (s * 10, 20)], [5, 3, 1.700], legs, .4)[0] + talon(s * 10.200, 19.700, -s * 26, legs, legs)
-    out += "".join(turned(path("M-2 0C-3.500 11 -3 20 0 28C3 20 3.500 11 2 0z", fill, line, .45), a, 0, 9 + abs(a) * -.05) for a in (-28, 28, -14, 14)) + path("M-2.300 9C-3.800 22 -3 36 0 45C3 36 3.800 22 2.300 9z", fill, line, .45)
-    out += path("M-5 -10C-7.500 -2 -6.500 7 0 14C6.500 7 7.500 -2 5 -10z", fill, line, .5)
-    out += path("".join(f"M{f(x - .9)} {f(y)}q.9 1.500 1.800 0" for y in range(-7, 9, 2) for x in ([-3, 0, 3] if y % 4 == 1 else [-1.600, 1.600])), line=line, width=.35)
-    head = group(turned(head_of_eagle(fill, beak, line), 6), -2, -11, 1.250)
-    return out + flipped(head) + head
+    """Displayed, in the manner of old arms: broad wings whose feathers stand apart, a tail with curls. 58 wide, 86 high."""
+    rib = "#6a6e79" if fill == BLACK else ink(fill)
+    wing = ""
+    for x, y, a, n, bend in ((-7, -7, 8, 27, -1.500), (-10.500, -9, 14, 31, -2.500), (-14, -12, 21, 32, -3.500), (-17, -16, 29, 30, -4), (-19.500, -21, 38, 26, -4.500), (-21, -26, 49, 21, -4), (-21.500, -31, 63, 16, -3), (-21, -36, 82, 11.500, -2.500), (-19.500, -40, 106, 9, -2), (-16.500, -43, 134, 7.500, -1)):
+        wing += turned(plume(n, 3.300, fill, fill, bend, .5, rib), a, x, y)
+    wing += tube([(-3, -10), (-8, -11), (-14, -17), (-18, -26), (-18.500, -36), (-14.500, -41.500), (-10.500, -39.500), (-11, -35.500)], [13, 13, 11, 9, 7, 5, 3.600, 1.800], fill, .3)[0]
+    wing += strokes(*[[(x, y), (x - 2.400, y + 3), (x - 1.200, y + 5.500)] for x, y in ((-7, -13), (-11.500, -17), (-15, -22.500), (-16.500, -29), (-9, -8), (-13.500, -12), (-17, -17.500), (-19, -24))], line=rib, width=.4)
+    side = wing
+    side += turned(plume(14, 5.500, fill, fill, -1, .4, rib), 40, -3, 8) + turned(plume(10, 3, fill, fill, 1.500), 62, -4, 7)
+    side += tube([(-10, 16), (-13.500, 21), (-16, 26)], [3.200, 2.600, 2.200], legs, .4)[0]
+    for a, n in ((82, 8), (44, 9.500), (6, 8), (-74, 5)):
+        side += turned(path(f"M-1.200 0C-1.400 {n * .5} -.6 {n * .7} 1 {n}C1.500 {n * .6} 1.400 {n * .4} 1.200 0z", legs, BLACK, .35), a, -16, 26)
+    side += tube([(-1, 22), (-3.500, 31), (-9, 36), (-14.500, 34), (-15.500, 29), (-12, 27.500)], [5, 5.600, 5.200, 4.200, 3, 1.400], fill, .3)[0] + tube([(-1, 29), (-3.500, 38), (-8, 42), (-12, 40.500)], [5, 5, 3.600, .8], fill, .3)[0] + turned(plume(13, 3.200, fill, fill, -2), 38, -2, 18)
+    out = side + flipped(side) + path("M-7 -12C-9.500 -3 -7.500 8 -3.500 15C-2.500 23 -4 33 -3.500 41L0 50L3.500 41C4 33 2.500 23 3.500 15C7.500 8 9.500 -3 7 -12C4 -16 -4 -16 -7 -12z", fill, fill, .4)
+    out += path("".join(f"M{f(x - 1.200)} {f(y)}q1.200 1.900 2.400 0" for y in range(-9, 13, 3) for x in ([-3.600, 0, 3.600] if y % 2 else [-1.800, 1.800])) + "M0 24V44M-1.800 29L0 32L1.800 29M-1.800 36L0 39L1.800 36", line=rib, width=.4)
+    head = tube([(-2.400, -9), (-3, -18), (-3.200, -26), (-5.500, -31)], [8.500, 6.400, 5.600, 6.500], fill, .3)[0]
+    head += path("M-2 -28.500C-1.400 -33 -4.500 -36 -8.500 -35.800C-10.500 -35.600 -11.500 -34 -11.800 -32.300L-9.600 -29.300C-8 -27.800 -3.700 -26.700 -2 -28.500z", fill, fill, .3) + path("M-3.500 -22L.2 -20L-2.500 -17.500zM-2.500 -26.500L.8 -25.500L-1.500 -22z", fill, fill, .4)
+    head += path("M-10.800 -34.200C-14 -34.700 -16.300 -32.500 -15.800 -29C-14.700 -30.800 -13 -31.200 -10.300 -31.300zM-10.500 -30.700L-14 -29C-13 -27.500 -10.800 -27.500 -9 -29z", beak, BLACK, .35) + circle(-8.200, -33, 1, WHITE) + circle(-8.400, -33, .5, BLACK)
+    return out + head + flipped(head)
 
 
 def pigeons_fan(fill=SILVER):
@@ -695,19 +705,35 @@ def bishop(robe=PURPLE, lining=SILVER):
 
 
 def saint_anthony(fill=SILVER):
-    """In the habit of a friar, the Child on a book, a lily in his hand. All of one colour. 44 wide, 96 high."""
-    line = "#3f4552"
-    out = "".join(turned(path("M-.7 -9.500V-14.500H.7V-9.500z", fill, width=.3), a, 0, -82) for a in range(-110, 111, 14)) + circle(0, -82, 9.500, fill, .5, BLACK)
-    out += piece(fill, [(-9, -70), (-12, -48), (-13, -20), (-14, 0)], [(-14, 0), (-6, 2), (0, .5), (7, 2.500), (13, 0)], [(13, 0), (11, -24), (11, -48), (9, -70)], [(9, -70), (0, -75), (-9, -70)], width=.65)
-    out += piece(fill, [(-9, -70), (-16, -56), (-15, -46)], [(-15, -46), (-9, -44), (-4, -54), (-9, -70)], width=.55) + piece(fill, [(9, -70), (17, -58), (17, -49)], [(17, -49), (8, -46), (4, -56), (9, -70)], width=.55)
-    out += piece(fill, [(-8, -71), (0, -75), (8, -71)], [(8, -71), (5, -65), (0, -63), (-5, -65), (-8, -71)], width=.5)
-    out += path("M-11.500 -44.500H11.200V-42.200H-11.500z", fill, width=.5) + path("M-6 -42.200L-7 -12M-4.800 -42.200L-5.500 -12M-7 -34l1.800 .5M-7.300 -26l1.800 .5M-7.500 -18l1.800 .5", line=line, width=.55)
-    out += strokes([(-1, -41), (-2, -22), (-1, 0)], [(3, -41), (4, -26), (2, -10), (4, 1)], [(7, -41), (8, -24), (7, -8), (9, 1)], [(-9, -40), (-10, -22), (-11, 0)], [(3, -20), (0, -10), (-5, -2)], line=line, width=.5)
-    out += fig.face(0, -82, 1.350).replace(SKIN, fill) + path("M-5 -84C-5.500 -90 5.500 -90 5 -84C3.500 -87 -3.500 -87 -5 -84z", fill, width=.5)
-    out += path("M3 -50L19 -53L20 -50L4 -46.500z", fill, width=.5)
-    out += piece(fill, [(8, -62), (6, -56), (6, -51), (14, -52.500), (13, -58), (12, -62)], [(12, -62), (8, -62)], width=.5) + circle(10.500, -64.500, 2.900, fill, .5, BLACK) + path("M9.300 -65h.8M11.300 -65h.8M10 -63.300q.7 .5 1.400 0M8 -58L4.500 -61M12.500 -58L15.500 -57", line=line, width=.5)
-    out += tube([(-16, -28), (-15, -48), (-17, -70), (-17, -84)], [1.300, 1.300, 1.200, 1], fill, .4)[0] + "".join(turned(path("M0 0C-1.800 -3 -2.800 -6 -4 -8.500C-2 -8.300 -1 -7.500 0 -6.500C1 -7.500 2 -8.300 4 -8.500C2.800 -6 1.800 -3 0 0z", fill, width=.4), a, x, y) for x, y, a in ((-17, -84, 0), (-17, -77, -55), (-17, -73, 55))) + turned(blade(8, 1.500, fill), -140, -16.500, -62) + turned(blade(8, 1.500, fill), -40, -16.500, -58)
-    return out + circle(-15.300, -47, 2.400, fill, .5, BLACK)
+    """In the habit of a friar, the Child on a book, a lily in his hand. All of one colour. 48 wide, 112 high."""
+    line = "#4a5060"
+    out = "".join(turned(path("M-.55 -10V-14.500H.55V-10z", fill, width=.25), a, 0, -90) for a in range(-126, 127, 12)) + circle(0, -90, 9.800, fill, .5, BLACK) + circle(0, -90, 8.300, "none", .35, line)
+    # the habit, wide below, one knee forward; bare feet
+    out += piece(fill, [(-5, 1), (-9, 4), (-8, 6.500), (-3, 6), (-.5, 3)], [(-.5, 3), (-5, 1)], width=.5) + piece(fill, [(6, 1), (9, 5), (13, 6), (13.500, 4), (10, 1)], [(10, 1), (6, 1)], width=.5) + path("M-8 5l.5 -1.500M-6.500 5.800l.4 -1.500M10.500 5l.8 -1.300M12 5.300l.5 -1.200", line=line, width=.35)
+    out += piece(fill, [(-8, -73), (-10, -55), (-9.500, -45), (-13, -24), (-15, 1)], [(-15, 1), (-9, 3), (-4, 1), (2, 3), (8, 1), (13, 2.500), (16, 0)], [(16, 0), (14, -22), (10, -45), (10.500, -56), (8, -73)], [(8, -73), (0, -77), (-8, -73)], width=.7)
+    out += strokes([(-7, -42), (-10, -22), (-11.500, 1)], [(-4, -42), (-6.500, -22), (-7, 1.500)], [(4, -42), (7, -30), (5, -18), (-1, -6), (-5, 1)], [(6.500, -42), (10, -26), (8, -12), (1, 2)], [(9, -40), (12.500, -20), (12, 1.500)], [(7, -13), (9, -6), (8, 1)], [(1, -42), (2, -32), (-1, -20), (-4, -12)], [(-3, -70), (-5, -58), (-4, -48)], [(-7, -66), (-8, -56), (-7, -47)], line=line, width=.5)
+    # cord with knots
+    out += path("M-9.800 -46.500C-4 -44.500 4 -44.500 10.200 -46.500V-44C4 -42 -4 -42 -9.800 -44z", fill, width=.5) + path("".join(f"M{x} -44.800l1 1.600" for x in range(-9, 10, 2)), line=line, width=.4)
+    cord = "M-6 -43C-8 -34 -7.500 -20 -8.500 -8M-4.500 -43C-6 -36 -5.500 -26 -6 -18"
+    out += path(cord, line=BLACK, width=1.700) + path(cord, line=fill if fill != SILVER else "#eceef2", width=.9) + "".join(circle(x, y, 1.200, fill, .4, BLACK) for x, y in ((-7.600, -32), (-7.800, -25), (-8.100, -17), (-5.700, -26)))
+    # hood and shoulder cape
+    out += piece(fill, [(-4, -79), (-10, -74), (-12.500, -66), (-9, -62), (0, -60), (9, -62), (12.500, -66), (10, -74), (4, -79)], [(4, -79), (2, -75), (0, -73.500), (-2, -75), (-4, -79)], width=.6) + strokes([(-4, -77), (-3, -72), (0, -69.500), (3, -72), (4, -77)], [(-9, -72), (-8, -66), (-4, -62)], [(9, -72), (8, -66), (4, -62)], line=line, width=.45)
+    # left arm of his with the lily: a wide sleeve
+    out += tube([(-16, -30), (-15, -48), (-15.500, -66), (-17, -84)], [1.200, 1.300, 1.200, .9], fill, .4)[0] + "".join(turned(blade(n, 1.500, fill), a, x, y) for x, y, a, n in ((-15, -45, 215, 8), (-15, -58, -35, 8), (-15.300, -64, 215, 8), (-15.500, -72, -40, 6)))
+    for x, y, a, k in ((-17, -84, -8, 1.100), (-16.500, -76, 42, .9), (-16.800, -78, -58, .9)):
+        out += turned(group(path("M0 0C-1.500 -2.500 -1.500 -5 -4 -8.500C-2.300 -8.500 -1.200 -7.500 -.7 -6.500L0 -9.500L.7 -6.500C1.200 -7.500 2.300 -8.500 4 -8.500C1.500 -5 1.500 -2.500 0 0z", fill, width=.4), 0, 0, k), a, x, y)
+    out += piece(fill, [(-9.500, -72), (-15, -62), (-17.500, -52)], [(-17.500, -52), (-14, -45), (-9, -40)], [(-9, -40), (-8, -50), (-5.500, -60)], [(-5.500, -60), (-9.500, -72)], width=.6) + strokes([(-10, -66), (-13, -58), (-13.500, -50)], [(-8, -62), (-10, -54), (-10, -45)], line=line, width=.45)
+    out += path("M-17.800 -51.500C-19 -53.500 -17 -56 -14.500 -55L-13 -52C-13.500 -49.500 -16.500 -49 -17.800 -51.500z", fill, width=.45) + path("M-17.500 -53h2.500M-17.600 -51.700h2.500", line=line, width=.3)
+    # the other arm bears a book, the Child sits on it
+    out += piece(fill, [(9.500, -72), (17, -64), (20.500, -55)], [(20.500, -55), (17, -47), (10, -41)], [(10, -41), (7, -48), (5, -54)], [(5, -54), (9.500, -72)], width=.6) + strokes([(12, -66), (16, -58), (15, -49)], [(9, -52), (13, -48), (14, -45)], line=line, width=.45)
+    out += path("M2 -55L18.500 -58L20.500 -55.500L4 -52.200zM4 -52.200L20.500 -55.500V-53.700L4 -50.200zM2 -55L4 -52.200V-50.200L2 -53z", fill, width=.45) + path("M17 -56.500C19 -58.500 22 -57 21.500 -54.500C20.500 -52.500 17.500 -53 16.500 -54.500z", fill, width=.4)
+    out += piece(fill, [(7.500, -70), (5.500, -63), (5.500, -57)], [(5.500, -57), (3, -53), (5, -51.500), (9, -56)], [(9, -56), (11, -52.500), (13, -53), (13.500, -58)], [(13.500, -58), (13, -66), (11, -70), (7.500, -70)], width=.5) + strokes([(9, -68), (8, -62), (9, -57)], [(11.500, -66), (11, -61), (12, -57)], line=line, width=.35)
+    out += piece(fill, [(6.500, -67.500), (2, -68), (-1, -70.500)], [(-1, -70.500), (-1.500, -68.800), (2, -65.800), (6.300, -64.500)], [(6.300, -64.500), (6.500, -67.500)], width=.45)
+    out += circle(8.500, -74.500, 3.900, fill, .5, BLACK) + path("M5 -75C5 -79.500 12.500 -80 12.300 -74.500C11 -76.500 8 -77.300 5 -75z", fill, width=.35) + path("M6.300 -74.500h1M8.800 -74.700h1M7 -72.300q.9 .7 1.800 -.1M7.800 -74l-.4 1", line=BLACK, width=.4)
+    # face: a tonsure over a thin ring of hair
+    out += path("M-4.700 -90C-4.900 -85.500 -3 -81.300 0 -80.300C3 -81.300 4.900 -85.500 4.700 -90C4.500 -96 -4.500 -96 -4.700 -90z", fill, width=.55) + path("M-5 -88C-6.500 -94 -3.500 -97.500 0 -97.500C3.500 -97.500 6.500 -94 5 -88L4.300 -90.500C2.500 -93 -2.500 -93 -4.300 -90.500z", "#c9cdd6", width=.4) + path("M-3 -95.500C-1.500 -94 1.500 -94 3 -95.500C2 -97.600 -2 -97.600 -3 -95.500z", fill, width=.35)
+    out += path("".join(f"M{x} {y}l{dx} 2.300" for x, y, dx in ((-5, -91.500, .3), (-4, -94, .6), (-2.500, -93.900, .5), (-1, -93.700, .2), (1, -93.700, -.2), (2.500, -93.900, -.5), (4, -94, -.6), (5, -91.500, -.3))), line=line, width=.35)
+    return out + path("M-3.300 -89.400Q-2.200 -90.200 -1 -89.500M3.300 -89.400Q2.200 -90.200 1 -89.500M-.2 -88.500L.5 -85.800L-.4 -85.500M-1.500 -83.700Q0 -83 1.500 -83.700", line=BLACK, width=.4) + circle(-2.100, -88.300, .5, BLACK) + circle(2.100, -88.300, .5, BLACK)
 
 
 # ---------------------------------------------------------------- things of the islands, Guinea and the East
@@ -831,23 +857,35 @@ def cocoa(husk=GOLD, seeds=SILVER):
 
 
 def sandal_tree(fill=SILVER, leaf=BLACK):
-    """A white tree with a slender stem, two pairs of long boughs and dark leaves. 92 wide, 108 high."""
-    parts = [limb([(0, 0), (-.5, -34), (0, -70), (0, -90)], [7.500, 4.500, 3.800, 2.200])]
-    leaves = []
-    for pts in ([(0, -66), (14, -78), (30, -79), (43, -74)], [(0, -70), (18, -82), (32, -86), (41, -97)], [(0, -82), (8, -92), (17, -95), (23, -103)], [(18, -80), (30, -76), (38, -66), (42, -62)]):
+    """A white tree with a slender stem, boughs that bend like an S, and dark leaves that stand apart. 96 wide, 112 high."""
+    parts, leaves = [limb([(0, 2), (-.3, -28), (0, -56), (0, -88)], [6, 4.200, 4.400, 1.700])], []
+    boughs = (([(0, -52), (6, -66), (16, -71), (29, -67), (45, -74)], 3.600), ([(19, -70.500), (30, -79), (38, -80), (45, -90)], 1.900), ([(0, -66), (5, -79), (15, -85), (27, -98)], 3), ([(24, -68.500), (32, -61), (44, -58)], 1.500))
+    for pts, w in boughs:
         for s in (-1, 1):
             p = [(s * x, y) for x, y in pts]
-            parts.append(limb(p, [3.300, 2.200, 1.300, .6]))
-            line_ = fig.soft(p, 5)
-            for i in range(4, len(line_) - 1, 2):
-                a = math.degrees(math.atan2(line_[i + 1][1] - line_[i][1], line_[i + 1][0] - line_[i][0]))
-                leaves += [(*line_[i], a + 55), (*line_[i], a - 55)]
-            leaves.append((*line_[-1], math.degrees(math.atan2(line_[-1][1] - line_[-2][1], line_[-1][0] - line_[-2][0]))))
-    leaves += [(0, -90, -90), (0, -86, -45), (0, -86, -135)]
-    for x, y in ((14, 5), (9, 10), (3, 13)):
-        parts += [limb([(0, -6), (s * x * .4, -1), (s * x, y)], [5.500, 3.600, .8]) for s in (-1, 1)]
-    out = fused(parts, fill, .8)
-    return out + "".join(turned(blade(6.500, 1.900, leaf, "#aeb3bd"), a, x, y) for x, y, a in leaves)
+            parts.append(limb(p, [w * (1 - .8 * i / (len(p) - 1)) for i in range(len(p))]))
+            q, far = fig.soft(p, 8), 0
+            whole = sum(math.dist(a, b) for a, b in zip(q, q[1:]))
+            at = 20 if w > 2.500 else 7
+            for a, b in zip(q, q[1:]):
+                far += math.dist(a, b)
+                if far >= at and far < whole - 3:
+                    t = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+                    leaves += [(*b, t + 50), (*b, t - 50)]
+                    at += 6.300
+            leaves.append((*q[-1], math.degrees(math.atan2(q[-1][1] - q[-2][1], q[-1][0] - q[-2][0]))))
+    leaves += [(0, -88, -90), (0, -86, -42), (0, -86, -138), (0, -79, -38), (0, -79, -142)]
+    for pts, w in (([(0, -8), (4, 1), (11, 4), (18, 3), (20, 8)], 5), ([(0, -6), (2.500, 4), (8, 9), (12, 14)], 4)):
+        parts += [limb([(s * x, y) for x, y in pts], [w * (1 - .85 * i / (len(pts) - 1)) for i in range(len(pts))]) for s in (-1, 1)]
+    parts.append(limb([(0, -4), (.4, 6), (0, 15)], [4, 2.400, .5]))
+    out = fused(parts, fill, .8) + strokes([(-1, -4), (-1.200, -26), (-.8, -46)], [(1, -14), (.8, -34), (1.200, -50)], line=ink(fill), width=.35)
+    done = []
+    for x, y, a in leaves:  # none over another
+        u, v = x + 4 * math.cos(math.radians(a)), y + 4 * math.sin(math.radians(a))
+        if all(math.hypot(u - p, v - q) > 4 for p, q in done):
+            done.append((u, v))
+            out += turned(path("M0 0C1.800 -2.500 5 -2.800 8 0C5 2.800 1.800 2.500 0 0z", leaf, "#8d919c", .25) + path("M.6 0H6.500", line="#8d919c", width=.25), a, x, y)
+    return out
 
 
 def trophy(tie=BLUE):
@@ -907,21 +945,27 @@ def carrack(fill=BLACK, sail=RED, trim=SILVER, rope=BLACK, flag="", yards=None, 
 
 
 def bare_ship(fill=GOLD, streamer=SILVER):
-    """A ship with its sails tied up to the yards, silver streamers on three masts. 90 wide, 84 high."""
-    line = ink(fill)
-    out = "".join(path(f"M{x} {y}L{a} -10M{x} {y}L{b} -10", line=fill, width=.8) for x, y, a, b in ((-14, -52, -31, -2), (8, -57, -4, 20), (28, -46, 22, 38)))
-    out += path("M-14 -50L-42 -17M8 -56L-14 -34M28 -44L8 -34M28 -44L42 -20", line=fill, width=.8)
-    out += "".join(path(f"M{x - w} 0L{x - w * .3} {-h}M{x + w} 0L{x + w * .3} {-h}" + "".join(f"M{x - w * (1 - .7 * i / 9)} {-h * i / 9}H{x + w * (1 - .7 * i / 9)}" for i in range(1, 9)), line=fill, width=.6) for x, w, h in ((-14, 5, 46), (8, 5, 50)))
-    masts = "M-14 0V-60M8 0V-65M28 -8V-62M-33 -8L-47 -26M35 -16L46 -29"
-    out += path(masts, line=BLACK, width=2.300) + path(masts, line=fill, width=1.500)
-    for x, y, w in ((-14, -26, 19), (-14, -44, 10), (8, -27, 13), (8, -43, 11)):
-        out += path(f"M{x - w} {y - 1.200}H{x + w}V{y + .5}" + "".join(f"q{-w / 4} 3.600 {-w / 2} 0" for _ in range(4)) + "z", fill, width=.5)
-    out += path("M44 -58L14 -17L16.500 -15.500Q22 -19 22.500 -24Q28 -27 29 -33Q34 -36 35.500 -42Q41 -46 45.500 -56z", fill, width=.5)
-    out += "".join(path(f"M{x - 3.200} {y}H{x + 3.200}L{x + 2} {y + 4.500}H{x - 2}z", fill, width=.5) for x, y in ((-14, -40), (8, -40)))
-    out += piece(fill, [(-43, -12), (-32, -13)], [(-32, -13), (-26, 0), (-12, 6), (4, 4), (16, -6), (20, -18), (36, -19)], [(36, -19), (36, -11), (31, -7), (24, 6), (10, 18), (-6, 21), (-22, 15), (-34, 0)], [(-34, 0), (-37, -7), (-43, -12)], width=.8)
-    out += path("M-31 -8C-26 4 -14 11 -2 10C12 9 21 0 24 -8M23 -15H35M23 -11.500H33", line=line, width=.6) + "".join(rect(x, -18, 1.800, 2.500, BLACK, 0) for x in (24, 28, 32)) + "".join(circle(x, -10.500, .8, BLACK) for x in (-39, -36.500, -34))
-    for x, y in ((-14, -60), (8, -65), (28, -62)):
-        out += path(f"M{x} {y}C{x - 4} {y - 3.500} {x - 6} {y + 3} {x - 11} {y}C{x - 15} {y - 2.500} {x - 17} {y + 1.500} {x - 21} {y - 1}L{x - 19} {y + 2}L{x - 21} {y + 4}C{x - 16} {y + 5.500} {x - 14} {y + 2} {x - 10} {y + 4}C{x - 5} {y + 7} {x - 3} {y + 1} {x} {y + 4.500}z", streamer, width=.45)
+    """An old ship with a high poop, its sails tied up to the yards, shrouds with steps, silver streamers on three masts. 92 wide, 92 high."""
+    line, out = ink(fill), ""
+    deck = lambda x: -3
+    # ropes from the tops of the masts to the sides and to the bow
+    out += path("M-16 -54L-45 -22M-16 -54L-34 -9M9 -60L-16 -32M9 -60L-6 -4M9 -60L26 -12M30 -50L9 -36M30 -50L18 -5M30 -50L46 -21M-16 -54L2 -4M-30 -29L-38 -13M3 -29L-20 -6M22 -30L30 -14", line=fill, width=.7)
+    for x, w, h, foot in ((-16, 5.500, 44, 0), (9, 5.500, 49, 2)):
+        rungs = "".join(f"M{f(x - w * (1 - .75 * i / 11))} {f(foot - h * i / 11)}H{f(x + w * (1 - .75 * i / 11))}" for i in range(1, 11))
+        out += path(f"M{x - w} {foot}L{x - w * .25} {foot - h}M{x + w} {foot}L{x + w * .25} {foot - h}M{x - w * .5} {foot}L{x} {foot - h}M{x + w * .5} {foot}L{x} {foot - h}" + rungs, line=fill, width=.65)
+    masts = "M-16 2V-62M9 4V-68M30 -14V-60M-36 -10L-49 -29M37 -18L49 -32"
+    out += path(masts, line=BLACK, width=2.700) + path(masts, line=fill, width=1.700)
+    for x, y, w in ((-16, -28, 17), (-16, -45, 11), (9, -29, 14), (9, -46, 12)):  # yards with a tied sail
+        out += path(f"M{x - w} {y - 1.400}H{x + w}V{y + .6}" + "".join(f"q{-w / 5} 3.800 {-w * 2 / 5} 0" for _ in range(5)) + "z", fill, width=.5) + path(f"M{x - w} {y + .6}H{x + w}", line=line, width=.4)
+        out += circle(x - w, y - .4, .9, fill, .4, BLACK) + circle(x + w, y - .4, .9, fill, .4, BLACK)
+    out += path("M48 -60L13 -13L15 -11.500L19 -14.500Q22.500 -17 22.500 -21.500Q28 -23.500 28.500 -29Q34 -31 34.500 -36.500Q40 -39 40.500 -45Q46 -48 49.500 -58.500z", fill, width=.55) + path("M49 -59.500L15 -12", line=line, width=.5)
+    out += "".join(path(f"M{x - 3.800} {y}H{x + 3.800}L{x + 2.300} {y + 5}H{x - 2.300}z", fill, width=.55) + path(f"M{x - 3} {y + 1.700}H{x + 3}M{x - 1.500} {y}V{y + 5}M{x + 1.500} {y}V{y + 5}", line=line, width=.35) for x, y in ((-16, -41), (9, -42)))
+    # hull: a bow with a beak, a deep belly, a poop with windows
+    out += piece(fill, [(-47, -16), (-38, -14), (-31, -13)], [(-31, -13), (-28, -3), (-20, 4), (-6, 6.500), (8, 4), (17, -4), (20, -15)], [(20, -15), (21, -24), (30, -23), (42, -25)], [(42, -25), (42.500, -16), (40, -12)], [(40, -12), (36, 2), (26, 14), (10, 21), (-6, 22.500), (-22, 18), (-32, 8), (-38, -4)], [(-38, -4), (-42, -9), (-47, -16)], width=.85)
+    out += strokes([(-34, -8), (-29, 4), (-18, 11.500), (-4, 13), (12, 10), (23, 1), (28, -11)], [(-36, -4), (-30, 9), (-18, 16), (-4, 18), (12, 15), (26, 6), (33, -10)], line=line, width=.6) + path("M20.500 -15H41M21 -12.500H40M20.500 -21.800H42", line=line, width=.6)
+    out += "".join(path(f"M{x} -15.300V-19a1.500 1.500 0 0 1 3 0V-15.300z", "#3d2a00", width=.35) for x in (23, 27.500, 32, 36.500)) + "".join(circle(x, y, .95, "#3d2a00", 0) for x, y in ((-41, -12.500), (-37.500, -11.500), (-34, -10.500)))
+    for x, y, s in ((-16, -62, 1), (9, -68, 1), (30, -60, 1)):  # streamers that split into two tails
+        out += path(f"M{x} {y}C{x - 4} {y - 3.500} {x - 6} {y + 3} {x - 11} {y}C{x - 15} {y - 2.500} {x - 17} {y + 2} {x - 24} {y - 2}C{x - 20} {y + 1.500} {x - 17} {y + 3} {x - 14} {y + 3}C{x - 17} {y + 4.500} {x - 20} {y + 4} {x - 22} {y + 7}C{x - 17} {y + 6} {x - 14} {y + 6.500} {x - 10} {y + 4.500}C{x - 5} {y + 7} {x - 3} {y + 1.500} {x} {y + 5}z", streamer, width=.45) + circle(x, y - .8, 1.100, fill, .4, BLACK)
     return out
 
 
@@ -1251,3 +1295,58 @@ def saint_martin():
     out += path("M-6 -91C-10 -91 -10 -97 -6 -97C-6 -101 0 -101.500 2 -99C5 -101 10 -98 9 -94C12 -92 11 -87 8 -86.500C6 -86 5.500 -88 6 -90C2 -93.500 -2 -93.500 -6 -91z", BLUE, width=.6) + path("M-5 -93.500Q0 -97 5 -94Q8 -91.500 8 -88", line=light(BLUE), width=.5)
     out += path("M-18.200 -70V-3L-17 1L-15.800 -3V-70z", SILVER, width=.5) + path("M-22 -71H-12V-69H-22z", GOLD, width=.5) + path("M-18 -71V-81H-16V-71z", GOLD, width=.45) + circle(-17, -82.500, 1.900, GOLD, .5, BLACK) + circle(-17, -76, 2.300, SKIN, .45, BLACK)
     return out
+
+
+def plume(n, w, fill=BLACK, line=BLACK, bend=0, width=.4, rib=None):
+    """A feather that hangs down from 0, 0 and bends to a side."""
+    out = path(f"M{f(-w * .3)} 0C{f(-w * .9 + bend * .2)} {f(n * .35)} {f(-w * .7 + bend * .7)} {f(n * .75)} {f(bend)} {f(n)}C{f(w * .7 + bend * .7)} {f(n * .8)} {f(w * .9 + bend * .2)} {f(n * .4)} {f(w * .3)} 0z", fill, line, width)
+    return out + (path(f"M0 {f(n * .12)}Q{f(bend * .25)} {f(n * .5)} {f(bend * .8)} {f(n * .86)}", line=rib, width=.3) if rib else "")
+
+
+def tall_pelican(fill=GOLD, blood=RED):
+    """In her piety, to the right: wings raised high behind her, the neck bent to her breast, three young in the nest. 42 wide, 62 high."""
+    line, out = ink(fill), ""
+    for bx, k in ((3, .86), (-2, 1)):  # the far wing, then the near one
+        wing = ""
+        for i in range(9):
+            wing += turned(plume(30 - i * 1.300, 2.500, fill, BLACK, -3.500, .45, line), 178 - i * 13, -4 - i * .8, -13 + i * 2)
+        for i in range(7):
+            wing += turned(plume(17 - i * .7, 2.500, fill, BLACK, -2.500, .4), 172 - i * 15, -3 - i * .6, -11 + i * 2)
+        out += group(wing, bx, 0, k)
+    out += piece(fill, [(2, -16), (8, -9), (9, 1), (5, 11)], [(5, 11), (-4, 14), (-12, 10)], [(-12, 10), (-11, 0), (-7, -10), (2, -16)], width=.6)
+    out += path("".join(f"M{f(x - 1.300)} {f(y)}q1.300 2 2.600 0" for y in range(-8, 11, 3) for x in ([-5, -1.500, 2, 5.500] if y % 2 else [-7, -3.300, .3, 3.800])), line=line, width=.4)
+    out += tube([(0, -10), (-2, -20), (1, -29), (8, -32.500), (12.500, -28)], [10, 6, 5, 5.500, 5.500], fill, .55)[0]
+    out += path("M9.500 -30.500C14.500 -32 16 -27.500 14 -22L8 -7L6.500 -8C8 -14 9 -19 9.500 -24z", fill, width=.5) + path("M11.800 -26L7.500 -9", line=line, width=.4) + circle(11.500, -29.300, .9, WHITE, .3, BLACK) + circle(11.700, -29.200, .4, BLACK)
+    out += path("M7 -7.500L6 -4M8 -6.500L8.500 -3M6.500 -6L4 -4.500", line=blood, width=.9)
+    for x in (-7, 1, 9):  # the young look up
+        out += piece(fill, [(x - 2.500, 14), (x - 2.200, 7), (x, 3.500), (x + 2, 6), (x + 2.500, 14)], [(x + 2.500, 14), (x - 2.500, 14)], width=.45) + path(f"M{x - .8} 4.500L{x + 1} -.5L{x + 1.800} 5z", fill, width=.4) + circle(x + .2, 6, .5, BLACK)
+    nest = path("M-15 11C-9 14 10 14 17 10.500C17 17 13 23 1 23.500C-10 23 -15 17.500 -15 11z", fill, width=.6)
+    r = random.Random(4)
+    nest += strokes(*[[(x, y), (x + 3.500, y + r.uniform(-2, 2)), (x + 7, y + r.uniform(-1.500, 1.500))] for y, a, b in ((14.500, -14, 9), (17, -13, 8), (19.500, -10, 6), (21.500, -6, 2)) for x in [a + i * 3.300 for i in range(int((b - a) / 3.300) + 1)]], line=line, width=.55)
+    return out + nest
+
+
+def tall_pelican(fill=GOLD, blood=RED):
+    """In her piety, to the right: wings raised high behind her, the neck bent to her breast, three young in the nest. 34 wide, 66 high."""
+    line, out = ink(fill), ""
+    for bx, by, k in ((4.500, -1, .94), (-1, 0, 1)):  # the far wing, then the near one
+        wing = ""
+        for i in range(9):  # long feathers that rise and bend forward at their ends
+            wing += turned(plume(33 - i * 1.500, 3.300, fill, BLACK, 5, .45, line), 172 - i * 4.500, -3 - i * 1.150, -13 + i * 2.500)
+        for i in range(7):
+            wing += turned(plume(18 - i, 3.300, fill, BLACK, 3, .4), 168 - i * 6, -2 - i * 1.100, -11 + i * 2.700)
+        for i in range(5):
+            wing += turned(plume(9, 3, fill, BLACK, 1.500, .4), 164 - i * 8, -1 - i * 1.300, -8 + i * 3)
+        out += group(wing, bx, by, k)
+    out += piece(fill, [(2, -16), (8, -9), (9, 1), (5, 11)], [(5, 11), (-4, 14), (-11, 10)], [(-11, 10), (-10, 0), (-6, -10), (2, -16)], width=.6)
+    out += path("".join(f"M{f(x - 1.300)} {f(y)}q1.300 2 2.600 0" for y in range(-8, 11, 3) for x in ([-5, -1.500, 2, 5.500] if y % 2 else [-7, -3.300, .3, 3.800])), line=line, width=.4)
+    out += tube([(0, -10), (-1.500, -20), (1, -30), (7.500, -34), (12, -29.500)], [11, 7.500, 6, 6, 6], fill, .55)[0]
+    out += path("".join(f"M{x} {y}q.9 1.400 1.800 0" for x, y in ((-2, -14), (1, -15), (-3, -19), (0, -20), (-2.500, -24), (0, -28), (3, -32))), line=line, width=.4)
+    out += path("M9 -31.500C14.500 -33 16 -28.500 14 -23L8 -7L6.500 -8C8 -14 9 -19 9.300 -25z", fill, width=.5) + path("M11.600 -27L7.500 -9", line=line, width=.4) + circle(11, -30.500, 1, WHITE, .3, BLACK) + circle(11.200, -30.400, .5, BLACK)
+    out += path("M7 -7.500L6 -4M8 -6.500L8.500 -3M6.500 -6L4 -4.500", line=blood, width=.9)
+    for x in (-7, 1, 9):  # the young look up
+        out += piece(fill, [(x - 2.500, 14), (x - 2.200, 7), (x, 3.500), (x + 2, 6), (x + 2.500, 14)], [(x + 2.500, 14), (x - 2.500, 14)], width=.45) + path(f"M{x - .8} 4.500L{x + 1} -.5L{x + 1.800} 5z", fill, width=.4) + circle(x + .2, 6, .5, BLACK)
+    nest = path("M-15 10C-9 13.500 10 13.500 17 9.500C18 20 13 28 1 28.500C-10 28 -16 20 -15 10z", fill, width=.6)
+    r = random.Random(4)
+    nest += strokes(*[[(x, y), (x + 3.500, y + r.uniform(-2.500, 2.500)), (x + 7, y + r.uniform(-2, 2))] for y, a, b in ((13.500, -14, 9), (16.500, -13.500, 9), (19.500, -13, 8), (22.500, -10, 6), (25.500, -7, 2)) for x in [a + i * 3 for i in range(int((b - a) / 3) + 1)]], line=line, width=.6)
+    return out + nest

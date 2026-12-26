@@ -50,4 +50,4 @@ def check(name, listed, folder, kinds, strangers, lengths):
 
 
 check("FlagsRevampTowns", "towns.json", "towns", {"municipality", "parish"}, ("PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX", "AO-NLIS"), {"parish": 9})
-check("FlagsRevampOverseasTowns", "overseas.json", "towns-overseas", {"city", "town", "village"}, ("AO-LUA", "AO-ZZZZ", "MZ-L", "MZ", "PT-1512", "GB-ENG"), {"city": 7})
+check("FlagsRevampOverseasTowns", "overseas.json", "towns-overseas", {"city", "town", "village", "territory"}, ("AO-LUA", "AO-ZZZZ", "MZ-L", "MZ", "PT-1512", "GB-ENG"), {"city": 7})
