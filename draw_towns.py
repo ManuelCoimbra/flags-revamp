@@ -100,7 +100,7 @@ def wreath(r, n, long, broad):
     return out
 
 
-LEAF, BRONZE = "#134f1d", "#c4921d"  # the collar is of old gold
+LEAF, BRONZE = "#174313", "#b3861c"  # the collar is of old gold
 
 
 def ringed(r, broad):
@@ -109,22 +109,23 @@ def ringed(r, broad):
 
 def link_wreath():
     """A wreath of oak with a sword across it; round the middle, 10 wide."""
-    sword = path("M-.6 -6.500L0 -7.500L.6 -6.500V3.300H-.6z", SILVER, width=.35) + path("M-2 3.200H2V4.200H.6V6.500H-.6V4.200H-2z", GOLD, width=.35)
-    return ringed(3.6, 1.9) + wreath(3.6, 9, 3.7, 1.35) + f'<g transform="rotate(52)">{sword}</g>'
+    sword = path("M-.45 -6.700L0 -7.600L.45 -6.700V3.300H-.45z", SILVER, width=.3) + path("M-1.700 3.200H1.700V4H.45V6.200H-.45V4H-1.700z", GOLD, width=.3)
+    veins = "".join(circle(3.9 * math.cos(math.radians(a)), 3.9 * math.sin(math.radians(a)), .42, BRONZE, .22) for a in range(15, 375, 45))
+    return ringed(3.8, 2.2) + wreath(3.8, 12, 3, 1.15) + veins + f'<g transform="rotate(52)">{sword}</g>'
 
 
 def link_tower():
     """A tower of old gold, 9 wide."""
-    out = path("M-3.700 4.900L-3.300 -1.600H-4.500V-5.300H-2.700V-3.900H-.9V-5.300H.9V-3.900H2.700V-5.300H4.500V-1.600H3.300L3.700 4.900z", BRONZE, width=.65)
+    out = path("M-3.700 4.900L-3.300 -1.600H-4.500V-5.300H-2.700V-3.900H-.9V-5.300H.9V-3.900H2.700V-5.300H4.500V-1.600H3.300L3.700 4.900z", "#cfa02a", width=.65)
     return out + path("M-3.300 -1.600H3.300M-3.400 .2H3.400M-3.500 1.900H3.500M-3.600 3.500H3.600M-1.300 -1.600V.2M1.300 -1.600V.2M-2.400 .2V1.900M2.400 .2V1.900M0 .2V1.900M-2 1.900V3.500M2 1.900V3.500", width=.42) \
         + path("M-1.100 4.900V3a1.100 1.100 0 0 1 2.200 0V4.900z", "#1b4fb0", width=.3)
 
 
 def link_knot():
     """A knot of old gold between two of the others, 9 high."""
-    out = "".join(circle(a, b, 1.7, BRONZE, .6) + circle(a, b, .55, BLACK) for a, b in ((-2.5, -2.3), (2.5, -2.3), (-2.5, 2.3), (2.5, 2.3)))
-    out += path("M-1.200 -4.600H1.200L1.900 0L1.200 4.600H-1.200L-1.900 0z", BRONZE, width=.6) + circle(0, 0, 2.2, "#8f6812", .6) + circle(0, 0, .95, "#f0c95a", .35)
-    return out + path("M-.8 -3.700H.8M-.9 -2.900H.9M-.8 3.700H.8M-.9 2.900H.9", width=.35)
+    out = "".join(circle(a, b, 1.75, BRONZE, .6) + circle(a, b, 1.05, "none", .35) + circle(a, b, .45, BLACK) for a, b in ((-2.5, -2.3), (2.5, -2.3), (-2.5, 2.3), (2.5, 2.3)))
+    out += path("M-1.200 -4.600H1.200L1.900 0L1.200 4.600H-1.200L-1.900 0z", BRONZE, width=.55) + circle(0, 0, 2.1, "#7d5a10", .55) + circle(0, 0, 1.4, BRONZE, .35) + circle(0, 0, .6, "#f0c95a", .3)
+    return out + path("M-.8 -3.900H.8M-.9 -3.300H.9M-1 -2.700H1M-.8 3.900H.8M-.9 3.300H.9M-1 2.700H1M-4 -.5L-2.300 -.2M-4 .5L-2.300 .2M4 -.5L2.300 -.2M4 .5L2.300 .2", width=.35)
 
 
 def collar():
@@ -136,26 +137,29 @@ def collar():
         length.append(length[-1] + math.dist(a, b))
     chain = "M" + "L".join(f"{f(a)} {f(b)}" for a, b in points)
     half = path(chain, line=BLACK, width=2.4) + path(chain, line=BRONZE, width=1.2)
-    order, n = (link_wreath, link_knot, link_tower, link_knot), 14
+    order, n = (link_wreath, link_knot, link_tower, link_knot), 16
     for i in range(n):
         at = length[-1] * (1 - (i + 1.35) / (n + .9))
         k = next(k for k, v in enumerate(length) if v >= at)
         (x, y), (x0, y0) = points[k], points[max(0, k - 1)]
-        half += f'<g transform="translate({f(x)} {f(y)}) rotate({f(math.degrees(math.atan2(y - y0, x - x0)) - 90)}) scale(.98)">{order[i % 4]()}</g>'
+        half += f'<g transform="translate({f(x)} {f(y)}) rotate({f(math.degrees(math.atan2(y - y0, x - x0)) - 90)}) scale(.88)">{order[i % 4]()}</g>'
     return half + group(half, 0, 0, -1, 1) + group(badge(), 0, 138)
 
 
 def badge():
-    """A star on a wreath below a tower: 28 wide, around 0, 0."""
+    """A star with one point down on a wreath, below a small tower: 30 wide, around 0, 0."""
     out = path("M-3 -14.500A3 3 0 1 1 3 -14.500", line=BLACK, width=2) + path("M-3 -14.500A3 3 0 1 1 3 -14.500", line=BRONZE, width=1.1)
-    out += group(ringed(9.6, 5), 0, 1.5) + group(wreath(10.6, 17, 5.4, 2), 0, 1.5) + group(wreath(7.6, 12, 5, 2), 0, 1.5)
-    out += group(link_tower(), 0, -11.5, .95)
-    points = [(12.6 * math.cos(math.radians(a)), 1.5 + 12.6 * math.sin(math.radians(a))) for a in range(-90, 270, 72)]
-    out += path(star(5, 12.4, 5), WHITE, width=.55, more=' transform="translate(0 1.500)"')
-    out += path("".join(f"M0 1.500L{f(a)} {f(b)}" for a, b in points), line=SHADE, width=.5)
-    out += "".join(circle(a * 1.05, b * 1.05, 1.15, GOLD, .4) for a, b in points)
-    out += circle(0, 1.5, 5.4, "#1747a6", .5) + circle(0, 1.5, 3.7, GOLD, .4) + path("M-.5 -1.300V4H.5V-1.300zM-1.700 2.300H1.700", BLACK, width=.3)
-    return out
+    out += group(ringed(9.4, 5.6), 0, 1.5) + group(wreath(11, 20, 4.4, 1.6), 0, 1.5) + group(wreath(8, 15, 4.2, 1.6), 0, 1.5)
+    at = lambda r, a: (r * math.cos(math.radians(a)), 1.5 + r * math.sin(math.radians(a)))
+    out += "".join(circle(*at(9.6, a), .75, BRONZE, .35) for a in range(-90, 270, 24) if (a + 90) % 72)
+    out += group(link_tower(), 0, -9.8, .8)
+    points = [at(14.6, a) for a in range(90, 450, 72)]
+    out += path(star(5, 13, 4.6, 90), WHITE, width=.5, more=' transform="translate(0 1.500)"')
+    for a, b in points:  # a rod of gold on every arm, with a bud at its end
+        out += path(f"M0 1.500L{f(a)} {f(b)}", line=BLACK, width=1) + path(f"M0 1.500L{f(a)} {f(b)}", line=GOLD, width=.5) + circle(a, b, 1.05, GOLD, .4)
+    out += circle(0, 1.5, 5.3, BRONZE, .5) + circle(0, 1.5, 4.5, "#1747a6", .4) + circle(0, 1.5, 3, "#24210f", .4)
+    out += path("".join(f"M{f(at(3.4, a)[0])} {f(at(3.4, a)[1])}L{f(at(4.1, a)[0])} {f(at(4.1, a)[1])}" for a in range(0, 360, 30)), line=GOLD, width=.35)
+    return out + path("M0 -.9L.8 .6V1.300H1.500V2H.8V3.100L0 4L-.8 3.100V2H-1.500V1.300H-.8V.6z", GOLD, width=.2)
 
 
 def polar(cy, angle, r, down=False):
@@ -298,17 +302,24 @@ def quinas(scale=1, old=False):
     return group(out, 0, 0, scale)
 
 
-def santiago(fill, line=BLACK, scale=1, blade=36):
+def santiago(fill, line=BLACK, scale=1, blade=44):
     """The cross of Saint James: thin, its three arms end in a point between two hooks, and the foot is a blade."""
-    side = "C1.250 -11.800 2.800 -13 4.300 -12.400C5.800 -11.800 5.700 -10 4.300 -9.600C6.900 -8.900 8.100 -11 7.400 -13.300C6.900 -15.200 4.500 -16.400 2.700 -18.200C1.500 -19.400 .6 -20.700 0 -22.500"
-    numbers = [float(v) for v in re.findall(r"-?[\d.]+", side)]
-    points = [(1.25, -9.5), *zip(numbers[::2], numbers[1::2])]
-    back = [(-x, y) for x, y in points][::-1]
-    arm = lambda t: "".join(("C" if i % 3 == 0 else " ") + t(p) for i, p in enumerate(points[1:] + back[1:]))
-    turned = lambda c, s, k=1: lambda p: f"{f((p[0] * c - p[1] * s) * k)} {f((p[0] * s + p[1] * c) * k)}"
-    up, right, left = turned(1, 0), turned(0, 1, .8), turned(0, -1, .8)
-    d = f"M{up(points[0])}{arm(up)}L-1.250 -1.250L{left(points[0])}{arm(left)}L-1.250 1.250V7C-1.250 9 -2.500 10 -4 11L0 {blade}L4 11C2.500 10 1.250 9 1.250 7V1.250L{right(points[0])}{arm(right)}L1.250 -1.250z"
-    return group(path(d, fill, line, .6), 0, 0, scale)
+    top = "L1.200 -10.500C1.400 -12.600 2.900 -13.500 4.200 -12.700C5.300 -12 5.200 -10.600 4.100 -9.200C6.600 -9.900 8.300 -12.200 7.600 -15C6.900 -17.500 3.900 -18.900 2.200 -21C1.100 -22.400 .5 -23.700 0 -25"
+    end = "L1.200 -9.800C1.700 -11.300 2.900 -11.700 3.900 -10.900C4.900 -10 5 -8.700 4.400 -7.200C6.100 -8.300 6.800 -10.400 6.200 -12.200C5.500 -14.100 3.500 -14.700 1.600 -14C2.700 -15.300 2.900 -17 2.300 -18.700C1.700 -20.300 .8 -21.500 0 -22.700"
+
+    def arm(shape, turned):
+        """Out along one side of an arm, and back along the other."""
+        numbers = [float(v) for v in re.findall(r"-?[\d.]+", shape)]
+        points = list(zip(numbers[::2], numbers[1::2]))
+        back = [(-x, y) for x, y in points[:-1]][::-1]
+        n = len(points) - 1
+        curves = "".join(("C" if i % 3 == 0 else " ") + turned(p) for i, p in enumerate(points[1:] + back))
+        assert n % 3 == 0
+        return f"L{turned(points[0])}{curves}"
+
+    turned = lambda c, s: lambda p: f"{f(p[0] * c - p[1] * s)} {f(p[0] * s + p[1] * c)}"
+    d = f"M1.200 -1.200{arm(top, turned(1, 0))}L-1.200 -1.200{arm(end, turned(0, -1))}L-1.200 1.200V7C-1.200 8.500 -2.800 9.600 -5.200 10.300L0 {blade}L5.200 10.300C2.800 9.600 1.200 8.500 1.200 7V1.200{arm(end, turned(0, 1))}z"
+    return group(path(d, fill, line, .5), 0, 0, scale)
 
 
 def stones(x0, x1, y0, y1, step=3.3, brick=5.6, line="#3f4552", width=.3):
@@ -401,7 +412,11 @@ def bracket(metal):
 
 def tower_of_braga(metal, light):
     """A round tower with pointed merlons, a window in two and two slits. On 0, 0; 20 high for each 7 wide."""
-    out = corbelled(19, 58, metal, 5, 2.6, 12, True, step=2.5, brick=4.4) + path("M-9.500 -49H9.500M-12 -51.500V-46.500M-7 -51.500V-46.500M-2.500 -51.500V-46.500M2.500 -51.500V-46.500M7 -51.500V-46.500M12 -51.500V-46.500", width=.5)
+    w = 9.6
+    out = path(f"M{-w} 0V-52{battlement(-w, w, -52, 6, 3.4, True)}V0z", metal, width=.6) + stones(-w, w, -52, 0, step=2.5, brick=4.4)
+    # a ledge that sticks out on both sides, with two brackets under it
+    out += path(f"M{f(-w - 2.8)} -48.200H{f(w + 2.8)}V-46.600H{f(w + .8)}L{f(w)} -44.600H{f(-w)}L{f(-w - .8)} -46.600H{f(-w - 2.8)}z", metal, width=.5) + path(f"M{f(-w)} -46.600H{f(w)}", width=.4)
+    out += rect(-7.6, -48.8, 1.7, 3.6, metal, .45) + rect(5.9, -48.8, 1.7, 3.6, metal, .45)
     pair = path("M-3.700 0V-8.500A1.700 1.700 0 0 1 -.3 -8.500V0zM.3 0V-8.500A1.700 1.700 0 0 1 3.700 -8.500V0z", light, width=.5)
     return out + rect(-4.4, -42.5, 8.8, 11.5, metal, .5) + group(pair, 0, -31.4) + rect(-.8, -28, 1.6, 5.4, light, .35) + rect(-.8, -19, 1.6, 6.8, light, .35)
 
@@ -463,21 +478,21 @@ GREEN_SEA, WATER = (SILVER, GREEN), (GREEN, SILVER)
 
 def sesimbra():
     a = Arms(PURPLE_, 4, "VILA DE SESIMBRA").add(shore(75), span=(0, 100)).add(castle_of_sesimbra(SILVER, BLACK), 50, 83.5)
-    a.add(santiago(PURPLE_, scale=.66, blade=56), 50, 34)
+    a.add(santiago(PURPLE_, scale=.46, blade=80), 50, 34)
     for x in (20, 80):
         a.add(crescent(GOLD), x, 15.5, 1.7)
     return rect(0, 0, W, H, WHITE) + a.add(sea(5, WATER, 82), span=(0, 100)).draw()
 
 
 def quinta_do_conde():
-    a = Arms(SILVER, 4, "QUINTA DO CONDE").add(santiago(RED), 50, 25, .98)
+    a = Arms(SILVER, 4, "QUINTA DO CONDE").add(santiago(RED), 50, 24.5, .8)
     a.add(fig.raven(), 30, 66, 1.12).add(fig.raven(), 70, 66, 1.12, True)
     return quarterly(GREEN, WHITE) + a.add(fig.coronet(GREEN), 50, 91, .95).draw()
 
 
 def azeitao():
     a = Arms(GOLD, 4, "AZEITÃO\nSÃO LOURENÇO E SÃO SIMÃO", scroll=SILVER)
-    a.add(fig.olive_branches()).add(santiago(RED, scale=.72), 50, 38)
+    a.add(fig.olive_branches()).add(santiago(RED, scale=0.59), 50, 38)
     for x in (35, 65):
         a.add(fig.grapes(), x, 64, 1.12)
     return quarterly(WHITE, GREEN) + a.draw()
@@ -492,13 +507,13 @@ def setubal():
     a.add(rect(0, 0, 100, 29, GOLD) + path("M0 29H100", width=1))
     a.add(scallop(PURPLE_), 50, 14.5, 1.08)
     for x in (17, 83):
-        a.add(santiago(PURPLE_, scale=.42, blade=38), x, 11.5)
+        a.add(santiago(PURPLE_, scale=0.344, blade=46), x, 11.5)
     return gyronny(PURPLE_, WHITE) + a.draw()
 
 
 def lisboa():
     a = Arms(GOLD, 5, "MUI NOBRE E|SEMPRE LEAL|CIDADE DE LISBOA", GOLD, collar=True)
-    a.add(fig.ship(), 50, 76.5)
+    a.add(fig.ship(), 50, 80)
     return gyronny(WHITE, BLACK, old=True) + a.add(sea(7, WATER, 78), span=(0, 100)).draw()
 
 
