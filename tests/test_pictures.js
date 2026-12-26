@@ -16,14 +16,19 @@ const dist = path.join(__dirname, '../dist'), types = { '.html': 'text/html', '.
       await face(`T ${name}`, `towns/${name}.woff2`).catch(() => {});
       const tag = c => '\u{1f3f4}' + [...c.replace('-', '').toLowerCase()].map(x => String.fromCodePoint(0xE0000 + x.charCodeAt())).join('') + '\u{e007f}';
       const draw = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); f(x); return x.getImageData(0, 0, w, h).data };
-      for (const [code, [[x, y, w, h]]] of Object.entries(pack.flags)) {
-        const W = 320, H = Math.round(W * h / w), size = W / w * 2048, text = !code.includes('-') && code.length > 2 ? String.fromCodePoint(...code.split('_').map(v => parseInt(v, 16))) : code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join('') : tag(code);
+      const differ = async (code, [x, y, w, h], W) => {
+        const H = Math.round(W * h / w), size = W / w * 2048, text = !code.includes('-') && code.length > 2 ? String.fromCodePoint(...code.split('_').map(v => parseInt(v, 16))) : code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join('') : tag(code);
         const blob = await PICTURE.make(code, code, 'png', W), image = await createImageBitmap(blob), one = draw(W, H, c => c.drawImage(image, 0, 0, W, H));
         await document.fonts.load(`20px "Flags Revamp"`, text); const family = TREE.apart.includes(code) || (code.length > 6 && code.includes('-')) ? `"T ${name}"` : '"Flags Revamp"', two = draw(W, H, c => { c.font = `${size}px ${family}`; c.fillStyle = '#000'; c.fillText(text, -x * W / w, -y * W / w) });
         // in squares of 8 by 8 points: thin lines may be a little softer in one of them
         const mean = d => { const s = new Float32Array(Math.ceil(W / 8) * Math.ceil(H / 8) * 4); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) for (let c = 0; c < 3; c++) s[((j >> 3) * Math.ceil(W / 8) + (i >> 3)) * 4 + c] += d[(j * W + i) * 4 + c] / 64; return s }, a = mean(one), b = mean(two);
         let sum = 0; for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]);
-        if (sum / a.length > 4) out.push(`${code} ${(sum / a.length).toFixed(1)}`);
+        return sum / a.length;
+      };
+      for (const [code, [box]] of Object.entries(pack.flags)) {
+        let much = await differ(code, box, 320);
+        if (much > 4) much = await differ(code, box, 1280);  // a flag full of fine figures is all soft edges when small
+        if (much > 4) out.push(`${code} ${much.toFixed(1)}`);
       }
       return out;
     }, name));

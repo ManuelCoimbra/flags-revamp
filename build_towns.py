@@ -140,7 +140,14 @@ def cached(path):
     width, shapes = town(path)
     heavy = sum(len(g.coordinates) for _, g in shapes) > 40000  # without colour, a coarser outline will do; the finer one takes minutes
     plain = thinner((width, shapes, TTGlyphPen(None).glyph()), least=20, off=2)[1] if heavy else shapes
-    result = width, shapes, patient(plain, round(width) + 2 * SIDE)
+    for off in (0, 1, 2, 3):  # where the outlines cannot be joined as they are, coarser ones can
+        try:
+            art = thinner((width, plain, TTGlyphPen(None).glyph()), 0, 20, off)[1] if off else plain
+            result = width, shapes, patient(art, round(width) + 2 * SIDE)
+            break
+        except pathops.PathOpsError:
+            if off == 3:
+                raise
     kept.parent.mkdir(exist_ok=True)
     kept.write_bytes(pickle.dumps(result))
     return result

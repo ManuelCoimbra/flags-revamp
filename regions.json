@@ -991,6 +991,12 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Corsica.svg"
  },
+ "FR-973": {
+  "name": "French Guiana",
+  "commons": "Flag of French Guiana",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_French_Guiana.svg"
+ },
  "FR-ARA": {
   "name": "Auvergne-Rhône-Alpes",
   "commons": "Flag of the region Auvergne-Rhône-Alpes",
@@ -1011,9 +1017,9 @@
  },
  "FR-IDF": {
   "name": "Île-de-France",
-  "commons": "IDF flag",
+  "commons": "Cultural flag of Île-de-France",
   "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:IDF_flag.svg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cultural_flag_of_Île-de-France.svg"
  },
  "FR-NAQ": {
   "name": "Nouvelle-Aquitaine",
@@ -1029,9 +1035,21 @@
  },
  "FR-PDL": {
   "name": "Pays-de-la-Loire",
-  "commons": "Flag of the Region of Pays de la Loire",
+  "commons": "Cultural flag of Pays-de-la-Loire",
   "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Region_of_Pays_de_la_Loire.svg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cultural_flag_of_Pays-de-la-Loire.svg"
+ },
+ "GB-ABD": {
+  "name": "Aberdeenshire",
+  "commons": "Flag of Aberdeenshire",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Aberdeenshire.svg"
+ },
+ "GB-BKM": {
+  "name": "Buckinghamshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/buckinghamshire-flag/"
  },
  "GB-CAM": {
   "name": "Cambridgeshire",
@@ -1044,6 +1062,12 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Derbyshire_flag.svg"
  },
+ "GB-DUR": {
+  "name": "Durham",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/county-durham-flag/"
+ },
  "GB-ELN": {
   "name": "East Lothian",
   "commons": "Flag of East Lothian",
@@ -1055,6 +1079,47 @@
   "commons": "Flag of Essex",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Essex.svg"
+ },
+ "GB-GLS": {
+  "name": "Gloucestershire",
+  "drawing": "ours",
+  "description": "UK Flag Registry, 2008, the Severn Cross: blue edged cream on green"
+ },
+ "GB-HAM": {
+  "name": "Hampshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/hampshire-flag/"
+ },
+ "GB-HEF": {
+  "name": "Herefordshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/herefordshire-flag/"
+ },
+ "GB-HRT": {
+  "name": "Hertfordshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/hertfordshire-flag/"
+ },
+ "GB-KEN": {
+  "name": "Kent",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/kent-flag/"
+ },
+ "GB-LAN": {
+  "name": "Lancashire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/lancashire-flag/"
+ },
+ "GB-LEC": {
+  "name": "Leicestershire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/leicestershire-flag/"
  },
  "GB-LIN": {
   "name": "Lincolnshire",
@@ -1080,17 +1145,95 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Northamptonshire.svg"
  },
+ "GB-NTT": {
+  "name": "Nottinghamshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/nottinghamshire-flag/"
+ },
+ "GB-OXF": {
+  "name": "Oxfordshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/oxfordshire-flag/"
+ },
  "GB-RUT": {
   "name": "Rutland",
   "commons": "Flag of Rutland",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Rutland_County_Flag.svg"
  },
+ "GB-SFK": {
+  "name": "Suffolk",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/suffolk-flag/"
+ },
+ "GB-SHR": {
+  "name": "Shropshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/shropshire-flag/"
+ },
+ "GB-SOM": {
+  "name": "Somerset",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/somerset-flag/"
+ },
+ "GB-STS": {
+  "name": "Staffordshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/staffordshire-flag/"
+ },
+ "GB-WAR": {
+  "name": "Warwickshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/warwickshire-flag/"
+ },
+ "GB-WIL": {
+  "name": "Wiltshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/wiltshire-flag/"
+ },
  "GB-WOR": {
   "name": "Worcestershire",
   "commons": "Flag of Worcestershire",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Worcestershire.svg"
+ },
+ "GB-XBA": {
+  "name": "Banffshire",
+  "commons": "Flag of Banffshire",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Banffshire.svg"
+ },
+ "GB-XBD": {
+  "name": "Bedfordshire",
+  "commons": "Flag of Bedfordshire",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bedfordshire_County_Flag.svg"
+ },
+ "GB-XBE": {
+  "name": "Berkshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/berkshire-flag/"
+ },
+ "GB-XBW": {
+  "name": "Berwickshire",
+  "commons": "Flag of Berwickshire",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Berwickshire.svg"
+ },
+ "GB-XCH": {
+  "name": "Cheshire",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/cheshire-flag/"
  },
  "GB-XCU": {
   "name": "Cumberland",
@@ -1116,11 +1259,22 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Middlesex.svg"
  },
+ "GB-XSU": {
+  "name": "Sutherland",
+  "drawing": "ours",
+  "description": "UK Flag Registry, 2018: a black saltire over a black cross on white, a gold sun where they meet"
+ },
  "GB-XSX": {
   "name": "Sussex",
   "commons": "Flag of Sussex",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sussex.svg"
+ },
+ "GB-XWE": {
+  "name": "Westmorland",
+  "drawing": "UK Flag Registry, the Flag Institute; traced from the official picture",
+  "licence": "Free to reuse",
+  "source": "https://flaginstitute.org/flags/westmorland-flag/"
  },
  "GB-XYK": {
   "name": "Yorkshire",
