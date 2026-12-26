@@ -109,8 +109,8 @@ node tests/test_map.js DIR
 - The arms are our own drawings after the official descriptions; `towns.json` names those. They are checked by eye
   against published pictures, which are not in this repository. The descriptions do not fix the shades of the colours.
 - `portugal.py` has a line or a function for each municipality, by number. `draw_towns.py` holds the shields, crowns,
-  layouts and the first eleven; `charges.py` and `figures.py` the people, animals and things on them; `scrolls.py`
-  the scrolls; `metals.py` the shine of gold and silver.
+  layouts and the first eleven; `charges.py`, `figures.py` and `horses.py` the people, animals and things on them;
+  `scrolls.py` the scrolls; `metals.py` the shine of gold and silver.
 - The shine is a gradient (COLR version 1). Programs that only know version 0 show the same shapes in flat gold and silver.
 - Caldas da Rainha uses arms that were never approved, so there is no official description of them.
 - `build_towns.py` needs some ten seconds of computing for each new or changed town and keeps the results in `.cache/`. It

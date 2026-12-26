@@ -930,51 +930,6 @@ AROUND = [(12, 14), (50, 14), (88, 14), (12, 50), (88, 50), (18, 85), (82, 85), 
 
 # ---------------------------------------------------------------- horsemen and saints
 
-def horse(fill=SILVER, tack=RED, rear=False, mane=None):
-    """To the left, on y = 0; it walks or rears. 66 wide, 58 high."""
-    mane, line = mane or fill, ink(fill)
-    leg = lambda points, k=1: tube(points, [7.500 * k, 4.200, 3, 2.800], fill, .5)[0] + turned(path("M-1.900 -1.500H1.700L2.300 2H-3z", BLACK if fill != BLACK else line, width=.35), 0, *points[-1])
-    hind = leg([(21, -32), (15, -21), (21, -12), (17.500, -2)] if not rear else [(20, -29), (13, -19), (18, -11), (13, -2)], 1.250)
-    near = leg([(19, -31), (18, -20), (25, -11), (23, -2)] if not rear else [(20, -28), (18, -18), (25, -10), (22, -2)], 1.350)
-    tail = tube([(24, -38), (30, -38), (33, -28), (30, -17), (32, -11)], [3, 5, 5.500, 4, 1], mane, .5)[0] + strokes([(27, -37), (31, -28), (29.500, -17)], [(29, -36.500), (32, -27)], line=line, width=.35)
-    front = leg([(-11, -29), (-19, -24), (-17, -15), (-21, -12)] if not rear else [(-12, -30), (-23, -30), (-24, -20), (-28, -19)])
-    body = piece(fill, [(-15, -40), (-4, -39), (8, -39), (18, -42), (25, -38), (26, -30)], [(26, -30), (21, -25), (8, -25), (-6, -24), (-15, -28), (-18, -34), (-15, -40)], width=.6)
-    neck = piece(fill, [(-3, -39), (-10, -47), (-16, -57), (-23, -60)], [(-23, -60), (-24, -50), (-19, -42), (-17.500, -32)], [(-17.500, -32), (-8, -30), (-3, -39)], width=.55)
-    head = piece(fill, [(-20, -61), (-25, -61), (-30, -56), (-36, -48), (-37.500, -45)], [(-37.500, -45), (-35.500, -42.500), (-32, -43.500)], [(-32, -43.500), (-28, -47.500), (-23, -49), (-19.500, -53), (-20, -61)], width=.55)
-    head += path("M-21.500 -60.500L-21 -65.500L-18 -60z", fill, width=.5) + circle(-28, -54.500, .8, BLACK) + path("M-36 -46.500h.8M-36.500 -44.300q2 .8 3.500 0M-24 -53q1.500 1.500 1 3.500", line=line, width=.45)
-    locks = "".join(piece(mane, [(-20 + i * 2.600, -61 + i * 3.600), (-16 + i * 2.600, -58 + i * 3.500), (-15.500 + i * 2, -51 + i * 3.300)], [(-15.500 + i * 2, -51 + i * 3.300), (-19 + i * 2.300, -56 + i * 3.500), (-20 + i * 2.600, -61 + i * 3.600)], width=.4) for i in range(6))
-    reins = path("M-33.500 -49.500L-29.500 -46.500M-24 -59.500L-26 -48M-30 -57.500L-24.500 -53.500M-31 -46.500Q-20 -40 -4 -42", line=tack, width=1) if tack else ""
-    saddle = piece(tack, [(-5, -40.500), (3, -39.500), (10, -41)], [(10, -41), (11, -31), (4, -29), (-4, -31), (-5, -40.500)], width=.45) + path("M-15 -39Q-19 -33 -13 -28M10 -38Q20 -38 25.500 -33", line=tack, width=1.300) if tack else ""
-    fore = leg([(-12, -30), (-14, -18), (-12, -10), (-13, -2)] if not rear else [(-11, -28), (-20, -25), (-17, -15), (-21, -12)])
-    top = front + body + neck + head + locks + reins + saddle + fore
-    if rear:  # everything but the hind legs turns about the hip
-        a = 27
-        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-        place = lambda g: f'<g transform="matrix({c:.4f} {s:.4f} {-s:.4f} {c:.4f} {f(20 - 20 * c - 32 * s)} {f(-32 - 20 * s + 32 * c)})">{g}</g>'
-        return hind + place(tail + top) + near, place
-    return hind + tail + near + top, lambda g: g
-
-
-def rider(fill=SILVER, tack=RED, rear=False, steel=SILVER, badge="", blade=60, mantle=None):
-    """A knight in armour with a drawn sword, and a shield if there is something on it."""
-    under, place = horse(fill, tack, rear)
-    lean = -22 if rear else 0
-    out = ""
-    if mantle:
-        out += piece(mantle, [(0, -63), (10, -60), (17, -48), (16, -34)], [(16, -34), (9, -38), (4, -42), (0, -63)], width=.5)
-    out += tube([(3, -63), (-5, -66), (-9, -73)], [4.600, 3.800, 3], steel, .45)[0] + turned(group(sword(SILVER, GOLD), 0, -13, .66), 62 if rear else 8, -9, -74) + circle(-9, -74.500, 2.100, steel, .4, BLACK)
-    out += piece(steel, [(-3, -62), (2, -65), (7, -62), (8, -52), (7, -40)], [(7, -40), (-2, -40)], [(-2, -40), (-3.500, -51), (-3, -62)], width=.55)
-    out += path("M-3 -47H7.600M-3 -44H7.300M2 -63V-48", line=ink(steel), width=.35)
-    out += tube([(3, -42), (-6, -36), (-4, -25), (-5, -19)], [7, 5.500, 4, 3], steel, .5)[0] + path("M-6.500 -20.500L-12 -17.500L-3 -17z", steel, width=.45) + path("M-8.500 -36.500L-3 -34M-6.600 -28H-2.200", line=ink(steel), width=.4)
-    out += piece(steel, [(-3.500, -65), (-3.800, -71), (-1, -75), (3, -75), (5.500, -71), (5, -65)], [(5, -65), (1, -63.500), (-3.500, -65)], width=.5) + path("M-3.800 -70.500H1.500V-69.300H-3.800z", BLACK, width=0) + path("M-3.500 -67.500L1 -67.800M1.800 -74.500V-65", line=ink(steel), width=.4)
-    if badge:
-        out += path("M3 -62H19V-50C19 -43 14 -39 11 -37C8 -39 3 -43 3 -50z", steel, width=.55) + group(badge, 11, -51)
-    else:
-        out += tube([(6, -61), (8, -54), (0, -47)], [4.600, 4, 3], steel, .45)[0]
-    turn_ = lambda g: f'<g transform="translate(4 -40) rotate({lean}) translate(-4 40)">{g}</g>' if lean else g
-    return under + place(turn_(out))
-
-
 def halo(r, fill=GOLD, rays=0):
     return path("M" + "L".join(f"{f(r * (1 if i % 2 else .8) * math.cos(math.pi * i / rays))} {f(r * (1 if i % 2 else .8) * math.sin(math.pi * i / rays))}" for i in range(2 * rays)) + "z", fill, width=.4) if rays else circle(0, 0, r, fill, .45, BLACK)
 
@@ -1612,12 +1567,17 @@ def rudder(fill=BLACK, iron=GOLD):
     return out + "".join(path(f"M-6 {y}H{w}V{y + 4}H-6z", iron, width=.6) + circle(-3.500, y + 2, .6, BLACK, 0) for y, w in ((-52, 5), (-34, 5), (3, 11)))
 
 
-def fallen(cloth_=SILVER):
-    """A Moor who lies on the ground, his head to the right, his sword before him. 74 wide, 20 high."""
-    out = piece(cloth_, [(-36, 1), (-30, -4), (-20, -6), (-6, -9), (10, -10), (20, -8)], [(20, -8), (22, 0), (18, 4)], [(18, 4), (0, 6), (-16, 5), (-26, 6)], [(-26, 6), (-28, 3), (-36, 1)], width=.6) + strokes([(-26, -2), (-10, -3), (6, -3)], [(-20, 3), (-4, 1), (12, 2)], [(4, -9), (6, -2), (3, 5)], width=.45)
-    out += piece(cloth_, [(12, 0), (22, 5), (30, 9)], [(30, 9), (28, 13), (18, 10), (8, 5)], [(8, 5), (12, 0)], width=.5) + circle(31, 11, 2, SKIN, .4) + turned(piece(SILVER, [(0, -1), (8, -4), (16, -8)], [(16, -8), (11, 1), (2, 2), (0, -1)], width=.5), 18, 32, 11) + path("M31 8l2 6", width=1)
-    out += piece(cloth_, [(20, -6), (28, -4), (34, -1)], [(34, -1), (32, 2), (24, 0), (18, -1)], [(18, -1), (20, -6)], width=.5) + circle(34, .600, 1.600, SKIN, .4)
-    return out + circle(24, -6, 4.300, SKIN, .5) + piece(BLACK, [(24, -4), (28, -5), (27, -.5), (23, -1.500)], [(23, -1.500), (24, -4)], width=.2) + piece(cloth_, [(18, -8), (20, -13), (26, -13), (29, -9), (25, -8), (18, -5)], [(18, -5), (18, -8)], width=.5)
+def fallen():
+    """A man in a white robe and a turban, face down, one hand by his curved sword. 66 wide, 20 high."""
+    line = "#3f4552"
+    out = "".join(tube(p, [3.600, 3.400, 2.800], SILVER, .5)[0] + piece(SILVER, [(x - 1, y - 1.500), (x - 4, y - 4.500), (x - 5.500, y - 3), (x - 3.500, y + 1.500), (x, y + 1.800)], [(x, y + 1.800), (x - 1, y - 1.500)], width=.45) for p, x, y in (([(-14, -3), (-22, -5), (-28, -6)], -28, -6), ([(-14, 1), (-23, 2), (-30, 3)], -30, 3)))
+    out += tube([(14, -3), (21, -6), (27, -4)], [5, 4.400, 4], SILVER, .5)[0] + tube([(27, -4), (31, -2.500)], [2.200, 1.800], SKIN, .4)[0]
+    out += piece(SILVER, [(17, -5), (8, -6.500), (0, -5), (-8, -7), (-19, -6.500)], [(-19, -6.500), (-21, -1), (-19, 5)], [(-19, 5), (-8, 5.500), (2, 4), (11, 6), (17, 5)], [(17, 5), (19, 0), (17, -5)], width=.6)
+    out += path("M1 -5.100L3 4.200M-1.500 -5.300L.5 4.300", line=line, width=.45) + strokes([(-5, -5), (-12, -4), (-18, -5)], [(-4, 2), (-11, 1), (-19, 2)], [(-6, -1), (-12, -1.500)], [(6, -5), (9, 0), (7, 4)], line=line, width=.45)
+    out += turned(path("M-2.500 -.7L2 -1C8 -1.500 13 -4 17 -8C16 -1 10 3.500 2 2L-2.500 1.300z", SILVER, width=.5) + path("M1.200 -3.500L2.600 -3.200L2.200 4.300L.7 4.200z", GOLD, width=.35), 4, 20, 13)
+    out += tube([(13, 3), (12, 9), (17, 12.500)], [5.500, 4.600, 4], SILVER, .5)[0] + circle(19, 13, 1.700, SKIN, .4, BLACK)
+    out += piece(SKIN, [(17, -2), (21, -4), (25, -1), (25.500, 2.500), (22, 5), (18, 4)], [(18, 4), (17, -2)], width=.5) + piece(BLACK, [(20, 1.500), (24.500, 2), (25.500, 3), (23, 6.500), (18.500, 5.500)], [(18.500, 5.500), (20, 1.500)], width=.35)
+    return out + piece(SILVER, [(17, -1), (16.500, -6), (21, -8.500), (26, -6), (27.500, -1.500)], [(27.500, -1.500), (24, -3.300), (20, -2.800), (17, -1)], width=.5) + strokes([(17, -4), (22, -6), (27, -3)], [(18, -6.500), (22, -7.200)], line=line, width=.4)
 
 
 def axe(fill=GOLD):
