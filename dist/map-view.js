@@ -196,12 +196,14 @@ function unfold(p, out) {
   const box = ready(p) && whole(p).box, rooms = p.kids.map(q => (q.part?.mid[2] || 0) * at.k).sort((a, b) => a - b);
   if (box && visible(box) && (!open.view || rooms[rooms.length >> 1] > .300)) { if (p.part?.polygons.length || !p.part) out.under.push(p); p.kids.forEach(q => unfold(q, out)); out.over.push(p) } else out.shown.push(p);
 }
+// With everything shown, a country gives way to its parts only where most of these have a flag of their own
+const parted = p => hasFile(p) && (p.parted ??= p.now != null || p.up.length > 0 || p.kids.filter(q => flagged(q) || q.part?.cloth || q.kids.length).length * 2 > p.kids.length);
 function scene() {
   const out = {under: [], shown: [], over: [], muted: []};
   if (open.view) {
     const inside = new Set(open.kids);
     out.muted = open.code === WORLD ? [] : views[WORLD].kids.filter(p => !inside.has(p) && !(p.old && inside.has(p.old) && !p.old.scattered));
-    for (const p of open.kids) all && hasFile(p) ? unfold(p, out) : out.shown.push(p);
+    for (const p of open.kids) all && parted(p) ? unfold(p, out) : out.shown.push(p);
   } else {
     out.muted = views[WORLD].kids.filter(p => p !== country(open) && p !== country(open).now);
     if (!ready(open)) out.shown.push(open);
@@ -649,7 +651,7 @@ const mainBox = p => {  // what fills the map when a place is open
   if (sight.insets.length && !p.up) return join([...sight.insets.map(i => i.frame), s.box]);
   const large = s.groups.map(g => [g, (g.box[2] - g.box[0]) * (g.box[3] - g.box[1])]).sort((a, b) => b[1] - a[1]);
   const most = large.filter(([, a]) => a > large[0][1] * .015 || large.length < 3).slice(0, p.code === "US" ? 2 : 6).reduce((b, [g]) => join([b, g.box]), large[0][0].box), size = b => (b[2] - b[0]) * (b[3] - b[1]);
-  return p.up || size(s.box) < size(most) * 1.500 ? s.box : most;
+  return p.up || (p.kids.length > 0 && p.kids.length < 6) || size(s.box) < size(most) * 1.500 ? s.box : most;  // few parts: all of them, as in Fiji
 };
 function resize() {
   const {clientWidth: w, clientHeight: h} = $("map");

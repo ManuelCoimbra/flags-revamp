@@ -20,7 +20,7 @@ OUT = ROOT / "source/borders"
 PAST = {"AO", "CV", "GW", "IN", "MO", "MZ", "ST", "TL"}  # their towns of colonial times are apart, in XX-past.json: old and new do not mix
 # Countries whose first-level parts in Natural Earth are those of today, and its older codes
 NATURAL = ("AD AE AG AL AM AR AU BA BB BG BJ BN BO BT BY BZ CF CL CM CN CO CR CU DJ DK DM EC EG ER FJ FM GA GD GE GM GY HN HR HT IL IN JM JO JP KM KR KW LI LS LT "
-           "MH MN MT MX MY NE NG NI NR NZ PE PW PY RO RU RW SA SE SH SK SM SN SR SS SV SY SZ TG TO TR UA UY UZ VC VE VU WF WS ZM ZW").split()
+           "MH MN MT MX MY NE NG NI NR NZ PE PW PY RO RU RW SA SE SK SM SN SR SS SV SY SZ TG TO TR UA UY UZ VC VE VU WF WS ZM ZW").split()
 CODES = {"IN-UT": "IN-UK", "IN-OR": "IN-OD", "IN-CT": "IN-CG", "IN-TG": "IN-TS", "MX-DIF": "MX-CMX"}
 FILES = {"AO": "AGO_ADM2", "CV": "CPV_ADM1", "GW": "GNB_ADM2", "MZ": "MOZ_ADM2", "ST": "STP_ADM2", "TL": "TLS_ADM2"}
 DILI = {"Cristo Rei", "Dom Aleixo", "Nain Feto", "Vera Cruz", "Metinaro"}

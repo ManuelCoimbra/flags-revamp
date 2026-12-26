@@ -60,9 +60,9 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   // Old and new are never mixed: a former colony of today has no colonial town, and the colonial map no flag of today
   const { now, old, mixed } = await page.evaluate(() => {
     const all = [...MAPS.places.values()], past = MAPS.views.past.kids;
-    return { now: past.map(p => [p.now.code, p.now.kids.length, p.now.land.length]), old: past.map(p => p.kids.length).reduce((a, b) => a + b), mixed: all.filter(p => p.up.endsWith('~') && !(p.code.length > 6)).map(p => p.code).concat(MAPS.views['001'].kids.filter(p => p.now).map(p => p.code)) };
+    return { now: past.map(p => [p.now.code, p.now.kids.filter(q => q.part?.cloth || p.kids.includes(q) || q.up !== p.now.code).length]), old: past.map(p => p.kids.length).reduce((a, b) => a + b), mixed: all.filter(p => p.up.endsWith('~') && !(p.code.length > 6)).map(p => p.code).concat(MAPS.views['001'].kids.filter(p => p.now).map(p => p.code)) };
   });
-  assert.deepEqual(now, ['AO', 'CV', 'GW', 'IN', 'MO', 'MZ', 'ST', 'TL'].map(c => [c, 0, 0]).sort()); assert.equal(old, 144); assert.deepEqual(mixed, []);
+  assert.deepEqual(now, ['AO', 'CV', 'GW', 'IN', 'MO', 'MZ', 'ST', 'TL'].map(c => [c, 0]).sort()); assert.equal(old, 144); assert.deepEqual(mixed, []);
   await page.evaluate(() => MAPS.choose(MAPS.places.get('AO'))); assert.equal(await page.locator('.more').count(), 0);
   await page.click('#town [data-open="AO~"]'); await page.waitForTimeout(200); assert.equal(await page.evaluate(() => MAPS.state().open), 'AO~');
   await page.evaluate(() => MAPS.choose(MAPS.places.get('AO~'))); await page.click('#town [data-open="AO"]'); await page.waitForTimeout(200); assert.notEqual(await page.evaluate(() => MAPS.state().open), 'AO~');

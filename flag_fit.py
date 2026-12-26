@@ -146,5 +146,7 @@ def apart(code, pieces):
         m = big.centroid
         if big.area > .5 * sum(g.area for g in groups) and (abs(m.x / w - .5) < .17 or big.area > .16 * w * h) and big.area > .008 * w * h:
             main = big
+    if code == "AQ":  # the lines of the globe would be torn apart on so long a land
+        out, kind = [["#072b5f", [0, 0, round(w), 0, round(w), round(h), 0, round(h)]]], "plain"
     b = [round(v) for v in main.bounds] if main else 0
     return [size, kind + ("+" if code in CROSS else ""), out, charges, b]
