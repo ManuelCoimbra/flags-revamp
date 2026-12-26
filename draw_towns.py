@@ -38,21 +38,50 @@ def quarterly(first, second):
     return rect(0, 0, W, H, first) + rect(375, 0, 375, 250, second) + rect(0, 250, 375, 250, second)
 
 
+def bounds(content):
+    """The box around some shapes, without the width of their lines."""
+    from fontTools.misc.transform import Transform
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.svgLib.path import parse_path
+    from lxml import etree
+    from picosvg.svg_transform import Affine2D
+    boxes = []
+
+    def walk(element, place):
+        if element.get("transform"):
+            place = place.transform(Transform(*Affine2D.fromstring(element.get("transform"))))
+        if element.get("d"):
+            pen = BoundsPen(None)
+            parse_path(element.get("d"), pen)
+            if pen.bounds:
+                x0, y0, x1, y1 = pen.bounds
+                corners = [place.transformPoint(p) for p in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
+                boxes.append((min(c[0] for c in corners), min(c[1] for c in corners), max(c[0] for c in corners), max(c[1] for c in corners)))
+        for child in element:
+            walk(child, place)
+
+    walk(etree.fromstring(f"<g>{content}</g>"), Transform())
+    return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
+
+
 # ---------------------------------------------------------------- around the shield
 
 class Arms:
     """A shield in the middle of the flag, with what the law puts around it."""
 
-    def __init__(self, field, towers, motto, metal=SILVER, collar=False, scroll=WHITE, folds=None):
+    def __init__(self, field, towers, motto, metal=SILVER, collar=False, scroll=WHITE, folds=None, ink=BLACK):
         self.w = 164 if collar else 204
         self.h = self.w * 1.18
         k = self.w / 100
-        self.x, self.y = 375 - self.w / 2, 250 - (203 - 53 if collar else 142 - 53) / 2 * k
+        long = 222 if collar == "christ" else 203
+        self.x, self.y = 375 - self.w / 2, 250 - (long - 53 if collar else 142 - 53) / 2 * k
         self.outline = (f"M{f(self.x)} {f(self.y)}h{f(self.w)}v{f(self.h - self.w / 2)}"
                         f"a{f(self.w / 2)} {f(self.w / 2)} 0 0 1 {f(-self.w)} 0z")
         self.sheen = Sheen()
         self.inside = self.sheen(rect(self.x, self.y, self.w, self.h, field))
         self.towers, self.motto, self.metal, self.collar, self.scroll = towers, motto, metal, collar, scroll
+        self.ink = ink
+        self.small = []  # smaller shields inside a border
         self.folds = folds or ("wavy" if collar else "around")
 
     def add(self, content, x=0, y=0, scale=1, flip=False, span=None):
@@ -64,21 +93,48 @@ class Arms:
         self.inside += group(self.sheen(whole, span), self.x, self.y, k)
         return self
 
+    def put(self, content, x, y, high=None, wide=None):
+        """A charge with its middle on x, y, made as high or as wide as told; with both, as big as that box allows."""
+        x0, y0, x1, y1 = bounds(content)
+        k = min(room / size for room, size in ((high, y1 - y0), (wide, x1 - x0)) if room)
+        return self.add(content, x - (x0 + x1) / 2 * k, y - (y0 + y1) / 2 * k, k)
+
+    def border(self, fill, charges, field, x=25, y=27, wide=50):
+        """A border with charges, (content, x, y, height) each, around a smaller shield, which it returns to be filled."""
+        self.add(rect(0, 0, 100, 122, fill), span=(0, 100))
+        for content, cx, cy, high in charges:
+            self.put(content, cx, cy, high)
+        small = Arms.__new__(Arms)
+        small.w, small.x, small.y, small.sheen, small.inside = self.w * wide / 100, self.x + self.w * x / 100, self.y + self.w * y / 100, self.sheen, ""
+        small.outline = f"M0 0h100v68a50 50 0 0 1 -100 0z"
+        small.add(rect(0, 0, 100, 122, field), span=(0, 100))
+        self.small.append(small)
+        return small
+
     def draw(self):
+        for i, small in enumerate(self.small):
+            edge = group(path(small.outline, width=1.6), small.x, small.y, small.w / 100)
+            self.inside += f'<clipPath id="b{i}"><path d="{small.outline}" transform="translate({f(small.x)} {f(small.y)}) scale({f(small.w / 100)})"/></clipPath><g clip-path="url(#b{i})">{small.inside}</g>{edge}'
         k = self.w / 100
-        out = self.sheen(self.draw_scroll()) + (self.sheen(collar()) if self.collar else "")
+        out = self.sheen(self.draw_scroll()) + (self.sheen(sash_of_christ() if self.collar == "christ" else collar()) if self.collar else "")
         out = group(out, 375, self.y, k)
         out += f'<clipPath id="a"><path d="{self.outline}"/></clipPath><g clip-path="url(#a)">{self.inside}</g>'
         out += path(self.outline, width=2.6) + group(self.sheen(mural_crown(self.towers, self.metal)), 375, self.y, k)
         return self.sheen.defs() + out
 
     def draw_scroll(self):
+        if self.folds == "low":
+            return scrolls.low(self.scroll) + arc_text(self.motto, 83, 88.5, 9.8, -34, 34, airy=.9, colour=self.ink)
         if self.collar:
             left, middle, right = self.motto.split("|")
             far = 106 if self.folds == "wavy" else 96
             out = scrolls.long(self.scroll, self.folds) + arc_text(left, 70, 94.6, 11.4, -far, -34, airy=.42) + arc_text(right, 70, 94.6, 11.4, 34, far, airy=.42)
+            if self.collar == "christ":
+                return group(out + arc_text(middle, 141, 56, 11.6, -36, 36, airy=.3), 0, 20)
             return out + (arc_text(middle, 141, 56, 11.6, -36, 36, airy=.3) if self.folds == "wavy" else arc_text(middle, 92, 101.5, 12, -26, 26, airy=.3))
         text, _, small = self.motto.partition("\n")
+        if small.startswith("+"):  # a device in small letters above the name
+            return scrolls.around(self.scroll, True) + arc_text(text, 68, 64, 5.6, -58, 58) + arc_text(small[1:], 68, 74, 8.6, -38, 38)
         out = scrolls.looped(self.scroll) if self.folds == "looped" else scrolls.around(self.scroll, bool(small))
         return out + (arc_text(text, 68, 65, 9.6, -30, 30) + arc_text(small, 68, 73.6, 5.6, -39, 39) if small else arc_text(text, 68, 70.6, 12.6, -60, 60))
 
@@ -160,6 +216,19 @@ def badge():
     out += circle(0, 1.5, 5.3, BRONZE, .5) + circle(0, 1.5, 4.5, "#1747a6", .4) + circle(0, 1.5, 3, "#24210f", .4)
     out += path("".join(f"M{f(at(3.4, a)[0])} {f(at(3.4, a)[1])}L{f(at(4.1, a)[0])} {f(at(4.1, a)[1])}" for a in range(0, 360, 30)), line=GOLD, width=.35)
     return out + path("M0 -.9L.8 .6V1.300H1.500V2H.8V3.100L0 4L-.8 3.100V2H-1.500V1.300H-.8V.6z", GOLD, width=.2)
+
+
+def sash_of_christ():
+    """The Order of Christ as Covilhã has it: a red ribbon with the cross, the striped sash of the grand cross and its star."""
+    out = circle(0, 90, 70.5, "none", 6.6) + circle(0, 90, 70.5, "none", 5.4, "#d3121a") + circle(0, 90, 70.5, "none", 1.8, "#fff")
+    out += path("M-57 28A60.500 60.500 0 1 0 57 28L48 30A51 53 0 1 1 -48 30z", "#d3121a", width=.7)
+    out += path("M-2 124L2 124L3 131H-3z", GOLD, width=.5)
+    out += group(path("M-9 -11H9L5 -4.500H8.500V4.500H5L9 11H-9L-5 4.500H-8.500V-4.500H-5z", GOLD, width=.7) + path("M-7 -9.500H7L3.600 -3.200H7.400V3.200H3.600L7 9.500H-7L-3.600 3.200H-7.400V-3.200H-3.600z", RED, width=.4) + path("M-.9 -7V7H.9V-7zM-5 -.9H5V.9H-5z", "#fff", width=0), 0, 141)
+    out += path("M-2 160H2L3 167H-3z", GOLD, width=.5)
+    points = "L".join(f"{f((19 if i % 2 == 0 else 14.500) * (1 if i % 4 else .92) * math.sin(math.pi * i / 24))} {f(-(19 if i % 2 == 0 else 14.500) * (1 if i % 4 else .92) * math.cos(math.pi * i / 24))}" for i in range(48))
+    star_ = path(f"M{points}z", GOLD, width=.6) + path("".join(f"M{f(8 * math.sin(math.pi * i / 24))} {f(8 * math.cos(math.pi * i / 24))}L{f(15 * math.sin(math.pi * i / 24))} {f(15 * math.cos(math.pi * i / 24))}" for i in range(48)), width=.4)
+    star_ += circle(0, 0, 7.500, "#fff", .5) + "".join(circle(5.900 * math.sin(math.pi * i / 6), 5.900 * math.cos(math.pi * i / 6), 1, RED, .2) for i in range(12)) + circle(0, 0, 4, RED, .4) + path("M-.6 -2.600V2.600H.6V-2.600zM-2.600 -.6H2.600V.6H-2.600z", "#fff", width=0)
+    return out + group(star_, 0, 184)
 
 
 def polar(cy, angle, r, down=False):
@@ -247,10 +316,12 @@ def outlines(text, size):
         yield pen.getCommands(), glyph.width * k
 
 
-def arc_text(text, cy, radius, high, start=-60, end=60, narrow=.8, airy=.12):
+def arc_text(text, cy, radius, high, start=-60, end=60, narrow=.8, airy=.12, colour=None):
     """Capitals along the lower part of a circle around 0, cy, between two angles (from below, to the right).
 
     They are `high`, and fill the room as on the real arms: a long text gets narrower letters, a short one more air."""
+    if not text:
+        return ""
     size = high / CAPITALS
     letters = list(outlines(text, size))
     room = math.radians(end - start) * radius
@@ -267,7 +338,7 @@ def arc_text(text, cy, radius, high, start=-60, end=60, narrow=.8, airy=.12):
             angle = (a + w * fit / 2) / radius
             place = f"translate({f(radius * math.sin(angle))} {f(cy + radius * math.cos(angle))}) rotate({f(-math.degrees(angle))}) scale({fit:.3f} 1)"
             # thicker upright strokes, not thicker thin ones
-            out += f'<g transform="{place}">' + "".join(f'<path d="{d}" fill="{BLACK}" transform="translate({f(s * size * .021)} 0)"/>' for s in (-1, 0, 1)) + "</g>"
+            out += f'<g transform="{place}">' + "".join(f'<path d="{d}" fill="{colour or BLACK}" transform="translate({f(s * size * .021)} 0)"/>' for s in (-1, 0, 1)) + "</g>"
         a += w * fit + gap + (between if char == " " else 0)
     return out
 
