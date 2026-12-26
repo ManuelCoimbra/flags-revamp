@@ -50,13 +50,19 @@ def bounds(content):
     def walk(element, place):
         if element.get("transform"):
             place = place.transform(Transform(*Affine2D.fromstring(element.get("transform"))))
+        box = None
         if element.get("d"):
             pen = BoundsPen(None)
             parse_path(element.get("d"), pen)
-            if pen.bounds:
-                x0, y0, x1, y1 = pen.bounds
-                corners = [place.transformPoint(p) for p in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
-                boxes.append((min(c[0] for c in corners), min(c[1] for c in corners), max(c[0] for c in corners), max(c[1] for c in corners)))
+            box = pen.bounds
+        elif element.tag in ("ellipse", "circle"):
+            x, y = float(element.get("cx") or 0), float(element.get("cy") or 0)
+            rx, ry = (float(element.get(name) or element.get("r") or 0) for name in ("rx", "ry"))
+            box = x - rx, y - ry, x + rx, y + ry
+        if box:
+            x0, y0, x1, y1 = box
+            corners = [place.transformPoint(p) for p in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
+            boxes.append((min(c[0] for c in corners), min(c[1] for c in corners), max(c[0] for c in corners), max(c[1] for c in corners)))
         for child in element:
             walk(child, place)
 
@@ -70,11 +76,11 @@ class Arms:
     """A shield in the middle of the flag, with what the law puts around it."""
 
     def __init__(self, field, towers, motto, metal=SILVER, collar=False, scroll=WHITE, folds=None, ink=BLACK):
-        self.w = 164 if collar else 204
+        self.w = 164 if collar else 188 if folds == "double" else 204
         self.h = self.w * 1.18
         k = self.w / 100
-        long = 222 if collar == "christ" else 203
-        self.x, self.y = 375 - self.w / 2, 250 - (long - 53 if collar else 142 - 53) / 2 * k
+        long = 222 if collar == "christ" else 203 if collar else 164 if folds == "double" else 142
+        self.x, self.y = 375 - self.w / 2, 250 - (long - 53) / 2 * k
         self.outline = (f"M{f(self.x)} {f(self.y)}h{f(self.w)}v{f(self.h - self.w / 2)}"
                         f"a{f(self.w / 2)} {f(self.w / 2)} 0 0 1 {f(-self.w)} 0z")
         self.sheen = Sheen()
@@ -102,8 +108,8 @@ class Arms:
     def border(self, fill, charges, field, x=25, y=27, wide=50):
         """A border with charges, (content, x, y, height) each, around a smaller shield, which it returns to be filled."""
         self.add(rect(0, 0, 100, 122, fill), span=(0, 100))
-        for content, cx, cy, high in charges:
-            self.put(content, cx, cy, high)
+        for charge in charges:
+            self.put(*charge)
         small = Arms.__new__(Arms)
         small.w, small.x, small.y, small.sheen, small.inside = self.w * wide / 100, self.x + self.w * x / 100, self.y + self.w * y / 100, self.sheen, ""
         small.outline = f"M0 0h100v68a50 50 0 0 1 -100 0z"
@@ -125,6 +131,8 @@ class Arms:
     def draw_scroll(self):
         if self.folds == "low":
             return scrolls.low(self.scroll) + arc_text(self.motto, 83, 88.5, 9.8, -34, 34, airy=.9, colour=self.ink)
+        if self.folds == "three":
+            return scrolls.three(self.scroll) + arc_text(self.motto, 118, 57.5, 11, -52, 52, airy=.3)
         if self.collar:
             left, middle, right = self.motto.split("|")
             far = 106 if self.folds == "wavy" else 96
@@ -132,11 +140,16 @@ class Arms:
             if self.collar == "christ":
                 return group(out + arc_text(middle, 141, 56, 11.6, -36, 36, airy=.3), 0, 20)
             return out + (arc_text(middle, 141, 56, 11.6, -36, 36, airy=.3) if self.folds == "wavy" else arc_text(middle, 92, 101.5, 12, -26, 26, airy=.3))
+        if self.folds == "winged":
+            return scrolls.winged(self.scroll) + arc_text(self.motto, 62, 79.6, 12.4, -39, 39, airy=.3, colour=self.ink)
+        if self.folds == "double":
+            small, text = self.motto.split("\n")
+            return scrolls.double(self.scroll) + arc_text(small, 68, 65.4, 8.6, -46, 46) + arc_text(text, 88, 71, 10.5, -64, 64)
         text, _, small = self.motto.partition("\n")
         if small.startswith("+"):  # a device in small letters above the name
             return scrolls.around(self.scroll, True) + arc_text(text, 68, 64, 5.6, -58, 58) + arc_text(small[1:], 68, 74, 8.6, -38, 38)
         out = scrolls.looped(self.scroll) if self.folds == "looped" else scrolls.around(self.scroll, bool(small))
-        return out + (arc_text(text, 68, 65, 9.6, -30, 30) + arc_text(small, 68, 73.6, 5.6, -39, 39) if small else arc_text(text, 68, 70.6, 12.6, -60, 60))
+        return out + (arc_text(text, 68, 65, 9.6, -30, 30) + arc_text(small, 68, 73.6, 5.6, -39, 39) if small else arc_text(text, 68, 70.6, 12.6, -60, 60, colour=self.ink))
 
 
 def leaf(x, y, turn, long, broad, fill, width=.35):
@@ -338,7 +351,7 @@ def arc_text(text, cy, radius, high, start=-60, end=60, narrow=.8, airy=.12, col
             angle = (a + w * fit / 2) / radius
             place = f"translate({f(radius * math.sin(angle))} {f(cy + radius * math.cos(angle))}) rotate({f(-math.degrees(angle))}) scale({fit:.3f} 1)"
             # thicker upright strokes, not thicker thin ones
-            out += f'<g transform="{place}">' + "".join(f'<path d="{d}" fill="{colour or BLACK}" transform="translate({f(s * size * .021)} 0)"/>' for s in (-1, 0, 1)) + "</g>"
+            out += f'<g transform="{place}">' + "".join(f'<path d="{d}" fill="{colour or BLACK}" transform="translate({f(s * size * .021)} 0)"/>' for s in (-1, 0, 1)) + "</g>" if colour in (None, BLACK) else f'<g transform="{place}"><path d="{d}" fill="{colour}" stroke="{BLACK}" stroke-width=".9" paint-order="stroke"/><path d="{d}" fill="{colour}"/></g>'
         a += w * fit + gap + (between if char == " " else 0)
     return out
 

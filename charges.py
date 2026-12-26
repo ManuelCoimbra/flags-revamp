@@ -1333,16 +1333,208 @@ def crags(line, fill=GREEN, dark=BLACK, seed=1, n=26, rough=1.6, size=1.0, foot=
     top = lambda x: next((b + (d - b) * (x - a) / (c - a or 1) for (a, b), (c, d) in zip(line, line[1:]) if a <= x <= c), foot)
     out = path("M" + "L".join(f"{f(x)} {f(y)}" for x, y in edge) + f"V{foot}H{f(line[0][0])}z", fill, width=.7)
     marks, spots_ = "", []
-    for _ in range(400):
+    for _ in range(500):  # cracks that run down and branch, wide above and thin below
         x = r.uniform(line[0][0], line[-1][0])
-        y = r.uniform(top(x) + 4, foot)
-        if len(spots_) < n and y < foot - 2 and all(math.hypot((x - u) * 1.200, (y - v) * .8) > 7 * size for u, v in spots_):
-            spots_.append((x, y))
-            lean, a = r.uniform(-1, 1), r.uniform(4, 6.500) * size
-            marks += f"M{f(x - a * .5 + lean * 2)} {f(y - a)}L{f(x + a * .3 + lean * 2)} {f(y - a * .9)}L{f(x + a * .7)} {f(y - a * .2)}L{f(x + a * .4 - lean)} {f(y + a * .4)}L{f(x + a * .8 - lean * 2)} {f(y + a)}L{f(x - lean * 2)} {f(y + a * .8)}L{f(x - a * .3)} {f(y + a * .1)}L{f(x - a * .7)} {f(y - a * .3)}z"
+        y = r.uniform(top(x) + 1, foot)
+        if len(spots_) >= n or y > foot - 3 or any(math.hypot(x - u, (y - v) * .8) < 7.500 * size for u, v in spots_):
+            continue
+        spots_.append((x, y))
+        for side in ((r.choice((-1, 1)),) if r.random() < .4 else (-1, 1)):
+            points, w = [(x, y)], r.uniform(1.600, 3) * size
+            for i in range(r.randint(2, 4)):
+                u, v = points[-1]
+                points.append((u + side * r.uniform(1.200, 4.500) * size, v + r.uniform(1.500, 5) * size))
+            m = len(points) - 1
+            marks += "M" + "L".join(f"{f(u)} {f(v)}" for u, v in points) + "L" + "L".join(f"{f(u - side * w * (1 - i / m) ** .7 * r.uniform(.6, 1.300))} {f(v + w * (1 - i / m) * .9)}" for i, (u, v) in reversed(list(enumerate(points[:-1])))) + "z"
     return out + path(marks, dark, width=0)
 
 
 def solid(content):
     """Small black charges have no light lines inside."""
     return content.replace('stroke="#8a9099"', f'stroke="{BLACK}"')
+
+
+def mill(fill=RED, n=10, spokes=None, turn=1.0, rim=None):
+    """A water wheel with n paddles, seen a little from the side (turn: how wide). 36 high."""
+    spokes = spokes or n
+    out = "".join(turned(path("M-2.500 -17.500H2.500V-13H-2.500z", fill, width=.5), a * 360 / n) for a in range(n)) + circle(0, 0, 14, "none", 3.800) + circle(0, 0, 14, "none", 2.800, fill)
+    out += "".join(turned(path("M-.8 -13V-2H.8V-13z", fill, width=.35), a * 360 / spokes) for a in range(spokes)) + circle(0, 0, 2.800, fill, .5)
+    if rim:
+        out = group(circle(0, 0, 14, "none", 4.200) + circle(0, 0, 14, "none", 3.200, rim), 4, 0) + out
+    return f'<g transform="scale({turn} 1)">{out}</g>'
+
+
+def clover(fill=GREEN):
+    """Four leaves on a stalk. 16 wide."""
+    leaf_ = "M0 0C-2.500 -1.500 -4.500 -4 -3.500 -6.500C-2.800 -8.200 -.8 -8 0 -6.500C.8 -8 2.800 -8.200 3.500 -6.500C4.500 -4 2.500 -1.500 0 0z"
+    return path("M0 0C2 3 4 6 7.500 8", line=BLACK, width=1.600) + path("M0 0C2 3 4 6 7.500 8", line=fill, width=1) + "".join(turned(path(leaf_, fill, width=.45) + path("M0 -1V-5", width=.3), a) for a in (-45, 45, 135, 225))
+
+
+def pigeon(fill=SILVER, beak=GOLD):
+    """It stands and looks to the left. 22 wide, 18 high."""
+    out = strokes([(-1, -4), (-1.500, 0)], [(2, -4), (2, 0)], [(-3.500, .3), (0, 0)], [(.5, .3), (3.800, 0)], line=BLACK, width=1)
+    out += piece(fill, [(-8, -15), (-7, -18), (-4, -18), (-2.500, -15), (0, -12), (5, -10), (14, -5)], [(14, -5), (15, -2.500), (8, -4)], [(8, -4), (4, -2.500), (-2, -3), (-6, -7), (-7, -12), (-8, -15)], width=.55)
+    out += piece(fill, [(-2, -11), (3, -10.500), (11, -6)], [(11, -6), (5, -5), (0, -6), (-2, -11)], width=.4) + strokes([(1, -9), (7, -6.500)], [(0, -7.500), (5, -5.800)])
+    return out + path("M-7.900 -15.600L-10.500 -14.500L-7.600 -14.200z", beak, width=.35) + circle(-5.600, -16, .55, BLACK, 0)
+
+
+def kingfisher(fill=SILVER, dark=BLACK):
+    """It sits upright and looks to the right, with a long bill. 26 wide, 32 high."""
+    out = piece(fill, [(2, -26), (-3, -26), (-6, -20), (-9, -12), (-9, -3)], [(-9, -3), (-12, 4), (-7, 3)], [(-7, 3), (-2, -1), (4, -4), (6, -12), (4, -18), (7, -21)], [(7, -21), (16, -30)], [(16, -30), (6, -25.500), (2, -26)], width=.6)
+    out += piece(dark, [(-4, -21), (1, -16), (0, -8), (-9, 1)], [(-9, 1), (-9, -8), (-4, -21)], width=.3) + piece(dark, [(-3, -26), (2, -27), (6, -25)], [(6, -25), (1, -23.500), (-4, -22)], [(-4, -22), (-3, -26)], width=.3) + piece(dark, [(5, -22.500), (15, -29.500)], [(15, -29.500), (6, -24), (5, -22.500)], width=.2)
+    out += strokes([(-3, -17), (-6, -5)], [(-1, -13), (-5, -3)], line=fill, width=.6) + strokes([(3, -14), (2, -6)], [(1, -11), (0, -5)], width=.4) + path("M0 -2V1M3 -3V1M-2 1H5", line=dark, width=1)
+    return out + circle(1.800, -23.800, .7, fill, .3)
+
+
+def oak_plant(fill=GREEN):
+    """A young oak with its roots, leaves of oak on both sides. 34 wide, 100 high."""
+    out = tube([(0, 14), (1, -10), (-1, -40), (3, -64)], [4, 3.400, 3, 1.600], fill, .5)[0]
+    for p in ([(0, 4), (-6, 8), (-12, 12), (-13, 24)], [(0, 6), (-3, 14), (-9, 22), (-8, 34)], [(0, 10), (1, 20), (-2, 30), (2, 38)], [(0, 6), (5, 14), (10, 20), (9, 32)], [(0, 4), (7, 7), (13, 10), (15, 20)]):
+        out += tube(p, [3, 2, 1.300, .4], fill, .4)[0]
+    leaf_ = "M0 0C2 -3 4 -4 6 -2.500C7 -5.500 10 -6 11.500 -3C13 -5.500 16 -5 17 -2C19 -3 21 -1.500 22 0C21 1.500 19 3 17 2C16 5 13 5.500 11.500 3C10 6 7 5.500 6 2.500C4 4 2 3 0 0z"
+    for y, a in ((-64, -100), (-58, -160), (-54, -25), (-40, -165), (-36, -20), (-22, -160), (-18, -25), (-6, -150)):
+        out += turned(path(leaf_, fill, width=.45) + path("M0 0H19", width=.35), a, 0, y)
+    return out
+
+
+def haystack(fill=GREEN, light=GOLD, top=SILVER):
+    """A tall stack of corn, an ear on its top. 44 wide, 88 high."""
+    out = piece(fill, [(-19, 0), (-23, -18), (-16, -42), (0, -56), (16, -42), (23, -18), (19, 0)], [(19, 0), (0, 3), (-19, 0)], width=.7)
+    r = random.Random(2)
+    for i in range(-6, 7):
+        out += strokes([(i * 3, 1 - abs(i) * .2), (i * 3.500, -18), (i * 2.400, -42 + abs(i) * .7), (i * .5, -54)], width=.6)
+        if i % 2:
+            out += path("".join(f"M{f(i * 3.300)} {f(y)}v{f(-r.uniform(3, 5))}" for y in range(-4 - (i % 4), -40, -9)), line=light, width=1.300)
+    out += "".join(turned(blade(17, 3, fill), a, 0, -55) for a in (-155, -25, 170, 10))
+    return out + group(ear(top, 2, 10, None, 5), 0, -56)
+
+
+def knot_of_rope():
+    """A cord tied in a loose knot, with a tassel. 30 wide, 30 high."""
+    out = cord([(14, -13), (6, -12), (-4, -14), (-12, -10), (-14, -2), (-8, 3), (0, 0), (2, -7), (-4, -10), (-10, -5), (-11, 4), (-11, 13)], 2.200, "#e0b030") + cord([(-13, -6), (-6, -4), (4, 1), (8, -5)], 2.200, "#e0b030")
+    return out + path("M-13 12H-9L-8 19H-14z", GOLD, width=.5) + path("M13 -15V-11L18 -10V-16z", GOLD, width=.5)
+
+
+def dunes(top=78, fill=GOLD):
+    out = path(f"M-4 {top + 4}C10 {top - 4} 20 {top - 2} 30 {top + 4}C40 {top - 1} 56 {top - 2} 66 {top + 3}C78 {top - 6} 92 {top - 4} 104 {top + 2}V122H-4z", fill, width=.6)
+    return out + strokes([(0, top + 12), (12, top + 8), (28, top + 18)], [(20, top + 10), (36, top + 6), (56, top + 18)], [(46, top + 9), (62, top + 7), (80, top + 14)], [(66, top + 12), (82, top + 4), (100, top + 10)], [(8, top + 24), (26, top + 17), (46, top + 26)], [(40, top + 24), (58, top + 18), (78, top + 24)], [(64, top + 20), (84, top + 14), (98, top + 20)], [(24, top + 34), (48, top + 27), (72, top + 34)], width=.45)
+
+
+def dog(fill=BLACK):
+    """A hound that lies and looks to the left, one paw over the other. 44 wide, 22 high."""
+    line = "#9aa0ab"
+    out = piece(fill, [(-14, -12), (-6, -14), (4, -13), (14, -11), (20, -6), (21, -1)], [(21, -1), (12, 1), (0, 1), (-10, .5), (-20, 1), (-23, -.5), (-19, -3), (-13, -3.500)], [(-13, -3.500), (-14, -12)], width=.3)
+    out += piece(fill, [(-10, -13), (-11, -19), (-14, -22), (-18, -21), (-22, -17), (-23, -15), (-19, -14), (-15, -12)], [(-15, -12), (-15, -5), (-8, -3), (-10, -13)], width=.3) + piece(fill, [(18, -3), (24, 0), (28, -1)], [(28, -1), (24, 2), (16, 1), (18, -3)], width=.3)
+    return out + strokes([(-13, -21), (-10, -17), (-11, -13), (-13.500, -17)], [(-21, -15.500), (-18, -16)], [(8, -11), (6, -5), (12, -1)], [(-18, -2.500), (-10, -2.500), (-5, -1.500)], [(-4, -12), (-3, -7)], line=line, width=.5) + circle(-18, -18.600, .5, line, 0)
+
+
+def bear(fill=BLACK, claw=RED):
+    """It stands up and looks to the left. 50 wide, 88 high."""
+    line = "#8a9099"
+    leg = lambda p, w: tube(p, w, fill, .3)[0]
+    claws = lambda x, y, a: turned("".join(path(f"M{i * 1.800} 0q1 2.500 -.8 4q-1.600 -1.500 -.8 -4z", claw, width=.3) for i in (-1.500, -.5, .5, 1.500)), a, x, y)
+    out = claws(-19, -39, 60) + claws(-20, -1.500, 50) + claws(11, 1.500, 40) + claws(-12, -49, 70)
+    out += leg([(10, -30), (16, -20), (12, -10), (14, -3), (8, 0)], [18, 16, 10, 9, 6]) + leg([(0, -28), (-8, -20), (-9, -12), (-12, -5), (-18, -4)], [17, 14, 10, 9, 6]) + leg([(-2, -54), (-8, -46), (-15, -42), (-19, -40)], [12, 10, 8, 6])
+    out += piece(fill, [(-6, -72), (-4, -60), (-8, -50), (-6, -38), (-4, -24), (8, -18), (18, -24), (20, -40), (17, -58), (10, -70)], [(10, -70), (-6, -72)], width=.3)
+    out += piece(fill, [(-8, -64), (-12, -70), (-21, -73)], [(-21, -73), (-23, -76), (-20, -79)], [(-20, -79), (-14, -81), (-11, -85), (-8, -87)], [(-8, -87), (-5, -90), (-2, -87)], [(-2, -87), (3, -88), (4, -84), (3, -82), (10, -72), (8, -62)], [(8, -62), (-8, -64)], width=.3)
+    out += path("M-21 -73.500L-14 -73L-17 -70.500z", claw, width=.3) + path("M-20 -73.600l.8 1.600l.8 -1.600M-17.500 -73.300l.8 1.400l.8 -1.400", WHITE, width=.2) + circle(-12, -80, .8, WHITE, .2) + strokes([(-7, -84), (-4, -86), (-3, -83)], [(-8, -76), (-4, -70), (-3, -64)], [(0, -78), (4, -70)], [(6, -60), (10, -48), (8, -34)], [(-2, -56), (2, -46), (0, -34)], [(12, -50), (14, -38)], [(4, -26), (10, -20)], [(-6, -24), (-2, -16)], [(-6, -48), (-10, -44)], line=line, width=.6)
+    r = random.Random(3)  # rough hair along the back
+    return out + path("".join(f"M{f(x)} {f(y)}l{f(3)} {f(1.500)}l-3 2z" for x, y in ((8, -78), (10.500, -73), (13, -68), (15, -63), (17, -57), (18.500, -51), (19.500, -45), (20, -39), (20, -33), (19, -27), (17, -21))), fill, width=.2)
+
+
+def heart_of_filigree(fill=BLUE, wire=GOLD):
+    """The heart of Viana, whose point turns aside. 40 wide, 48 high."""
+    shape = [[(0, -13), (-4, -18), (-11, -18), (-18, -12), (-19, -3), (-14, 6), (-6, 12), (-2, 19), (-8, 27)], [(-8, 27), (2, 24), (8, 17), (13, 9), (18, 3), (19.500, -6), (17, -14), (10, -18), (4, -18), (0, -13)]]
+    out = piece(fill, *shape, width=2.200) + re.sub(r'stroke="[^"]*" stroke-width="[^"]*"', f'stroke="{wire}" stroke-width="1.300"', piece("none", *shape))
+    curls = ""
+    for x, y, s, k in ((-10, -9, 1, 1.200), (10, -9, -1, 1.200), (-10, 2, -1, 1), (9, 2, 1, 1.100), (0, -4, 1, .9), (0, 8, -1, 1), (3, 17, 1, .75), (-15, -4, 1, .5), (15, -3, -1, .5)):
+        curls += group(strokes([(0, 4), (4, 3), (4.500, -2), (1, -4.500), (-3, -3), (-3.500, .5), (-1, 2), (1, .8), (.6, -1)], line=wire, width=.8), x, y, k * s, k)
+    top = "".join(circle(x, y, r, fill, .6) + circle(x, y, r, "none", .7, wire) for x, y, r in ((0, -21, 4), (-4.500, -25, 2.600), (4.500, -25, 2.600), (0, -28, 2.600)))
+    return top + out + curls
+
+
+def spouting(bowl=GOLD, water=SILVER):
+    """A low bowl under a high broad fan of water. 88 wide, 42 high."""
+    out = piece(water, [(-44, -2), (-42, -18), (-30, -30), (-22, -34)], [(-22, -34), (-14, -40), (-4, -36)], [(-4, -36), (0, -42), (6, -40), (8, -34)], [(8, -34), (18, -38), (28, -31)], [(28, -31), (40, -20), (44, -2)], [(44, -2), (0, -4), (-44, -2)], width=.6)
+    out += path("".join(f"M{f(s * x)} -1L{f(s * (x - 1.500))} {f(-10 - (i % 3) * 3)}L{f(s * (x - 3))} -1z" for s in (-1, 1) for i, x in enumerate(range(20, 44, 4))), BLACK, width=0) + strokes(*[[(s * 3, -30), (s * a, -30), (s * b, -14)] for s in (-1, 1) for a, b in ((14, 24), (20, 34), (8, 17))], width=.5)
+    out += "".join(turned(blade(14, 3, BLACK), a, 0, -14) for a in range(-165, 0, 30))
+    return out + piece(bowl, [(-18, -16), (-14, -9), (-5, -6)], [(-5, -6), (-4, -2), (-9, 0)], [(-9, 0), (9, 0)], [(9, 0), (4, -2), (5, -6)], [(5, -6), (14, -9), (18, -16)], [(18, -16), (0, -14.500), (-18, -16)], width=.6) + path("M-19 -17.500H19V-15.500H-19z", bowl, width=.5) + strokes([(-12, -12), (0, -8.500), (12, -12)])
+
+
+def old_dolphin(fill=BLACK, line=GOLD):
+    """As a carver would make it: a beaked head low at the left, the body in a bow, the tail curled to both sides. 36 wide, 46 high."""
+    body = [(-15, 11), (-6, 8), (4, 5), (9, -3), (5, -11), (-1, -18), (-1, -27)]
+    curls = [[(s_ * 1 - 1, -25), (s_ * 5 - 1, -31), (s_ * 11 - 1, -31), (s_ * 13 - 1, -26), (s_ * 9 - 1, -24)] for s_ in (-1, 1)]
+    beak = "M-14 6C-18 6 -20 10 -19 15C-17 13 -15 15 -13 15L-11 12L-16 11z"
+    d = [(body, (8, 13, 15, 13, 9, 6, 5))] + [(c, (4.500, 5, 4.500, 3.500, 2)) for c in curls]
+    out = "".join(tube(p, [w + 2 for w in ws], line, 0)[0] for p, ws in d) + path(beak, line, line, 1.800) + "".join(tube(p, ws, fill, 0)[0] for p, ws in d) + path(beak, fill, width=.2)
+    return out + strokes([(-10, 6), (-8, 3), (-5, 4), (-7, 7), (-10, 6)], [(-4, 9), (2, 10), (12, 5)], [(-1, 7), (5, 7), (13, 1)], [(2, 4), (8, 4), (14, -3)], [(1, -12), (4, -14)], line=line, width=.8) + circle(-7.500, 5, .9, line, 0) + path("M7 -12l3 -3.500M9.500 -9l3.500 -3M11.500 -6l4 -2.500", line=line, width=1)
+
+
+def rosary_anchor():
+    """An anchor whose stem is a knotty cross, with a rosary that hangs from its ring. 76 wide, 88 high."""
+    out = piece(SILVER, [(0, 45), (-10, 40), (-22, 34), (-31, 21)], [(-31, 21), (-35, 23), (-39, 5)], [(-39, 5), (-26, 18), (-28.500, 20)], [(-28.500, 20), (-18, 30), (-4, 31)], [(-4, 31), (4, 31)], [(4, 31), (18, 30), (28.500, 20)], [(28.500, 20), (26, 18), (39, 5)], [(39, 5), (35, 23), (31, 21)], [(31, 21), (22, 34), (10, 40), (0, 45)], width=.8)
+    out += path("M-2 27V-40H2V-24H9L7 -28H14V-24.500H11V-21H14V-17H7L9 -20H2V-6L5.500 -9V-3L2 -1V8L5 6V11L2 13V27z", GOLD, width=.7) + path("M-2 -24H-9L-7 -28H-14V-24.500H-11V-21H-14V-17H-7L-9 -20H-2zM-2 -8L-5.500 -10V-5L-2 -3zM-2 4L-5 2V7L-2 9zM-2 15L-5 14V19L-2 20z", GOLD, width=.6) + path("M-5 27H5V30H-5z", GOLD, width=.6)
+    for s in (-1, 1):
+        q = fig.soft([(s * 4, -45), (s * 13, -42), (s * 18, -30), (s * 20, -12), (s * 21, 6), (s * 21, 24)], 6)
+        out += path(spline_(q), line=BLACK, width=1.800) + path(spline_(q), line=GOLD, width=.9)
+        far, last = 0, q[0]
+        for p in q[1:]:
+            far += math.dist(p, last)
+            last = p
+            if far > 6.600:
+                far = 0
+                out += circle(*p, 3, GOLD, .6)
+        out += path(f"M{s * 21} 25C{s * 20} 34 {s * 22} 42 {s * 16} 40C{s * 10} 36 {s * 8} 22 {s * 12} 20C{s * 17} 20 {s * 14} 32 {s * 6} 34", line=BLACK, width=1.900) + path(f"M{s * 21} 25C{s * 20} 34 {s * 22} 42 {s * 16} 40C{s * 10} 36 {s * 8} 22 {s * 12} 20C{s * 17} 20 {s * 14} 32 {s * 6} 34", line=GOLD, width=1)
+    return out + circle(0, -45, 6, "none", 3.400) + circle(0, -45, 6, "none", 2.300, GOLD)
+
+
+def spline_(points):
+    from scrolls import spline
+    return spline(points)
+
+
+def crosier(fill=GOLD):
+    """The staff of an abbot. 18 wide, 84 high."""
+    out = path("M-1.700 0V-60H1.700V0zM-3 -60H3V-63H-3zM-2.500 0H2.500V3H-2.500z", fill, width=.6)
+    curl = [(0, -63), (-6, -68), (-8, -76), (-2, -83), (6, -81), (8, -74), (4, -69), (0, -71)]
+    out += "".join(circle(*p, 1.600, fill, .5) for p in fig.soft(curl, 3)[2:-6:2]) + tube(curl, [2.500, 3, 3.200, 3.200, 3, 2.600, 2, 1.200], fill, .6)[0]
+    return out + path("M0 -79V-72M-3 -76H3", line=BLACK, width=2) + path("M0 -79V-72M-3 -76H3", line=fill, width=1.100)
+
+
+def propeller():
+    """Of an aeroplane, in front of a wind sock on its pole. 92 wide, 32 high."""
+    sock = path("M-34 -11L6 -5L32 9C34 11 32 14 29 13L4 5L-32 3C-36 2 -38 -10 -34 -11z", SILVER, width=.6) + f'<ellipse cx="-33.500" cy="-4" rx="5" ry="7.200" fill="{SILVER}" stroke="{BLACK}" stroke-width=".7"/>' + path("M-33.500 -11V3M-38 -4H-29M-37 -9L-30 1", width=.6) + path("M-44.500 -8V16H-42.500V-8z", GOLD, width=.4) + circle(-43.500, -9, 3, GOLD, .6) + path("M-41 -9L-36 -9", line=GOLD, width=1)
+    blade_ = piece(GOLD, [(1, -3), (12, -9), (28, -13), (37, -12), (38, -9)], [(38, -9), (32, -4), (16, 0), (2, 3)], [(2, 3), (1, -3)], width=.6)
+    return sock + group(blade_ + turned(blade_, 180) + path("M-7 -4C-3 -7 3 -7 6 -4C8 0 6 4 3 5C-3 7 -8 4 -8 1z", RED, width=.5) + circle(0, 0, 4.500, GOLD, .7) + circle(0, 0, 2.500, BLACK, .3) + circle(0, 0, 1.200, GOLD, 0), 6, 0)
+
+
+def cog(fill=GOLD, n=12, r=12):
+    d = "M" + "L".join(f"{f((r if i % 4 in (0, 1) else r * .82) * math.sin(math.tau * (i + .5) / (4 * n)))} {f(-(r if i % 4 in (0, 1) else r * .82) * math.cos(math.tau * (i + .5) / (4 * n)))}" for i in range(4 * n)) + "z"
+    k = r * .38
+    return f'<path d="{d}M{f(k)} 0A{f(k)} {f(k)} 0 1 0 {f(-k)} 0A{f(k)} {f(k)} 0 1 0 {f(k)} 0z" fill="{fill}" stroke="{BLACK}" stroke-width=".6" fill-rule="evenodd"/>' + circle(0, 0, r * .58, "none", .5)
+
+
+def cross_of_malta_big(fill=SILVER):
+    """Its arms reach far. 100 wide."""
+    return group(cross_of_malta(fill), 0, 0, 1)
+
+
+def vine(points, fruit=PURPLE, leaf=GREEN, stem=None, bunches=(.35, .7), size=1.0, step=9, high=16):
+    """A vine along a line of points: leaves on both sides, tendrils, and a few bunches."""
+    q = fig.soft(points, 6)
+    out = path(spline_(q), line=BLACK, width=2 * size) + path(spline_(q), line=stem or leaf, width=1.200 * size)
+    total, far, last, side = sum(math.dist(a, b) for a, b in zip(q, q[1:])), 0, q[0], 1
+    gone, due = 0, sorted(bunches)
+    for i, p in enumerate(q[1:], 1):
+        gone += math.dist(p, last)
+        a = math.degrees(math.atan2(p[1] - last[1], p[0] - last[0]))
+        last = p
+        if gone - far > step * size:
+            far, side = gone, -side
+            t = math.radians(a + side * 90)
+            out += group(turned(vine_leaf(leaf), a + side * 90 + 90 - side * 25), p[0] + 1.500 * math.cos(t), p[1] + 1.500 * math.sin(t), size * .88)
+        if due and gone / total > due[0]:
+            due.pop(0)
+            out += group(bunch(fruit, leaf, 0, stem or leaf, False), p[0] - side * 3 * size, p[1] + 5 * size, high / 26 * size)
+    return out
