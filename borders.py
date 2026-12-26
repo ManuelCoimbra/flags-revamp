@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from shapely.geometry import LineString, Point, mapping, shape
+from shapely.geometry import LineString, Point, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 
 ROOT = Path(__file__).resolve().parent
@@ -42,6 +42,11 @@ COUNTIES = {"Aberdeenshire": "ABD", "Banffshire": "XBA", "Bedfordshire": "XBD", 
             "Anglesey": "AGY", "Brecknockshire": "XBR", "Caernarfonshire": "XCR", "Caithness": "XCA", "Cornwall": "CON", "Devon": "DEV", "Dorset": "DOR", "Flintshire": "FLN", "Kirkcudbrightshire": "XKD", "Merionethshire": "XME", "Merioneth": "XME",
             "Monmouthshire": "MON", "Northumberland": "NBL", "Orkney": "ORK", "Pembrokeshire": "PEM", "Shetland": "ZET", "Surrey": "SRY"}
 NATIONS = {"England": "GB-ENG", "Scotland": "GB-SCT", "Wales": "GB-WLS", "Northern Ireland": "GB-NIR"}
+# The claims to Antarctica, degrees east from where to where; all of them reach the pole. Three overlap: each gets a third of what they claim
+# together, every third inside its own claim (Chile 90-53 W, Argentina 74-25 W, the United Kingdom 80-20 W)
+CLAIMS = {"AQ-XNO": [(-20, 45)], "AQ-XAU": [(45, 136), (142, 160)], "AQ-XFR": [(136, 142)], "AQ-XNZ": [(160, 180), (-180, -150)], "AQ-XMB": [(-150, -90)],
+          "AQ-XCL": [(-90, -66.667)], "AQ-XAR": [(-66.667, -43.333)], "AQ-XGB": [(-43.333, -20)]}
+PETER = Point(-90.580, -68.800)  # an island of Norway's
 KM = 111.200
 
 
@@ -234,10 +239,19 @@ def fill(found, land, sea):
     return {c: unary_union([g, *extra.get(c, [])]) for c, g in out.items()}
 
 
+def antarctica(folder):
+    ice = next(shape(f["geometry"]).buffer(0) for f in read(folder, "ne_10m_admin_0_countries") if f["properties"]["ISO_A2_EH"] == "AQ")
+    island = next(p for p in ice.geoms if p.distance(PETER) < .100)
+    out = {c: tidy(ice.difference(island).intersection(unary_union([box(w, -90, e, -60) for w, e in parts])), 60) for c, parts in CLAIMS.items()}
+    return [(c, "", unary_union([g, island]) if c == "AQ-XNO" else g) for c, g in out.items()]
+
+
 def shapes(folder, code, places):
     iso = lambda p: p["iso_3166_2"]
     if code == "world":
         return world(folder)
+    if code == "AQ":
+        return antarctica(folder)
     if code == "GB":
         return britain(folder)
     if code.endswith("-past"):
@@ -288,7 +302,7 @@ def write(folder, code, found, places):
     print(f"{code}: {len(found)} parts, {sum(map(len, arcs)) // 2} points, {path.stat().st_size} bytes")
 
 
-ALL = ["world", "AT", "BE", "BQ", "BR", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IQ", "IT", "NL", "US", *NATURAL, *GEO, *(f"{c}-past" for c in sorted(PAST))]
+ALL = ["world", "AQ", "AT", "BE", "BQ", "BR", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IQ", "IT", "NL", "US", *NATURAL, *GEO, *(f"{c}-past" for c in sorted(PAST))]
 
 
 def main(folder, codes):

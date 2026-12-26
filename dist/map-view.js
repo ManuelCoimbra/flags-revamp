@@ -32,7 +32,9 @@ const path = p => { const out = [p]; while (p.up) out.unshift(p = places.get(p.u
 const flagged = p => p.code in TREE.flags;
 const apart = new Set(TREE.apart);  // flags in a font of their own, Flags Revamp Regions: a page fetches one country of it
 const tag = text => "\u{1f3f4}" + [...text.toLowerCase()].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join("") + "\u{e007f}";
-const sequence = code => code.endsWith("~") ? sequence("PT") : code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join("") : tag(code.replace("-", ""));
+const worn = code => TREE.wears[code] || code;  // the claims to Antarctica have the flag of their country, or of its province there
+for (const [code, flag] of Object.entries(TREE.wears)) { TREE.flags[code] = TREE.flags[flag]; if (apart.has(flag)) apart.add(code) }
+const sequence = code => TREE.wears[code] ? sequence(worn(code)) : code.endsWith("~") ? sequence("PT") : code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join("") : tag(code.replace("-", ""));
 
 // ---- Borders: a file at a time, in degrees
 const files = new Map(), waiting = new Map(), sheets = {};
@@ -77,6 +79,7 @@ const lambert = (lon0, lat0, dx = 0, dy = 0) => {
   };
   return project;
 };
+const ICE = "AQ", POLE = lambert(0, -90);  // Antarctica, as seen from below
 // Islands far away are moved closer, at the same scale: what part of the world, and where its middle goes (km from the middle of the map)
 const INSETS = {
   PT: {middle: [-8, 39.560], boxes: [[[-31.450, 39.300, -30.950, 39.800], [-254, -80]], [[-28.950, 38.330, -26.950, 39.130], [-224, 72]], [[-25.950, 36.860, -24.720, 38], [-216, 208]], [[-17.350, 32.330, -16.200, 33.180], [-120, 340]], [[-16.150, 29.980, -15.780, 30.220], [0, 340]]]},
@@ -92,6 +95,7 @@ const edgeOf = ([w, s, e, n], project) => boxOf(Array.from({length: 13}, (_, i) 
 function look(p) {
   const land = p.view ? null : fileOf(p), set = INSETS[land];
   if (p.code === WORLD) return {key: WORLD, project: equalEarth, insets: []};
+  if (p.code === ICE || p.up === ICE) return {key: ICE, project: POLE, insets: []};
   if (p.view) { const [w, s, e, n] = TREE.views[p.code]; return {key: p.code, project: lambert((w + e) / 2, (s + n) / 2), insets: []} }
   if (set) return {key: land, project: lambert(...set.middle), insets: set.boxes.map(([box, [x, y]]) => {
     const project = lambert((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, x, y);
@@ -232,7 +236,7 @@ function picture(code, high) {
   c.height = step; c.width = Math.round((x1 - x0) * size / 1000);
   x.fillStyle = code === "NP" ? "#dc143c" : "#fff"; x.fillRect(0, 0, c.width, c.height);
   x.font = `${size}px ${apart.has(code) ? font(code) : '"Flags Revamp"'}`; x.fillStyle = "#000"; x.fillText(sequence(code), -x0 * size / 1000, y1 * size / 1000);
-  if (apart.has(code) ? loaded.has(code.slice(0, 2)) : fontsReady) {
+  if (apart.has(code) ? loaded.has(worn(code).slice(0, 2)) : fontsReady) {
     pictures.set(key, c); held += c.width * c.height;
     for (const [k, old] of pictures) { if (held <= ROOM || old === c) break; held -= old.width * old.height; pictures.delete(k); old.width = 0 }
   }
@@ -390,7 +394,7 @@ const LAID = {
   "NO-18": [10, 10, 90, 92], "AR-K": [28, 14, 72, 86, 3, 5, 97, 95], "AR-P": [54, 4, 88, 60], "AR-R": [2, 2, 60, 98], "AR-Z": [18, 16, 82, 98], "CL-LL": [2, 2, 48, 90], "CL-MA": [8, 4, 64, 92],
   "MY-10": [10, 0, 80, 100], "AR-S": [34, 8, 66, 92], "AR-V": [8, 0, 100, 92], "AL-12": [32, 14, 68, 74], "UA-35": [2, 4, 50, 96], "UA-51": [36, 20, 64, 80], "WF-UV": [2, 4, 92, 90], "AZ-BA": [34, 12, 66, 88], "LK-4": [22, 12, 78, 88, 6, 10, 94, 90], "UY-LA": [4, 6, 97, 96], "UY-SO": [1, 16, 99, 84], "GB-XSX": [13, 8, 85, 92], "GB-WOR": [22, 0, 78, 98], "TH-34": [16, 2, 84, 96], "CO-VAC": [6, 8, 94, 92, 5, 7, 95, 93], "AE-AZ": [2, 4, 96, 96], "RU-MAG": [4, 4, 90, 92], "EG-BNS": [28, 12, 72, 88],
   "KR-26": [28, 12, 72, 86], "KR-28": [26, 22, 74, 82], "KR-30": [22, 10, 78, 90], "KR-31": [20, 14, 80, 86], "KR-41": [18, 18, 82, 82], "KR-43": [28, 10, 72, 90], "KR-44": [20, 10, 80, 88],
-  "KR-47": [18, 8, 82, 90], "KR-48": [22, 8, 78, 92], "KR-50": [10, 12, 92, 82], "DK-81": [8, 60, 96, 98], "DK-82": [12, 22, 88, 78], "DK-83": [8, 14, 94, 84], "FR-PDL": [2, 6, 94, 94], "HU-BE": [22, 6, 78, 92], "MN-041": [30, 6, 70, 98], "MY-11": [30, 22, 70, 78, 9, 18, 91, 82],
+  "KR-47": [18, 8, 82, 90], "KR-48": [22, 8, 78, 92], "KR-50": [10, 12, 92, 82], "DK-81": [8, 60, 96, 98], "DK-82": [12, 22, 88, 78], "DK-83": [8, 14, 94, 84], "FR-PDL": [2, 6, 94, 94], "HU-BE": [22, 6, 78, 92], "LR-BG": [8, 2, 90, 74], "LR-CM": [12, 34, 92, 74], "LR-GG": [2, 0, 90, 75], "LR-MG": [4, 0, 86, 76], "LR-RI": [14, 32, 94, 80], "MN-041": [30, 6, 70, 98], "MY-11": [30, 22, 70, 78, 9, 18, 91, 82],
   IR: [36, 30, 64, 70], BA: [12, 8, 96, 92], SI: [15, 8, 38, 70], PS: [0, 0, 52, 100], EH: [0, 0, 68, 100], KM: [0, 4, 46, 96], CV: [20, 24, 57, 100], BI: [22, 12, 78, 88],
   SZ: [12, 22, 88, 78], MW: [27, 0, 73, 66], GD: [0, 0, 100, 100], IO: [40, 6, 88, 94], DG: [40, 6, 88, 94], LK: [52, 16, 88, 84, 5, 9, 95, 91], ME: [30, 14, 70, 86, 4.500, 8, 95.500, 92], MV: [22, 20, 78, 80],
   "CA-PE": [6, 4, 90, 88, 0, 0, 92, 89], "CA-NS": [30, 20, 70, 80], "CA-NT": [28, 10, 72, 90], "US-AK": [10, 4, 90, 96],
@@ -480,6 +484,7 @@ function wear(p, s) {
   if (!angle && largest && (largest.upright == null || largest.of !== part))  // upright in the middle, and bent with the globe from there
     { const {go, box: a} = lay(largest, 0, null), b = part || a, q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]); largest.of = part }
   angle ||= largest?.upright || 0;
+  if (sight.key === "ice" && p.up) angle += p.part.mid[0] * RAD;  // on the globe, north is up for each of them
   for (const land of groups) {
     if (!visible(land.box)) continue;
     if (across(land.box) < 9 && toneOf(p.code)) { ctx.fillStyle = toneOf(p.code); ctx.fill(land.shape); continue }
@@ -670,10 +675,12 @@ function* paint({under, borders, around, lands, small, arms, few, least, r}) {
   }
   // what is around, then what lies below the open parts
   for (const [, s] of around) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); yield }
-  for (const p of under) for (const part of p.up ? [] : [p.world, ...(files.get(fileOf(p))?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } yield }
+  for (const p of under) for (const part of p.up || (sight.project.flat && p.code === ICE) ? [] : [p.world, ...(files.get(fileOf(p))?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } yield }
   for (const i of sight.insets) { ctx.fillStyle = sea; ctx.strokeStyle = coast; ctx.lineWidth = 1 / k; ctx.beginPath(); ctx.roundRect(i.frame[0], i.frame[1], i.frame[2] - i.frame[0], i.frame[3] - i.frame[1], 5); ctx.fill(); ctx.stroke() }
   if (sight.insets.length) for (const [p, s] of around) if (fileOf(p) === sight.key) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast) }
   for (const p of under) if (p.up && p.part?.polygons.length && flagged(p)) { ctx.globalAlpha = .28; wear(p, whole(p)); ctx.globalAlpha = 1; yield }
+  const ice = sight.project.flat ? lands.filter(([p]) => country(p).code === ICE) : [];
+  if (ice.length) { yield* paintIce(ice, 1.200); lands = lands.filter(q => !ice.includes(q)); borders = borders.filter(p => p.code !== ICE) }
   for (const [p, s] of lands) {
     if (p.part?.cloth) dress(p, s);
     else if (flagged(p)) { const tone = across(s.box) < 7 && toneOf(p.code); if (tone) { ctx.fillStyle = tone; ctx.fill(s.path) } else wear(p, s) }
@@ -718,21 +725,26 @@ function ballReady() {
   if (!gl) return ball.gl = false;
   const shader = (type, text) => { const q = gl.createShader(type); gl.shaderSource(q, `#version 300 es\nprecision highp float;${text}`); gl.compileShader(q); return q }, program = gl.createProgram();
   gl.attachShader(program, shader(gl.VERTEX_SHADER, "void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}"));
-  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `uniform vec3 at;uniform vec2 turn;uniform vec3 sea;uniform vec3 sky;uniform sampler2D skin;out vec4 colour;
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `uniform vec3 at;uniform vec2 turn;uniform vec3 sea;uniform vec3 sky;uniform sampler2D skin;uniform sampler2D ice;out vec4 colour;
     void main(){vec2 p=(gl_FragCoord.xy-at.xy)/at.z;float q=dot(p,p),r=sqrt(q),edge=1.5/at.z;if(r>1.12){colour=vec4(0);return;}
     float z=sqrt(max(0.,1.-q)),s=sin(turn.y),c=cos(turn.y),lat=asin(clamp(p.y*c+z*s,-1.,1.)),lon=turn.x+atan(p.x,z*c-p.y*s);
     lon-=6.2831853*floor((lon+3.14159265)/6.2831853);vec2 u=vec2((lon+3.14159265)/6.4926248,(1.5707963-lat)/3.14159265);
     float around=6.2831853/6.4926248;vec2 a=dFdx(u),b=dFdy(u);a.x-=around*round(a.x/around);b.x-=around*round(b.x/around);
     vec4 t=textureGrad(skin,u,a,b);if(lon<-2.9){vec4 e=textureGrad(skin,u+vec2(around,0),a,b);t=e+t*(1.-e.a);}
+    vec2 w=vec2(sin(lon),-cos(lon))*sin((lat+1.5707963)/2.)/.5176381+.5;vec4 cap=lat<-1.0471976?texture(ice,w):vec4(0);t=cap+t*(1.-cap.a);
     vec3 land=(sea*(1.-t.a)+t.rgb)*(.80+.20*pow(z,.6));float on=1.-smoothstep(1.-edge,1.,r),glow=(1.-on)*pow(max(0.,1.-(r-1.)/.12),3.)*.5;
     colour=vec4(land*on+sky*glow,on+glow);}`));
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return ball.gl = false;
   gl.useProgram(program); gl.bindVertexArray(gl.createVertexArray());
   ball.at = Object.fromEntries(["at", "turn", "sea", "sky"].map(n => [n, gl.getUniformLocation(program, n)]));
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.generateMipmap(gl.TEXTURE_2D);
-  const sharp = gl.getExtension("EXT_texture_filter_anisotropic"); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+  const sharp = gl.getExtension("EXT_texture_filter_anisotropic");
+  for (const [n, name] of [[1, "ice"], [0, "skin"]]) {
+    gl.activeTexture(gl.TEXTURE0 + n); gl.uniform1i(gl.getUniformLocation(program, name), n);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.generateMipmap(gl.TEXTURE_2D);
+    if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+  }
   ball.wide = Math.min(LITTLE ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
   c.addEventListener("webglcontextlost", () => { ball.gl = false; c.remove(); $("map").classList.remove("globe"); redraw() });
   canvas.before(c); ball.canvas = c;
@@ -761,6 +773,22 @@ function paintBall(ms) {
   return !end;
 }
 const ballFrame = () => { const up = top(), r = Math.min(width - 24, height - up - 12) / 2; return [width / 2, (height + up) / 2 - (ball.size - 1) * up / 2 * Math.min(1, ball.size - 1), r * ball.size] };
+// Antarctica would be torn on the skin, where the pole is a line: it is painted as seen from below, on a cap of its own down from 60 degrees south
+let below = null;
+function* paintIce(lands, thick) {
+  const size = ball.wide / 4, scale = size / (4 * R * Math.sin(15 * RAD)), c = document.createElement("canvas"), pen = c.getContext("2d");
+  c.width = c.height = size; below ||= {key: "ice", project: POLE, insets: [], made: new Map()};
+  const step = f => {
+    const was = [ctx, at, sight, width, height];
+    ctx = pen; at = {k: scale, x: size / 2, y: size / 2}; sight = below; width = height = size; ctx.setTransform(scale, 0, 0, scale, at.x, at.y); ctx.lineJoin = "round"; ctx.imageSmoothingQuality = "high";
+    try { f() } finally { [ctx, at, sight, width, height] = was }
+  };
+  for (const [p] of lands) { step(() => { const s = whole(p); if (s.box) if (flagged(p)) wear(p, s); else { ctx.fillStyle = tint(p); ctx.fill(s.path) } }); yield }
+  step(() => { ctx.strokeStyle = INK; ctx.lineWidth = thick / scale; for (const [p] of lands) ctx.stroke(whole(p).outline) });
+  const {gl} = ball; gl.activeTexture(gl.TEXTURE1); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0);
+  c.width = 1;
+}
 const facing = ([lon, lat]) => {  // from degrees to the screen, and how near
   const [cx, cy, r] = ballFrame(), l = (lon - ball.lon) * RAD, s = Math.sin(lat * RAD), c = Math.cos(lat * RAD), s0 = Math.sin(ball.lat * RAD), c0 = Math.cos(ball.lat * RAD);
   return [cx + r * c * Math.sin(l), cy - r * (c0 * s - s0 * c * Math.cos(l)), s0 * s + c0 * c * Math.cos(l)];
@@ -891,6 +919,7 @@ function bars() {
 
 // ---- The card of a place
 const fonts = new Map(), loaded = new Set(), font = code => {
+  code = worn(code);
   const id = code.startsWith("PT-") ? code.slice(0, 5) : code.slice(0, 2);
   if (!fonts.has(id)) { const f = new FontFace(`Towns ${id}`, `url(towns/${id}.woff2)`); document.fonts.add(f); fonts.set(id, f.load().then(() => { loaded.add(id); redraw() }, () => fonts.delete(id))) }
   return `"Towns ${id}"`;
@@ -901,15 +930,20 @@ function cite(p) {
   const [paper, number, series, date, extra] = p.part?.source || [];
   return p.part?.source === "later" ? T.later : p.part?.source ? T.published.replace("{}", `${paper}${number ? ` ${number}` : ""}${series ? `, ${series[0]}.ª série${series[1] ? ` ${series[1]}` : ""}` : ""}${extra ? `, ${extra}.º suplemento` : ""}, ${when(date)}`) : T.unpublished;
 }
+const claim = p => {  // what the part of Antarctica is, in law
+  const by = {"AQ-XNO": "NO", "AQ-XAU": "AU", "AQ-XFR": "FR", "AQ-XNZ": "NZ", "AQ-XCL": "CL", "AQ-XAR": "AR", "AQ-XGB": "GB"}[p.code], flag = TREE.wears[p.code];
+  if (!by) return T.unclaimed;
+  return `${T.claimed.replace("{}", NAMES[by])} ${/CL|AR|GB/.test(by) ? `${T.overlap} ` : ""}${T.treaty}${flag && flag !== by ? ` ${T.flagOf.replace("{}", NAMES[flag])}` : ""}`;
+};
 function card(p) {
   $("town").hidden = !p; $("say").hidden = !!p;
   if (!p) return;
-  const town = isTown(p), capital = p.part?.capital, worn = capital || p.code, flag = town || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), count = p.kids.length;
-  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : flag ? "" : T.flagless;
+  const town = isTown(p), capital = p.part?.capital, bearer = capital || worn(p.code), flag = town || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), count = p.kids.length;
+  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : p.up === ICE ? claim(p) : flag ? "" : T.flagless;
   const more = (p.now && TREE.more[p.now.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button> <button data-save="${c}">${esc(PICTURE.SAVE)}</button></figure>`).join("");
-  $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(worn) ? ` style='font-family:${font(worn)}'` : ""} aria-hidden="true">${sequence(worn)}</i>` : "") +
+  $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(bearer) ? ` style='font-family:${font(bearer)}'` : ""} aria-hidden="true">${sequence(bearer)}</i>` : "") +
     `<h2>${esc(p.up ? district(p) : p.name)}</h2><div>${p.today || up ? `<p>${esc(p.today ? T.today.replace("{}", p.today) : "")}${p.today && up ? "<br>" : ""}${esc(up)}</p>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div>` +
-    `<div class="do">${flag ? `<button data-copy="${worn}">${T.copy}</button>` : ""}${flag ? `<button data-save="${worn.replace("~", "")}" class="plain">${esc(PICTURE.SAVE)}</button>` : ""}${count && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", count))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
+    `<div class="do">${flag ? `<button data-copy="${bearer}">${T.copy}</button>` : ""}${flag ? `<button data-save="${bearer.replace("~", "")}" class="plain">${esc(PICTURE.SAVE)}</button>` : ""}${count && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", count))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
     (more ? `<details class="more"><summary>${esc(T.colony)}</summary><div>${more}</div></details>` : "") + `<button id="close" aria-label="${T.close}">×</button>`;
   $("town").classList.toggle("bare", !flag);
   document.body.classList.remove("listing"); $("open").setAttribute("aria-expanded", false); $("open").textContent = T.list;

@@ -897,7 +897,49 @@ def paola():
     return 600, 360, out + "".join(group(peacock_in_sheaf(), x, y, .98) for x, y in ((127, 200), (473, 200), (300, 274)))
 
 
+def british_antarctic_territory():
+    """Since 21 April 1998: white, the Union Flag in the corner, and the arms of 1963, on which a lion on grass and an emperor penguin on ice hold the shield; the ship Discovery on the helmet."""
+    navy, red, ice, line = "#012169", "#c8102e", "#8fb8e8", 1.100
+    jack = rect(0, 0, 300, 150, navy) + path("M0 0L300 150M300 0L0 150", line=WHITE, width=30)
+    for x, y, dx, dy in ((0, 0, 150, 75), (300, 150, -150, -75), (300, 0, -150, 75), (0, 150, 150, -75)):  # the red of St Patrick lies to one side, and turns with each arm
+        n = -10 / math.hypot(1, .5) * (1 if dx > 0 else -1) * (1 if dy > 0 else -1) * (1 if dx * dy > 0 else -1)
+        side = n * .5 * (1 if dx * dy > 0 else -1), n * -1
+        jack += path(f"M{x} {y}L{x + dx} {y + dy}L{f(x + dx + side[0])} {f(y + dy + side[1])}L{f(x + side[0])} {f(y + side[1])}z", red, width=0)
+    jack = f'<clipPath id="corner"><path d="M0 0h300v150H0z"/></clipPath><g clip-path="url(#corner)">{jack}</g>'
+    jack += rect(125, 0, 50, 150, WHITE) + rect(0, 50, 300, 50, WHITE) + rect(135, 0, 30, 150, red) + rect(0, 60, 300, 30, red)
+    # the ground: grass under the lion, ice under the penguin
+    ground = path("M500 336C540 304 600 296 655 300V384C600 384 540 378 500 356z", "#1b8a2f", BLACK, line) + path("M655 300C720 300 780 312 806 340L810 360C770 376 710 384 655 384z", WHITE, BLACK, line)
+    ground += path("M500 340C540 366 600 370 655 370V384C600 384 540 378 500 358z", GOLD, BLACK, .8) + path("M655 370C715 370 770 362 810 344V360C770 376 715 384 655 384z", ice, BLACK, .8)
+    ground += path("M690 318C715 326 745 326 770 336C740 342 710 338 690 318z", "#cfd6de", width=0)
+    # the shield: waves, and on a red wedge a torch with rays
+    form = "M591 173H720V268C720 302 684 325 655.500 337C627 325 591 302 591 268z"
+    wave = lambda y: "M585 {0}q8 -7 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0v12q-8 7 -16 0t-16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0z".format(y)
+    shield = path(form, WHITE) + '<clipPath id="shield"><path d="' + form + '"/></clipPath><g clip-path="url(#shield)">' + "".join(path(wave(y), navy, width=0) for y in (187, 211, 235)) + "</g>"
+    shield += path("M611 173H700L655.500 314z", red, width=0)
+    rays = "".join(c.turned(path(f"M-1.500 -14L0 {-r}L1.500 -14z", GOLD, width=0), a) for a, r in ((-90, 26), (-68, 30), (-46, 34), (-23, 30), (0, 30), (23, 30), (46, 34), (68, 30), (90, 26), (-125, 22), (125, 22)))
+    shield += group(rays, 655.500, 205) + path("M648 221H663L658.500 290H652.500z", GOLD, "#7a5200", .8) + path("M644 217H667V223H644z", GOLD, "#7a5200", .8)
+    shield += path("M646 217C640 206 650 202 649 192C656 196 657 188 657 184C664 192 662 199 666 203C668 209 667 214 664 217z", "#ffd75e", "#b45309", .8) + path(form, "none", BLACK, 1.600)
+    lion = f'<g transform="translate(541 236) scale(-1 1)">{put(c.lion(tongue=red), 0, 0, high=206)}</g>'
+    # the penguin looks at the shield: black back, white front, yellow at the neck
+    bird = path("M733 146C726 178 716 214 722 250C726 282 744 306 768 330L797 326C800 280 792 236 776 196C770 172 764 152 752 142z", WHITE, BLACK, line)
+    bird += path("M722 128L738 142C752 140 764 152 768 172C786 208 800 262 797 326L786 318C782 298 778 286 772 272C764 240 762 210 764 188C752 186 742 176 738 164C736 154 732 148 722 128z", BLACK, width=0)
+    bird += path("M738 160C742 178 754 188 770 186C770 178 768 170 762 164C756 172 744 170 738 160z", "#f5b81c", width=0) + path("M712 118L744 141L738 151z", red, BLACK, .6) + circle(748, 151, 2, WHITE)
+    bird += path("M764 190C748 222 746 262 776 316C782 284 784 226 764 190z", "#22262e", WHITE, 1.200) + "".join(path(f"M{x} {y}l-14 4 4 4 -6 5 10 0 -1 5 12 -6z", BLACK, width=0) for x, y in ((756, 318), (782, 326)))
+    # helmet, mantling and the ship
+    leaf = "M632 150C612 128 596 142 590 126C584 108 562 108 554 104C560 122 574 122 578 128C566 134 566 142 572 146C586 144 592 154 584 162C596 170 618 168 634 172z"
+    mantle = path(leaf, WHITE, BLACK, line) + path("M554 104C548 96 558 92 572 98C584 100 580 110 576 112C568 108 560 108 554 104zM584 162C590 152 606 152 612 160C604 168 592 168 584 162z", navy, BLACK, .7)
+    mantle += path("M598 116C604 100 616 106 612 120C620 118 626 128 620 138C610 138 598 130 598 116z", WHITE, BLACK, line)
+    crest = mantle + f'<g transform="translate(1311 0) scale(-1 1)">{mantle}</g>'
+    crest += path("M614 134C622 116 688 116 696 134L700 164C690 178 676 170 655 186C634 170 620 178 612 164z", SILVER, BLACK, line) + path("M634 138L668 132L664 168L640 160z", "#1c2028", BLACK, .8) + path("M610 130C630 122 650 136 668 126C680 120 692 122 700 128L698 136C680 130 660 142 640 136C628 132 620 134 612 138z", GOLD, BLACK, .8)
+    crest += path("M592 84C606 96 612 100 620 108H692C694 102 696 98 700 94C660 100 624 98 592 84z", BLACK, width=0) + path("M600 92C640 102 670 100 698 96", line=GOLD, width=1.600) + path("M614 109C640 104 670 114 696 108L692 118C670 120 640 114 618 118z", ice, BLACK, .7)
+    crest += "".join(rect(x - 1.500, y, 3, 98 - y, GOLD) + "".join(path(f"M{x - 9} {q}H{x + 9}", line=GOLD, width=3.200) for q in range(y + 8, 90, 11)) for x, y in ((631, 54), (658, 47), (684, 64))) + path("M592 84L631 56L658 48L684 65L702 92", line="#5b6472", width=.8) + rect(696, 70, 13, 8, navy) + rect(696, 70, 6, 4, red)
+    ribbon = path("M548 336C566 334 574 342 572 350C626 366 684 366 738 350C736 342 744 334 762 336C770 352 764 366 754 372C690 386 620 386 556 372C546 366 540 352 548 336z", GOLD, BLACK, line)
+    ribbon += "".join(letters(char, 655 + 7.600 * (i - 10.500), 375 - .0016 * (7.600 * (i - 10.500)) ** 2, 12, red, f"rotate({f(-.19 * (7.600 * (i - 10.500)) )} {f(655 + 7.600 * (i - 10.500))} 371)") for i, char in enumerate("RESEARCH-AND-DISCOVERY"))
+    return 600, 300, rect(0, 0, 600, 300, WHITE) + jack + f'<g transform="scale(.6993)">{ground}{lion}{shield}{group(crest, 0, -7)}{bird}{ribbon}</g>'
+
+
 DRAWN = {
+    "AQ-XGB": british_antarctic_territory,
     "MT-21": kalkara, "MT-39": paola,
     "RU-MUR": murmansk, "RU-KLU": kaluga, "RU-AMU": amur, "RU-KHA": khabarovsk, "RU-CHU": chukotka, "RU-KO": komi,
     "RU-BU": buryatia, "RU-MO": mordovia,

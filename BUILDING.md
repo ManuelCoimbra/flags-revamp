@@ -132,8 +132,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 
 ### Towns of the former colonies
 
-`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 723 so far: all of
-Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia and Lithuania, nearly all of Thailand, Ecuador and Panama, all provinces of Argentina, and parts of Myanmar, Mongolia, Malta, Latvia, Moldova, Hungary (with its cities), El Salvador, Costa Rica, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay, Uruguay, Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py`, `draw_russia.py` and `draw_lands.py`) draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
+`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 746 so far: all of
+Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia, Lithuania and Liberia, nine of the ten states of South Sudan, the British Antarctic Territory, nearly all of Thailand, Ecuador and Panama, all provinces of Argentina, and parts of Myanmar, Mongolia, Malta, Latvia, Moldova, Hungary (with its cities), El Salvador, Costa Rica, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay, Uruguay, Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py`, `draw_russia.py`, `draw_africa.py` and `draw_lands.py`) draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
 
 `FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
 Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Mozambique, 2 in São Tomé and Príncipe and
@@ -163,6 +163,9 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
   borders, which the page loads when it needs them. A new country with parts needs a line in `borders.py` and its file.
 - Every country is divided into its first level of today, except those that have none or are too small, such as Monaco. Regions
   that ISO 3166-2 does not list yet have codes of our own that begin with `X` after the country: `AO-XIB`.
+- Antarctica is divided into the claims of seven countries and Marie Byrd Land, which nobody claims (`CLAIMS` in `borders.py`). Those of Argentina,
+  Chile and the United Kingdom overlap: each has a third of the area there, inside its own claim, and the card says so. All but the British part
+  wear a flag the font has already (`WEARS` in `atlas.py`). The globe paints Antarctica as seen from below, on a cap of its own (`paintIce`).
 - `flag_fit.py` takes each flag in the font apart into cloth and charges. The page lays the cloth over the land in its own shares (Canada
   stays 1:2:1) and the charges in their own size; what does not fit is cut at the coast. One flag runs over the mainland and its islands,
   except where they are very far away (`FAR`). `CUT`, `COVER` and `LAID` list flags that are used as a whole picture, `FRAME` borders.

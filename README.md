@@ -3,7 +3,7 @@
 # Flags Revamp
 
 **The whole world in a font.**<br>
-1,680 flags · every emoji in every skin tone · text in more than 25 scripts
+1,703 flags · every emoji in every skin tone · text in more than 25 scripts
 
 <img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag">
 
@@ -87,7 +87,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | --- | --- |
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
-| `FlagsRevampRegions.ttf` | 723 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia and others. The main font has no room left |
+| `FlagsRevampRegions.ttf` | 746 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |

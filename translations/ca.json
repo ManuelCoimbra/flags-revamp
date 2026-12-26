@@ -176,6 +176,11 @@
     "GOVT: \"Government, 1976–1999\"": "GOVT: \"Govern, 1976–1999\"",
     "offline: \"The borders could not be loaded. Check your connection.\"": "offline: \"No s’han pogut carregar els límits. Comprova la connexió.\"",
     ">Globe<": ">Globus<",
-    ">Flat<": ">Pla<"
+    ">Flat<": ">Pla<",
+    "unclaimed: \"No country claims it: the largest land on Earth that is nobody’s.\"": "unclaimed: \"Cap país no la reclama: és la terra més gran del món que no és de ningú.\"",
+    "claimed: \"Claimed by: {}.\"": "claimed: \"Reclamat per: {}.\"",
+    "overlap: \"The claims of Argentina, Chile and the United Kingdom overlap; here each has a third of the area.\"": "overlap: \"Les reclamacions de l’Argentina, Xile i el Regne Unit se superposen; aquí cadascun té un terç de la zona.\"",
+    "treaty: \"The Antarctic Treaty of 1959 leaves all claims open.\"": "treaty: \"El Tractat Antàrtic de 1959 deixa obertes totes les reclamacions.\"",
+    "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandera de: {}.\""
   }
 }

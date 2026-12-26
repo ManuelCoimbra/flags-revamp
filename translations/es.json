@@ -176,6 +176,11 @@
     "GOVT: \"Government, 1976–1999\"": "GOVT: \"Gobierno, 1976–1999\"",
     "offline: \"The borders could not be loaded. Check your connection.\"": "offline: \"No se pudieron cargar los límites. Comprueba la conexión.\"",
     ">Globe<": ">Globo<",
-    ">Flat<": ">Plano<"
+    ">Flat<": ">Plano<",
+    "unclaimed: \"No country claims it: the largest land on Earth that is nobody’s.\"": "unclaimed: \"Ningún país la reclama: es la mayor tierra del mundo que no es de nadie.\"",
+    "claimed: \"Claimed by: {}.\"": "claimed: \"Reclamado por: {}.\"",
+    "overlap: \"The claims of Argentina, Chile and the United Kingdom overlap; here each has a third of the area.\"": "overlap: \"Las reclamaciones de Argentina, Chile y el Reino Unido se superponen; aquí cada uno tiene un tercio de la zona.\"",
+    "treaty: \"The Antarctic Treaty of 1959 leaves all claims open.\"": "treaty: \"El Tratado Antártico de 1959 deja abiertas todas las reclamaciones.\"",
+    "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandera de: {}.\""
   }
 }

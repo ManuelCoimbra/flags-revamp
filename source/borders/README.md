@@ -8,6 +8,7 @@ and asks for that sentence.
 
 - Crimea is in Ukraine and the Golan Heights are in Syria, as the United Nations see them. Northern Cyprus is in Cyprus, Somaliland in
   Somalia. Kosovo, Palestine, Taiwan and Western Sahara have flags in the font, so they are places of their own.
+- Antarctica is cut along the meridians that limit the claims of seven countries; where three of them overlap, each has a third.
 - Sark, which Natural Earth does not have, is a circle.
 
 In the former colonies of Portugal, a town fills the municipality, or the like, of today in which it lies: these are not borders of colonial times.

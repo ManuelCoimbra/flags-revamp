@@ -176,6 +176,11 @@
     "GOVT: \"Government, 1976–1999\"": "GOVT: \"Gobernua, 1976–1999\"",
     "offline: \"The borders could not be loaded. Check your connection.\"": "offline: \"Ezin izan dira mugak kargatu. Egiaztatu konexioa.\"",
     ">Globe<": ">Globoa<",
-    ">Flat<": ">Laua<"
+    ">Flat<": ">Laua<",
+    "unclaimed: \"No country claims it: the largest land on Earth that is nobody’s.\"": "unclaimed: \"Ez du inongo herrialdek aldarrikatzen: inorena ez den munduko lurralderik handiena da.\"",
+    "claimed: \"Claimed by: {}.\"": "claimed: \"Aldarrikatzailea: {}.\"",
+    "overlap: \"The claims of Argentina, Chile and the United Kingdom overlap; here each has a third of the area.\"": "overlap: \"Argentinaren, Txileren eta Erresuma Batuaren aldarrikapenak gainjarri egiten dira; hemen bakoitzak eremuaren herena du.\"",
+    "treaty: \"The Antarctic Treaty of 1959 leaves all claims open.\"": "treaty: \"1959ko Antartikako Itunak aldarrikapen guztiak ebatzi gabe uzten ditu.\"",
+    "flagOf: \"Flag of: {}.\"": "flagOf: \"Honen bandera: {}.\""
   }
 }

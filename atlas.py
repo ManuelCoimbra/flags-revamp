@@ -214,6 +214,10 @@ def flags_of_font():
     return json.loads(cache.read_text())
 
 
+# The claims to Antarctica with a flag of their country or of the province or territory they belong to there; Marie Byrd Land is nobody's
+WEARS = {"AQ-XNO": "NO", "AQ-XAU": "AU", "AQ-XNZ": "NZ", "AQ-XFR": "TF", "AQ-XCL": "CL-MA", "AQ-XAR": "AR-V"}
+
+
 def names_in(lang, codes):
     """{code: name} for the codes of the map in a language of the website, where one is known."""
     own = json.loads((ROOT / f"translations/names-{lang}.json").read_text("utf-8")) if lang in picker.TRANSLATED else {}
@@ -308,7 +312,7 @@ def main():
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in codes if c in shown}, "apart": sorted(set(REGIONS) & shown), "files": sorted(set(files) - {"world"}), "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in codes if c in shown}, "apart": sorted(set(REGIONS) & shown), "files": sorted(set(files) - {"world"}), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
     head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
     assert set(PAST) == set(more)
     write("tree.js", "// Written by atlas.py. Every place on the map: code, what it is part of, name, name today. Then the box of each flag in the font.\nconst TREE = " + compact(head) + ";\n")

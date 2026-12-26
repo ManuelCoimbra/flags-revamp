@@ -77,6 +77,11 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Yerevan.svg"
  },
+ "AQ-XGB": {
+  "name": "British Antarctic Territory",
+  "drawing": "ours",
+  "description": "The arms granted by Royal Warrant, 1 August 1963: per fess wavy barry wavy of six Argent and Azure, and Argent, on a pile Gules a torch enflamed proper; in the fly of a white ensign without its cross since 21 April 1998"
+ },
  "AR-A": {
   "name": "Salta",
   "drawing": "ours",
@@ -1748,11 +1753,76 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Uva_Province_(Sri_Lanka).svg"
  },
+ "LR-BG": {
+  "name": "Bong",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; orange over purple hills, as at the dawn of a new county; iron tools on a white shield; 1965"
+ },
+ "LR-BM": {
+  "name": "Bomi",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; purple, a light blue disc with five trees on a brown mount; 1984"
+ },
+ "LR-CM": {
+  "name": "Grand Cape Mount",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; white with a green border, the mountain green; 1965"
+ },
  "LR-GB": {
   "name": "Grand Bassa",
   "commons": "Flag of Grand Bassa County",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Grand_Bassa_County.svg"
+ },
+ "LR-GG": {
+  "name": "Grand Gedeh",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; blue over white, the sun behind the green Mount Gedeh; 1965"
+ },
+ "LR-GK": {
+  "name": "Grand Kru",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; a palm on white between upright stripes of green and yellow; 1984"
+ },
+ "LR-GP": {
+  "name": "Gbarpolu",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; red with a diamond and a tree; after 2001"
+ },
+ "LR-LO": {
+  "name": "Lofa",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; an arm with a bundle of sticks over the Lofa River, on green; 1965"
+ },
+ "LR-MG": {
+  "name": "Margibi",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; green over red, a disc with a beehive and a white flower; 1985"
+ },
+ "LR-MO": {
+  "name": "Montserrado",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; blue and red parted from corner to corner, Providence Island in the middle; 1965"
+ },
+ "LR-MY": {
+  "name": "Maryland",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; yellow stripes as in the flag of the Republic of Maryland, a palm and the lighthouse of Cape Palmas; 1965"
+ },
+ "LR-NI": {
+  "name": "Nimba",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; red, white and blue, the mountain with a tree and the sun; 1965"
+ },
+ "LR-RG": {
+  "name": "River Gee",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; trees, the sun and the Gee River; 2000"
+ },
+ "LR-RI": {
+  "name": "Rivercess",
+  "drawing": "ours",
+  "description": "The flag of Liberia in the corner; light blue, white and light blue, a palm and the sun; 1984"
  },
  "LR-SI": {
   "name": "Sinoe",
@@ -3486,6 +3556,51 @@
   "commons": "Kosicky vlajka",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Kosicky_vlajka.svg"
+ },
+ "SS-BN": {
+  "name": "Northern Bahr el Ghazal",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: white, a grey crowned crane in a wreath with yellow ribbons"
+ },
+ "SS-BW": {
+  "name": "Western Bahr el Ghazal",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: white, on blue a white mountain with the sun and a gazelle"
+ },
+ "SS-EC": {
+  "name": "Central Equatoria",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: green, a rhinoceros in a white oval"
+ },
+ "SS-EW": {
+  "name": "Western Equatoria",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: white, a pineapple on a green disc"
+ },
+ "SS-JG": {
+  "name": "Jonglei",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: white, a cow that nurses its calf"
+ },
+ "SS-LK": {
+  "name": "Lakes",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: light blue, a shoebill at the water"
+ },
+ "SS-NU": {
+  "name": "Upper Nile",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: blue as the Nile, a shield and two crossed spears"
+ },
+ "SS-UY": {
+  "name": "Unity",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: gold, an oil derrick with its flame between green branches"
+ },
+ "SS-WR": {
+  "name": "Warrap",
+  "drawing": "ours",
+  "description": "The state’s flag since 2020: white, on blue the head of an ox with a bell over three waves, between sorghum"
  },
  "ST-P": {
   "name": "Príncipe",

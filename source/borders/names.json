@@ -172,7 +172,15 @@
   "RU-CU": "Chuvashia",
   "RU-UD": "Udmurtia",
   "RU-YEV": "Jewish Autonomous Oblast",
-  "BY-MA": "Mogilev"
+  "BY-MA": "Mogilev",
+  "AQ-XNO": "Queen Maud Land",
+  "AQ-XAU": "Australian Antarctic Territory",
+  "AQ-XFR": "Adélie Land",
+  "AQ-XNZ": "Ross Dependency",
+  "AQ-XMB": "Marie Byrd Land",
+  "AQ-XCL": "Chilean Antarctic Territory",
+  "AQ-XAR": "Argentine Antarctica",
+  "AQ-XGB": "British Antarctic Territory"
  },
  "code in Unicode": {
   "IR-24": "IR-03",
@@ -205,5 +213,55 @@
   "IR-04": "IR-02",
   "IR-21": "IR-25",
   "IR-19": "IR-11"
+ },
+ "pt": {
+  "AQ-XNO": "Terra da Rainha Maud",
+  "AQ-XAU": "Território Antártico Australiano",
+  "AQ-XFR": "Terra Adélia",
+  "AQ-XNZ": "Dependência de Ross",
+  "AQ-XMB": "Terra de Marie Byrd",
+  "AQ-XCL": "Território Chileno Antártico",
+  "AQ-XAR": "Antártida Argentina",
+  "AQ-XGB": "Território Antártico Britânico"
+ },
+ "pt-BR": {
+  "AQ-XNO": "Terra da Rainha Maud",
+  "AQ-XAU": "Território Antártico Australiano",
+  "AQ-XFR": "Terra Adélia",
+  "AQ-XNZ": "Dependência de Ross",
+  "AQ-XMB": "Terra de Marie Byrd",
+  "AQ-XCL": "Território Chileno Antártico",
+  "AQ-XAR": "Antártida Argentina",
+  "AQ-XGB": "Território Antártico Britânico"
+ },
+ "es": {
+  "AQ-XNO": "Tierra de la Reina Maud",
+  "AQ-XAU": "Territorio Antártico Australiano",
+  "AQ-XFR": "Tierra Adelia",
+  "AQ-XNZ": "Dependencia Ross",
+  "AQ-XMB": "Tierra de Marie Byrd",
+  "AQ-XCL": "Territorio Chileno Antártico",
+  "AQ-XAR": "Antártida Argentina",
+  "AQ-XGB": "Territorio Antártico Británico"
+ },
+ "ca": {
+  "AQ-XNO": "Terra de la Reina Maud",
+  "AQ-XAU": "Territori Antàrtic Australià",
+  "AQ-XFR": "Terra Adèlia",
+  "AQ-XNZ": "Dependència de Ross",
+  "AQ-XMB": "Terra de Marie Byrd",
+  "AQ-XCL": "Territori Antàrtic Xilè",
+  "AQ-XAR": "Antàrtida Argentina",
+  "AQ-XGB": "Territori Antàrtic Britànic"
+ },
+ "eu": {
+  "AQ-XNO": "Maud Erreginaren Lurraldea",
+  "AQ-XAU": "Australiako Antartikako Lurraldea",
+  "AQ-XFR": "Adelia Lurraldea",
+  "AQ-XNZ": "Ross Mendekotasuna",
+  "AQ-XMB": "Marie Byrd Lurraldea",
+  "AQ-XCL": "Txileko Antartikako Lurraldea",
+  "AQ-XAR": "Argentinako Antartika",
+  "AQ-XGB": "Britainiar Antartikako Lurraldea"
  }
 }
