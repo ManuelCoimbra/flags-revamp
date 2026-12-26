@@ -1,28 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt">
 <!-- Written by translate.py --><head><meta charset="utf-8">
-<title>Mapa de bandeiras de Portugal</title>
-<meta name="claude:search" content="Mapa interativo dos 308 municípios de Portugal, cada um com a sua bandeira e o seu brasão, com os limites dos distritos, a Madeira e os Açores. Procure um município, aproxime e toque para ver a bandeira inteira.">
+<title>Mapa-múndi de bandeiras</title>
+<meta name="claude:search" content="Mapa interativo das bandeiras do mundo. Cada país está preenchido com a sua bandeira e abre-se em estados, regiões, condados ou distritos, até aos 308 municípios de Portugal e a 144 localidades das antigas colónias. Procure um lugar, aproxime e toque para ver a bandeira inteira.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
 <link rel="stylesheet" href="map.css"></head><body>
-<header><h1>Mapa de bandeiras de Portugal</h1>
-<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Procurar um município" aria-label="Procurar um município"><button id="clear" aria-label="Limpar a procura" hidden>×</button></div>
+<header><h1>Mapa de bandeiras</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Procurar um lugar" aria-label="Procurar um lugar"><button id="clear" aria-label="Limpar a procura" hidden>×</button></div>
 <!-- languages --><details class="languages"><summary><span aria-hidden="true">🇵🇹</span><span>Português</span></summary><div><a href="map.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="map-pt.html" hreflang="pt" lang="pt" aria-current=page><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
-<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa dos 308 municípios. A lista tem os mesmos."></canvas>
-<div class="bar" id="views" role="group" aria-label="O que o mapa mostra"><button data-v="flags">Bandeiras</button><button data-v="districts">Distritos</button></div>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa de bandeiras. A lista tem os mesmos lugares."></canvas>
+<nav class="bar" id="path" aria-label="Onde está"></nav>
+<div class="bar" id="views" role="group" aria-label="Partes do mundo" hidden></div>
+<button class="bar" id="all" aria-pressed="false" hidden>Mostrar tudo</button>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="all" aria-label="Mostrar o mapa inteiro">⤢</button></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
-<p id="hint"><span id="say">Escolha um município no mapa ou na lista.</span><button id="open" aria-expanded="false">Lista</button></p>
+<p id="hint"><span id="say">Toque num lugar para abrir as suas partes.</span><button id="open" aria-expanded="false">Lista</button></p>
 <div id="list"></div>
-<p id="maps"><a href="map-overseas-pt.html">Mapa das localidades das antigas colónias</a></p>
-<footer>Limites: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplificados. As ilhas estão à mesma escala, mas ficam na realidade mais longe. As bandeiras são desenhos nossos, no tipo de letra Flags Revamp Towns.</footer></aside></main>
-<script src="map.js"></script>
+<footer><p>Cada bandeira é redesenhada para caber no seu território: o pano toma a forma da terra, e as estrelas e os brasões mantêm a sua. Toque no lugar para ver a bandeira verdadeira. Os pontos amarelos são lugares pequenos demais para se verem. As ilhas de Portugal e as Canárias ficam na realidade mais longe.</p><p>As localidades das antigas colónias têm as bandeiras do tempo colonial; a maioria tem hoje outros símbolos, e cada uma ocupa o município atual onde fica.</p><p>As fronteiras disputadas seguem em geral as Nações Unidas: aqui, a Crimeia está na Ucrânia e os montes Golã na Síria. O Kosovo, a Palestina, Taiwan e o Sara Ocidental têm as suas próprias bandeiras.</p><p><b>Limites, simplificados</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; condados britânicos: este mapa usou dados fornecidos pelo <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guiné-Bissau, Macau, São Tomé e Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Moçambique e Timor-Leste: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Posições: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<script src="atlas/tree.js"></script>
+<script src="atlas/names-pt.js"></script>
 <script>
-const T = {azores: "Açores", madeira: "Madeira", district: "Distrito de {}", copy: "Copiar bandeira", copied: "Copiado", failed: "Não foi possível copiar", close: "Fechar",
-  note: "Noutro sítio, só aparece onde se usa o tipo de letra Flags Revamp Towns.", unpublished: "Não se conhece publicação do seu brasão no jornal oficial.",
-  published: "Brasão descrito em: {}", none: "Nenhum município tem esse nome.", hide: "Fechar a lista", list: "Lista"};
+const T = {district: "Distrito de {}",
+  today: "Hoje: {}",
+  open: "Abrir as suas {} partes",
+  copy: "Copiar bandeira",
+  copied: "Copiado",
+  failed: "Não foi possível copiar",
+  close: "Fechar",
+  hide: "Fechar a lista",
+  list: "Lista",
+  none: "Nenhum lugar tem esse nome.",
+  note: "Noutro sítio, só aparece onde se usa o tipo de letra {}.",
+  published: "Brasão descrito em: {}",
+  unpublished: "Não se conhece publicação do seu brasão no jornal oficial.",
+  later: "Uma versão posterior, de que não se conhece texto oficial.",
+  historical: "Bandeira do tempo colonial.",
+  flagless: "Este tipo de letra ainda não tem a sua bandeira.",
+  capital: "O distrito não tem bandeira própria; esta é a da sua capital, {}.",
+  colony: "Quando era governado por Portugal",
+  ARMS: "Brasão, 1935",
+  PROV: "Bandeira proposta em 1965, nunca aprovada",
+  GOVT: "Governo, 1976–1999",
+  offline: "Não foi possível carregar os limites. Verifique a ligação."};
 </script>
 <script src="map-view.js"></script>
 </body></html>

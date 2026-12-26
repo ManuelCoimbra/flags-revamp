@@ -178,9 +178,9 @@ def shapes(folder, code, places):
     keys = {
         "BE": lambda p: "BE-" + {"Flemish": "VLG", "Walloon": "WAL"}.get(p["region"], "BRU"),
         "ES": lambda p: "ES-" + SPAIN[p["region"]],
-        "FR": lambda p: p["region_cod"].strip() if p["geonunit"] == "France" or p["region"] == "Corse" else None,
+        "FR": lambda p: p["region_cod"].strip().replace("COR", "20R") if p["geonunit"] == "France" or p["region"] == "Corse" else None,
         "IE": lambda p: next((k for k, v in IRELAND.items() if iso(p) in v), "IE-L"),
-        "IQ": lambda p: "IQ-KR" if p["region"] == "Kurdistan" else iso(p),
+        "IQ": lambda p: "IQ-KR" if p["region"] == "Kurdistan" else "IQ-KI" if iso(p) == "IQ-TS" else iso(p),
         "IT": lambda p: p["region_cod"],
         "NL": lambda p: None if "BQ" in iso(p) else iso(p),
         "BQ": lambda p: iso(p),
@@ -197,7 +197,7 @@ def write(folder, code, found, places):
     west, south, east, north = unary_union([max(getattr(f[2], "geoms", [f[2]]), key=lambda p: p.area) for f in solid]).bounds
     across = max((east - west) * math.cos(math.radians((south + north) / 2)), north - south) * KM  # km
     # about a pixel when the country fills a large screen and is brought closer twice
-    interval, per = (4000, 100) if code == "world" else (max(60, across * 1000 / 3200), 10 ** min(5, max(3, round(math.log10(400000 / across)))))
+    interval, per = (4000, 500) if code == "world" else (max(60, across * 1000 / 3200), 10 ** min(5, max(3, round(math.log10(400000 / across)))))
     with tempfile.TemporaryDirectory() as tmp:
         source, made = Path(tmp) / "in.json", Path(tmp) / "out.json"
         source.write_text(json.dumps({"type": "FeatureCollection", "features": [

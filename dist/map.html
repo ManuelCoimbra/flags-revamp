@@ -1,27 +1,48 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Flag map of Portugal</title>
-<meta name="claude:search" content="Interactive map of Portugal's 308 municipalities, each filled with its own flag and arms, with district borders, Madeira and the Azores. Search a municipality, zoom in, tap it for the whole flag.">
+<title>Flag map of the world</title>
+<meta name="claude:search" content="Interactive map of the world's flags. Each country is filled with its flag and opens into its states, regions, counties or districts, down to the 308 municipalities of Portugal and 144 towns of its former colonies. Search a place, zoom in, tap it for the whole flag.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
 <link rel="stylesheet" href="map.css"></head><body>
-<header><h1>Flag map of Portugal</h1>
-<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search a municipality" aria-label="Search a municipality"><button id="clear" aria-label="Clear the search" hidden>×</button></div>
+<header><h1>Flag map</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search a place" aria-label="Search a place"><button id="clear" aria-label="Clear the search" hidden>×</button></div>
 <!-- languages --><details class="languages"><summary><span aria-hidden="true">🇺🇸</span><span>English</span></summary><div><a href="map.html" hreflang="en" lang="en" aria-current=page><span aria-hidden="true">🇺🇸</span> English</a><a href="map-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
-<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Map of the 308 municipalities. The list has the same ones."></canvas>
-<div class="bar" id="views" role="group" aria-label="What the map shows"><button data-v="flags">Flags</button><button data-v="districts">Districts</button></div>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Map of flags. The list has the same places."></canvas>
+<nav class="bar" id="path" aria-label="Where you are"></nav>
+<div class="bar" id="views" role="group" aria-label="Parts of the world" hidden></div>
+<button class="bar" id="all" aria-pressed="false" hidden>Show all</button>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="all" aria-label="Show the whole map">⤢</button></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
-<p id="hint"><span id="say">Choose a municipality on the map or in the list.</span><button id="open" aria-expanded="false">List</button></p>
+<p id="hint"><span id="say">Tap a place to open its parts.</span><button id="open" aria-expanded="false">List</button></p>
 <div id="list"></div>
-<p id="maps"><a href="map-overseas.html">Map of the former colonies' towns</a></p>
-<footer>Borders: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified. The islands have the same scale, but are really further away. The flags are our own drawings, in the font Flags Revamp Towns.</footer></aside></main>
-<script src="map.js"></script>
+<footer><p>Each flag is redrawn to fit its land: the cloth takes its shape, and stars and arms keep theirs. Tap the place to see the real flag. Yellow dots are places too small to see. Portugal’s islands and the Canaries are really further away.</p><p>Towns of the former colonies have their flags of colonial times; most have other symbols now, and each fills today’s municipality around it.</p><p>Disputed borders mostly follow the United Nations: Crimea is in Ukraine here, and the Golan Heights in Syria. Kosovo, Palestine, Taiwan and Western Sahara have their own flags.</p><p><b>Borders, simplified</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; British counties: this map made use of data provided by the <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guinea-Bissau, Macau, São Tomé and Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique and East Timor: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Positions: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<script src="atlas/tree.js"></script>
+<script src="atlas/names-en.js"></script>
 <script>
-const T = {azores: "Azores", madeira: "Madeira", district: "District of {}", copy: "Copy flag", copied: "Copied", failed: "Could not copy", close: "Close",
-  note: "Pasted elsewhere, it shows only where the font Flags Revamp Towns is used.", unpublished: "No publication of its arms in the official journal is known.",
-  published: "Arms described in: {}", none: "No municipality has that name.", hide: "Close the list", list: "List"};
+const T = {district: "District of {}",
+  today: "Today: {}",
+  open: "Open its {} parts",
+  copy: "Copy flag",
+  copied: "Copied",
+  failed: "Could not copy",
+  close: "Close",
+  hide: "Close the list",
+  list: "List",
+  none: "No place has that name.",
+  note: "Pasted elsewhere, it shows only where the font {} is used.",
+  published: "Arms described in: {}",
+  unpublished: "No publication of its arms in the official journal is known.",
+  later: "A later version, of which no official text is known.",
+  historical: "Flag of colonial times.",
+  flagless: "This font has no flag for it yet.",
+  capital: "The district has no flag of its own; this is the flag of its capital, {}.",
+  colony: "When Portugal ruled it",
+  ARMS: "Arms, 1935",
+  PROV: "Flag proposed in 1965, never approved",
+  GOVT: "Government, 1976–1999",
+  offline: "The borders could not be loaded. Check your connection."};
 </script>
 <script src="map-view.js"></script>
 </body></html>

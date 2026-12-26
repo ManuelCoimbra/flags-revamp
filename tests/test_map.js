@@ -1,83 +1,98 @@
-// node tests/test_map.js DIR: clicks every municipality in dist/map.html, tries each language and pictures them in DIR.
+// node tests/test_map.js DIR: opens every place of dist/map.html, clicks each one on the map, tries each language and pictures them in DIR.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const assert = require('assert'), dist = path.join(__dirname, '../dist'), out = process.argv[2];
+const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f)));
+const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join('') : '\u{1f3f4}' + [...code.replace('-', '').toLowerCase()].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join('') + '\u{e007f}';
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }, files = new Set();
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
   const server = http.createServer((q, r) => {
     const f = path.join(dist, path.normalize(decodeURI(q.url.split('?')[0])));
     if (!fs.existsSync(f)) return r.writeHead(404).end();
-    files.add(path.relative(dist, f));
-    r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f));
+    r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
   }).listen(0);
   const browser = await chromium.launch(), errors = [];
   const open = async (name, options) => {
     const page = await (await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], ...options })).newPage();
     page.on('pageerror', e => errors.push(`${name} ${e.message}`)); page.on('console', m => m.type() === 'error' && errors.push(`${name} ${m.text()}`));
-    await page.goto(`http://localhost:${server.address().port}/${name}`); await page.waitForTimeout(500);
+    await page.goto(`http://localhost:${server.address().port}/${name}`); await page.waitForFunction(() => MAPS.state().shown.length);
     return page;
   };
-  const page = await open('map.html', { viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce' });
-  const towns = await page.evaluate(() => MAP.towns.map(t => [t[0], t[1]]));
-  assert.equal(towns.length, 308);
-  // From the list the map moves so that the town is in the middle; then its own middle has to answer to a click there
-  const wrong = await page.evaluate(async () => {
-    const wrong = [], canvas = document.getElementById('canvas'), box = canvas.getBoundingClientRect();
-    const wait = () => new Promise(r => requestAnimationFrame(() => r()));
-    for (const [n, [code, name]] of MAP.towns.entries()) {
-      document.querySelector(`#list [data-n="${n}"]`).click();
-      const shown = document.querySelector('#town h2').textContent;
-      if (shown !== name) wrong.push(`${name}: list shows ${shown}`);
-      if (location.hash !== `#${code}`) wrong.push(`${name}: address ${location.hash}`);
-    }
-    await wait();
-    document.querySelector('[data-z=all]').click(); await wait();
+  const wide = { viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce' };
+  const page = await open('map.html', wide);
+  const all = await page.evaluate(() => [...MAPS.places.values()].map(p => [p.code, p.name, p.kids.length]));
+  const towns = { ...Object.fromEntries(Object.entries(read('towns.json')).filter(([c]) => c.length === 7)), ...Object.fromEntries(Object.entries(read('overseas.json')).filter(([, t]) => t.kind !== 'territory')) };
+  assert.deepEqual(all.map(p => p[0]).filter(c => c.length > 6 && c[2] === '-').sort(), Object.keys(towns).sort());
+  for (const [code, name] of all) if (towns[code] && !code.startsWith('PT')) assert.equal(name, towns[code].name);
+
+  // Every place, a few pages at a time: choose it, then a click on its middle has to find it, unless something smaller lies there
+  const share = async part => {
+    const p = await open('map.html', wide);
+    const wrong = await p.evaluate(async codes => {
+      const { places, choose, spot, state, hit } = MAPS, wrong = [], box = document.getElementById('canvas').getBoundingClientRect(), frame = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      for (const code of codes) {
+        const place = places.get(code);
+        await choose(place); await frame(); await frame();
+        const s = state(), title = document.querySelector('#town h2').textContent;
+        if (!title.includes(place.name)) wrong.push([code, 'title', title]);
+        if (location.hash !== `#${code}`) wrong.push([code, 'address', location.hash]);
+        if (place.kids.length) { if (s.open !== code) wrong.push([code, 'not open', s.open]); if (!place.kids.every(k => s.shown.includes(k.code) || places.get(code).code === 'US' || place.kids.length > 5)) wrong.push([code, 'parts out of view']); continue }
+        const [x, y] = spot(place);
+        if (!(x > 0 && y > 0 && x < box.width && y < box.height)) { wrong.push([code, 'out of view', x, y]); continue }
+        const found = hit(x, y);
+        if (found !== place) wrong.push([code, 'click finds', found?.code]);
+      }
+      return wrong;
+    }, part);
+    await p.context().close();
     return wrong;
-  });
-  assert.deepEqual(wrong, []);
-  await page.evaluate(() => document.fonts.ready);
-  const missing = await page.evaluate(() => {
-    const c = document.createElement('canvas').getContext('2d'), bad = [];
-    for (const [code, name] of MAP.towns) {
-      const text = '\u{1f3f4}' + [...`pt${code}`].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join('') + '\u{e007f}';
-      c.font = `100px "Towns PT-${code.slice(0, 2)}"`;
-      const w = c.measureText(text).width, flag = c.measureText('\u{1f3f4}').width;
-      if (Math.abs(w - flag) < 1 || w > 200 || w < 60) bad.push([name, w]);
-    }
-    return bad;
-  });
-  assert.deepEqual(missing, []);
-  // Clicks on the whole map, at the middle of each town that is wide enough there
-  await page.click('#close');
-  const spots = await page.evaluate(() => {
-    const boxes = [1e9, 1e9, -1e9, -1e9], see = (x, y) => { boxes[0] = Math.min(boxes[0], x); boxes[1] = Math.min(boxes[1], y); boxes[2] = Math.max(boxes[2], x); boxes[3] = Math.max(boxes[3], y); };
-    for (const a of MAP.arcs) { let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) see(x += a[i], y += a[i + 1]); }
-    for (const [x, y, , h] of Object.values(MAP.frames).slice(1)) { see(x, boxes[1]); see(boxes[0], y + h); }
-    const r = document.getElementById('canvas').getBoundingClientRect(), k = Math.min((r.width - 28) / (boxes[2] - boxes[0]), (r.height - 28) / (boxes[3] - boxes[1]));
-    const x0 = r.left + r.width / 2 - k * (boxes[0] + boxes[2]) / 2, y0 = r.top + r.height / 2 - k * (boxes[1] + boxes[3]) / 2;
-    return MAP.towns.filter(t => t[4][2] * k > 2).map(t => [t[1], x0 + t[4][0] * k, y0 + t[4][1] * k]);
-  });
-  assert(spots.length > 250, spots.length);
-  for (const [name, x, y] of spots) {
-    await page.mouse.click(x, y);
+  };
+  const codes = all.map(p => p[0]), parts = [0, 1, 2, 3].map(n => codes.slice(Math.floor(n * codes.length / 4), Math.floor((n + 1) * codes.length / 4)));
+  assert.deepEqual((await Promise.all(parts.map(share))).flat(), []);
+
+  // Everything of Portugal at once: each municipality is there with its arms
+  await page.evaluate(() => MAPS.choose(MAPS.places.get('PT')));
+  await page.click('#all'); await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => MAPS.state().shown.filter(c => /^PT-\d{4}$/.test(c)).length), 308);
+  await page.screenshot({ path: `${out}/portugal.png` });
+  await page.click('#all');
+  // Real clicks: from the world into a country, a region, a town, and back
+  await page.click('#path [data-open="001"]'); await page.waitForTimeout(200);
+  const canvas = await page.locator('#canvas').boundingBox();
+  const click = async code => { const [x, y] = await page.evaluate(c => MAPS.spot(MAPS.places.get(c)), code); await page.mouse.click(canvas.x + x, canvas.y + y); await page.waitForTimeout(400); };
+  await click('BR'); assert.equal(await page.evaluate(() => MAPS.state().open), 'BR');
+  await click('BR-BA'); assert.equal(await page.textContent('#town h2'), 'Bahia');
+  await page.click('[data-copy="BR-BA"]'); assert.equal(await page.evaluate(() => navigator.clipboard.readText()), flag('BR-BA'));
+  await page.click('#path [data-open="001"]'); await page.waitForTimeout(200);
+  await page.click('#views [data-open="150"]'); await page.waitForTimeout(200);
+  await click('DE'); assert.deepEqual(await page.locator('#path button').allTextContents(), ['World', 'Europe']);
+  for (const [word, name] of [['nova lisboa', 'Nova Lisboa'], ['huambo', 'Huambo'], ['lourenco', 'Lourenço Marques'], ['dili', 'Díli'], ['setubal', 'District of Setúbal'], ['bavaria', 'Bavaria'], ['texas', 'Texas'], ['france', 'France'], ['yorkshire', 'Yorkshire']]) {
+    await page.fill('#search', word); await page.press('#search', 'Enter'); await page.waitForTimeout(250);
     assert.equal(await page.textContent('#town h2'), name);
   }
-  await page.fill('#search', 'setubal'); await page.press('#search', 'Enter');
-  assert.equal(await page.textContent('#town h2'), 'Setúbal');
-  await page.click('#copy');
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '\u{1f3f4}' + [...'pt1512'].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join('') + '\u{e007f}');
-  await page.fill('#search', '<b>"'); assert(await page.isVisible('#none'));
-  await page.screenshot({ path: `${out}/desk.png` });
-  for (const lang of ['', '-pt', '-pt-br', '-es', '-ca', '-eu']) {
-    const phone = await open(`map${lang}.html#0603`, { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
-    assert.equal(await phone.textContent('#town h2'), 'Coimbra');
-    assert(await phone.evaluate(() => document.documentElement.scrollWidth === 360 && innerWidth === 360), lang);
-    assert(await phone.evaluate(() => document.getElementById('map').clientHeight > 250), lang);
-    if (lang) assert(!/Choose a|Zoom in|Copy flag|District of/.test(await phone.content().then(t => t.replace(/<script[\s\S]*?<\/script>/g, ''))), lang);
-    await phone.waitForTimeout(500); await phone.screenshot({ path: `${out}/phone${lang}.png` });
+  // Each flag is in its font: of the towns, and of the eight territories
+  await page.evaluate(() => MAPS.choose(MAPS.places.get('MO'))); await page.click('.more summary');
+  assert.equal(await page.locator('.more figure').count(), 3);
+  const missing = await page.evaluate(async list => {
+    const c = document.createElement('canvas').getContext('2d'), bad = [];
+    for (const id of new Set(list.map(l => l[1]))) { const f = new FontFace(`Test ${id}`, `url(towns/${id}.woff2)`); document.fonts.add(f); await f.load() }
+    for (const [text, id] of list) { c.font = `100px "Test ${id}"`; const w = c.measureText(text).width; if (Math.abs(w - c.measureText('\u{1f3f4}').width) < 1 || w > 200 || w < 60) bad.push(text) }
+    return bad;
+  }, [...Object.keys(towns), ...Object.keys(read('overseas.json')).filter(c => !towns[c])].map(c => [flag(c), c.startsWith('PT') ? c.slice(0, 5) : c.slice(0, 2)]));
+  assert.deepEqual(missing, []);
+
+  await Promise.all(['', '-pt', '-pt-br', '-es', '-ca', '-eu'].map(async lang => {
+    const phone = await open(`map${lang}.html`, { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+    const fits = () => phone.evaluate(() => document.documentElement.scrollWidth === 360 && innerWidth === 360 && [...document.querySelectorAll('.bar:not([hidden])')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= 360 && r.height > 0 }));
+    assert(await fits(), lang);
+    await phone.screenshot({ path: `${out}/world${lang}.png` });
+    await phone.tap('#views [data-open="150"]'); await phone.waitForTimeout(150); await phone.screenshot({ path: `${out}/europe${lang}.png` });
+    await phone.evaluate(() => MAPS.choose(MAPS.places.get('AO-NLIS'))); await phone.waitForTimeout(400);
+    assert(await fits(), lang); await phone.screenshot({ path: `${out}/town${lang}.png` });
+    if (lang) assert(!/Tap a place|Zoom in|Copy flag|Today:|Show all|Borders,|Disputed|colonies have/.test(await phone.content().then(t => t.replace(/<!--[\s\S]*?-->/g, ''))), lang);
     await phone.context().close();
-  }
+  }));
   assert.deepEqual(errors, []);
-  console.log(`${towns.length} municipalities, ${spots.length} clicked on the whole map, ${files.size} files: all checks passed`);
+  console.log(`${all.length} places opened and found by click, six languages: all checks passed`);
   await browser.close(); server.close();
 })().catch(e => { console.error(e); process.exit(1); });

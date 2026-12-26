@@ -59,8 +59,7 @@ Download the folder `dist/` to open these in a browser:
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
 | `*.woff2`, `*.woff` | Websites that want one file for each style |
-| `map.html` | A map of the 308 municipalities of Portugal with their flags |
-| `map-overseas.html` | A map of 130 towns of Portugal's former colonies with the flags they had then |
+| `map.html` | A map of the world with every flag, down to the regions, the 308 municipalities of Portugal and 144 towns of its former colonies |
 | `OFL.txt`, `LICENSES.txt` | The licences of the fonts and of the picker's names |
 
 ## Good to know

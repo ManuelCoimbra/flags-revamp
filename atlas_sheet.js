@@ -1,4 +1,4 @@
-// Puts the arms that town_map.py draws on one sheet. node town_map.js folder count columns width height out
+// Puts the arms that atlas.py draws on one sheet. node atlas_sheet.js folder count columns width height out
 const { chromium } = require('playwright'), fs = require('fs');
 const [folder, count, columns, w, h, out] = process.argv.slice(2).map((v, i) => i && i < 5 ? +v : v);
 (async () => {

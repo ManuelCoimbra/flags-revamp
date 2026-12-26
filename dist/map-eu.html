@@ -1,28 +1,49 @@
 <!DOCTYPE html>
 <html lang="eu">
 <!-- Written by translate.py --><head><meta charset="utf-8">
-<title>Portugalgo banderen mapa</title>
-<meta name="claude:search" content="Portugalgo 308 udalerrien mapa interaktiboa, bakoitza bere banderarekin eta armarriarekin, barrutien mugekin, Madeirarekin eta Azoreekin. Bilatu udalerri bat, hurbildu eta ukitu bandera osoa ikusteko.">
+<title>Munduko banderen mapa</title>
+<meta name="claude:search" content="Munduko banderen mapa interaktiboa. Herrialde bakoitza bere banderaz beteta dago eta estatu, eskualde, konderri edo barrutitan irekitzen da, Portugalgo 308 udalerrietara eta kolonia ohietako 144 herritara iritsi arte. Bilatu leku bat, hurbildu eta ukitu bandera osoa ikusteko.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
 <link rel="stylesheet" href="map.css"></head><body>
-<header><h1>Portugalgo banderen mapa</h1>
-<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Bilatu udalerri bat" aria-label="Bilatu udalerri bat"><button id="clear" aria-label="Garbitu bilaketa" hidden>×</button></div>
+<header><h1>Banderen mapa</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Bilatu leku bat" aria-label="Bilatu leku bat"><button id="clear" aria-label="Garbitu bilaketa" hidden>×</button></div>
 <!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span><span>Euskara</span></summary><div><a href="map.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="map-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-eu.html" hreflang="eu" lang="eu" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
-<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="308 udalerrien mapa. Zerrendak berberak ditu."></canvas>
-<div class="bar" id="views" role="group" aria-label="Mapak zer erakusten duen"><button data-v="flags">Banderak</button><button data-v="districts">Barrutiak</button></div>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Banderen mapa. Zerrendak leku berberak ditu."></canvas>
+<nav class="bar" id="path" aria-label="Non zauden"></nav>
+<div class="bar" id="views" role="group" aria-label="Munduko zatiak" hidden></div>
+<button class="bar" id="all" aria-pressed="false" hidden>Erakutsi dena</button>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Hurbildu">+</button><button data-z="out" aria-label="Urrundu">−</button><button data-z="all" aria-label="Erakutsi mapa osoa">⤢</button></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
-<p id="hint"><span id="say">Aukeratu udalerri bat mapan edo zerrendan.</span><button id="open" aria-expanded="false">Zerrenda</button></p>
+<p id="hint"><span id="say">Ukitu leku bat haren zatiak irekitzeko.</span><button id="open" aria-expanded="false">Zerrenda</button></p>
 <div id="list"></div>
-<p id="maps"><a href="map-overseas-eu.html">Kolonia ohietako herrien mapa</a></p>
-<footer>Mugak: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, sinplifikatuak. Uharteak eskala berean daude, baina benetan urrunago daude. Banderak guk marraztuak dira, Flags Revamp Towns letra-tipoan.</footer></aside></main>
-<script src="map.js"></script>
+<footer><p>Bandera bakoitza bere lurraldera egokitzeko berriz marraztuta dago: oihalak lurraldearen forma hartzen du, eta izarrek eta armarriek berea gordetzen dute. Ukitu lekua benetako bandera ikusteko. Puntu horiak ikusteko txikiegiak diren lekuak dira. Portugalgo uharteak eta Kanariak benetan urrunago daude.</p><p>Kolonia ohietako herriek garai kolonialeko banderak dituzte; gehienek beste ikur batzuk dituzte gaur, eta bakoitzak gaur dagoen udalerria betetzen du.</p><p>Eztabaidatutako mugek, oro har, Nazio Batuei jarraitzen diete: hemen Krimea Ukrainan dago eta Golango gainak Sirian. Kosovok, Palestinak, Taiwanek eta Mendebaldeko Saharak beren banderak dituzte.</p><p><b>Mugak, sinplifikatuak</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; konderri britainiarrak: mapa honek proiektu honen datuak erabili ditu: <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Ginea Bissau, Macau, Sao Tome eta Principe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambike eta Ekialdeko Timor: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>. Kokapenak: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<script src="atlas/tree.js"></script>
+<script src="atlas/names-eu.js"></script>
 <script>
-const T = {azores: "Azoreak", madeira: "Madeira", district: "Barrutia: {}", copy: "Kopiatu bandera", copied: "Kopiatuta", failed: "Ezin izan da kopiatu", close: "Itxi",
-  note: "Beste leku batean, Flags Revamp Towns letra-tipoa erabiltzen den lekuan bakarrik ikusten da.", unpublished: "Ez da ezagutzen bere armarriaren argitalpenik aldizkari ofizialean.",
-  published: "Armarriaren deskribapena: {}", none: "Ez dago izen hori duen udalerririk.", hide: "Itxi zerrenda", list: "Zerrenda"};
+const T = {district: "Barrutia: {}",
+  today: "Gaur: {}",
+  open: "Ireki bere {} zatiak",
+  copy: "Kopiatu bandera",
+  copied: "Kopiatuta",
+  failed: "Ezin izan da kopiatu",
+  close: "Itxi",
+  hide: "Itxi zerrenda",
+  list: "Zerrenda",
+  none: "Ez dago izen hori duen lekurik.",
+  note: "Beste leku batean, {} letra-tipoa erabiltzen den lekuan bakarrik ikusten da.",
+  published: "Armarriaren deskribapena: {}",
+  unpublished: "Ez da ezagutzen bere armarriaren argitalpenik aldizkari ofizialean.",
+  later: "Geroagoko bertsio bat; ez da testu ofizialik ezagutzen.",
+  historical: "Garai kolonialeko bandera.",
+  flagless: "Letra-tipo honek oraindik ez du haren banderarik.",
+  capital: "Barrutiak ez du bandera propiorik; hau hiriburuarena da, {}.",
+  colony: "Portugalek gobernatzen zuenean",
+  ARMS: "Armarria, 1935",
+  PROV: "1965ean proposatutako bandera, inoiz onartu gabea",
+  GOVT: "Gobernua, 1976–1999",
+  offline: "Ezin izan dira mugak kargatu. Egiaztatu konexioa."};
 </script>
 <script src="map-view.js"></script>
 </body></html>

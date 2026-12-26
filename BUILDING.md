@@ -99,9 +99,9 @@ python3 draw_towns.py        # draws towns/*.svg
 python3 overseas.py          # draws towns-overseas/*.svg
 python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf and dist/FlagsRevampOverseasTowns.ttf
 python3 tests/test_towns.py && node tests/test_towns.js
-python3 town_map.py          # makes dist/map.js, dist/map-overseas.js and their pictures
+python3 atlas.py             # makes dist/atlas/, dist/map-arms.webp and dist/map-overseas.webp
 python3 translate.py
-node tests/test_map.js DIR && node tests/test_overseas_map.js DIR
+node tests/test_map.js DIR
 ```
 
 - A flag is a black flag with the tag characters of `pt` and the number that the statistics office gives the place:
@@ -118,7 +118,7 @@ node tests/test_map.js DIR && node tests/test_overseas_map.js DIR
 - `build_towns.py` needs some ten seconds of computing for each new or changed town and keeps the results in `.cache/`. It
   also makes `dist/towns/`, a small font for each district, which the map fetches when it shows one of its towns, and
   one for each country overseas.
-- The map, `dist/map.html`, takes its borders from `source/caop/`, whose readme says where they are from.
+- The districts of Portugal have no flags: on the map, each wears the one of its capital.
 - The gold letters of Horta are from [Cinzel](https://github.com/NDISCOVER/Cinzel), and those
   around the shield of Elvas from [Libre Bodoni](https://github.com/googlefonts/Libre-Bodoni), under the same licence as Belleza.
 - The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
@@ -126,8 +126,8 @@ node tests/test_map.js DIR && node tests/test_overseas_map.js DIR
 
 ### Towns of the former colonies
 
-`FlagsRevampOverseasTowns.ttf` has 130 cities, towns and villages that were given arms while Portugal ruled them: 46 in
-Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 2 in India, 2 in Macau, 55 in Mozambique, 2 in São Tomé and Príncipe and
+`FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
+Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Mozambique, 2 in São Tomé and Príncipe and
 1 in East Timor.
 
 - These are historical flags. The names and mottoes on the scrolls are those of the time, and many places now have other
@@ -139,6 +139,16 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 2 in India, 2 in Macau, 55 in Moza
 - Four villages in Angola (Cuimba, Santa Cruz, Noqui, Mucaba) use a later version for which no official text was found.
 - `overseas.py` has a line for each town, by code, and `tropics.py` the animals, plants and things on them.
 - To use all three fonts: `font-family: "Flags Revamp Towns", "Flags Revamp Overseas Towns", "Flags Revamp"`.
-- Their map, `dist/map-overseas.html`, shows one country at a time. A town fills today's municipality around it, since borders of
-  colonial times were not found as data. `source/overseas/README.md` says where the borders are from and which
-  licences they have: four of the files are under the ODbL. Both maps use `dist/map-view.js` and `dist/map.css`.
+- The font also has the arms of the eight territories (1935), the flags that F. P. de Almeida Langhans proposed for them in 1965, which
+  were never approved, and the flag of Macau's government: `territories.py`.
+- On the map, a town fills today's municipality around it, since borders of colonial times were not found as data.
+
+## The map
+
+`dist/map.html` goes from the world to its countries, their parts and the towns in them. `dist/map-view.js` draws it.
+
+- The borders are in `source/borders/` and `source/caop/`; their readmes say where they are from. `borders.py` makes the first.
+- `atlas.py` writes `dist/atlas/`: `tree.js` has every place and flag, `names-*.js` the names in each language, and the others the
+  borders, which the page loads when it needs them. A new country with parts needs a line in `borders.py` and its file.
+- Flags are not stretched to their land. `flag_fit.py` takes each one in the font apart into cloth, which can have any proportions,
+  and charges, which keep theirs. The page weaves the cloth anew for each land and puts the largest charge where there is most room.
