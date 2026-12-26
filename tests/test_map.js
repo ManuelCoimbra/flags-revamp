@@ -48,7 +48,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     return wrong;
   };
   const codes = all.map(p => p[0]), parts = [0, 1, 2, 3].map(n => codes.slice(Math.floor(n * codes.length / 4), Math.floor((n + 1) * codes.length / 4)));
-  assert.deepEqual((await Promise.all(parts.map(share))).flat(), []);
+  const every = Promise.all(parts.map(share)).then(wrong => wrong.flat(), error => [String(error)]);  // goes on during the other checks
 
   // The map is drawn while the file of the chosen town is still on the way
   const slow = await open('map.html', wide);
@@ -70,6 +70,20 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   await click('BR'); assert.equal(await page.evaluate(() => MAPS.state().open), 'BR');
   await click('BR-BA'); assert.equal(await page.textContent('#town h2'), 'Bahia');
   await page.click('[data-copy="BR-BA"]'); assert.equal(await page.evaluate(() => navigator.clipboard.readText()), flag('BR-BA'));
+  // On a phone, from the whole world with everything shown: a tap goes straight to a part
+  const hand = await open('map.html', { viewport: { width: 412, height: 860 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  await hand.tap('#all'); await hand.waitForFunction(() => MAPS.state().shown.includes('US-TX') && MAPS.state().shown.includes('DE-BY') && MAPS.state().shown.includes('ES-AN'));
+  await hand.waitForTimeout(500);
+  for (const code of ['US-TX', 'BR-BA', 'DE-BY', 'CA-QC', 'ES-AN', 'IT-88']) {
+    const place = await hand.locator('#canvas').boundingBox(), before = await hand.evaluate(() => MAPS.state().at.k), [x, y] = await hand.evaluate(c => MAPS.spot(MAPS.places.get(c)), code);
+    await hand.touchscreen.tap(place.x + x, place.y + y); await hand.waitForTimeout(300);
+    const s = await hand.evaluate(() => MAPS.state());
+    assert.equal(s.chosen, code); assert(s.at.k > 5 * before, code);
+    await hand.tap('#zoom [data-z="all"]'); await hand.waitForTimeout(200); await hand.tap('#close'); await hand.waitForTimeout(200);
+    await hand.tap('#zoom [data-z="all"]'); await hand.waitForTimeout(200);
+  }
+  await hand.context().close();
+
   await page.click('#path [data-open="001"]'); await page.waitForTimeout(200);
   await page.click('#views [data-open="150"]'); await page.waitForTimeout(200);
   await click('DE'); assert.deepEqual(await page.locator('#path button').allTextContents(), ['World', 'Europe']);
@@ -99,6 +113,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     if (lang) assert(!/Tap a place|Zoom in|Copy flag|Today:|Show all|Borders,|Disputed|colonies have/.test(await phone.content().then(t => t.replace(/<!--[\s\S]*?-->/g, ''))), lang);
     await phone.context().close();
   }));
+  assert.deepEqual(await every, []);
   assert.deepEqual(errors, []);
   console.log(`${all.length} places opened and found by click, six languages: all checks passed`);
   await browser.close(); server.close();

@@ -182,7 +182,7 @@ const across = b => Math.hypot(b[2] - b[0], b[3] - b[1]) * at.k;
 // Everything at once: a place opens as soon as its parts have room
 function unfold(p, out) {
   const box = ready(p) && whole(p).box, rooms = p.kids.map(q => (q.part?.mid[2] || 0) * at.k).sort((a, b) => a - b);
-  if (box && visible(box) && (!open.view || rooms[rooms.length >> 1] > 2)) { if (p.part?.polygons.length || !p.part) out.under.push(p); p.kids.forEach(q => unfold(q, out)); out.over.push(p) } else out.shown.push(p);
+  if (box && visible(box) && (!open.view || rooms[rooms.length >> 1] > .300)) { if (p.part?.polygons.length || !p.part) out.under.push(p); p.kids.forEach(q => unfold(q, out)); out.over.push(p) } else out.shown.push(p);
 }
 function scene() {
   const out = {under: [], shown: [], over: [], muted: []};
@@ -489,6 +489,7 @@ function draw() {
     if (across(s.box) < 14 || s.room * k < 6) marks.push([p, s.mid, few ? 14 : Math.min(12, Math.max(5, s.room * k * 1.500))]);
   }
   for (const [p, s] of small) {  // a country too small to see: a dot
+    if (p.up && open.view) continue;
     const r = Math.min(4.500, (width < 500 ? 1.200 : 1.800) * Math.max(1, k / (home?.k || k)));
     ctx.beginPath(); ctx.arc(...s.mid, r / k, 0, 7); ctx.fillStyle = "#ffcb1f"; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = .9 / k; ctx.stroke();
     marks.push([p, s.mid, Math.max(6, r + 5)]);
@@ -626,10 +627,10 @@ async function choose(p, move = true) {
       if (!await enter(target, p !== target ? () => {} : null)) return;
       move ||= stay || p !== target;
     } else if (p === open) move = false;
-    else if (target === p && all) move = true;
+    else if (all && open.view) move = true;  // from the world straight to the part
   }
   card(p); mark(); resize(); address();
-  if (p && move && p !== open) { const b = whole(p).box, w = Math.max(b[2] - b[0], 8 / Math.max(home.k, .02)), h = Math.max(b[3] - b[1], 8 / Math.max(home.k, .02)), x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; fly(fit([x - w * 1.500, y - h * 1.500, x + w * 1.500, y + h * 1.500], 0)) }
+  if (p && move && p !== open) { const size = b => (b[2] - b[0]) * (b[3] - b[1]), b = p.up ? whole(p).box : whole(p).groups.map(g => g.box).reduce((a, c) => size(c) > size(a) ? c : a, [0, 0, 0, 0]), w = Math.max(b[2] - b[0], 8 / Math.max(home.k, .02)), h = Math.max(b[3] - b[1], 8 / Math.max(home.k, .02)), x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; fly(fit([x - w * 1.500, y - h * 1.500, x + w * 1.500, y + h * 1.500], 0)) }
 }
 const within = (p, q) => q.view ? q.kids.includes(country(p)) : path(p).includes(q);
 const mark = () => { for (const b of $("list").querySelectorAll("[data-n]")) b.toggleAttribute("aria-current", chosen?.code === b.dataset.n) };
@@ -666,12 +667,14 @@ async function copy(text) {
 
 // ---- Fingers, mouse and keys
 function hit(px, py) {
-  const near = marks.map(([p, m, r]) => [Math.hypot(m[0] * at.k + at.x - px, m[1] * at.k + at.y - py) - r, p]).sort((a, b) => a[0] - b[0])[0];
-  if (near && near[0] < 0) return near[1];
+  const from = m => Math.hypot(m[0] * at.k + at.x - px, m[1] * at.k + at.y - py);
+  const near = marks.map(([p, m, r]) => [from(m) - r, p, from(m)]).sort((a, b) => a[0] - b[0])[0];
   const x = (px - at.x) / at.k, y = (py - at.y) / at.k;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  for (let i = drawn.length - 1; i >= 0; i--) { const [p, s] = drawn[i]; if (x >= s.box[0] && x <= s.box[2] && y >= s.box[1] && y <= s.box[3] && ctx.isPointInPath(s.path, x, y)) return p }
-  return null;
+  const land = drawn.findLast(([, s]) => x >= s.box[0] && x <= s.box[2] && y >= s.box[1] && y <= s.box[3] && ctx.isPointInPath(s.path, x, y));
+  // A dot or arms come first, but not where a small land has its own middle nearer
+  if (near && near[0] < 0 && !(land && land[0] !== near[1] && !land[0].part?.cloth && land[1].mid && across(land[1].box) < 40 && from(land[1].mid) < near[2])) return near[1];
+  return land ? land[0] : null;
 }
 const fingers = new Map();
 let grip = null, travelled = 0;
