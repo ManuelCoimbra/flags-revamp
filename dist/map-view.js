@@ -107,14 +107,15 @@ function shapeOf(part) {
     if (far) continue;
     const box = boxOf(rings[0]), shape = new Path2D();
     for (const points of rings) for (const p of [path, shape]) { points.forEach(([x, y], k) => k ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath() }
-    groups.push({box, shape, size: Math.hypot(box[2] - box[0], box[3] - box[1])});
+    const outer = rings[0], step = Math.ceil(outer.length / 150), n = outer.length;
+    groups.push({box, shape, size: Math.hypot(box[2] - box[0], box[3] - box[1]), dots: outer.filter((_, i) => i % step === 0), area: Math.abs(outer.reduce((m, [x, y], i) => m + x * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * y, 0)) / 2});
   }
   // Islands join the nearest large land, or else each other; two large lands only if hardly any sea is between them
   groups.sort((a, b) => b.size - a.size);
   const most = groups[0]?.size || 0, apart = (a, b) => Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3])), found = groups.splice(0), large = q => q.size > most * .200;
   for (const g of found) {
     const near = groups.map(q => [apart(g.box, q.box), q]).filter(([far, q]) => far < (large(g) && large(q) ? .012 : .060) * most).sort((a, b) => a[0] - b[0])[0]?.[1];
-    if (near) { near.shape.addPath(g.shape); near.reach = join([near.reach || near.box, g.box]) } else groups.push(g);
+    if (near) { near.shape.addPath(g.shape); near.dots.push(...g.dots); near.area += g.area; near.reach = join([near.reach || near.box, g.box]) } else groups.push(g);
   }
   for (const g of groups) if (g.reach) g.box = g.reach;
   const spot = q => { const inset = own && sight.insets.find(({box: b}) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]); return (inset || sight).project(q) };
@@ -149,12 +150,14 @@ function whole(p) {
   const spot = q => { const inset = own && sight.insets.find(({box: b}) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]); return (inset || sight).project(q) };
   for (const [i, n] of count) if (n === 1) uses(outline, parts[0].file, i, own, spot);
   const groups = [];
-  for (const s of found) for (const g of s.groups) groups.push({box: g.box, shape: g.shape, size: Math.hypot(g.box[2] - g.box[0], g.box[3] - g.box[1])});
+  for (const s of found) for (const g of s.groups) groups.push({box: g.box, shape: g.shape, dots: g.dots, area: g.area, size: Math.hypot(g.box[2] - g.box[0], g.box[3] - g.box[1])});
   const shape = {path, outline, groups: [], box: join(found.map(s => s.box)), mid: part?.mid[2] ? spot(part.mid) : null, room: part?.mid[2] || 0, fit: part?.fit && spot(part.fit) ? [...spot(part.fit), part.fit[2]] : null};
   // one flag for each group of islands
+  const near = (a, b) => a[0] - 25 < b[2] && b[0] - 25 < a[2] && a[1] - 25 < b[3] && b[1] - 25 < a[3];
   for (const g of groups) {
-    const near = shape.groups.find(h => g.box[0] - 25 < h.box[2] && h.box[0] - 25 < g.box[2] && g.box[1] - 25 < h.box[3] && h.box[1] - 25 < g.box[3]);
-    if (near) { near.shape.addPath(g.shape); near.box = join([near.box, g.box]) } else { const s = new Path2D(); s.addPath(g.shape); shape.groups.push({shape: s, box: g.box}) }
+    const mine = {shape: new Path2D(), box: g.box, dots: [...g.dots], area: g.area}; mine.shape.addPath(g.shape);
+    for (let i; (i = shape.groups.findIndex(h => near(mine.box, h.box))) >= 0;) { const [h] = shape.groups.splice(i, 1); mine.shape.addPath(h.shape); mine.dots.push(...h.dots); mine.area += h.area; mine.box = join([mine.box, h.box]) }
+    shape.groups.push(mine);
   }
   made.set(key, shape);
   return shape;
@@ -232,14 +235,62 @@ function settle(d, g, fx, fy, u) {
   ctx.restore();
   return moves;
 }
+// How far a flag turns on its land, so that it needs less change and covers less sea. Stripes can take other proportions,
+// and would look like another flag if they stood where they should lie: they turn less than crosses and slanted lines do
+function turned(dots, a, [cx, cy]) {
+  const c = Math.cos(a), s = Math.sin(a), b = [1e9, 1e9, -1e9, -1e9];
+  for (const [x, y] of dots) { const u = cx + (x - cx) * c + (y - cy) * s, v = cy - (x - cx) * s + (y - cy) * c; if (u < b[0]) b[0] = u; if (u > b[2]) b[2] = u; if (v < b[1]) b[1] = v; if (v > b[3]) b[3] = v }
+  return b;
+}
+function turnOf(d, g) {
+  if (d.kind === "plain") return 0;
+  const middle = [(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], bands = d.bands ??= d.kind === "axis" && !d.cross && d.cloth.every(([, c]) => { const b = boxOf(c.flatMap((x, i) => i % 2 ? [] : [[x, c[i + 1]]])); return b[2] - b[0] > .970 * d.W || b[3] - b[1] > .970 * d.H });
+  const centre = d.crossing ??= d.cross ? d.stops.map((v, i) => { const own = v.slice(1, -1); return own.length ? (Math.min(...own) + Math.max(...own)) / 2 / [d.W, d.H][i] : .5 }) : null;
+  const onLand = (b, a) => { const u = b[0] + (b[2] - b[0]) * centre[0] - middle[0], v = b[1] + (b[3] - b[1]) * centre[1] - middle[1]; return ctx.isPointInPath(g.shape, middle[0] + u * Math.cos(a) - v * Math.sin(a), middle[1] + u * Math.sin(a) + v * Math.cos(a)) };
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const cost = a => {
+    const b = turned(g.dots, a * Math.PI / 180, middle), w = b[2] - b[0], h = b[3] - b[1], t = Math.abs(a) / 90;
+    return Math.abs(Math.log(w / h * d.H / d.W)) * (bands || d.cross ? .350 : .500) + .900 * Math.log(w * h / g.area) + (bands ? .850 * t * t + (t > .600 ? .500 : 0) : (d.cross ? .300 : .550) * t * t) + (a < -65 ? .080 : 0) + (centre && !onLand(b, a * Math.PI / 180) ? .400 : 0);
+  };
+  let best = [cost(0) - (d.cross ? .160 : .280), 0];
+  for (let a = -90; a <= 90; a += 5) { const c = cost(a); if (a && c < best[0]) best = [c, a] }
+  ctx.restore();
+  return best[1];
+}
+// In the view of a part of the world, a country that goes on far beyond it wears its flag on the part that can be seen: Russia in Europe
+function cutOf(g) {
+  if (!open.view || open.code === WORLD || !home) return null;
+  if (g.cut?.home !== home) {
+    const f = [-home.x / home.k, (top() - home.y) / home.k, (width - home.x) / home.k, (height - home.y) / home.k], b = g.box, wide = f[2] - f[0], high = f[3] - f[1];
+    const out = Math.max((f[0] - b[0]) / wide, (f[1] - b[1]) / high, (b[2] - f[2]) / wide, (b[3] - f[3]) / high);
+    g.cut = {home, box: null};
+    if (out > .080) {
+      const seen = [];
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60; j++) { const x = f[0] + wide * i / 60, y = f[1] + high * j / 60; if (ctx.isPointInPath(g.shape, x, y)) seen.push([x, y]) }
+      ctx.restore();
+      if (seen.length > 8) g.cut.box = boxOf(seen);
+    }
+  }
+  return g.cut.box;
+}
 function wear(p, s) {
   const d = designOf(p.code), {W, H, main} = d;
   let largest = s.groups[0];
   for (const g of s.groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
-  for (const g of s.groups) {
-    if (!visible(g.box)) continue;
-    const [x0, y0, x1, y1] = g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
+  const turn = largest && !cutOf(largest) ? largest.turn ??= turnOf(d, largest) : 0, angle = turn * Math.PI / 180;
+  for (const land of s.groups) {
+    if (!visible(land.box)) continue;
+    let g = land;
     ctx.save(); ctx.clip(g.shape);
+    const pivot = [(land.box[0] + land.box[2]) / 2, (land.box[1] + land.box[3]) / 2], inside = ([x, y]) => [pivot[0] + (x - pivot[0]) * Math.cos(angle) + (y - pivot[1]) * Math.sin(angle), pivot[1] - (x - pivot[0]) * Math.sin(angle) + (y - pivot[1]) * Math.cos(angle)];
+    if (turn) {  // from here on, everything lies in a frame that is turned
+      const around = way => new DOMMatrix().translate(...pivot).rotate(way).translate(-pivot[0], -pivot[1]);
+      if (!land.laid) { const shape = new Path2D(); shape.addPath(land.shape, around(-turn)); land.laid = {shape, box: turned(land.dots, angle, pivot)} }
+      g = land.laid;
+      const m = around(turn); ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+    }
+    const cut = turn ? null : cutOf(land), [x0, y0, x1, y1] = cut || g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
     if (!d.cloth) {  // as it is, cut at the edges
       const u = Math.max(sx, sy);
       ctx.drawImage(picture(p.code, H * u * at.k * ratio), (x0 + x1 - W * u) / 2, (y0 + y1 - H * u) / 2, W * u, H * u); ctx.restore();
@@ -247,7 +298,7 @@ function wear(p, s) {
     }
     let fx = v => x0 + v * sx, fy = v => y0 + v * sy, u = Math.min(sx, sy), rigid = null, loose = !main;
     if (main) {
-      const mw = main[2] - main[0], mh = main[3] - main[1], mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, home = g === largest && s.fit;
+      const mw = main[2] - main[0], mh = main[3] - main[1], mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, home = land === largest && s.fit && (!cut || (s.fit[0] > x0 && s.fit[0] < x1 && s.fit[1] > y0 && s.fit[1] < y1)) && [...inside(s.fit), s.fit[2]];
       const [cx, cy, r] = home || [(x0 + x1) / 2, (y0 + y1) / 2, .4 * Math.min(h, w * mh / mw)];
       u = Math.min(r * 1.700 / mh, d.kind === "plain" ? Math.max(sx, sy) : Math.sqrt(sx * sy) * 1.200);
       rigid = [mx, my, cx, cy];
@@ -266,6 +317,7 @@ function wear(p, s) {
       };
       fx = arms(d.stops[0], W, x0, x1); fy = arms(d.stops[1], H, y0, y1);
     }
+    if (cut) { const [ex, ey] = [fx, fy]; fx = v => v <= 0 ? Math.min(g.box[0], x0) : v >= W ? Math.max(g.box[2], x1) : ex(v); fy = v => v <= 0 ? Math.min(g.box[1], y0) : v >= H ? Math.max(g.box[3], y1) : ey(v) }
     for (const [colour, c] of d.cloth) {
       ctx.beginPath(); for (let i = 0; i < c.length; i += 2) ctx.lineTo(fx(c[i]), fy(c[i + 1]));
       ctx.closePath(); ctx.fillStyle = colour; ctx.fill();
@@ -273,12 +325,13 @@ function wear(p, s) {
     if (loose && !g.moves && d.charges.length < 7) g.moves = settle(d, g, fx, fy, u);
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];
     let image;
+    const stand = (a, b) => Math.abs(turn) > 45 ? [a * Math.cos(angle) + b * Math.sin(angle), b * Math.cos(angle) - a * Math.sin(angle)] : [a, b];  // arms stand upright on a flag that hangs
     for (const [n, {path, box: b}] of d.charges.entries()) {
       const mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, own = rigid && (d.kind === "plain" || (mx > main[0] && mx < main[2] && my > main[1] && my < main[3]));
-      const size = own || !rigid ? u : Math.min(u, (fx(b[2]) - fx(b[0])) / (b[2] - b[0]), (fy(b[3]) - fy(b[1])) / (b[3] - b[1])), [px, py] = own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
+      const size = own || !rigid ? u : Math.min(u, (fx(b[2]) - fx(b[0])) / (b[2] - b[0]), (fy(b[3]) - fy(b[1])) / (b[3] - b[1])), [px, py] = own ? [rigid[2] + stand(mx - rigid[0], my - rigid[1])[0] * u, rigid[3] + stand(mx - rigid[0], my - rigid[1])[1] * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
       image ||= picture(p.code, H * u * at.k * ratio);
-      ctx.save(); ctx.translate(px, py); ctx.scale(size, size); ctx.translate(-mx, -my); ctx.clip(path); ctx.drawImage(image, 0, 0, W, H); ctx.restore();
+      ctx.save(); ctx.translate(px, py); if (own && Math.abs(turn) > 45) ctx.rotate(-angle); ctx.scale(size, size); ctx.translate(-mx, -my); ctx.clip(path); ctx.drawImage(image, 0, 0, W, H); ctx.restore();
     }
     ctx.restore();
   }
@@ -591,7 +644,7 @@ new MutationObserver(redraw).observe(document.documentElement, {attributeFilter:
 new ResizeObserver(resize).observe($("map"));
 const there = () => { const h = decodeURIComponent(location.hash.slice(1)); return h.toLowerCase() === "europe" ? views[150] : find(h) || find(h.toUpperCase()) || places.get(`PT-${h}`) || null };
 const begin = async () => { const p = there(); if (p && !p.view) { await enter(p.kids.length ? p : p.up ? places.get(p.up) : views[WORLD], p.kids.length ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
-globalThis.MAPS = {places, views, choose, spot: p => { const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked}), hit};  // for the tests
+globalThis.MAPS = {turns: () => Object.fromEntries(drawn.map(([p, s]) => [p.code, Math.max(...s.groups.map(g => g.turn || 0)) || Math.min(...s.groups.map(g => g.turn || 0))]).filter(t => t[1])), places, views, choose, spot: p => { const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked}), hit};  // for the tests
 addEventListener("hashchange", begin);
 begin(); wantFonts();
 }
