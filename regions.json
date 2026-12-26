@@ -1,4 +1,46 @@
 {
+ "AL-01": {
+  "name": "Berat County",
+  "commons": "Flag of Berat",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Berat.svg"
+ },
+ "AL-02": {
+  "name": "Durrës County",
+  "commons": "Flag of Durrës",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Durrës.svg"
+ },
+ "AL-06": {
+  "name": "Korçë County",
+  "commons": "Flag of Korçë",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Korçë.svg"
+ },
+ "AL-07": {
+  "name": "Kukës County",
+  "commons": "Flag of Kukës",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kukës.svg"
+ },
+ "AL-11": {
+  "name": "Tirana County",
+  "commons": "Flag of Tiranë",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tiranë.svg"
+ },
+ "AL-12": {
+  "name": "Vlorë County",
+  "commons": "Flag of Vlorë",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Vlorë.svg"
+ },
+ "AM-ER": {
+  "name": "Yerevan",
+  "commons": "Flag of Yerevan",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Yerevan.svg"
+ },
  "AR-A": {
   "name": "Salta",
   "drawing": "ours",
@@ -6,13 +48,44 @@
  },
  "AR-B": {
   "name": "Buenos Aires Province",
-  "drawing": "ours",
-  "description": "Law 11.997 of 12 August 1997; 9:14"
+  "commons": "Bandera de la Provincia de Buenos Aires",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Buenos_Aires.svg"
+ },
+ "AR-D": {
+  "name": "San Luis",
+  "commons": "Bandera de la Provincia de San Luis",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_San_Luis.svg"
+ },
+ "AR-E": {
+  "name": "Entre Ríos",
+  "commons": "Bandera de la Provincia de Entre Ríos",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Entre_Ríos.svg"
+ },
+ "AR-F": {
+  "name": "La Rioja",
+  "commons": "Bandera de la Provincia de La Rioja",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_La_Rioja.svg"
+ },
+ "AR-G": {
+  "name": "Santiago del Estero",
+  "commons": "Bandera de la Provincia de Santiago del Estero",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Santiago_del_Estero.svg"
  },
  "AR-H": {
   "name": "Chaco",
   "drawing": "ours",
   "description": "Approved on 19 September 2007; a sun, a plough and 25 stars"
+ },
+ "AR-J": {
+  "name": "San Juan",
+  "commons": "Flag of the San Juan Province",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_San_Juan_Province.svg"
  },
  "AR-K": {
   "name": "Catamarca",
@@ -23,6 +96,18 @@
   "name": "La Pampa",
   "drawing": "ours",
   "description": "Law 1513 of 10 August 1994"
+ },
+ "AR-M": {
+  "name": "Mendoza",
+  "commons": "Bandera de la Provincia de Mendoza",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Mendoza.svg"
+ },
+ "AR-N": {
+  "name": "Misiones",
+  "commons": "Bandera de la Provincia de Misiones",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Misiones.svg"
  },
  "AR-P": {
   "name": "Formosa",
@@ -39,15 +124,45 @@
   "drawing": "ours",
   "description": "Adopted by the legislature on 4 June 2009"
  },
+ "AR-S": {
+  "name": "Santa Fe",
+  "commons": "Bandera de la Provincia de Santa Fe",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Santa_Fe.svg"
+ },
+ "AR-T": {
+  "name": "Tucumán",
+  "commons": "Bandera de la Provincia de Tucumán",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Tucumán.svg"
+ },
  "AR-U": {
   "name": "Chubut",
   "drawing": "ours",
   "description": "Law 5292, 6 January 2005; 1:2"
  },
+ "AR-V": {
+  "name": "Tierra del Fuego",
+  "commons": "Bandera de la Provincia de Tierra del Fuego",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Tierra_del_Fuego.svg"
+ },
+ "AR-W": {
+  "name": "Corrientes",
+  "commons": "Bandera de la Provincia de Corrientes",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_la_Provincia_de_Corrientes.svg"
+ },
  "AR-X": {
   "name": "Córdoba",
   "drawing": "ours",
   "description": "Law 9.806 of 2010, colours of law 10.193 of 2014"
+ },
+ "AR-Y": {
+  "name": "Jujuy",
+  "commons": "Flag of the Civil Freedom of Argentina (unofficial improved version)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Civil_Freedom_of_Argentina_(unofficial_improved_version).svg"
  },
  "AR-Z": {
   "name": "Santa Cruz",
@@ -857,6 +972,168 @@
   "drawing": "ours",
   "description": "Arms granted on 23 May 1935; banner of the arms"
  },
+ "UA-05": {
+  "name": "Vinnytsia",
+  "commons": "Prapor Vinnytskoyi oblasti",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Prapor_Vinnytskoyi_oblasti.svg"
+ },
+ "UA-07": {
+  "name": "Volyn",
+  "commons": "Flag of Volyn Oblast (3-2)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Volyn_Oblast_(3-2).svg"
+ },
+ "UA-09": {
+  "name": "Luhansk",
+  "commons": "Flag of Luhansk Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Luhansk_Oblast.svg"
+ },
+ "UA-12": {
+  "name": "Dnipropetrovsk",
+  "commons": "Flag of Dnipropetrovsk Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Dnipropetrovsk_Oblast.svg"
+ },
+ "UA-14": {
+  "name": "Donetsk",
+  "commons": "Flag of Donetsk Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Donetsk_Oblast.svg"
+ },
+ "UA-18": {
+  "name": "Zhytomyr",
+  "commons": "Flag of Zhytomyr Oblast (2003)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Zhytomyr_Oblast_(2003).svg"
+ },
+ "UA-21": {
+  "name": "Zakarpattia",
+  "commons": "Flag of Zakarpattia Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Zakarpattia_Oblast.svg"
+ },
+ "UA-23": {
+  "name": "Zaporizhzhia",
+  "commons": "Flag of Zaporizhia Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Zaporizhia_Oblast.svg"
+ },
+ "UA-26": {
+  "name": "Ivano-Frankivsk",
+  "commons": "Flag of Ivano-Frankivsk Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ivano-Frankivsk_Oblast.svg"
+ },
+ "UA-30": {
+  "name": "Kyiv",
+  "commons": "Flag of Kyiv Kurovskyi",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyiv_Kurovskyi.svg"
+ },
+ "UA-32": {
+  "name": "Kyiv Oblast",
+  "commons": "Flag of Kyiv Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyiv_Oblast.svg"
+ },
+ "UA-35": {
+  "name": "Kirovohrad",
+  "commons": "Flag of Kirovohrad Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kirovohrad_Oblast.svg"
+ },
+ "UA-40": {
+  "name": "Sevastopol",
+  "commons": "Flag of Sevastopol",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sevastopol.svg"
+ },
+ "UA-43": {
+  "name": "Crimea",
+  "commons": "Flag of Crimea",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Crimea.svg"
+ },
+ "UA-46": {
+  "name": "Lviv",
+  "commons": "Flag of Lviv Oblast (2001)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Lviv_Oblast_(2001).svg"
+ },
+ "UA-48": {
+  "name": "Mykolaiv",
+  "commons": "Flag of Mykolaiv Oblast (2026)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mykolaiv_Oblast_(2026).svg"
+ },
+ "UA-51": {
+  "name": "Odesa",
+  "commons": "Flag of Odesa Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Odesa_Oblast.svg"
+ },
+ "UA-53": {
+  "name": "Poltava",
+  "commons": "Flag of Poltava Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Poltava_Oblast.svg"
+ },
+ "UA-56": {
+  "name": "Rivne",
+  "commons": "Flag of Rivne Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Rivne_Oblast.svg"
+ },
+ "UA-59": {
+  "name": "Sumy",
+  "commons": "Flag of Sumy Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sumy_Oblast.svg"
+ },
+ "UA-61": {
+  "name": "Ternopil",
+  "commons": "Flag of Ternopil Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ternopil_Oblast.svg"
+ },
+ "UA-63": {
+  "name": "Kharkiv",
+  "commons": "Flag of Kharkiv Oblast Original",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kharkiv_Oblast_Original.svg"
+ },
+ "UA-65": {
+  "name": "Kherson",
+  "commons": "Flag of Kherson Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kherson_Oblast.svg"
+ },
+ "UA-68": {
+  "name": "Khmelnytskyi",
+  "commons": "Flag of Khmelnytskyi Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Khmelnytskyi_Oblast.svg"
+ },
+ "UA-71": {
+  "name": "Cherkasy",
+  "commons": "Flag of Cherkasy Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cherkasy_Oblast.svg"
+ },
+ "UA-74": {
+  "name": "Chernihiv",
+  "commons": "Flag of Chernihiv Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chernihiv_Oblast.svg"
+ },
+ "UA-77": {
+  "name": "Chernivtsi",
+  "commons": "Flag of Chernivtsi Oblast",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chernivtsi_Oblast.svg"
+ },
  "UY-AR": {
   "name": "Artigas",
   "drawing": "ours",
@@ -886,5 +1163,41 @@
   "name": "Salto",
   "drawing": "ours",
   "description": "Decree 5919 of 31 July 1997"
+ },
+ "UZ-QR": {
+  "name": "Karakalpakstan",
+  "commons": "Flag of Karakalpakstan",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Karakalpakstan.svg"
+ },
+ "UZ-TK": {
+  "name": "Tashkent",
+  "commons": "Flag of Tashkent",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tashkent.svg"
+ },
+ "VU-TAE": {
+  "name": "Tafea",
+  "commons": "Tafea Province Flag",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tafea_Province_Flag.svg"
+ },
+ "WF-AL": {
+  "name": "Alo",
+  "commons": "Flag of Alo",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Alo.svg"
+ },
+ "WF-SG": {
+  "name": "Sigave",
+  "commons": "Flag of Sigave",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sigave.svg"
+ },
+ "WF-UV": {
+  "name": "Uvea",
+  "commons": "Flag of Uvea",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Uvea.svg"
  }
 }

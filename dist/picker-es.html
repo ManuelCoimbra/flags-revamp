@@ -156,7 +156,7 @@ $("list").onclick = async e => {
   document.querySelector(".done")?.classList.remove("done");
   button.classList.toggle("done", done);
   const note = !done ? "El navegador no lo ha permitido. Selecciona aquí la imagen y cópiala."
-    : code === "XL-LEV" ? "Una bandera propuesta: solo se ve donde se usa este tipo de letra."
+    : code === "XL-LEV" ? "Una bandera propuesta por u/AhmedMaherI: solo se ve donde se usa este tipo de letra."
     : group === "Regions" && !["GB-ENG", "GB-SCT", "GB-WLS"].includes(code) ? "La mayoría de las aplicaciones muestran una simple bandera negra, a no ser que usen este tipo de letra." : "";
   $("said").innerHTML = `<i>${text}</i><div>${done ? "Copiado:" : "No se ha podido copiar:"} ${esc(name)}<small>${note}</small></div>`;
   const id = code || (group === "Flags" ? [...text].map(c => c.codePointAt().toString(16)).join("_") : "");

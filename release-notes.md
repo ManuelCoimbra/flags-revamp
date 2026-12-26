@@ -25,5 +25,6 @@ The first release of Flags Revamp: a font with every country's flag, every emoji
 ## Credits
 
 Based on [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) by Andrew West, who did not make or endorse this
-version. Text from Google's Noto fonts, emojis traced from Google's Noto 3D, added and redrawn flags from Wikimedia Commons.
+version. Text from Google's Noto fonts, emojis traced from Google's Noto 3D, added and redrawn flags from Wikimedia Commons,
+or drawn after official descriptions. The proposed flag for Levantine Arabic is by u/AhmedMaherI, with permission.
 Under the SIL Open Font License 1.1.

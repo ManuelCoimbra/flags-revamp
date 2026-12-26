@@ -58,7 +58,7 @@
     "Copied recently": "Duela gutxi kopiatuak",
     "<button id=\"forget\">Clear</button>": "<button id=\"forget\">Garbitu</button>",
     "The browser did not allow it. Select the picture here and copy it.": "Nabigatzaileak ez du utzi. Hautatu irudia hemen eta kopiatu.",
-    "A proposed flag: it shows only where this font is used.": "Proposatutako bandera bat: letra-tipo hau erabiltzen den lekuan bakarrik ikusten da.",
+    "A flag proposed by u/AhmedMaherI: it shows only where this font is used.": "u/AhmedMaherI erabiltzaileak proposatutako bandera: letra-tipo hau erabiltzen den lekuan bakarrik ikusten da.",
     "Most apps show a plain black flag, unless they use this font.": "Aplikazio gehienek bandera beltz soil bat erakusten dute, letra-tipo hau erabiltzen ez badute.",
     "${done ? \"Copied\" : \"Could not copy\"} ${esc(name)}": "${done ? \"Kopiatuta:\" : \"Ezin izan da kopiatu:\"} ${esc(name)}"
   },

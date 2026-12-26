@@ -58,7 +58,7 @@
     "Copied recently": "Copiats fa poc",
     "<button id=\"forget\">Clear</button>": "<button id=\"forget\">Esborra</button>",
     "The browser did not allow it. Select the picture here and copy it.": "El navegador no ho ha permès. Selecciona aquí la imatge i copia-la.",
-    "A proposed flag: it shows only where this font is used.": "Una bandera proposada: només es veu on es fa servir aquest tipus de lletra.",
+    "A flag proposed by u/AhmedMaherI: it shows only where this font is used.": "Una bandera proposada per u/AhmedMaherI: només es veu on es fa servir aquest tipus de lletra.",
     "Most apps show a plain black flag, unless they use this font.": "La majoria d’aplicacions mostren una simple bandera negra, tret que facin servir aquest tipus de lletra.",
     "${done ? \"Copied\" : \"Could not copy\"} ${esc(name)}": "${done ? \"Copiat:\" : \"No s’ha pogut copiar:\"} ${esc(name)}"
   },

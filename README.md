@@ -3,7 +3,7 @@
 # Flags Revamp
 
 **The whole world in a font.**<br>
-1,118 flags · every emoji in every skin tone · text in more than 25 scripts
+1,170 flags · every emoji in every skin tone · text in more than 25 scripts
 
 <img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag">
 
@@ -21,7 +21,7 @@ down to every town hall.
 | | |
 | --- | --- |
 | 🌍 **Countries** | Every country and territory, and flags such as the rainbow and pirate flags |
-| 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, the 21 counties of Sweden, many regions of Finland, Norway, Argentina, Chile, Colombia, Paraguay, Uruguay and Malaysia, and more in Ethiopia, the United Kingdom, France, Pakistan and elsewhere |
+| 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, the 21 counties of Sweden, all provinces of Argentina, all of Ukraine, many regions of Albania, Finland, Norway, Chile, Colombia, Paraguay, Uruguay and Malaysia, and more in Ethiopia, the United Kingdom, France, Pakistan and elsewhere |
 | 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
 | 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
 | ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included |
@@ -87,7 +87,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | --- | --- |
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
-| `FlagsRevampRegions.ttf` | 161 more regions: Japan, Sweden, Finland, Argentina, Colombia, Uruguay, Australia, the Netherlands, Ethiopia and others. The main font has no room left |
+| `FlagsRevampRegions.ttf` | 213 more regions: Japan, Sweden, Ukraine, Finland, Argentina, Colombia, Uruguay, Australia, the Netherlands, Ethiopia and others. The main font has no room left |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
@@ -100,7 +100,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
   Hands and faces have their tones everywhere that colour fonts work.
 - Emojis are made of flat colours, so steps can show when one is very large.
 - ©®™‼⁉ℹ☸⚧ are text, unless a variation selector (U+FE0F) asks for the emoji.
-- The Levantine flag is a proposal, not an official flag. It is at U+10F000, a private character that shows only in this font.
+- The Levantine flag, designed by [u/AhmedMaherI](https://www.reddit.com/r/vexillology/comments/7ovg5o/a_united_levant_flag/), is a proposal, not an official flag. It is at U+10F000, a private character that shows only in this font.
 - Eight flags are our own drawings after the official descriptions: Andalusia, Aragon, Cantabria, Castile and León, Ceuta, Melilla,
   La Rioja and Madeira. Their coats of arms show what the law describes, in shapes that differ from the usual pictures.
 - Some territories share a flag: HM shows Australia's, EA Spain's, and DG that of the British Indian Ocean Territory. NC shows
@@ -116,6 +116,8 @@ Andrew West.
 
 The text is from the Noto fonts in `source/noto/`, Copyright 2022 The Noto Project Authors
 (<https://github.com/notofonts>), under the same licence. Noto is a trademark of Google LLC.
+
+The Levantine flag is a design by u/AhmedMaherI, used with their permission under the same licence.
 
 The emojis are traced from Google's Noto 3D pictures, Copyright 2013-2026 Google LLC. Their
 [repository](https://github.com/googlefonts/noto-emoji) is under the same licence, and so are

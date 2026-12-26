@@ -156,7 +156,7 @@ $("list").onclick = async e => {
   document.querySelector(".done")?.classList.remove("done");
   button.classList.toggle("done", done);
   const note = !done ? "Nabigatzaileak ez du utzi. Hautatu irudia hemen eta kopiatu."
-    : code === "XL-LEV" ? "Proposatutako bandera bat: letra-tipo hau erabiltzen den lekuan bakarrik ikusten da."
+    : code === "XL-LEV" ? "u/AhmedMaherI erabiltzaileak proposatutako bandera: letra-tipo hau erabiltzen den lekuan bakarrik ikusten da."
     : group === "Regions" && !["GB-ENG", "GB-SCT", "GB-WLS"].includes(code) ? "Aplikazio gehienek bandera beltz soil bat erakusten dute, letra-tipo hau erabiltzen ez badute." : "";
   $("said").innerHTML = `<i>${text}</i><div>${done ? "Kopiatuta:" : "Ezin izan da kopiatu:"} ${esc(name)}<small>${note}</small></div>`;
   const id = code || (group === "Flags" ? [...text].map(c => c.codePointAt().toString(16)).join("_") : "");

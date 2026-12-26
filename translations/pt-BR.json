@@ -58,7 +58,7 @@
     "Copied recently": "Copiados há pouco",
     "<button id=\"forget\">Clear</button>": "<button id=\"forget\">Limpar</button>",
     "The browser did not allow it. Select the picture here and copy it.": "O navegador não permitiu. Selecione a imagem aqui e copie.",
-    "A proposed flag: it shows only where this font is used.": "Uma bandeira proposta: só aparece onde esta fonte é usada.",
+    "A flag proposed by u/AhmedMaherI: it shows only where this font is used.": "Uma bandeira proposta por u/AhmedMaherI: só aparece onde esta fonte é usada.",
     "Most apps show a plain black flag, unless they use this font.": "A maioria dos aplicativos mostra uma simples bandeira preta, a não ser que use esta fonte.",
     "${done ? \"Copied\" : \"Could not copy\"} ${esc(name)}": "${done ? \"Copiado:\" : \"Não foi possível copiar:\"} ${esc(name)}"
   },

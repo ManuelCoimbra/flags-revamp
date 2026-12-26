@@ -143,7 +143,7 @@ $("list").onclick = async e => {
   document.querySelector(".done")?.classList.remove("done");
   button.classList.toggle("done", done);
   const note = !done ? "The browser did not allow it. Select the picture here and copy it."
-    : code === "XL-LEV" ? "A proposed flag: it shows only where this font is used."
+    : code === "XL-LEV" ? "A flag proposed by u/AhmedMaherI: it shows only where this font is used."
     : group === "Regions" && !["GB-ENG", "GB-SCT", "GB-WLS"].includes(code) ? "Most apps show a plain black flag, unless they use this font." : "";
   $("said").innerHTML = `<i>${text}</i><div>${done ? "Copied" : "Could not copy"} ${esc(name)}<small>${note}</small></div>`;
   const id = code || (group === "Flags" ? [...text].map(c => c.codePointAt().toString(16)).join("_") : "");

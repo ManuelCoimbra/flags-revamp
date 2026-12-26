@@ -172,7 +172,7 @@ def wanted():
         if group in ("Countries", "Regions", "Flags"):
             code = code or "_".join(f"{ord(c):x}" for c in text)
             if code == "XL-LEV":
-                continue  # it is not free to pass on yet
+                continue  # its designer allowed it in the font; not asked yet about pictures of it alone
             if code not in main_font and code not in out["FlagsRevampRegions.ttf"]:
                 main_font.append(code)
     return out

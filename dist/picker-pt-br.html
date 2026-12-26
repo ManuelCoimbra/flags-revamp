@@ -155,7 +155,7 @@ $("list").onclick = async e => {
   document.querySelector(".done")?.classList.remove("done");
   button.classList.toggle("done", done);
   const note = !done ? "O navegador não permitiu. Selecione a imagem aqui e copie."
-    : code === "XL-LEV" ? "Uma bandeira proposta: só aparece onde esta fonte é usada."
+    : code === "XL-LEV" ? "Uma bandeira proposta por u/AhmedMaherI: só aparece onde esta fonte é usada."
     : group === "Regions" && !["GB-ENG", "GB-SCT", "GB-WLS"].includes(code) ? "A maioria dos aplicativos mostra uma simples bandeira preta, a não ser que use esta fonte." : "";
   $("said").innerHTML = `<i>${text}</i><div>${done ? "Copiado:" : "Não foi possível copiar:"} ${esc(name)}<small>${note}</small></div>`;
   const id = code || (group === "Flags" ? [...text].map(c => c.codePointAt().toString(16)).join("_") : "");

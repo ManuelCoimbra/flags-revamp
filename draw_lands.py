@@ -588,18 +588,6 @@ def laurel(n, r, start, end, size, fill, line=None, stem=None):
     return out + group(leaf(end + way * 90), *pts[-1])
 
 
-def buenos_aires():
-    """Blue and green, a red line between them; sun and sunflower, half a cogwheel and laurel."""
-    w, h, blue, green, yellow, red = 700, 450, "#0a3fc4", "#008a3c", "#fff200", "#e2001a"
-    out = rect(0, 0, w, h / 2, blue) + rect(0, h / 2, w, h / 2, green) + rect(0, h / 2 - h * .012, w, h * .024, red)
-    k = h * .0043
-    wheel = '<clipPath id="a"><path d="M-110 -3H110V110H-110z"/></clipPath><g clip-path="url(#a)">' + cog(100, 14, 21, blue, -90 / 14, 360 - 90 / 14, .5) + "</g>"
-    wreath = laurel(6, 80, 88, 14, 26, green) + laurel(6, 80, -88, -14, 26, green)
-    sun = "".join(c.turned(flame(66 if i % 2 else 58, 8, yellow), -86 + 172 * i / 10) for i in range(11)) + "".join(c.turned(path("M-14 0C-22 -36 -9 -54 0 -66C9 -54 22 -36 14 0z", yellow, width=0), a) for a in (108, 144, 180, 216, 252))
-    sun += circle(0, 0, 40, yellow) + path("M-31 0A31 31 0 0 0 31 0z", red, width=0)
-    return w, h, out + group(wheel + wreath + sun, w / 2, h / 2, k)
-
-
 def cordoba():
     """Red, white and light blue; the sun of the Jesuits, a ring with 16 straight and 16 wavy rays."""
     w, h, gold = 720, 480, "#907449"
@@ -805,7 +793,7 @@ DRAWN = {
     "NO-11": rogaland, "NO-15": more_og_romsdal, "NO-18": nordland, "NO-42": agder, "NO-50": trondelag,
     "CO-AMA": amazonas, "CO-CAQ": caqueta, "CO-CAS": casanare, "CO-CUN": cundinamarca, "CO-GUV": guaviare, "CO-MAG": magdalena, "CO-NSA": norte_de_santander, "CO-RIS": risaralda, "CO-SUC": sucre, "CO-VAU": vaupes,
     "PY-5": caaguazu, "PY-11": central, "PY-13": amambay,
-    "AR-B": buenos_aires, "AR-X": cordoba, "AR-K": catamarca, "AR-H": chaco, "AR-P": formosa, "AR-L": la_pampa, "AR-R": rio_negro_ar, "AR-A": salta, "AR-Q": neuquen, "AR-Z": santa_cruz, "AR-U": chubut,
+    "AR-X": cordoba, "AR-K": catamarca, "AR-H": chaco, "AR-P": formosa, "AR-L": la_pampa, "AR-R": rio_negro_ar, "AR-A": salta, "AR-Q": neuquen, "AR-Z": santa_cruz, "AR-U": chubut,
     "CL-LL": los_lagos, "CL-LR": los_rios, "CL-MA": magallanes, "MY-13": sarawak, "MY-11": terengganu, "MY-10": selangor, "MY-03": kelantan,
     "UY-AR": artigas, "UY-CO": colonia, "UY-PA": paysandu, "UY-RN": rio_negro, "UY-RO": rocha, "UY-SA": salto,
 }

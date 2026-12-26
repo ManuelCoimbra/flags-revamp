@@ -18,6 +18,10 @@ and pictures the worst place of every flag in `DIR/sheet.png`; look at that shee
 `python tests/test_firefox.py FIREFOX` draws every emoji and flag in Firefox, with `dist/web/` and with the whole font. Firefox
 chooses among those files in its own way, so run it, too, after changing how they are cut.
 `node tests/test_picker.js DIR` searches and copies in the picker.
+
+`tests/windows_text.cpp` draws a line with Windows' own text engines, DirectWrite and GDI (`x86_64-w64-mingw32-g++-posix -std=c++17 -static
+windows_text.cpp -ld2d1 -ldwrite -lgdi32 -luser32 -lole32 -luuid`). In Wine 9 flags of countries and emojis have their colours; flags of
+regions and joined emojis fall apart there with every font.
 `python tests/audit_emoji.py DIR` compares every emoji with the picture it was traced from, in a browser.
 
 Google publishes Noto 3D as pictures. `python trace_emojis.py` fetches them and turns each into shapes of about 18 colours,
@@ -57,8 +61,9 @@ their own fonts. Its outlines have fewer points (`slim.py`), which shows only ab
 - the 15 German states and 17 Swiss cantons it lacked
 - the 27 Brazilian states with the Federal District, the 15 regions of Spain it lacked with Ceuta and Melilla, 15 of Italy,
   the Azores and Madeira
-- a proposed flag for the Levant (Levantine Arabic), at the private code point U+10F000. It is not official, and
-  its designer is not known; the drawing here is a redrawing
+- a proposed flag for the Levant (Levantine Arabic), at the private code point U+10F000. It is not official.
+  [u/AhmedMaherI](https://www.reddit.com/r/vexillology/comments/7ovg5o/a_united_levant_flag/) designed it and allowed its use here under
+  the Open Font License (26 December 2026); the drawing here is a redrawing
 
 The original sequences are unchanged, and so are its flags, but for the 27 marked `redrawn` in `flags.json`. Those had lost their
 outlines or small parts (Moldova, Serbia, Spain, Wales, California and others), had rough shapes (Malaysia, Brazil, Malta) or
@@ -127,8 +132,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 
 ### Towns of the former colonies
 
-`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 161 so far: all of
-Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, and parts of Finland, Norway, Argentina, Chile, Malaysia, Colombia, Paraguay, Uruguay, Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py` and `draw_lands.py`) draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
+`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 213 so far: all of
+Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, all of Ukraine, nearly all of Argentina, and parts of Albania, Finland, Norway, Chile, Malaysia, Colombia, Paraguay, Uruguay, Italy, France and Pakistan. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py` and `draw_lands.py`) draws the flag after the law that describes it. `python3 build_towns.py regions` makes only this font.
 
 `FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
 Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Mozambique, 2 in São Tomé and Príncipe and
