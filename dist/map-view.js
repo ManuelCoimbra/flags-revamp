@@ -147,8 +147,9 @@ function shapeOf(part) {
   // Islands join the nearest large land, or else each other; two large lands only if hardly any sea is between them
   groups.sort((a, b) => b.size - a.size);
   const most = groups[0]?.size || 0, apart = (a, b) => Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3])), found = groups.splice(0), large = q => q.size > most * .200;
+  const each = part === places.get("PT")?.world;  // every island of the Azores and Madeira has a flag of its own
   for (const g of found) {
-    const near = groups.filter(q => q.inset === g.inset).map(q => [apart(g.box, q.box), q]).filter(([far, q]) => far < (large(g) && large(q) ? .030 : .060) * most).sort((a, b) => a[0] - b[0])[0]?.[1];
+    const near = !each && groups.filter(q => q.inset === g.inset).map(q => [apart(g.box, q.box), q]).filter(([far, q]) => far < (large(g) && large(q) ? .030 : .060) * most).sort((a, b) => a[0] - b[0])[0]?.[1];
     if (near) { near.shape.addPath(g.shape); near.rings.push(...g.rings); near.area += g.area; near.reach = join([near.reach || near.box, g.box]) } else groups.push(g);
   }
   for (const g of groups) if (g.reach) g.box = g.reach;
@@ -278,6 +279,10 @@ function designOf(code) {
     d.charges = [{path: pathOf(rim), box: [272, 205, 654, 679]}];
     d.stops = [[0, d.W], [0, 293, 585, d.H]];
   }
+  if (code === "CD") {  // the blue and the stripes go on beyond the flag, as far as the land reaches
+    const [W, H] = [d.W, d.H], x0 = -W, x1 = 2 * W, band = (a, b) => [x0, a(x0), x1, a(x1), x1, b(x1), x0, b(x0)], line = (x, y) => v => y + (v - x) * m, m = -H * .755 / W * .997;
+    d.cloth = [[d.cloth[0][0], [x0, -2 * H, x1, -2 * H, x1, 3 * H, x0, 3 * H]], [d.cloth[1][0], band(line(0, .750 * H, m), line(73, H, m))], [d.cloth[2][0], band(line(0, .800 * H, m), line(0, H, m))]];
+  }
   if (code === "GE") d.charges = [];  // a long low land has no room for the four small crosses
   if (code === "IT-88") d.cross = true;  // between four heads
   if (code === "IT-42" || code === "CH-VD") { d.main = 0; d.cross = false }
@@ -360,7 +365,7 @@ const BENT = new Set(["RU", "AQ"]);
 const BALL = new Set(["US"]);
 // A round emblem that is made small enough to lie whole within the land: Kyrgyzstan's sun
 const WHOLE = new Set(["KG"]);
-// A diagonal that runs through the middle of the land, not from corner to corner of the box around it: DR Congo
+// A flag kept in its own shape in the middle of the land, its diagonal going on to the borders: DR Congo
 const THROUGH = new Set(["CD"]);
 function lay(land, angle, cut) {
   if (land.laid?.cut === cut && land.laid.angle === angle) return land.laid;
@@ -492,7 +497,7 @@ function clothOf(d, g, fx, fy) {
 // One flag goes on over all pieces of a land, islands and exclaves too; only what is far away has one of its own
 // The Azores and Madeira: every island has a whole flag of its own, not a slice of one across the sea
 const APART = /^PT-[23]0$/;
-const FAR = {"PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020};
+const FAR = {PT: 0, "PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020};
 function groupsOf(p, s) {
   if (s.joined) return s.joined;
   const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = FAR[p.code] ?? .650;
@@ -526,6 +531,10 @@ function wear(p, s) {
     if (across(land.box) < 9 && toneOf(p.code)) { ctx.fillStyle = toneOf(p.code); ctx.fill(land.shape); continue }
     ctx.save(); ctx.clip(land.shape);
     const seen = cutOf(land), g = lay(land, angle, seen), cut = g.cut0, [x0, y0, x1, y1] = cut || g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
+    if (p.code === "PT" && land !== largest) {  // an island has the whole flag, right over it: not where the bent sheet would put it, far from the middle
+      const [a, b, c, e] = land.box, across = Math.max((c - a) / W, (e - b) / H);
+      ctx.drawImage(picture(p.code, H * across * at.k * ratio), (a + c - W * across) / 2, (b + e - H * across) / 2, W * across, H * across); ctx.restore(); continue;
+    }
     if (CUT.has(p.code)) {  // as it is, hardly stretched, over all of the land
       const r = Math.max(.740, Math.min(1.350, sx / sy)), v = Math.max(sx / Math.sqrt(r), sy * Math.sqrt(r)), a = v * Math.sqrt(r), c = v / Math.sqrt(r), X = (x0 + x1) / 2, Y = (y0 + y1) / 2, [px, py] = g.go(X, Y), [qx, qy] = g.go(X + 1, Y);
       ctx.fillStyle = "#fff"; ctx.fill(land.shape); ctx.translate(px, py); ctx.rotate(Math.atan2(qy - py, qx - px)); ctx.scale(g.wide, 1); ctx.drawImage(picture(p.code, H * c * at.k * ratio), -W * a / 2, -H * c / 2, W * a, H * c); ctx.restore(); continue;
@@ -539,11 +548,6 @@ function wear(p, s) {
     // Stripes and fields keep their shares of the flag, and what is on them its size: it is cut at the coast sooner than made smaller
     let fx = v => x0 + v * sx, fy = v => y0 + v * sy, u = Math.sqrt(sx * sy), rigid = null;
     const loose = !main;
-    if (THROUGH.has(p.code)) {
-      const [cx, cy] = g.heart ||= (() => { let n = 0, a = 0, b = 0; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const x = x0 + w * (i + .5) / 40, y = y0 + h * (j + .5) / 40; if (g.inside(x, y)) { n++; a += x; b += y } } ctx.restore(); return n ? [a / n, b / n] : [(x0 + x1) / 2, (y0 + y1) / 2] })();
-      const gw = 2 * Math.max(cx - x0, x1 - cx), gh = 2 * Math.max(cy - y0, y1 - cy);
-      fx = v => cx - gw / 2 + v / W * gw; fy = v => cy - gh / 2 + v / H * gh; u = Math.sqrt(sx * sy);
-    }
     if (d.cross && d.kind === "axis" && !main) {  // arms equally thick, and the fields go on to the edges
       const own = d.arms ||= d.stops.map((v, i) => { const inner = v.filter(q => q > 2 && q < [W, H][i] - 2); return inner.length ? [Math.min(...inner), Math.max(...inner)] : [[W, H][i] / 2, [W, H][i] / 2] });
       const mx = (own[0][0] + own[0][1]) / 2, my = (own[1][0] + own[1][1]) / 2, [cx, cy] = g.seat ||= seat(g, [x0, y0, x1, y1], [x0 + mx * sx, y0 + my * sy], H * u * .100, H * u * .100, 1);
@@ -554,6 +558,11 @@ function wear(p, s) {
       d.hoist ??= d.cloth.some(([, c]) => { const px = c.filter((_, i) => !(i % 2)), py = c.filter((_, i) => i % 2); return Math.min(...px) < 2 && Math.max(...px) < W * .750 && Math.max(...py) - Math.min(...py) > H * .500 });
       const left = d.hoist ? x0 : (x0 + x1 - W * tall) / 2, up = (y0 + y1 - H * flat) / 2;
       fx = v => left + v * tall; fy = v => up + v * flat; u = Math.sqrt(tall * flat);
+    }
+    if (THROUGH.has(p.code)) {
+      const [cx, cy] = g.heart ||= (() => { let n = 0, a = 0, b = 0; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const x = x0 + w * (i + .5) / 40, y = y0 + h * (j + .5) / 40; if (g.inside(x, y)) { n++; a += x; b += y } } ctx.restore(); return n ? [a / n, b / n] : [(x0 + x1) / 2, (y0 + y1) / 2] })();
+      const k = Math.min(w / W, h / H) * .920;  // the true shape of the flag, so the star is in its corner and not stretched away
+      fx = v => cx + (v - W / 2) * k; fy = v => cy + (v - H / 2) * k; u = k;
     }
     if (main) {  // the main charge in its place, or a little beside it if most of it would lie in the sea
       const mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, mw = (main[2] - main[0]) * u / 2, mh = (main[3] - main[1]) * u / 2;
@@ -580,7 +589,7 @@ function wear(p, s) {
         rigid = [mx, my, at0, at1, share];
       }
     }
-    if (cut) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
+    if (cut && !THROUGH.has(p.code)) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
     ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
     for (const [colour, path] of g.cloth ||= clothOf(d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
     if (loose && !g.moves && (d.jack || d.charges.length < 7) && across(land.box) > 22) g.moves = settle(d, g, fx, fy, u);
@@ -1015,7 +1024,7 @@ async function enter(p, then) {
     }
   }
   bars(); list();
-  home = {box: mainBox(p)}; home.reach = p.view ? home.box : join([home.box, whole(p).box]);
+  home = {box: mainBox(p)}; home.reach = join([home.box, ...(!p.view ? [whole(p).box] : p.code === WORLD ? [] : p.kids.map(k => k.part?.polygons.length && shapeOf(k.part).box).filter(Boolean))]);  // the Azores too
   home = {...home, ...fit(home.box)};
   $("map").dataset.open = p.code;
   if (then) then(); else if (width && was) fly(home); else { at = {k: home.k, x: home.x, y: home.y}; moved = false; resize() }
