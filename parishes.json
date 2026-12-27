@@ -144,6 +144,81 @@
   "kind": "parish",
   "description": "Diário da República 128, 3rd series A, 3 June 1998"
  },
+ "PT-030237": {
+  "name": "Gilmonde",
+  "kind": "parish",
+  "description": "Diário da República 279, 3rd series A, 3 December 1997"
+ },
+ "PT-030242": {
+  "name": "Lama",
+  "kind": "parish",
+  "description": "Diário da República 56, 3rd series A, 7 March 2001"
+ },
+ "PT-030243": {
+  "name": "Lijó",
+  "kind": "parish",
+  "description": "Diário da República 245, 3rd series A, 23 October 1998"
+ },
+ "PT-030244": {
+  "name": "Macieira de Rates",
+  "kind": "parish",
+  "description": "Diário da República 146, 3rd series A, 27 June 1997"
+ },
+ "PT-030245": {
+  "name": "Manhente",
+  "kind": "parish",
+  "description": "Diário da República 187, 3rd series A, 14 August 2003"
+ },
+ "PT-030247": {
+  "name": "Martim",
+  "kind": "parish",
+  "description": "Diário da República 174, 3rd series A, 28 July 1999"
+ },
+ "PT-030252": {
+  "name": "Moure",
+  "kind": "parish",
+  "description": "Diário da República 41, 3rd series A, 17 February 2001"
+ },
+ "PT-030254": {
+  "name": "Oliveira",
+  "kind": "parish",
+  "description": "Diário da República 63, 3rd series A, 16 March 1999"
+ },
+ "PT-030255": {
+  "name": "Palme",
+  "kind": "parish",
+  "description": "Diário da República 172, 3rd series A, 28 July 1997"
+ },
+ "PT-030256": {
+  "name": "Panque",
+  "kind": "parish",
+  "description": "Diário da República 129, 3rd series A, 4 June 1999"
+ },
+ "PT-030257": {
+  "name": "Paradela",
+  "kind": "parish",
+  "description": "Diário da República 51, 3rd series A, 1 March 2001"
+ },
+ "PT-030259": {
+  "name": "Pereira",
+  "kind": "parish",
+  "description": "Diário da República 252, 3rd series A, 28 October 1999"
+ },
+ "PT-030260": {
+  "name": "Perelhal",
+  "kind": "parish",
+  "description": "Diário da República 139, 3rd series A, 19 June 1997"
+ },
+ "PT-030268": {
+  "name": "Galegos (Santa Maria)",
+  "kind": "parish",
+  "description": "Diário da República 4, 2nd series H, 7 January 2010"
+ },
+ "PT-030272": {
+  "name": "Galegos (São Martinho)",
+  "kind": "parish",
+  "description": "Diário da República 32, 3rd series A, 8 February 1999"
+ },
  "PT-030291": {
   "name": "Alvito (São Pedro e São Martinho) e Couto",
   "kind": "parish",
@@ -431,6 +506,16 @@
   "kind": "parish",
   "description": "Diário da República 21, 3rd series A, 26 January 2004"
  },
+ "PT-110815": {
+  "name": "Atalaia",
+  "kind": "parish",
+  "description": "Diário da República 283, 3rd series A, 7 December 2001"
+ },
+ "PT-110816": {
+  "name": "Lourinhã (parish)",
+  "kind": "parish",
+  "description": "Diário da República 25, 3rd series A, 30 January 2003"
+ },
  "PT-110902": {
   "name": "Carvoeira",
   "kind": "parish",
@@ -516,6 +601,26 @@
   "kind": "parish",
   "description": "Diário da República 188, 3rd series A, 17 August 1998"
  },
+ "PT-111129": {
+  "name": "Almargem do Bispo",
+  "kind": "parish",
+  "description": "Diário da República 219, 2nd series H, 11 November 2010"
+ },
+ "PT-111133": {
+  "name": "Queluz",
+  "kind": "parish",
+  "description": "Diário da República 52, 3rd series A, 2 March 2001"
+ },
+ "PT-111134": {
+  "name": "São João das Lampas",
+  "kind": "parish",
+  "description": "Diário da República 43, 3rd series A, 20 February 1996"
+ },
+ "PT-111135": {
+  "name": "Terrugem",
+  "kind": "parish",
+  "description": "Diário da República 229, 2nd series H, 27 November 2012"
+ },
  "PT-111201": {
   "name": "Santo Quintino",
   "kind": "parish",
@@ -570,6 +675,21 @@
   "name": "Carvoeira e Carmões",
   "kind": "parish",
   "description": "Diário da República 78, 2nd series H, 22 April 2015"
+ },
+ "PT-111328": {
+  "name": "Dois Portos",
+  "kind": "parish",
+  "description": "Diário da República 149, 3rd series A, 1 July 1997"
+ },
+ "PT-111329": {
+  "name": "Maceira",
+  "kind": "parish",
+  "description": "Diário da República 176, 3rd series A, 31 July 2001"
+ },
+ "PT-111330": {
+  "name": "Runa",
+  "kind": "parish",
+  "description": "Diário da República 293, 3rd series A, 20 December 1997"
  },
  "PT-111408": {
   "name": "Vialonga",
