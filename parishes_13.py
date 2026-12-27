@@ -1964,3 +1964,149 @@ def rising_bar(offset, broad, fill, amp=3, n=5):
 
 T["131610"] = lambda: arms("y", V, 3, "GIÃO - VILA DO CONDE", rising_bar(-8.500, 8.500, S), rising_bar(0, 8.500, B), rising_bar(8.500, 8.500, S), (little_shield(S, path("M-2 -9.800H2V-2H7.800V2H2V10.500L0 11.600L-2 10.500V2H-7.800V-2H-2z", B, width=.4)), 22, 26, 34), (rodizio(G), 72, 80, 38))
 T["131611"] = lambda: arms("y", V, 3, "GUILHABREU", (sword(S, G), 50, 34, 58), *pair(cob(G, S), 20, 24, 38), recoloured(bridge_of_campo(), S, G), folds="looped")
+
+
+def church_with_two_towers():
+    """A white front between two towers with spires, black windows and door. 36 wide, 68 high."""
+    out = path("M-17 32V-14H17V32z", S, width=.7)
+    for s in (-1, 1):
+        out += path(f"M{s * 17} -14V-22H{s * 7}V-14z", S, width=.6) + path(f"M{s * 17} -22L{s * 12} -36L{s * 7} -22z", S, width=.55) + path(f"M{s * 12 - 1.8} -15V-18.500C{s * 12 - 1.8} -21 {s * 12 + 1.8} -21 {s * 12 + 1.8} -18.500V-15z", K, width=.3) + path(f"M{s * 7} -12V32M{s * 7} -8H{s * 17}M{s * 7} 6H{s * 17}M{s * 7} 20H{s * 17}", width=.6)
+        out += "".join(rect(s * 12 - 1.400, y, 2.800, 4, K, .3) for y in (-4, 10, 24)) + path(f"M{s * 12} -36V-40", line=K, width=.8)
+    out += path("M-7 -14V-17H7V-14z", S, width=.5) + path("M-5 -10H-2V2H-5zM-1.500 -10H1.500V2H-1.500zM2 -10H5V2H2z", K, width=.3) + rect(-5, 6, 2.500, 4, K, .3) + rect(2.500, 6, 2.500, 4, K, .3)
+    return out + path("M-5 18L0 13L5 18z", S, width=.5) + path("M-3 32V19H3V32z", K, width=.4) + path("M-19 32H19V34.500H-19z", S, width=.5)
+
+
+def half_mill_wheel():
+    """The upper half of a gold water wheel with hooked paddles. 44 wide, 24 high."""
+    out = "".join(turned(path("M-2 -14C-1.500 -18 -3 -21 -6 -22C-1 -23 3 -20 2.500 -14z", G, width=.45), a) for a in (-80, -53, -27, 0, 27, 53, 80))
+    ring_ = "M-12.500 2A12.500 12.500 0 0 1 12.500 2"
+    out += path(ring_, line=K, width=4.400) + path(ring_, line=G, width=3.300)
+    return out + "".join(turned(rect(-.8, -11, 1.600, 12, G, .4), a) for a in (-90, -45, 0, 45, 90)) + path("M-3.500 2C-3.500 -3 3.500 -3 3.500 2z", G, width=.45)
+
+
+def stalk_with_one_cob():
+    """White leaves and tassel, a gold cob. 24 wide, 62 high."""
+    out = "".join(turned(path("M0 0C-1 -6 -1 -10 0 -13C1 -10 1 -6 0 0z", S, width=.4), a, 0, -20) for a in (-55, -25, 5, 35, 62)) + path("M-1 31V-20H1V31z", S, width=.45)
+    for s, y in ((-1, 6), (1, 12), (-1, 16)):
+        out += piece(S, [(0, y), (s * 5, y - 9), (s * 10, y - 8), (s * 12, y + 8)], [(s * 12, y + 8), (s * 8, y), (s * 4, y + 1), (0, y + 6)], width=.5)
+    return out + f'<g transform="translate(4 -4) rotate(16) scale(.72)">{cob(G, S)}</g>'
+
+
+T["131612"] = lambda: arms("w", V, 3, "JUNQUEIRA - VILA DO CONDE", (church_with_two_towers(), 50, 38, 66), *pair(stalk_with_one_cob(), 17, 38, 58), (half_mill_wheel(), 50, 88, None, 42), tide(97, [S, B, S], 2.600, 3))
+T["131613"] = lambda: arms("y", V, 3, "LABRUGE", path("M50 0L98 126H2z", S, width=.7), *pair(shell(G), 20, 23, 28), (c.ear(V, stalk=20, n=8), 50, 62, 58), tide(95, [B, S, V], 2.200, 3))
+
+
+def gold_apple_tree():
+    """Bare gold boughs with red apples and a few leaves. 72 wide, 54 high."""
+    out = tube([(0, 26), (0, 8), (0, -6)], [6, 4.500, 4], G, .6)[0] + "".join(path(f"M0 24L{s * a} {b}", line=G, width=1.500) for s in (-1, 1) for a, b in ((12, 27), (6, 29)))
+    fruit, leaves = "", ""
+    for s in (-1, 1):
+        for pts in ([(0, 2), (s * 12, -8), (s * 24, -8), (s * 35, 2)], [(0, -4), (s * 8, -16), (s * 18, -22)], [(s * 14, -8), (s * 24, -14), (s * 32, -14)]):
+            out += tube(pts, [3, 2.200, 1.600, .8][:len(pts)], G, .5)[0]
+        leaves += "".join(d.leaf(s * x, y, a if s > 0 else 180 - a, 7, 3, G, .4) for x, y, a in ((35, 2, 40), (18, -22, -50), (32, -14, -20), (28, -5, 60), (12, -20, -100)))
+        fruit += "".join(circle(s * x, y, 2.800, R) + f'<circle cx="{s * x}" cy="{y}" r="2.800" fill="none" stroke="{K}" stroke-width=".45"/>' for x, y in ((8, -22), (15, -14), (24, -20), (33, -9), (20, -2), (30, 5), (12, 1), (24, 5), (4, -13)))
+    return out + leaves + fruit
+
+
+T["131614"] = lambda: arms("y", V, 3, "MACIEIRA DA MAIA", (gold_apple_tree(), 50, 28, 52), (stone_bridge([(-21, 13, 22), (21, 13, 22)], 34, 7, S, K, 6), 50, 78, None, 104), tide(97, [S, B, S], 2.200, 4))
+
+
+def falling_bar(offset, broad, fill, amp=2.600, n=5):
+    """A wavy band from the upper left to the lower right."""
+    pts = [(-80 + 160 * i / 90, amp * math.sin(math.tau * n * i / 90)) for i in range(91)]
+    line = "M" + "L".join(f"{x:.1f} {y + offset - broad / 2:.1f}" for x, y in pts) + "L" + "L".join(f"{x:.1f} {y + offset + broad / 2:.1f}" for x, y in pts[::-1]) + "z"
+    return f'<g transform="translate(50 54) rotate(47)">{path(line, fill, width=.7)}</g>'
+
+
+def seaweed_rake():
+    """A gold rake with white teeth on both sides. 42 wide, 54 high."""
+    out = "".join(path(f"M{x - 1} -21V-28L{x} -31L{x + 1} -28V-21zM{x - 1} -17L{x - .6} -9L{x} -7L{x + .6} -9L{x + 1} -17z", S, width=.4) for x in range(-18, 19, 6))
+    return out + path("M-21 -21.500H21V-16.500H-21z", G, width=.6) + path("M-2.300 -23H2.300V26C2.300 28 -2.300 28 -2.300 26z", G, width=.6)
+
+
+def gold_flax():
+    """A lying twig of flax: gold stem and leaves, two white flowers. 58 wide, 52 high."""
+    out = tube([(29, 24), (12, 19), (-6, 14), (-18, 4), (-24, -10)], [4, 3, 2.400, 2, 1.400], G, .5)[0] + tube([(4, 16), (2, 6), (4, -2)], [2, 1.600, 1.200], G, .5)[0] + tube([(-14, 8), (-10, -2), (-11, -8)], [1.600, 1.300, 1], G, .4)[0]
+    out += "".join(d.leaf(x, y, a, 15, 3.400, G, .4) for x, y, a in ((14, 20, -150), (20, 22, -60), (-4, 14, 150), (-18, 4, 170), (6, 17, -30), (-22, -2, 60)))
+    flower = "".join(turned(path("M0 0C-6 -3 -6 -9 -2.500 -10C-1 -11 1 -11 2.500 -10C6 -9 6 -3 0 0z", S, width=.5), a) for a in range(0, 360, 72)) + circle(0, 0, 1.800, G) + f'<circle r="1.800" fill="none" stroke="{K}" stroke-width=".4"/>'
+    return out + d.leaf(-11, -8, -80, 6, 4, G, .4) + group(flower, -24, -15) + group(flower, 5, -4)
+
+
+T["131616"] = lambda: arms("y", B, 3, "MINDELO", *(falling_bar(6.4 * i - 13, 6.4, S if i % 2 == 0 else V) for i in range(5)), (seaweed_rake(), 75, 36, 52), (gold_flax(), 34, 80, None, 54), folds="looped")
+
+
+def olive_bunch():
+    """Three gold olive twigs with black fruit, tied with a white ribbon. 72 wide, 50 high."""
+    out = "".join(c.branch(pts, G, K, G, step=6, long=9.500) for pts in ([(0, 22), (-8, 8), (-26, -4)], [(0, 22), (8, 8), (26, -4)], [(0, 24), (0, 2), (0, -22)]))
+    return out + "".join(piece(S, [(0, 14), (s * 12, 19), (s * 24, 15), (s * 34, 9)], [(s * 34, 9), (s * 35, 14), (s * 24, 19)], [(s * 24, 19), (s * 12, 23), (0, 18)], width=.5) for s in (-1, 1))
+
+
+def thick_millstone():
+    """A white millstone half from the side. 24 wide, 30 high."""
+    return path("M-3 -15H5C14 -13 14 13 5 15H-3z", S, width=.65) + f'<ellipse cx="-3" cy="0" rx="8.500" ry="15" fill="{S}" stroke="{K}" stroke-width=".7"/>' + rect(-4.500, -3, 3, 6, K, 0)
+
+
+T["131617"] = lambda: arms("y", R, 3, "MODIVAS", (olive_bunch(), 50, 28, None, 74), (thick_millstone(), 30, 77, 29), (M(thick_millstone()), 70, 77, 29), tide(96, [S, B, S], 2.600, 3))
+
+
+def gold_boat_with_sail():
+    """A gold boat with one large white pointed sail. 70 wide, 82 high."""
+    out = path("M-9 28L-7 -20", line=K, width=3) + path("M-9 28L-7 -20", line=G, width=2.200)
+    out += piece(S, [(-28, 20), (-16, 2), (0, -20), (18, -46)], [(18, -46), (12, -22), (12, 0), (20, 22)], [(20, 22), (4, 21), (-12, 22), (-28, 20)], width=.7) + path("M-31 23L20 -49", line=K, width=1.300) + strokes([(-8, 18), (-4, 0), (6, -20)], [(6, 19), (4, 0), (10, -20)], width=.5)
+    out += piece(G, [(-34, 29), (-18, 33), (4, 33), (24, 31), (36, 27)], [(36, 27), (28, 36), (18, 41)], [(18, 41), (0, 42), (-22, 41)], [(-22, 41), (-30, 36), (-34, 29)], width=.7)
+    return out + strokes([(-30, 34), (-8, 37.500), (14, 37), (30, 32)], width=.6) + path("M-14 32.500L-10 27L4 28L2 33M12 32L15 28L22 28L22 31", G, width=.5)
+
+
+T["131627"] = lambda: arms("w", B, 3, "VILA CHÃ - VILA DO CONDE", *pair(cob(G, S), 13, 21, 38), (gold_boat_with_sail(), 51, 48, 84), tide(88, [S, V, S], 3, 3))
+
+
+def white_aqueduct(top, foot, spans, broad, brick=4):
+    """Arches from side to side that stand from `top` to `foot`; spans: the middles; broad: half of an opening."""
+    way = f"M-2 {top}H102V{foot}"
+    for x in sorted(spans, reverse=True):
+        way += f"H{x + broad}V{top + 6 + broad}A{broad} {broad} 0 0 0 {x - broad} {top + 6 + broad}V{foot}"
+    way += "H-2z"
+    solid = path(way, S, width=.7)
+    lines = path(f"M-2 {top + 3}H102", width=.6)
+    piers = [(a + broad, b - broad) for a, b in zip(sorted(spans), sorted(spans)[1:])] + [(-2, min(spans) - broad), (max(spans) + broad, 102)]
+    for a, b in piers:
+        for i, y in enumerate(range(int(top + 6 + broad), int(foot), brick)):
+            lines += path(f"M{a} {y}H{b}" + (f"M{(a + b) / 2 + (1.5 if i % 2 else -1.5):.1f} {y}V{min(foot, y + brick)}" if b - a > 5 else ""), width=.45)
+    return solid + lines
+
+
+T["131628"] = lambda: arms("y", R, 3, "FREGUESIA DE VILA DO CONDE", white_aqueduct(25, 62, [10, 30, 50, 70, 90], 7.500), tide(74, [S, B, S, V, S], 2.600, 3), (tropics_anchor(), 50, 90, 42))
+
+
+def tropics_anchor():
+    """Gold, with a rope around it. 62 wide, 78 high."""
+    from tropics import sea_anchor
+    return sea_anchor(G, G)
+
+
+T["131704"] = lambda: arms("r", S, 3, "CANIDELO - VILA NOVA DE GAIA", saltire(R, 12), (cob(G, V), 50, 19, 34), *pair(strawberry(), 15, 53, 27), tide(97, [B, S, V], 2.200, 4))
+
+
+def gold_torch():
+    """A gold torch with a red and gold flame. 16 wide, 40 high."""
+    out = piece(R, [(-6, -6), (-8, -12), (-3, -20)], [(-3, -20), (-2, -15), (1, -14)], [(1, -14), (3, -18), (5, -20)], [(5, -20), (8, -12), (6, -6)], [(6, -6), (-6, -6)], width=.5) + path("M-3 -6C-4 -10 -1 -13 0 -12C2 -14 4 -10 3 -6z", G, width=.3)
+    return out + path("M-7 -6H7V-3H-7zM-5.500 -3H5.500L4.500 2H-4.500zM-4 2H4L1.300 20H-1.300z", G, width=.55) + path("M0 2V18M-2 2L-.8 18M2 2L.8 18", width=.45)
+
+
+T["131709"] = lambda: arms("y", V, 4, "MADALENA - VILA NOVA DE GAIA", (gold_torch(), 17, 23, 32), (lyre(G), 80, 21, 28), (c.sun(G, 16), 50, 58, 52), tide(92, [S, V, S], 3, 3))
+
+
+def silver_olive_twig():
+    """A bent white olive twig with gold fruit. 50 wide, 30 high."""
+    return c.branch([(25, 14), (10, 10), (-10, 11), (-24, 13)], S, G, S, step=6, long=9) + c.branch([(-2, 11), (-10, 0), (-6, -14)], S, G, S, step=6, long=9)
+
+
+T["131712"] = lambda: arms("w", B, 3, "OLIVEIRA DO DOURO", (silver_olive_twig(), 50, 21, None, 52), white_aqueduct(40, 90, [4, 34, 64, 94], 10), tide(97, [S, B, S, B], 2.200, 3))
+
+
+def gold_eagle_with_two_heads():
+    from tropics import two_headed_eagle
+    return two_headed_eagle(G, G, G)
+
+
+T["131717"] = lambda: arms("y", B, 4, "S. FÉLIX DA MARINHA", (gold_eagle_with_two_heads(), 50, 28, 44), (c.sun(G, 16, visage=False), 25, 64, 38), (sails(S, G), 75, 64, 38), tide(92, [S, V, S], 3, 3))
