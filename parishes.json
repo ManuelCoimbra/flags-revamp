@@ -54,6 +54,31 @@
   "kind": "parish",
   "description": "Diário da República 29, 3rd series A, 4 February 2000"
  },
+ "PT-010202": {
+  "name": "Alquerubim",
+  "kind": "parish",
+  "description": "Diário da República 44, 3rd series A, 22 February 2000"
+ },
+ "PT-010203": {
+  "name": "Angeja",
+  "kind": "parish",
+  "description": "Diário da República 93, 2nd series H, 14 May 2009"
+ },
+ "PT-010206": {
+  "name": "Ribeira de Fráguas",
+  "kind": "parish",
+  "description": "Diário da República 279, 3rd series A, 3 December 1997"
+ },
+ "PT-010209": {
+  "name": "Albergaria-a-Velha e Valmaior",
+  "kind": "parish",
+  "description": "Diário da República 15, 2nd series H, 22 January 2015"
+ },
+ "PT-010210": {
+  "name": "São João de Loure e Frossos",
+  "kind": "parish",
+  "description": "Diário da República 40, 2nd series H, 26 February 2015"
+ },
  "PT-010304": {
   "name": "Avelãs de Caminho",
   "kind": "parish",
@@ -413,6 +438,106 @@
   "name": "Maceda",
   "kind": "parish",
   "description": "Diário da República 240, 3rd series A, 16 October 1997"
+ },
+ "PT-011511": {
+  "name": "Ovar (parish)",
+  "kind": "parish",
+  "description": "Diário da República 160, 2nd series H, 18 August 2010"
+ },
+ "PT-011512": {
+  "name": "São João",
+  "kind": "parish",
+  "description": "Diário da República 176, 2nd series H, 12 September 2007"
+ },
+ "PT-011513": {
+  "name": "São Vicente de Pereira Jusã",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 13 November 2002"
+ },
+ "PT-011601": {
+  "name": "São João da Madeira (parish)",
+  "kind": "parish",
+  "description": "Diário da República 24, 3rd series A, 29 January 1997"
+ },
+ "PT-011801": {
+  "name": "Calvão",
+  "kind": "parish",
+  "description": "Diário da República 61, 3rd series A, 13 March 2002"
+ },
+ "PT-011804": {
+  "name": "Gafanha da Boa Hora",
+  "kind": "parish",
+  "description": "Diário da República 80, 3rd series A, 24 April 2006"
+ },
+ "PT-011805": {
+  "name": "Ouca",
+  "kind": "parish",
+  "description": "Diário da República 157, 3rd series A, 9 July 2001"
+ },
+ "PT-011807": {
+  "name": "Sosa",
+  "kind": "parish",
+  "description": "approved by the heraldry commission on 15 April 2004, not published in the Diário da República"
+ },
+ "PT-011810": {
+  "name": "Santo André de Vagos",
+  "kind": "parish",
+  "description": "Diário da República 296, 3rd series A, 20 December 2004"
+ },
+ "PT-011815": {
+  "name": "Covão do Lobo",
+  "kind": "parish",
+  "description": "Diário da República 140, 2nd series H, 22 July 2009"
+ },
+ "PT-011816": {
+  "name": "Fonte de Angeão",
+  "kind": "parish",
+  "description": "Diário da República 10, 3rd series A, 14 January 2005"
+ },
+ "PT-011817": {
+  "name": "Ponte de Vagos",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 13 November 2000"
+ },
+ "PT-011818": {
+  "name": "Santa Catarina",
+  "kind": "parish",
+  "description": "Diário da República 174, 3rd series A, 26 July 2004"
+ },
+ "PT-011820": {
+  "name": "Vagos (parish)",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 13 November 2002"
+ },
+ "PT-011901": {
+  "name": "Arões",
+  "kind": "parish",
+  "description": "Diário da República 12, 3rd series A, 15 January 1997"
+ },
+ "PT-011902": {
+  "name": "São Pedro de Castelões",
+  "kind": "parish",
+  "description": "Diário da República 158, 3rd series A, 8 July 1993"
+ },
+ "PT-011903": {
+  "name": "Cepelos",
+  "kind": "parish",
+  "description": "Diário da República 159, 3rd series A, 12 July 2000"
+ },
+ "PT-011905": {
+  "name": "Junqueira",
+  "kind": "parish",
+  "description": "Diário da República 231, 3rd series A, 6 October 2000"
+ },
+ "PT-011906": {
+  "name": "Macieira de Cambra",
+  "kind": "parish",
+  "description": "Diário da República 267, 3rd series A, 18 November 1998"
+ },
+ "PT-011907": {
+  "name": "Roge",
+  "kind": "parish",
+  "description": "Diário da República 158, 3rd series A, 11 July 1995"
  },
  "PT-030102": {
   "name": "Barreiros",
@@ -1316,6 +1441,61 @@
   "kind": "parish",
   "description": "Diário da República 186, 3rd series A, 13 August 1998"
  },
+ "PT-031105": {
+  "name": "Cantelães",
+  "kind": "parish",
+  "description": "Diário da República 243, 3rd series A, 19 October 2001"
+ },
+ "PT-031107": {
+  "name": "Eira Vedra",
+  "kind": "parish",
+  "description": "Diário da República 196, 2nd series H, 11 October 2007"
+ },
+ "PT-031108": {
+  "name": "Guilhofrei",
+  "kind": "parish",
+  "description": "Diário da República 211, 3rd series A, 12 September 2000"
+ },
+ "PT-031109": {
+  "name": "Louredo",
+  "kind": "parish",
+  "description": "Diário da República 51, 2nd series H, 12 March 2008"
+ },
+ "PT-031110": {
+  "name": "Mosteiro",
+  "kind": "parish",
+  "description": "Diário da República 23, 3rd series A, 28 January 2003"
+ },
+ "PT-031111": {
+  "name": "Parada de Bouro",
+  "kind": "parish",
+  "description": "Diário da República 255, 3rd series A, 5 November 2002"
+ },
+ "PT-031112": {
+  "name": "Pinheiro",
+  "kind": "parish",
+  "description": "Diário da República 164, 3rd series A, 26 August 2005"
+ },
+ "PT-031113": {
+  "name": "Rossas",
+  "kind": "parish",
+  "description": "Diário da República 135, 3rd series A, 12 June 1996"
+ },
+ "PT-031115": {
+  "name": "Salamonde",
+  "kind": "parish",
+  "description": "Diário da República 276, 3rd series A, 28 November 2001"
+ },
+ "PT-031118": {
+  "name": "Tabuaças",
+  "kind": "parish",
+  "description": "Diário da República 115, 3rd series A, 18 May 2000"
+ },
+ "PT-031120": {
+  "name": "Vieira do Minho (parish)",
+  "kind": "parish",
+  "description": "Diário da República 118, 3rd series A, 22 May 2002"
+ },
  "PT-031204": {
   "name": "Bairro",
   "kind": "parish",
@@ -1600,6 +1780,156 @@
   "name": "Tagilde",
   "kind": "parish",
   "description": "Diário da República 287, 3rd series A, 12 December 2002"
+ },
+ "PT-100104": {
+  "name": "Bárrio",
+  "kind": "parish",
+  "description": "Diário da República 266, 3rd series A, 17 November 1995"
+ },
+ "PT-100106": {
+  "name": "Cela",
+  "kind": "parish",
+  "description": "Diário da República 27, 3rd series A, 1 February 1995"
+ },
+ "PT-100108": {
+  "name": "Évora de Alcobaça",
+  "kind": "parish",
+  "description": "Diário da República 16, 3rd series A, 23 January 2006"
+ },
+ "PT-100109": {
+  "name": "Maiorga",
+  "kind": "parish",
+  "description": "Diário da República 277, 3rd series A, 30 November 2000"
+ },
+ "PT-100112": {
+  "name": "São Martinho do Porto",
+  "kind": "parish",
+  "description": "Comissão de Heráldica da Associação dos Arqueólogos Portugueses, 20 November 1934; not published in the Diário da República"
+ },
+ "PT-100114": {
+  "name": "Turquel",
+  "kind": "parish",
+  "description": "Diário da República 286, 3rd series A, 13 December 1995"
+ },
+ "PT-100116": {
+  "name": "Vimeiro",
+  "kind": "parish",
+  "description": "Diário da República 76, 3rd series A, 31 March 1998"
+ },
+ "PT-100301": {
+  "name": "Alvorge",
+  "kind": "parish",
+  "description": "Diário da República 260, 3rd series A, 5 November 2004"
+ },
+ "PT-100303": {
+  "name": "Avelar",
+  "kind": "parish",
+  "description": "Diário da República 188, 3rd series A, 14 August 2001"
+ },
+ "PT-100304": {
+  "name": "Chão de Couce",
+  "kind": "parish",
+  "description": "Diário da República 36, 3rd series A, 12 February 1998"
+ },
+ "PT-100306": {
+  "name": "Pousaflores",
+  "kind": "parish",
+  "description": "Diário da República 157, 3rd series A, 6 July 2004"
+ },
+ "PT-100307": {
+  "name": "Santiago da Guarda",
+  "kind": "parish",
+  "description": "Diário da República 128, 3rd series A, 4 June 2002"
+ },
+ "PT-100309": {
+  "name": "Ansião (parish)",
+  "kind": "parish",
+  "description": "Diário da República 6, 2nd series H, 9 January 2025"
+ },
+ "PT-100401": {
+  "name": "Batalha (parish)",
+  "kind": "parish",
+  "description": "Diário da República 254, 3rd series A, 3 November 1998"
+ },
+ "PT-100402": {
+  "name": "Reguengo do Fetal",
+  "kind": "parish",
+  "description": "Diário da República 141, 3rd series A, 21 June 2002"
+ },
+ "PT-100403": {
+  "name": "São Mamede",
+  "kind": "parish",
+  "description": "Diário da República 116, 3rd series A, 19 May 1999"
+ },
+ "PT-100404": {
+  "name": "Golpilheira",
+  "kind": "parish",
+  "description": "Diário da República 64, 3rd series A, 16 March 2001"
+ },
+ "PT-100502": {
+  "name": "Carvalhal",
+  "kind": "parish",
+  "description": "Diário da República 171, 3rd series A, 26 July 1994"
+ },
+ "PT-100503": {
+  "name": "Roliça",
+  "kind": "parish",
+  "description": "Diário da República 15, 3rd series A, 18 January 1996"
+ },
+ "PT-100505": {
+  "name": "Pó",
+  "kind": "parish",
+  "description": "Diário da República 278, 3rd series A, 2 December 1998"
+ },
+ "PT-100601": {
+  "name": "A dos Francos",
+  "kind": "parish",
+  "description": "Diário da República 7, 3rd series A, 9 January 1998"
+ },
+ "PT-100602": {
+  "name": "Alvorninha",
+  "kind": "parish",
+  "description": "Diário da República 136, 3rd series A, 14 June 1996"
+ },
+ "PT-100604": {
+  "name": "Carvalhal Benfeito",
+  "kind": "parish",
+  "description": "Diário da República 21, 3rd series A, 25 January 2001"
+ },
+ "PT-100606": {
+  "name": "Foz do Arelho",
+  "kind": "parish",
+  "description": "Diário da República 209, 2nd series H, 28 October 2009"
+ },
+ "PT-100607": {
+  "name": "Landal",
+  "kind": "parish",
+  "description": "Diário da República 128, 3rd series A, 1 June 2004"
+ },
+ "PT-100608": {
+  "name": "Nadadouro",
+  "kind": "parish",
+  "description": "Diário da República 3, 3rd series A, 5 January 1999"
+ },
+ "PT-100609": {
+  "name": "Salir de Matos",
+  "kind": "parish",
+  "description": "Diário da República 158, 3rd series A, 11 July 2000"
+ },
+ "PT-100611": {
+  "name": "Santa Catarina",
+  "kind": "parish",
+  "description": "Diário da República 287, 3rd series A, 9 December 2004"
+ },
+ "PT-100615": {
+  "name": "Vidais",
+  "kind": "parish",
+  "description": "Diário da República 197, 3rd series A, 27 August 1997"
+ },
+ "PT-100619": {
+  "name": "Tornada e Salir do Porto",
+  "kind": "parish",
+  "description": "Diário da República 6, 2nd series H, 9 January 2017"
  },
  "PT-110106": {
   "name": "Carnota",

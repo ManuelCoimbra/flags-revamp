@@ -260,6 +260,14 @@ def make(art, family):
     return font.font, f"{len(glyphs)} glyphs, {len(colours)} colours"
 
 
+def save(family, art):
+    """A whole font for computers."""
+    font, size = make(art, family)
+    out = ROOT / f"dist/{family.replace(' ', '')}.ttf"
+    font.save(out)
+    return size, out.stat().st_size
+
+
 def part(job):
     """One district for the web: a page fetches those that it shows."""
     family, district, art = job
@@ -271,6 +279,16 @@ def part(job):
 # The font, its list, its drawings, and how much of a code names the part of it that a page can fetch
 FONTS = ((FAMILY, "towns.json", "towns", 5), ("Flags Revamp Overseas Towns", "overseas.json", "towns-overseas", 2), ("Flags Revamp Regions", "regions.json", "regions", 2),
          ("Flags Revamp Parishes", "parishes.json", "parishes", 7))
+
+
+# A font holds 65,535 layers of colour, those of some 700 parishes. Their districts stay in these fonts, however many are drawn
+PARISHES = {"Minho": ("03", "16"), "Porto": ("01", "13"), "Viseu": ("17", "18"), "Guarda": ("04", "09"), "Centre": ("05", "06", "10", "14"),
+            "South": ("02", "07", "08", "11", "12", "15"), "Islands": ("31", "32", "41", "42", "43", "44", "45", "46", "47", "48", "49")}
+
+
+def parish_family(code):
+    """The name of the font that has a parish: Flags Revamp Parishes South for PT-151103."""
+    return "Flags Revamp Parishes " + next(name for name, districts in PARISHES.items() if code[3:5] in districts)
 
 
 def main():
@@ -291,11 +309,12 @@ def main():
                 other = dict(zip(other, pool.map(thinner, other.values(), chunksize=1)))
             whole = dict(sorted((other | art).items(), key=lambda a: (-len(a[0]), a[0])))
             parts = pool.map_async(part, [(FAMILY if names != "regions.json" else family, d, {c: a for c, a in whole.items() if c[:n] == d}) for d in sorted(starts)], chunksize=1)
-            font, size = make(art, family)
-            out = ROOT / f"dist/{family.replace(' ', '')}.ttf"
-            font.save(out)
+            wholes = {}
+            for code in codes:
+                wholes.setdefault(parish_family(code) if folder == "parishes" else family, {})[code] = art[code]
+            for name, (size, bytes_) in zip(wholes, pool.starmap(save, [(name, some) for name, some in wholes.items()], chunksize=1)):
+                print(name.replace(" ", "") + ".ttf", len(wholes[name]), "flags,", bytes_, "bytes,", size)
             parts.get()
-            print(out.name, len(codes), "flags,", out.stat().st_size, "bytes,", size)
     print("dist/towns/", sum(p.stat().st_size for p in WEB.iterdir()), "bytes")
 
 

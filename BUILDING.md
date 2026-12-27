@@ -103,7 +103,7 @@ municipalities of Portugal. Their look can still change.
 python3 draw_towns.py        # draws towns/*.svg
 python3 parishes.py          # draws parishes/*.svg
 python3 overseas.py          # draws towns-overseas/*.svg
-python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf, FlagsRevampParishes.ttf, FlagsRevampOverseasTowns.ttf and FlagsRevampRegions.ttf
+python3 build_towns.py       # makes dist/FlagsRevampTowns.ttf, FlagsRevampParishes*.ttf, FlagsRevampOverseasTowns.ttf and FlagsRevampRegions.ttf
 python3 tests/test_towns.py && node tests/test_towns.js
 python3 atlas.py             # makes dist/atlas/, dist/map-arms.webp and dist/map-overseas.webp
 python3 translate.py
@@ -134,8 +134,11 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 
 ### Parishes
 
-`FlagsRevampParishes.ttf` is for the parishes of Portugal. There are 3,259, and about 75 glyphs go to each flag, so that all of
-them will need four or five fonts. `parishes.json` lists those that are drawn, and `parishes.py` draws them, in the same way as
+The fonts `FlagsRevampParishes*.ttf` are for the parishes of Portugal. There are 3,259, and a font has room for about 700: it can
+hold 65,535 layers of colour, and a flag has some 93. So there is a font for each part of the country: Minho, Porto, Viseu, Guarda,
+Centre, South and Islands. `PARISHES` in `build_towns.py` says which districts each has, so that a parish never moves to another
+font, and `build_towns.py` makes those that have a parish that is drawn. To use several, name them one after the other, as with
+the towns. `parishes.json` lists those that are drawn, and `parishes.py` draws them, in the same way as
 the municipalities: our own drawings after the official descriptions, compared by eye with published pictures. Many parishes,
 mostly those joined in 2013, have no arms that are known.
 

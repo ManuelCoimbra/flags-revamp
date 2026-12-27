@@ -17,6 +17,8 @@ from fontTools.pens.basePen import BasePen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+from build_towns import parish_family
+
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist/pictures"
 
@@ -166,7 +168,8 @@ def wanted():
     for code in sorted(towns | {c for row in tree["more"].values() for c in row}):
         if len(code) > 6 and code[2] == "-" or code not in towns:
             out.setdefault("FlagsRevampTowns.ttf" if code.startswith("PT-") else "FlagsRevampOverseasTowns.ttf", []).append(code)
-    out["FlagsRevampParishes.ttf"] = sorted(json.loads((ROOT / "parishes.json").read_text()))
+    for code in sorted(json.loads((ROOT / "parishes.json").read_text())):
+        out.setdefault(parish_family(code).replace(" ", "") + ".ttf", []).append(code)
     rows = [json.loads(line.rstrip(",\n")) for line in (ROOT / "dist/picker.js").read_text("utf-8").splitlines() if line.startswith('["')]
     main_font = out["FlagsRevamp.ttf"]
     for text, _, group, code, *_ in rows:

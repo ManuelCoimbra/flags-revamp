@@ -10,12 +10,12 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from build_towns import sequence
+from build_towns import PARISHES, parish_family, sequence
 
 
 
-def check(name, listed, folder, kinds, strangers, lengths, simple=False):
-    path, towns = ROOT / f"dist/{name}.ttf", json.loads((ROOT / listed).read_text())
+def check(name, listed, folder, kinds, strangers, lengths, simple=False, only=lambda code: True):
+    path, towns = ROOT / f"dist/{name}.ttf", {c: t for c, t in json.loads((ROOT / listed).read_text()).items() if only(c)}
     font = TTFont(path)
     shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
     order = font.getGlyphOrder()
@@ -54,6 +54,12 @@ def check(name, listed, folder, kinds, strangers, lengths, simple=False):
 
 
 check("FlagsRevampTowns", "towns.json", "towns", {"municipality"}, ("PT-151103", "PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX", "AO-NLIS"), {})
-check("FlagsRevampParishes", "parishes.json", "parishes", {"parish"}, ("PT-1511", "PT-15", "PT-151199", "GB-ENG"), {"parish": 9})
+parishes = sorted(json.loads((ROOT / "parishes.json").read_text()))
+fonts = {parish_family(c): c for c in parishes}  # and one of its parishes
+assert sorted(d for some in PARISHES.values() for d in some) == sorted({p.stem[3:5] for p in (ROOT / "towns").glob("PT-*.svg")}), "every district is in one font"
+assert {p.stem for p in (ROOT / "dist").glob("FlagsRevampParishes*.ttf")} == {n.replace(" ", "") for n in fonts}
+for family in fonts:
+    others = tuple(c for name, c in fonts.items() if name != family)
+    check(family.replace(" ", ""), "parishes.json", "parishes", {"parish"}, ("PT-1511", "PT-15", "PT-151199", "GB-ENG", *others), {"parish": 9}, only=lambda c: parish_family(c) == family)
 check("FlagsRevampOverseasTowns", "overseas.json", "towns-overseas", {"city", "town", "village", "territory"}, ("AO-LUA", "AO-ZZZZ", "MZ-L", "MZ", "PT-1512", "GB-ENG"), {"city": 7})
 check("FlagsRevampRegions", "regions.json", "regions", None, ("NL-FR", "IT-25", "IT", "NL", "GB-ENG", "PT-1512"), {}, simple=True)
