@@ -272,6 +272,12 @@ function designOf(code) {
   const d = {W: size[2] - size[0], H: size[3] - size[1], kind: kind?.replace(/[+j]/, ""), jack: kind?.endsWith("j"), cross: kind?.endsWith("+"), cloth, main, stops: sums.map(v => [...new Set(v)].sort((a, b) => a - b).filter((x, i, all) => !i || x - all[i - 1] > 2)),
     charges: (charges || []).map(c => ({path: pathOf(c), box: boxOf(c.filter((_, i) => !(i % 2)).map((x, i) => [x, c[2 * i + 1]]))}))};
   if (ONE[code] != null) { const alone = d.charges.slice(0, ONE[code]), signs = d.charges.slice(ONE[code]), b = [0, 1, 2, 3].map(i => Math[i < 2 ? "min" : "max"](...signs.map(c => c.box[i]))); d.charges = [...alone, {box: b, path: pathOf([b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3]])}] }
+  if (code === "SK") {  // the white rim of the shield is a gap in the stripes: stretched with them it grew fat, so the stripes are whole and the rim goes with the shield
+    const stripe = (a, b) => [0, a, d.W, a, d.W, b, 0, b], rim = [272, 205, 654, 205, 654, 417, 651, 463, 639, 507, 619, 548, 591, 586, 548, 627, 505, 656, 462, 679, 394, 639, 357, 608, 333, 586, 307, 548, 287, 507, 276, 463, 272, 417];
+    d.cloth = [[d.cloth[0][0], stripe(0, d.H)], [d.cloth[1][0], stripe(293, 586)], [d.cloth.at(-1)[0], stripe(585, d.H)]];
+    d.charges = [{path: pathOf(rim), box: [272, 205, 654, 679]}];
+    d.stops = [[0, d.W], [0, 293, 585, d.H]];
+  }
   if (code === "GE") d.charges = [];  // a long low land has no room for the four small crosses
   if (code === "IT-88") d.cross = true;  // between four heads
   if (code === "IT-42" || code === "CH-VD") { d.main = 0; d.cross = false }
@@ -352,6 +358,10 @@ function cutOf(g) {
 const BENT = new Set(["RU", "AQ"]);
 // On the globe alone: the flag runs with the parallels, as the long northern border of the United States does
 const BALL = new Set(["US"]);
+// A round emblem that is made small enough to lie whole within the land: Kyrgyzstan's sun
+const WHOLE = new Set(["KG"]);
+// A diagonal that runs through the middle of the land, not from corner to corner of the box around it: DR Congo
+const THROUGH = new Set(["CD"]);
 function lay(land, angle, cut) {
   if (land.laid?.cut === cut && land.laid.angle === angle) return land.laid;
   const b = cut || land.box, mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], {project} = sight, [lon, lat] = project.back?.(mid) || [0, 90], round = Math.abs(lat) < 78 && (land.bent || project.flat), sin = Math.sin(lat * RAD), cos = Math.cos(lat * RAD);
@@ -529,6 +539,11 @@ function wear(p, s) {
     // Stripes and fields keep their shares of the flag, and what is on them its size: it is cut at the coast sooner than made smaller
     let fx = v => x0 + v * sx, fy = v => y0 + v * sy, u = Math.sqrt(sx * sy), rigid = null;
     const loose = !main;
+    if (THROUGH.has(p.code)) {
+      const [cx, cy] = g.heart ||= (() => { let n = 0, a = 0, b = 0; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const x = x0 + w * (i + .5) / 40, y = y0 + h * (j + .5) / 40; if (g.inside(x, y)) { n++; a += x; b += y } } ctx.restore(); return n ? [a / n, b / n] : [(x0 + x1) / 2, (y0 + y1) / 2] })();
+      const gw = 2 * Math.max(cx - x0, x1 - cx), gh = 2 * Math.max(cy - y0, y1 - cy);
+      fx = v => cx - gw / 2 + v / W * gw; fy = v => cy - gh / 2 + v / H * gh; u = Math.sqrt(sx * sy);
+    }
     if (d.cross && d.kind === "axis" && !main) {  // arms equally thick, and the fields go on to the edges
       const own = d.arms ||= d.stops.map((v, i) => { const inner = v.filter(q => q > 2 && q < [W, H][i] - 2); return inner.length ? [Math.min(...inner), Math.max(...inner)] : [[W, H][i] / 2, [W, H][i] / 2] });
       const mx = (own[0][0] + own[0][1]) / 2, my = (own[1][0] + own[1][1]) / 2, [cx, cy] = g.seat ||= seat(g, [x0, y0, x1, y1], [x0 + mx * sx, y0 + my * sy], H * u * .100, H * u * .100, 1);
@@ -549,6 +564,21 @@ function wear(p, s) {
         return best.slice(1);
       })();
       rigid = [mx, my, ...g.seat];
+      if (WHOLE.has(p.code)) {
+        const [at0, at1, share] = g.whole ||= (() => {
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+          const R0 = Math.max(main[2] - main[0], main[3] - main[1]) * u / 2;
+          let found = [x0 + w / 2, y0 + h / 2, .300];
+          for (let share = 1; share > .350; share -= .050) {
+            const r = R0 * share * 1.060, clear = (x, y) => { for (let a = 0; a < 16; a++) if (!g.inside(x + r * Math.cos(a * Math.PI / 8), y + r * Math.sin(a * Math.PI / 8))) return false; return g.inside(x, y) };
+            let near = null;
+            for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) { const x = x0 + w * i / 40, y = y0 + h * j / 40, far = Math.hypot(x - (x0 + x1) / 2, y - (y0 + y1) / 2); if ((!near || far < near[0]) && clear(x, y)) near = [far, x, y] }
+            if (near) { found = [near[1], near[2], share]; break }
+          }
+          ctx.restore(); return found;
+        })();
+        rigid = [mx, my, at0, at1, share];
+      }
     }
     if (cut) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
     ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
@@ -591,7 +621,7 @@ function wear(p, s) {
         continue;
       }
       if (g.moves?.[n][3]) continue;
-      const size = (g.moves?.[n][2] || 1) * u * (stars ? stars.size : 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
+      const size = (g.moves?.[n][2] || 1) * u * (stars ? stars.size : own && rigid[4] || 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u * (rigid[4] || 1), rigid[3] + (my - rigid[1]) * u * (rigid[4] || 1)] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
       if (land === largest) (g.placed = n && g.placed || []).push([n, px, py, (b[2] - b[0]) * size, (b[3] - b[1]) * size]);
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
       image ||= picture(p.code, H * u * at.k * ratio);
