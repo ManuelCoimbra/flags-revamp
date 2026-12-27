@@ -374,6 +374,56 @@
   "kind": "parish",
   "description": "Diário da República 221, 2nd series H, 11 November 2015"
  },
+ "PT-030501": {
+  "name": "Agilde",
+  "kind": "parish",
+  "description": "Diário da República 209, 2nd series E, 30 October 2006"
+ },
+ "PT-030502": {
+  "name": "Arnóia",
+  "kind": "parish",
+  "description": "Diário da República 24, 3rd series A, 29 January 2003"
+ },
+ "PT-030510": {
+  "name": "Fervença",
+  "kind": "parish",
+  "description": "Diário da República 135, 2nd series H, 15 July 2016"
+ },
+ "PT-030515": {
+  "name": "Moreira do Castelo",
+  "kind": "parish",
+  "description": "Diário da República 119, 3rd series A, 23 June 2005"
+ },
+ "PT-030520": {
+  "name": "Basto (São Clemente)",
+  "kind": "parish",
+  "description": "Diário da República 144, 2nd series E, 27 July 2006"
+ },
+ "PT-030521": {
+  "name": "Vale de Bouro",
+  "kind": "parish",
+  "description": "Diário da República 135, 2nd series H, 15 July 2011"
+ },
+ "PT-030523": {
+  "name": "Britelo, Gémeos e Ourilhe",
+  "kind": "parish",
+  "description": "Diário da República 95, 2nd series H, 18 May 2015"
+ },
+ "PT-030524": {
+  "name": "Caçarilhe e Infesta",
+  "kind": "parish",
+  "description": "Diário da República 101, 2nd series H, 26 May 2015"
+ },
+ "PT-030525": {
+  "name": "Canedo de Basto e Corgo",
+  "kind": "parish",
+  "description": "Diário da República 65, 2nd series H, 2 April 2015"
+ },
+ "PT-030527": {
+  "name": "Veade, Gagos e Molares",
+  "kind": "parish",
+  "description": "Diário da República 23, 2nd series H, 3 February 2015"
+ },
  "PT-030601": {
   "name": "Antas",
   "kind": "parish",
@@ -388,6 +438,106 @@
   "name": "Gemeses",
   "kind": "parish",
   "description": "Diário da República 143, 3rd series A, 24 June 1997"
+ },
+ "PT-030615": {
+  "name": "Vila Chã",
+  "kind": "parish",
+  "description": "Diário da República 233, 3rd series A, 8 October 1996"
+ },
+ "PT-030622": {
+  "name": "Belinho",
+  "kind": "parish",
+  "description": "Diário da República 33, 3rd series A, 9 February 1999"
+ },
+ "PT-030623": {
+  "name": "Curvos",
+  "kind": "parish",
+  "description": "Diário da República 301, 3rd series A, 31 December 1998"
+ },
+ "PT-030625": {
+  "name": "Fão",
+  "kind": "parish",
+  "description": "Diário da República 71, 3rd series A, 25 March 1997"
+ },
+ "PT-030626": {
+  "name": "Gandra",
+  "kind": "parish",
+  "description": "Diário da República 265, 3rd series A, 16 November 2000"
+ },
+ "PT-030627": {
+  "name": "Mar",
+  "kind": "parish",
+  "description": "Diário da República 169, 3rd series A, 24 July 1997"
+ },
+ "PT-030628": {
+  "name": "Marinhas",
+  "kind": "parish",
+  "description": "Diário da República 270, 3rd series A, 21 November 1996"
+ },
+ "PT-030629": {
+  "name": "Palmeira de Faro",
+  "kind": "parish",
+  "description": "Diário da República 174, 2nd series, 29 July 1994"
+ },
+ "PT-030801": {
+  "name": "Aldão",
+  "kind": "parish",
+  "description": "Diário da República 115, 2nd series H, 17 June 2009"
+ },
+ "PT-030804": {
+  "name": "Azurém",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 13 November 2000"
+ },
+ "PT-030806": {
+  "name": "Barco",
+  "kind": "parish",
+  "description": "Diário da República 281, 3rd series A, 30 November 2004"
+ },
+ "PT-030807": {
+  "name": "Brito",
+  "kind": "parish",
+  "description": "Diário da República 165, 3rd series A, 19 July 2002"
+ },
+ "PT-030808": {
+  "name": "Caldelas",
+  "kind": "parish",
+  "description": "Diário da República 91, 3rd series A, 17 April 1996"
+ },
+ "PT-030812": {
+  "name": "Costa",
+  "kind": "parish",
+  "description": "Diário da República 141, 3rd series A, 17 June 2004"
+ },
+ "PT-030813": {
+  "name": "Creixomil",
+  "kind": "parish",
+  "description": "Diário da República 133, 2nd series H, 12 July 2013"
+ },
+ "PT-030815": {
+  "name": "Fermentões",
+  "kind": "parish",
+  "description": "Diário da República 29, 3rd series A, 10 February 2005"
+ },
+ "PT-030820": {
+  "name": "Gonça",
+  "kind": "parish",
+  "description": "Diário da República 173, 3rd series A, 28 July 2000"
+ },
+ "PT-030821": {
+  "name": "Gondar",
+  "kind": "parish",
+  "description": "Diário da República 248, 3rd series A, 21 October 2004"
+ },
+ "PT-030823": {
+  "name": "Guardizela",
+  "kind": "parish",
+  "description": "Diário da República 46, 3rd series A, 24 February 2000"
+ },
+ "PT-030824": {
+  "name": "Infantas",
+  "kind": "parish",
+  "description": "Diário da República 263, 3rd series A, 14 November 2002"
  },
  "PT-110106": {
   "name": "Carnota",
@@ -1875,6 +2025,61 @@
   "name": "Vilar de Andorinho",
   "kind": "parish",
   "description": "Diário da República 107, 3rd series A, 8 May 1996"
+ },
+ "PT-131732": {
+  "name": "Crestuma",
+  "kind": "parish",
+  "description": "Diário da República 116, 3rd series A, 19 May 1993"
+ },
+ "PT-131735": {
+  "name": "Lever",
+  "kind": "parish",
+  "description": "Diário da República 191, 2nd series H, 1 October 2009"
+ },
+ "PT-131737": {
+  "name": "Olival",
+  "kind": "parish",
+  "description": "Diário da República 117, 3rd series A, 20 May 1995"
+ },
+ "PT-131739": {
+  "name": "Perosinho",
+  "kind": "parish",
+  "description": "Diário da República 251, 3rd series A, 30 October 1998"
+ },
+ "PT-131740": {
+  "name": "Sandim",
+  "kind": "parish",
+  "description": "Diário da República 257, 3rd series A, 6 November 1998"
+ },
+ "PT-131741": {
+  "name": "Santa Marinha",
+  "kind": "parish",
+  "description": "approved by the heraldry commission on 22 July 2004, never published in the Diário da República"
+ },
+ "PT-131742": {
+  "name": "São Pedro da Afurada",
+  "kind": "parish",
+  "description": "Diário da República 45, 2nd series H, 4 March 2008"
+ },
+ "PT-131743": {
+  "name": "Seixezelo",
+  "kind": "parish",
+  "description": "Diário da República 4, 3rd series A, 6 January 2005"
+ },
+ "PT-131744": {
+  "name": "Sermonde",
+  "kind": "parish",
+  "description": "Diário da República 252, 3rd series A, 30 October 1997"
+ },
+ "PT-131745": {
+  "name": "Serzedo",
+  "kind": "parish",
+  "description": "Diário da República 146, 3rd series A, 27 June 1997"
+ },
+ "PT-131747": {
+  "name": "Vilar do Paraíso",
+  "kind": "parish",
+  "description": "Diário da República 27, 3rd series A, 1 February 1996"
  },
  "PT-131806": {
   "name": "Covelas",

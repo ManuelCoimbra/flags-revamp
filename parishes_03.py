@@ -936,3 +936,355 @@ def ferry_of_lago():
 
 
 T["030610"] = lambda: arms("w", V, 3, "GEMESES", bar(49, 9, S, 2.400, 3), bar(58, 9, B, 2.400, 3), bar(67, 9, S, 2.400, 3), (ferry_of_lago(), 50, 53, None, 82))
+
+
+# Celorico de Basto
+def walking_lion_with_palm(fill=G, claws=R, leaf=S):
+    """A lion that walks to the left, a palm in its raised paw. 74 wide, 50 high."""
+    lion = lion_that_walks().replace(f'"{R}"', '"#x"').replace(f'"{S}"', f'"{fill}"').replace('"#x"', f'"{claws}"')
+    return f'<g transform="translate(-28 -31) rotate(-8)">{palm(leaf, 32, 7, 9)}</g>' + lion
+
+
+def gold_maize_red_cob():
+    """A gold maize plant with one red cob, seven leaves and a tassel. 32 wide, 58 high."""
+    out = tube([(0, 28), (0, 6), (0, -14)], [3, 2.600, 1.800], G, .5)[0] + "".join(turned(path("M0 0L-.8 -7L0 -14L.8 -7z", G, width=.45), a, 0, -13) for a in (-50, -26, 0, 26, 50))
+    for s, y, x, up in ((-1, 20, 13, 6), (1, 18, 14, 4), (-1, 6, 14, -6), (1, 2, 14, -10)):
+        out += piece(G, [(0, y), (s * x * .4, up), (s * x * .8, up - 1), (s * (x + 1), up + 12)], [(s * (x + 1), up + 12), (s * x * .7, up + 5), (s * x * .4, y - 2), (0, y + 4)], width=.5)
+    return out + f'<g transform="translate(-6 2) rotate(-24) scale(.66)">{cob(R, G)}</g>'
+
+
+T["030501"] = lambda: arms("y", B, 3, "AGILDE", (walking_lion_with_palm(), 50, 21, None, 58), *pair(recoloured(thick_millstone(), "#x", K).replace(f'height="6" fill="{K}"', f'height="6" fill="{B}"'), 21, 57, 30), (gold_maize_red_cob(), 50, 85, 52))
+
+
+def castle_of_arnoia():
+    """A gold keep behind a wall with two low towers; black joints, red gate and lights. 70 wide, 64 high."""
+    out = path("M-14 0V-27H-11V-32H-7V-27H-3.500V-32H3.500V-27H7V-32H11V-27H14V0z", G, width=.7)
+    out += path("M-35 32L-34 4L-36 2V-4L-34 -7L-32 -4L-30 -7L-28 -4L-26 -7L-24 -4L-22 -7L-20 -4V0L-18 -3L-15 0L-12 -3L-9 0L-6 -3L-3 0L0 -3L3 0L6 -3L9 0L12 -3L15 0L18 -3L20 0V-4L22 -7L24 -4L26 -7L28 -4L30 -7L32 -4L34 -7L36 -4V2L34 4L35 32z", G, width=.7)
+    lines = "".join(f"M-14 {y}H14" for y in range(-22, 0, 5)) + "".join(f"M{x} {y}v5" for i, y in enumerate(range(-27, 0, 5)) for x in range(-10 + i % 2 * 4, 14, 8)) + "".join(f"M-34.500 {y}H34.500" for y in range(4, 32, 5)) + "".join(f"M{x} {y}v5" for i, y in enumerate(range(4, 29, 5)) for x in range(-30 + i % 2 * 4, 34, 8))
+    return out + path(lines + "M-20 0V32M20 0V32", width=.5) + path("M-8 32V20C-8 10 8 10 8 20V32z", R, width=.6) + "".join(rect(s * 27 - 1.500, 9, 3, 9, R, .45) for s in (-1, 1)) + rect(-4, -10, 8, 9, R, .5)
+
+
+T["030502"] = lambda: arms("y", V, 3, "ARNÓIA", (lamb_with_banner_and_halo(), 50, 25, 40), (castle_of_arnoia(), 50, 80, None, 66), folds="looped")
+
+
+def lamb_with_banner_and_halo():
+    """A white lamb, a gold halo behind its head, a gold staff with a white flag and a red cross. 40 wide, 42 high."""
+    staff = path("M-12 20L8 -22", line=K, width=2.400) + path("M-12 20L8 -22", line=G, width=1.500) + path("M3 -20.500L11 -17", line=G, width=1.500)
+    flag = piece(S, [(6, -17), (13, -15), (18, -8), (17, 0)], [(17, 0), (13, -4), (9, -2)], [(9, -2), (8, -9), (3, -11)], [(3, -11), (6, -17)], width=.5) + path("M5 -14C11 -12 14 -8 14.500 -3M12 -14L8 -7", line=R, width=1.100)
+    return staff + flag + group(lamb_with_banner_halo(), 0, 4)
+
+
+T["030523"] = lambda: arms("y", K, 3, "UNIÃO DAS FREGUESIAS DE BRITELO, GÉMEOS E OURILHE", bar(44, 8, S, 2.200, 3), bar(52, 8, B, 2.200, 3), bar(60, 8, S, 2.200, 3), *pair(bunch(P, G), 24, 20, 32), (bunch(P, G), 50, 92, 34))
+
+
+def crossed_black_hoes():
+    """Two black hoes on blue handles, crossed. 74 wide, 32 high."""
+    one = turned(M(path("M-1.700 -36H1.700V34H-1.700z", B, width=.5) + path("M-2.700 -39H2.700V-30H-2.700z", B, width=.5) + path("M2 -37L6 -36L17 -40L19 -28L6 -30L2 -31z", K, S, .45)), -64)
+    return one + M(one)
+
+
+T["030524"] = lambda: arms("r", S, 3, "UNIÃO DAS FREGUESIAS DE CAÇARILHE E INFESTA", mound(78, 112, V), (sails(R, R), 50, 26, 44), (crossed_black_hoes(), 50, 62, None, 72))
+
+
+def vine_with_roots():
+    """A green vine: a short trunk, two boughs full of leaves, four purple bunches, roots. 72 wide, 42 high."""
+    out = tube([(0, 20), (1, 8), (0, 0)], [5, 4, 4], V, .55)[0] + "".join(tube([(0, 18), (s * 6, 20), (s * 13, e)], [2.600, 1.700, .6], V, .45)[0] for s in (-1, 1) for e in (19, 23))
+    out += "".join(tube([(0, 3), (s * 10, -8), (s * 22, -9), (s * 32, -4)], [3.500, 2.800, 2, 1.200], V, .5)[0] for s in (-1, 1))
+    out += "".join(f'<g transform="translate({s * x} {y}) scale(.5)">{bunch(P, V)}</g>' for s in (-1, 1) for x, y in ((14, 6), (30, 6)))
+    return out + "".join(f'<g transform="translate({s * x} {y}) rotate({s * a}) scale(.68)">{c.vine_leaf(V)}</g>' for s in (-1, 1) for x, y, a in ((6, -6, -10), (12, -9, 20), (19, -9, -5), (26, -9, 25), (32, -5, 55), (22, -4, 100)))
+
+
+T["030525"] = lambda: arms("g", S, 3, "UNIÃO DAS FREGUESIAS DE CANEDO DE BASTO E CORGO", (book_open_red(), 50, 21, None, 46), *(bar(43 + i * 6, 6, col, 1.800, 5) for i, col in enumerate((B, S, B, S, B))), (vine_with_roots(), 50, 91, None, 68))
+
+
+def book_open_red():
+    """An open white book with lines, its red cover showing below. 46 wide, 28 high."""
+    out = path("M-22 -9L-24 13H-3C-1 15 1 15 3 13H24L22 -9z", R, width=.65)
+    out += "".join(piece(S, [(0, -8), (s * 8, -13), (s * 20, -11)], [(s * 20, -11), (s * 22, 9)], [(s * 22, 9), (s * 8, 7), (0, 12)], [(0, 12), (0, -8)], width=.65) for s in (-1, 1))
+    return out + "".join(strokes([(s * 3, y + 1), (s * 9, y - 2), (s * 18.500, y - 1)], width=.45) for s in (-1, 1) for y in (-6, -2, 2, 6))
+
+
+def disc_of_mill(hole=V):
+    """A white millstone from the front. 40 wide."""
+    return circle(1.500, 0, 19.500, S) + f'<circle cx="1.500" r="19.500" fill="none" stroke="{K}" stroke-width=".7"/>' + circle(-.5, 0, 18.500, S) + f'<circle cx="-.5" r="18.500" fill="none" stroke="{K}" stroke-width=".6"/>' + rect(-3, -3, 6, 6, hole, .6)
+
+
+T["030510"] = lambda: arms("y", V, 3, "FERVENÇA", (disc_of_mill(), 50, 57, 36), *((c.vine_leaf(G), x, y, 32) for x, y in ((21, 25), (79, 25), (50, 97))), folds="looped")
+T["030515"] = lambda: arms("g", G, 3, "MOREIRA DO CASTELO - CELORICO DE BASTO", (c.castle(B, S), 50, 28, 46), (mulberry_tree(), 50, 84, 56))
+
+
+def mulberry_tree():
+    """A green tree: a broad round crown of single leaves on many boughs, roots. 62 wide, 54 high."""
+    out = tube([(0, 24), (0, 10), (0, -4)], [5, 4, 3], V, .5)[0] + "".join(tube([(0, 23), (s * 6, 24), (s * 13, e)], [2.600, 1.700, .6], V, .4)[0] for s in (-1, 1) for e in (24, 28))
+    boughs = [[(0, 10), (s * 12, 4), (s * 27, 5)] for s in (-1, 1)] + [[(0, 6), (s * 10, -4), (s * 24, -8)] for s in (-1, 1)] + [[(0, 0), (s * 6, -12), (s * 14, -21)] for s in (-1, 1)] + [[(0, 0), (0, -12), (0, -24)]]
+    leaves = ""
+    for b in boughs:
+        out += tube(b, [2.400, 1.600, .8], V, .4)[0]
+        way = figures.soft(b, 7)
+        for i in range(4, len(way), 2):
+            (x0, y0), (x, y) = way[i - 1], way[i]
+            a = math.degrees(math.atan2(y - y0, x - x0))
+            leaves += "".join(d.leaf(x, y, a + t, 7, 3.800, V, .4) for t in (-60, 55))
+        leaves += d.leaf(*way[-1], a, 7.500, 4, V, .4)
+    return out + leaves
+
+
+def shotgun():
+    """A black hunting gun with white lines, its muzzle to the left. 76 wide, 14 high."""
+    out = path("M-38 -5H6L10 -6L16 -5L20 -2H28L38 -1V8L22 3.500L16 1H6L-10 -.5H-38z", K, S, .5) + path("M8 1C8 5 14 5 14 1", line=K, width=1.100)
+    return out + path("M-37 -2.700H6M9 -4.500V.5M12 -8L14 -5", line=S, width=.6) + path("M11 -5L13 -9", line=K, width=1.300)
+
+
+def red_hunting_horn():
+    """A red horn with black bands and a black tie. 38 wide, 32 high."""
+    out = piece(R, [(-19, -10), (-13, -2), (-6, 5), (4, 7), (12, 3), (16, -9)], [(16, -9), (19, -9)], [(19, -9), (17, 6), (8, 13), (-4, 13)], [(-4, 13), (-12, 8), (-4, -2), (-5, -12)], [(-5, -12), (-12, -8), (-19, -10)], width=.65)
+    out += f'<ellipse cx="-12" cy="-11.500" rx="7.500" ry="2.700" fill="{R}" stroke="{K}" stroke-width=".7" transform="rotate(-6 -12 -11)"/>' + path("M14 -10H21V-7.500H14z", K, width=.3)
+    return out + path("M-2 5L-3 13.500L7 13.500L5 6z", K, S, .4) + path("M-1 13C-5 17 -6 20 -9 21M4 13C6 17 9 18 11 21", line=K, width=2) + path("M0 13C0 17 -1 19 -2 21M3 13C3 17 4 19 5 21", line=K, width=1.300)
+
+
+T["030520"] = lambda: arms("g", G, 3, "BASTO - S. CLEMENTE", *pair(bunch(P, V), 20, 23, 32), (shotgun(), 50, 57, None, 76), (red_hunting_horn(), 50, 92, 32))
+
+
+def perfume_flask():
+    """A red turned flask with a lid on a broad foot. 34 wide, 56 high."""
+    out = path("M-5 -26C-5 -29 5 -29 5 -26L4 -22H-4z", R, width=.6) + path("M-12 -19C-12 -23 12 -23 12 -19L13 -14C12 -11 -12 -11 -13 -14z", R, width=.65)
+    out += path("M-11 -12H11L7 3H-7z", R, width=.65) + path("M-12 3C-12 1 12 1 12 3V6C12 8.500 -12 8.500 -12 6z", R, width=.6) + path("M-8 8H8L7 17H-7z", R, width=.6) + path("M-17 21C-17 15 17 15 17 21V24C17 29 -17 29 -17 24z", R, width=.65)
+    return out + path("M-17 21C-15 25 15 25 17 21M-12.500 -16C-8 -14 8 -14 12.500 -16M-5 -11L-3.500 2M5 -11L3.500 2M0 -11V2M-12 4C-8 6 8 6 12 4", width=.5)
+
+
+T["030521"] = lambda: arms("r", G, 3, "VALE DE BOURO", path("M-4 -4L50 118L-4 130z", K, width=.6) + path("M104 -4L50 118L104 130z", K, width=.6), (perfume_flask(), 50, 38, 58))
+
+
+def camellia():
+    """A red heraldic flower, gold in its middle, green leaves at its corners. 26 wide."""
+    out = "".join(turned(d.leaf(0, -7, -90, 8, 4, V, .45), a) for a in range(0, 360, 60))
+    out += "".join(turned(path("M0 0C-6 -4 -5 -11 0 -10.500C5 -11 6 -4 0 0z", R, width=.5), a) for a in range(30, 390, 60)) + "".join(turned(path("M0 0C-4 -3 -3 -7 0 -6.500C3 -7 4 -3 0 0z", R, width=.45), a) for a in range(0, 360, 72))
+    return out + circle(0, 0, 2.300, G) + f'<circle r="2.300" fill="none" stroke="{K}" stroke-width=".45"/>'
+
+
+T["030527"] = lambda: arms("Q yg", G, 4, "UNIÃO DAS FREGUESIAS DE VEADE, GAGOS E MOLARES", path("M-10 -4L8 -14L50 40L92 -14L110 -4L63 56L110 116L92 126L50 72L8 126L-10 116L37 56z", V, width=.7), *((camellia(), x, y, 23) for x, y in ((50, 17), (16, 56), (84, 56), (50, 96))), *((c.vine_leaf(S), x, y, 19) for x, y in ((17, 15), (83, 15), (50, 56), (18, 93), (82, 93))))
+
+
+def red_cord_frame():
+    """A twisted red cord that follows the edge of the shield, a knot above and one below."""
+    line = [(50, 8)] + [(x, 8) for x in range(56, 90, 5)] + [(91, 9)] + [(91, y) for y in range(14, 74, 5)] + [(90, 80), (87, 87), (82, 93), (76, 97), (69, 100), (62, 102.500), (56, 104), (50, 105)]
+    line = line + [(100 - x, y) for x, y in line[::-1]]
+    way = "M" + "L".join(f"{x} {y}" for x, y in line)
+    out = path(way, line=K, width=4.600) + path(way, line=R, width=3.400)
+    for (x0, y0), (x1, y1) in zip(line, line[1:]):
+        long = math.hypot(x1 - x0, y1 - y0)
+        for t in (0, .5):
+            if long:
+                u, v = (x1 - x0) / long, (y1 - y0) / long
+                x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                out += path(f"M{x - 1.7 * v - u:.1f} {y + 1.7 * u - v:.1f}L{x + 1.7 * v + u:.1f} {y - 1.7 * u + v:.1f}", width=.5)
+    knot = path("M-7 -3C-4 -6 4 -6 7 -3V3C4 6 -4 6 -7 3z", R, width=.6) + path("M-3 4L-7 9L-4 10L0 5L4 10L7 8L3 4z", R, width=.55) + path("M-4 -4.500L-1 5M1 -5L4 4", width=.5)
+    return out + group(knot, 50, 8) + group(knot, 50, 105)
+
+
+def black_dolmen():
+    """A black slab on three stones. 36 wide, 22 high."""
+    return path("M-15 -2H-8L-7 9L-10 11H-17L-18 4zM10 -2H16L18 8L16 10H8L7 3zM-5 -2H-1L-1 6L-5 7z", K, S, .4) + path("M-18 -9L-14 -11L16 -11L19 -7L18 -3L-16 -2L-18 -5z", K, S, .4)
+
+
+T["030615"] = lambda: arms("g", S, 3, "VILA CHÃ - ESPOSENDE", red_cord_frame(), *pair(pine_of_roriz_green(), 24, 33, 33), (pine_of_roriz_green(), 50, 84, 33), (black_dolmen(), 50, 57, 22))
+
+
+def pine_of_roriz_green():
+    return recoloured(pine_of_roriz(), G, V)
+
+
+# Esposende
+T["030622"] = lambda: arms("y", B, 3, "BELINHO", (c.star(6, G), 50, 57, 58), *((c.bee(G, K), x, y, 17) for x, y in ((11, 13), (50, 13), (89, 13), (11, 48), (89, 48), (15, 84), (85, 84), (50, 107))), folds="looped")
+
+
+def stone_tower_with_red():
+    """A white tower on a broader foot, black joints, red door and two slits. 46 wide, 54 high."""
+    out = path("M-14 6V-14H-17V-26H-13V-22.500H-9.500V-26H-5V-22.500H-2V-26H2.500V-22.500H6V-26H10V-22.500H13V-26H17V-14H14V6H18L18.500 15H23V27H-23V15H-18.500L-18 6z", S, width=.7)
+    lines = "M-17 -18H17M-17 -14H17" + "".join(f"M-14 {y}H14" for y in (-9, -4, 1)) + "M-18 6H18M-18.500 10.500H18.500M-23 15H23M-23 19H23M-23 23H23"
+    lines += "".join(f"M{x} {y}v{h}" for y, h, xs in ((-18, 4, (-11, -4, 3, 10)), (-14, 5, (-8, 0, 8)), (-9, 5, (-11, -4, 4, 11)), (-4, 5, (-8, 0, 8)), (1, 5, (-11, -4, 4, 11)), (6, 4.5, (-13, -6, 6, 13)), (10.5, 4.5, (-15, -8, 8, 15)), (15, 4, (-18, -11, 11, 18)), (19, 4, (-15, -8, 8, 15)), (23, 4, (-18, -11, 11, 18))) for x in xs)
+    return out + path(lines, width=.5) + path("M-5 27V18C-5 11 5 11 5 18V27z", R, width=.6) + "".join(rect(s * 7 - 1.500, -10, 3, 10, R, .45) for s in (-1, 1))
+
+
+def ears_tied_gold():
+    """Three gold ears, spread and tied. 28 wide, 34 high."""
+    return "".join(turned(c.ear(G, stalk=14, beard=4, n=6), a, 0, 10) for a in (-24, 24, 0)) + path("M-3 10H3V12.500H-3z", G, width=.45)
+
+
+T["030623"] = lambda: arms("w", V, 3, "CURVOS - ESPOSENDE", (ears_tied_gold(), 20, 25, 34), (bunch(P, G), 80, 24, 34), (stone_tower_with_red(), 50, 65, 60))
+
+
+def tall_flames(fill=G, inner=R):
+    """Tall gold flames with red tongues. """
+    out = piece(fill, [(-10, 12), (-14, 4), (-10, -4)], [(-10, -4), (-9, 1), (-6, 2)], [(-6, 2), (-8, -8), (-2, -17)], [(-2, -17), (-2, -8), (2, -5)], [(2, -5), (4, -9), (8, -13)], [(8, -13), (7, -5), (12, 0)], [(12, 0), (13, 7), (9, 12)], [(9, 12), (-10, 12)], width=.6)
+    return out + "".join(piece(inner, [(x, 12), (x - 2.500, 5), (x + 1, y)], [(x + 1, y), (x + 1, 4), (x + 3, 12)], [(x + 3, 12), (x, 12)], width=.4) for x, y in ((-7, 0), (-2, -7), (4, -2)))
+
+
+def tower_with_fire():
+    """A white tower that ends in an iron basket full of flames. 26 wide, 76 high."""
+    out = group(tall_flames(), 0, -24, 1.050)
+    out += path("M-8.500 -14V-4M-4 -14V-4M0 -14V-4M4 -14V-4M8.500 -14V-4M-9.500 -13C-5 -11 5 -11 9.500 -13", line=R, width=1.500)
+    out += path("M-9 0H9L11 38H-11z", S, width=.7) + path("M-10.500 -4H10.500V0H-10.500z", S, width=.6)
+    return out + path("".join(f"M{-9 - i * .3:.1f} {5 + i * 5}H{9 + i * .3:.1f}" for i in range(7)) + "".join(f"M{x} {i * 5}v5" for i in range(8) for x in ((-3, 4) if i % 2 else (-6, 0, 6))), width=.45) + path("M-4 38V28C-4 23 4 23 4 28V38z", K, width=.4) + path("M-3 8H3V13C3 15.500 0 16.500 0 16.500C0 16.500 -3 15.500 -3 13z", S, width=.55)
+
+
+def white_sea_horse():
+    """The fore part of a white horse on a curled tail of a fish with black scales; it looks to the right. 32 wide, 56 high."""
+    tail = [(-4, 4), (-7, 14), (-2, 24), (7, 25), (11, 17), (8, 11)]
+    out = tube(tail, [12, 11, 8, 6, 4, 2.500], S, .65)[0] + piece(S, [(8, 12), (3, 7), (4, 1)], [(4, 1), (8, 5), (9, 6)], [(9, 6), (13, 3), (17, 4)], [(17, 4), (14, 10), (8, 12)], width=.55)
+    out += "".join(path(f"M{x} {y}q2 2 4 0", line=K, width=1) for x, y in ((-8, 6), (-4, 9), (-9, 11), (-6, 14), (-8, 18), (-4, 20), (-3, 24), (2, 23), (5, 25), (7, 20)))
+    out += piece(S, [(-11, 8), (-12, -4), (-8, -16)], [(-8, -16), (-6, -24), (-1, -28)], [(-1, -28), (5, -25), (11, -19)], [(11, -19), (10, -16), (4, -18)], [(4, -18), (3, -12), (7, -4)], [(7, -4), (4, 6), (-2, 10), (-11, 8)], width=.7)
+    out += piece(S, [(4, -8), (10, -9), (13, -4)], [(13, -4), (11, -1)], [(11, -1), (9, -5), (4, -2)], [(4, -2), (4, -8)], width=.55) + piece(S, [(4, 0), (11, 0), (13, 6)], [(13, 6), (10, 7)], [(10, 7), (8, 4), (3, 6)], [(3, 6), (4, 0)], width=.55)
+    return out + path("M-1 -28L-2 -32L2 -28M-6 -22L-11 -21L-8 -17L-13 -15L-9 -11L-14 -8L-10 -5", S, width=.5) + circle(4, -22.500, .8, K)
+
+
+T["030625"] = lambda: arms("w", B, 4, "FÃO", (tower_with_fire(), 50, 41, 76), (white_sea_horse(), 20, 49, 56), (M(white_sea_horse()), 80, 49, 56), tide(78, [S, V, S, V, S], 3, 3))
+
+
+def mitre_of_gandra():
+    """A white mitre with green stones, lined with gold, over two crossed gold crosiers. 86 wide, 62 high."""
+    staff = turned(group(crosier(G), 0, 54, 1.250), 48)
+    front = piece(S, [(-10, 6), (-12, -6), (-7, -16), (0, -20)], [(0, -20), (7, -16), (12, -6), (10, 6)], [(10, 6), (0, 8), (-10, 6)], width=.7) + path("M-10 6C-4 9 4 9 10 6V9C4 12 -4 12 -10 9z", G, width=.55) + path("M-2 -17V7M2 -17V7M-10.500 1C-4 4 4 4 10.500 1", width=.5)
+    front += "".join(rect(-1.300, y, 2.600, 3, V, .35) for y in (-14, -8, -2)) + "".join(rect(x, 2.500, 2.200, 2.200, V, .35) for x in (-7.500, 5.300))
+    lap = piece(G, [(-9, 9), (-15, 10), (-20, 7), (-26, 13)], [(-26, 13), (-27, 20)], [(-27, 20), (-22, 20)], [(-22, 20), (-20, 13), (-14, 15), (-7, 11)], [(-7, 11), (-9, 9)], width=.55)
+    return staff + M(staff) + group(lap + M(lap) + front, 0, -10, 1.150)
+
+
+T["030626"] = lambda: arms("y", R, 3, "GANDRA - ESPOSENDE", (mitre_of_gandra(), 50, 42, None, 88), tide(85, [S, B, S, B, S], 2.800, 3))
+
+
+def strutting_cock():
+    """A black cock that struts to the left; comb, wattles, beak and legs red. 32 wide, 40 high."""
+    out = path("M-3 8L-6 18M4 8L3 18", line=R, width=2) + path("M-6 18L-11 17M-6 18L-8 21M-6 18L-2 19M3 18L-2 19M3 18L1 22M3 18L7 19", line=R, width=1.400)
+    out += piece(K, [(-9, -14), (-4, -13), (-1, -5), (6, -3)], [(6, -3), (8, -12), (13, -14)], [(13, -14), (17, -9), (16, 2)], [(16, 2), (13, -4), (11, 2), (8, 9)], [(8, 9), (0, 12), (-8, 7), (-10, -2)], [(-10, -2), (-9, -8), (-9, -14)], width=.4)
+    out += path("M-9 -14C-13 -17 -11 -19 -9 -17C-10 -21 -7 -21 -6 -18C-6 -21 -3 -20 -4 -17L-4 -13z", R, width=.4) + path("M-9.500 -13L-14 -11L-9.500 -10.500z", R, width=.4) + path("M-9.500 -10C-12 -8 -11 -4 -9 -5C-8 -7 -8 -9 -9.500 -10z", R, width=.4)
+    return out + circle(-7, -12.500, .7, S) + strokes([(-2, 0), (4, 5), (9, 0)], [(10, -9), (12, -3)], [(13, -11), (15, -4)], line=S, width=.5)
+
+
+def book_with_red_knife():
+    """An open white book, bound in red; a red knife with a black grip lies on it. 46 wide, 26 high."""
+    blade = piece(R, [(-8, 7), (0, -4), (17, -13)], [(17, -13), (12, -2), (-2, 9)], [(-2, 9), (-8, 7)], width=.55) + path("M-7 6L-3 9L-10 17L-14 14z", K, S, .4)
+    return book_open_red() + blade
+
+
+T["030627"] = lambda: arms("g", S, 3, "MAR - ESPOSENDE", *(bar(y, 9, V, 2.800, 2.500) for y in (15, 33, 51, 69, 87, 105)), path("M50 0L76 122H24z", G, width=.7), (strutting_cock(), 51, 60, 34), (book_with_red_knife(), 50, 97, None, 40))
+
+
+def green_balance_red_sword():
+    """A green balance on an upright flaming red sword with a black grip. 74 wide, 92 high."""
+    blade = "M-3.500 26" + "".join(f"C{-6 if i % 2 else -1.5} {26 - i * 10 - 4} {-6 if i % 2 else -1.5} {26 - i * 10 - 6} -3.500 {26 - i * 10 - 10}" for i in range(6)) + "L0 -40L3.500 -34" + "".join(f"C{1.5 if i % 2 else 6} {-34 + i * 10 + 4} {1.5 if i % 2 else 6} {-34 + i * 10 + 6} 3.500 {-34 + i * 10 + 10}" for i in range(6)) + "z"
+    out = path(blade, R, width=.6) + path("M-14 22C-10 30 10 30 14 22L15 27C10 34 -10 34 -15 27zM-2.500 31H2.500L3 44H-3zM-4 44H4V48H-4z", K, S, .4)
+    out += piece(V, [(-32, -30), (-20, -35), (-8, -33), (0, -36)], [(0, -36), (8, -33), (20, -35), (32, -30)], [(32, -30), (20, -31), (8, -29), (0, -32)], [(0, -32), (-8, -29), (-20, -31), (-32, -30)], width=.55) + f'<circle cy="-41" r="4" fill="none" stroke="{K}" stroke-width="2.700"/><circle cy="-41" r="4" fill="none" stroke="{V}" stroke-width="1.700"/>'
+    for s in (-1, 1):
+        out += path(f"M{s * 31} -30L{s * 23} -8M{s * 31} -30L{s * 39} -8M{s * 31} -30V-7", line=K, width=.9) + path(f"M{s * 31 - 10} -8H{s * 31 + 10}C{s * 31 + 7} -2 {s * 31 - 7} -2 {s * 31 - 10} -8z", V, width=.6)
+    return out
+
+
+T["030628"] = lambda: arms("b", G, 3, "MARINHAS - ESPOSENDE", (green_balance_red_sword(), 50, 49, None, 72), (swap_green_blue(green_ring_wheel()), 19, 74, 30), (turned(path("M0 -14L-14 10L4 14z", S, width=.65) + path("M0 -14L14 8L4 14z", S, width=.65), 4), 81, 73, 27), tide(101, [B, S, B, S], 2, 4))
+
+
+def swap_green_blue(charge):
+    return charge.replace(f'"{V}"', f'"{B}"')
+
+
+def black_tower_gold_joints():
+    """A black tower that widens to its foot, joints, door and slits of gold, a red flame above. 36 wide, 92 high."""
+    out = group(piece(R, [(-7, 12), (-14, 6), (-11, -4)], [(-11, -4), (-8, 1), (-6, 1)], [(-6, 1), (-8, -8), (-4, -16)], [(-4, -16), (-1, -8), (3, -5)], [(3, -5), (5, -9), (8, -11)], [(8, -11), (8, -4), (12, 1)], [(12, 1), (13, 8), (6, 12)], [(6, 12), (-7, 12)], width=.6) + strokes([(-6, 8), (-7, 3), (-2, 0)], [(1, 9), (4, 4), (2, -2)], line=S, width=1), 0, -31)
+    out += path("M-15 -4V-16H-11V-12.500H-7.500V-16H-3.500V-12.500H3.500V-16H7.500V-12.500H11V-16H15V-4L12 0L16 44H-16L-12 0z", K, width=.4)
+    lines = "M-15 -8H15M-15 -4H15M-12 0H12" + "".join(f"M{-12 - i * .45:.1f} {5 + i * 5}H{12 + i * .45:.1f}" for i in range(8)) + "".join(f"M{x} {i * 5}v5" for i in range(9) for x in ((-7, 0, 7) if i % 2 else (-10, -3.5, 3.5, 10)))
+    return out + path(lines, line=G, width=.7) + path("M-4.500 44V32C-4.500 26 4.500 26 4.500 32V44z", G, width=.4) + "".join(rect(s * 6 - 1.200, 4, 2.400, 9, G, .3) for s in (-1, 1))
+
+
+T["030629"] = lambda: arms("g", S, 3, "PALMEIRA DE FARO", mound(88, 108, V), (black_tower_gold_joints(), 50, 48, 90), (turned(palm(V, 78, 27, 11), 6), 18, 46, 76), (turned(M(palm(V, 78, 27, 11)), -6), 82, 46, 76))
+
+
+# Guimarães
+T["030801"] = lambda: arms("b", S, 3, "ALDÃO", mound(44, 80, V), (walking_lion_with_palm(R, R, V), 50, 23, None, 50), tide(78, [S, B, S, B, S], 3, 2.500))
+T["030804"] = lambda: arms("w", V, 3, "AZURÉM - GUIMARÃES", path("M36 8H64V24C64 32 57 36 50 39C43 36 36 32 36 24z", S, width=.7) + path("M47 8H53V20H64V26H53V38L50 39L47 38V26H36V20H47z", B, width=.4), (book_open_red(), 50, 57, None, 58), (wheel_with_teeth(G, 14), 50, 94, 36))
+
+
+def white_boat_with_oar():
+    """A white rowing boat with black lines and one oar. 80 wide, 24 high."""
+    out = piece(S, [(-40, -10), (0, -11), (40, -9)], [(40, -9), (32, 4), (24, 9)], [(24, 9), (0, 11), (-24, 9)], [(-24, 9), (-34, 2), (-40, -10)], width=.7) + piece(K, [(-34, -8.500), (0, -9.500), (35, -8)], [(35, -8), (0, -3.500), (-34, -8.500)], width=.4)
+    out += strokes([(-38, -7), (-20, -1), (0, 1), (20, -1), (39, -6)], [(-33, 1), (-14, 5), (12, 5), (32, 2)], width=.5) + path("M-6 -9V-4M8 -9V-4", line=S, width=1.400)
+    return out + turned(path("M-12 -1H22V1H-12z", S, width=.55) + path("M22 -1C26 -3 34 -3 36 0C34 3 26 3 22 1z", S, width=.55), 25, 0, -7)
+
+
+T["030806"] = lambda: arms("w", V, 3, "BARCO - GUIMARÃES", *pair(water_wheel(S), 19, 22, 28), (disc_of_mill(V), 50, 22, 24), (white_boat_with_oar(), 50, 62, None, 82), tide(89, [S, B, S, B], 2.800, 3))
+
+
+def red_disc_of_mill():
+    return circle(0, 0, 18, R) + f'<circle r="18" fill="none" stroke="{K}" stroke-width=".7"/>' + rect(-2.200, -2.200, 4.400, 4.400, S, .6)
+
+
+T["030807"] = lambda: arms("Q bw", S, 4, "BRITO - GUIMARÃES", (wheel_with_teeth(R, 14), 50, 24, 36), *pair(red_disc_of_mill(), 23, 57, 36), tide(85, [B, S, B, S], 3.200, 2.500))
+
+
+def fountain_of_taipas():
+    """A gold cup on a foot; four high bent jets of water. 34 wide, 40 high."""
+    jets = "M-2 4V-8C-2 -18 -14 -18 -14 -8V16M-1 4V-6C-1 -12 -8 -12 -8 -4V14M1 4V-6C1 -12 8 -12 8 -4V14M2 4V-8C2 -18 14 -18 14 -8V16"
+    return path(jets, line=K, width=2) + path(jets, line=S, width=1.200) + path("M-8 2H8C8 9 5 11 2 12V15H7V19H-7V15H-2V12C-5 11 -8 9 -8 2z", G, width=.65) + path("M-8 4.500H8", width=.5)
+
+
+T["030808"] = lambda: arms("Q yg", V, 4, "CALDAS DAS TAIPAS", *pair(cog_with_white_edge(), 15, 18, 25), (fountain_of_taipas(), 50, 36, 38), white_aqueduct(64, 112, (24, 50, 76), 8.500), tide(93, [S, B, S, B, S, B], 2.200, 3.500))
+
+
+def cog_with_white_edge():
+    """A black ring with eight teeth and a white edge. 26 wide."""
+    edge = "".join(turned(path("M-2.400 -9V-13H2.400V-9", K, S, .6), a) for a in range(0, 360, 45))
+    return edge + f'<circle r="7.500" fill="none" stroke="{S}" stroke-width="5.400"/><circle r="7.500" fill="none" stroke="{K}" stroke-width="4.200"/>'
+
+
+def lily_plant(leaf=G, bloom=S):
+    """A lily on its stalk between two bent leaves. 24 wide, 32 high."""
+    return recoloured(green_iris(), V, leaf).replace(f'stroke="{V}"', f'stroke="{leaf}"') + piece(bloom, [(0, -2), (-6, -5), (-10, -3)], [(-10, -3), (-9, -11), (-4, -13)], [(-4, -13), (0, -17), (4, -13)], [(4, -13), (9, -11), (10, -3)], [(10, -3), (6, -5), (0, -2)], width=.6) + path("M0 -3C-3 -7 -3 -11 -4 -13M0 -3C3 -7 3 -11 4 -13", width=.5)
+
+
+T["030812"] = lambda: arms("y", B, 3, "COSTA - GUIMARÃES", (open_royal_crown(G), 50, 18, None, 36), *pair(lily_plant(), 18, 40, 31), (recoloured(gold_tree_with_white_leaves(), G, S), 50, 73, 58))
+
+
+def cross_in_its_house():
+    """A gold cross on steps between the pillars of a gold porch. 58 wide, 64 high."""
+    out = path("M-29 32H-13V27H-15V-17H-13V-21H-29V-17H-27V27H-29zM29 32H13V27H15V-17H13V-21H29V-17H27V27H29z", G, width=.65) + path("M-27 5H-15M27 5H15M-21 -17V27M21 -17V27", width=.45)
+    out += path("M-29 -21L-26 -26H26L29 -21zM-26 -26V-29H-20V-32H-17V-29H-6L0 -33L6 -29H17V-32H20V-29H26V-26z", G, width=.6)
+    return out + path("M-15 32V29H-11V26H-7V23H7V26H11V29H15V32zM-2.200 23L-1.500 -9H1.500L2.200 23zM-3 -9H3V-11H-3zM-1 -11V-15H-4V-17H-1V-20H1V-17H4V-15H1V-11z", G, width=.55)
+
+
+T["030813"] = lambda: arms("y", V, 3, "CREIXOMIL", (cross_in_its_house(), 50, 38, 60), (stone_bridge([(-16, 14, 15), (22, 13, 17)], 28, 7, S, K, 6), 50, 83, None, 104), tide(95, [S, B, S, B], 2.200, 3))
+T["030815"] = lambda: arms("y", V, 3, "FERMENTÕES - GUIMARÃES", *pair(bunch(G, S), 20, 18, 26), (water_wheel(S), 50, 47, 34), (stone_bridge([(-26, 14, 15), (26, 14, 15)], 29, 7, S, K, 7), 50, 84, None, 104), tide(97, [S, B, S, B], 2.200, 4))
+
+
+def lying_gold_melon():
+    """A gold melon that lies, its stalk with a leaf to the left. 42 wide, 26 high."""
+    out = f'<ellipse cx="7" cy="3" rx="14" ry="8.500" fill="{G}" stroke="{K}" stroke-width=".7"/>' + path("M-6 1C0 -5 14 -5 20 1M-7 3H21M-6 6C0 11 14 11 20 6", width=.5) + path("M-7 3C-12 3 -12 -3 -15 -4M-12 0C-10 8 -14 10 -17 8", line=G, width=1.300)
+    return out + group(c.vine_leaf(G), -14, -4, .85)
+
+
+T["030820"] = lambda: arms("y", V, 3, "GONÇA", *pair(bunch(G, S), 26, 24, 32), rect(42, 41, 16, 26, S, .7), (M(lying_gold_melon()), 20, 63, None, 34), (lying_gold_melon(), 80, 63, None, 34), tide(91, [S, B, S], 3, 2.500))
+T["030821"] = lambda: arms("y", V, 3, "GONDAR - GUIMARÃES", *pair(bobbin_with_black(), 20, 27, 36), (stone_bridge([(0, 22, 18)], 28, 9, S, K, 7), 50, 78, None, 104), tide(91, [S, B, S], 2.800, 2.500))
+
+
+def maize_with_gold_cob():
+    """A green stalk of maize with its tassel, two hanging leaves and one gold cob. 24 wide, 50 high."""
+    out = tube([(0, 24), (0, 4), (0, -12)], [2.600, 2.200, 1.600], V, .5)[0] + "".join(turned(path("M0 0L-.8 -7L0 -13L.8 -7z", V, width=.45), a, 0, -11) for a in (-50, -25, 0, 25, 50))
+    out += piece(V, [(0, -6), (8, -9), (12, 0), (13, 14)], [(13, 14), (8, 3), (0, 0)], width=.5) + piece(V, [(0, 8), (-7, 4), (-10, 18)], [(-10, 18), (-5, 11), (0, 14)], width=.5)
+    return out + f'<g transform="translate(-5 -1) rotate(-14) scale(.66)">{cob(G, V)}</g>'
+
+
+T["030823"] = lambda: arms("g", S, 3, "GUARDIZELA", (M(maize_with_gold_cob()), 20, 28, 50), (maize_with_gold_cob(), 80, 28, 50), bar(61, 6.500, B, 2.400, 3), bar(67.500, 6.500, S, 2.400, 3), bar(74, 6.500, B, 2.400, 3), (bunch(P, V), 50, 97, 30))
+
+
+def vine_ring_of_infantas():
+    """A green vine along the edge of the shield with eleven purple bunches. 88 wide, 108 high."""
+    out = ""
+    for s in (-1, 1):
+        pts = [(50 + s * x, y) for x, y in ((2, 103), (22, 95), (36, 78), (38, 58), (34, 38), (24, 22), (8, 20))]
+        way = figures.soft(pts, 6)
+        out += tube(pts, [3, 2.800, 2.600, 2.300, 2, 1.700, 1], V, .5)[0]
+        for i, (x, y) in enumerate(way[3::7]):
+            out += f'<g transform="translate({x:.1f} {y:.1f}) rotate({(-55 if i % 2 else 60)}) scale(.75)">{c.vine_leaf(V)}</g>'
+        out += "".join(f'<g transform="translate({50 + s * x} {y}) scale(.52)">{bunch(P, V)}</g>' for x, y in ((25, 98), (41, 80), (33, 60), (41, 42), (32, 20), (13, 27)))
+    return out + f'<g transform="translate(50 109) scale(.5)">{bunch(P, V)}</g>'
+
+
+T["030824"] = lambda: arms("r", G, 3, "INFANTAS", vine_ring_of_infantas(), (red_wicker(), 50, 60, 46), folds="looped")
