@@ -42,7 +42,8 @@
     "Based on BabelStone Flags by Andrew West, who did not make or endorse this version. SIL Open Font License 1.1. Text from Google’s Noto fonts, emojis traced from Google’s Noto 3D pictures, added flags from Wikimedia Commons.": "Andrew Westen BabelStone Flags letra-tipoan oinarritua; hark ez du bertsio hau egin, ezta babesten ere. SIL Open Font License 1.1 lizentzia. Testua Googleren Noto letra-tipoetatik, emojiak Googleren Noto 3D irudietatik trazatuak, eta gehitutako banderak Wikimedia Commonsetik.",
     "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "herrialde eta lurralde; haietako batzuk jada ez dira existitzen. Windowsek ez du haien banderarik, letrak baizik.",
     "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Horia\", \"Argia\", \"Erdi-argia\", \"Ertaina\", \"Erdi-iluna\", \"Iluna\"]",
-    ">Flag map<": ">Banderen mapa<"
+    ">Flag map<": ">Banderen mapa<",
+    "In testing until the last devices have been tried. Some things may still change or look wrong.": "Probetan, azken gailuak probatu arte. Gauza batzuk oraindik alda daitezke edo gaizki ikus daitezke."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",

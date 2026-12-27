@@ -42,7 +42,8 @@
     "Based on BabelStone Flags by Andrew West, who did not make or endorse this version. SIL Open Font License 1.1. Text from Google’s Noto fonts, emojis traced from Google’s Noto 3D pictures, added flags from Wikimedia Commons.": "Basat en BabelStone Flags, d’Andrew West, que no ha fet ni avala aquesta versió. Llicència SIL Open Font License 1.1. Text dels tipus de lletra Noto de Google, emojis traçats a partir de les imatges Noto 3D de Google, banderes afegides de Wikimedia Commons.",
     "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "països i territoris, alguns dels quals ja no existeixen. Windows no té bandera per a cap, només lletres.",
     "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Groc\", \"Clar\", \"Mitjà-clar\", \"Mitjà\", \"Mitjà-fosc\", \"Fosc\"]",
-    ">Flag map<": ">Mapa de banderes<"
+    ">Flag map<": ">Mapa de banderes<",
+    "In testing until the last devices have been tried. Some things may still change or look wrong.": "En fase de proves fins que provem els últims dispositius. Algunes coses encara poden canviar o veure’s malament."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderes i emojis per copiar</title>",
