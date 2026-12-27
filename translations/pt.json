@@ -165,6 +165,8 @@
     "; many other countries: geoBoundaries, OpenStreetMap contributors and others, ": "; muitos outros países: geoBoundaries, contribuidores do OpenStreetMap e outros, ",
     "with their licences here": "com as suas licenças aqui",
     ". Positions: ": ". Posições: ",
+    "districts: \"Districts\"": "districts: \"Distritos\"",
+    "autonomous: \"Autonomous regions\"": "autonomous: \"Regiões Autónomas\"",
     "district: \"District of {}\"": "district: \"Distrito de {}\"",
     "today: \"Today: {}\"": "today: \"Hoje: {}\"",
     "open: \"Open its {} parts\"": "open: \"Abrir as suas {} partes\"",
