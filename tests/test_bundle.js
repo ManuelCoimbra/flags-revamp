@@ -18,7 +18,9 @@ const folder = path.resolve(process.argv[2]), dist = path.join(__dirname, '../di
     await page.waitForTimeout(900);
     if (process.argv[3]) await page.screenshot({path: path.join(process.argv[3], `bundle-${code}.png`)});
   }
-  const made = await page.evaluate(async () => (await self.packed('pictures/PT-1509.json')).length > 1000 && (await self.packed('towns/PT-1509.woff2')).length > 1000);
+  const some = d => [...packed].find(n => n.startsWith(d + '/PT-')), alone = 'pictures/PT-1509.json';
+  const made = await page.evaluate(async names => { for (const n of names) if (!((await self.packed(n))?.length > 1000)) return false; return true }, [some('pictures'), some('towns')]);
+  if (!packed.has(alone)) assert(fs.existsSync(path.join(folder, alone)) && await page.evaluate(async n => await self.packed(n) === null && (await fetch(n)).ok, alone));  // too big for a pack: served as it is
   assert(made); assert.deepEqual(wrong, []);
   const lost = asked.filter(n => packed.has(n)); assert.deepEqual(lost, []);
   assert(asked.some(n => n.startsWith('packs/arms-PT-15')) && asked.some(n => n.startsWith('packs/towns-')) && asked.some(n => n.startsWith('packs/atlas-')));
