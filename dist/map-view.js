@@ -41,7 +41,7 @@ const sequence = code => TREE.wears[code] ? sequence(worn(code)) : code.endsWith
 
 // ---- Borders: a file at a time, in degrees
 const files = new Map(), waiting = new Map(), sheets = {};
-const armsOn = name => { if (!sheets[name]) { const image = sheets[name] = new Image(); image.onload = () => redraw(); image.src = name } return sheets[name] };
+const armsOn = name => { if (!sheets[name]) { const image = sheets[name] = new Image(); image.onload = () => redraw(); packed(name).then(b => { image.src = b ? URL.createObjectURL(new Blob([b], {type: "image/webp"})) : name }, () => delete sheets[name]) } return sheets[name] };
 globalThis.ATLAS = {got(name, data) {
   const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
   const file = {name, lines, land: [], sheet: data.sheet};
@@ -57,7 +57,10 @@ globalThis.ATLAS = {got(name, data) {
 const load = name => {
   if (files.has(name)) return Promise.resolve();
   if (!waiting.has(name)) waiting.set(name, new Promise((done, failed) => {
-    const s = document.createElement("script"); s.src = `atlas/${name}.js`; s.onload = done; s.onerror = () => { waiting.delete(name); s.remove(); failed(Error(name)) }; document.head.append(s);
+    const s = document.createElement("script"), gone = () => { waiting.delete(name); s.remove(); failed(Error(name)) };
+    packed(`atlas/${name}.js`).then(text => {
+      if (text) { s.textContent = text; document.head.append(s); done() } else { s.src = `atlas/${name}.js`; s.onload = done; s.onerror = gone; document.head.append(s) }
+    }).catch(gone);
   }));
   return waiting.get(name);
 };
@@ -937,7 +940,7 @@ function bars() {
 const fonts = new Map(), loaded = new Set(), font = code => {
   code = worn(code);
   const id = /^PT-\d{4}\w\w$/.test(code) ? code.slice(0, 7) : code.startsWith("PT-") ? code.slice(0, 5) : code.slice(0, 2);
-  if (!fonts.has(id)) { const f = new FontFace(`Towns ${id}`, `url(towns/${id}.woff2)`); document.fonts.add(f); fonts.set(id, f.load().then(() => { loaded.add(id); redraw() }, () => fonts.delete(id))) }
+  if (!fonts.has(id)) fonts.set(id, packed(`towns/${id}.woff2`).then(b => { const f = new FontFace(`Towns ${id}`, b || `url(towns/${id}.woff2)`); document.fonts.add(f); return f.load() }).then(() => { loaded.add(id); redraw() }, () => fonts.delete(id)));
   return `"Towns ${id}"`;
 };
 const when = date => { if (!Intl.DateTimeFormat.supportedLocalesOf(lang).length) return date.replace(/-/g, "/"); const parts = date.split("-").map(Number); return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).toLocaleDateString(lang === "en" ? "en-GB" : lang, {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}) };

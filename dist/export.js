@@ -10,12 +10,21 @@ const TEXTS = {
   eu: ["Gorde irudi gisa", "Zabalera", "Gordeta", "Kargatzen…", "Ezin izan da hemen gorde. Ireki orri hau nabigatzaile batean.", "Ez da gorde."],
 };
 const [SAVE, WIDTH, SAVED, LOADING, FAILED, DECLINED] = TEXTS[document.documentElement.lang] || TEXTS.en;
+// A file of the map as text, or as bytes: from a pack if this copy of the page has them (bundle.py), otherwise the file itself
+const piles = new Map(), home = new Map(Object.entries(self.PACKS || {}).flatMap(([pack, names]) => names.map(n => [n, pack])));
+self.packed = async name => {
+  const pack = home.get(name); if (!pack) return null;
+  if (!piles.has(pack)) piles.set(pack, fetch(`packs/${pack}.json`).then(a => { if (!a.ok) throw Error(pack); return a.json() }).catch(e => { piles.delete(pack); throw e }));
+  const text = (await piles.get(pack))[name];
+  return /\.js(on)?$/.test(name) ? text : Uint8Array.from(atob(text), c => c.charCodeAt());
+};
 const packs = new Map(), KINDS = {svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp"};
 const fileOf = code => code.length === 2 ? "world" : !code.includes("-") ? "others" : /^PT-\d{4}\w\w$/.test(code) ? code.slice(0, 7) : code.startsWith("PT-") && code.length > 5 ? code.slice(0, 5) : code.slice(0, 2);
 const get = name => {
   if (!packs.has(name)) packs.set(name, (async () => {
-    const answer = await fetch(`pictures/${name}.json`); if (!answer.ok) throw Error(name);
-    const bytes = Uint8Array.from(atob((await answer.json()).gzip), c => c.charCodeAt());
+    let data = await packed(`pictures/${name}.json`);
+    if (data) data = JSON.parse(data); else { const answer = await fetch(`pictures/${name}.json`); if (!answer.ok) throw Error(name); data = await answer.json() }
+    const bytes = Uint8Array.from(atob(data.gzip), c => c.charCodeAt());
     return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
   })().catch(e => { packs.delete(name); throw e }));
   return packs.get(name);

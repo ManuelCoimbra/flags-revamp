@@ -108,6 +108,7 @@ python3 tests/test_towns.py && node tests/test_towns.js
 python3 atlas.py             # makes dist/atlas/, dist/map-arms.webp and dist/map-overseas.webp
 python3 translate.py
 node tests/test_pictures.js      # every flag saved as a picture against the font, and the buttons for it
+python3 bundle.py COPY && node tests/test_bundle.js COPY   # the map in a copy with few files, for hosts that limit their number
 node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DIR 1/6, 2/6 …
 ```
 
@@ -189,5 +190,7 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
   goes far beyond it wears its flag on the part that can be seen (`cutOf`): Russia in Europe shows all three stripes, straight.
 - The world opens as a globe that turns under the finger (WebGL 2, "The globe" in `map-view.js`), or flat: "Globe | Flat" chooses, and the
   browser remembers it. Without WebGL 2 only the flat map is there.
+- `bundle.py COPY` puts the small files of the map together in `COPY/packs/`, for places that allow only some hundreds of files. `map-view.js` and
+  `export.js` look in the packs when the page loads `packs.js` before them; `dist/` itself needs none of this.
 - `pictures.py` writes every flag as shapes to `dist/pictures/`, and `dist/export.js` makes SVG, PNG, JPEG or WebP of them. Run it
   after a change to a font.

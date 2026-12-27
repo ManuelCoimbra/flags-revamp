@@ -255,6 +255,8 @@ def make(art, family):
         lookup missing {{ sub flag by .notdef; }} missing;
         feature ccmp {{ lookup towns; sub flag' lookup missing @tags; }} ccmp;""")
     font.font["head"].fontRevision = float(VERSION)
+    font.font["head"].created = font.font["head"].modified = 3880915200  # 24 December 2026 in seconds from 1904: the same flags give the same file
+    font.font.recalcTimestamp = False
     return font.font, f"{len(glyphs)} glyphs, {len(colours)} colours"
 
 
