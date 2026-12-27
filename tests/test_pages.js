@@ -44,7 +44,7 @@ const address = (page, lang) => lang === 'en' ? `${page}.html` : page === 'index
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await page.keyboard.press('Escape'); assert(!await list.first().isVisible());
     for (const link of await page.locator('a').evaluateAll(l => l.map(a => a.getAttribute('href'))))
-      if (!link.startsWith('#')) assert(fs.existsSync(path.join(dist, link)), link);
+      if (!link.startsWith('#') && link !== 'https://github.com/ManuelCoimbra/flags-revamp') assert(fs.existsSync(path.join(dist, link)), link);
     await page.click('#styles button >> nth=3');
     assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('type')).fontStyle), 'italic');
     await page.click('#styles button'); await page.click(`#tones [title=${dark}]`);
