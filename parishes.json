@@ -1,4 +1,94 @@
 {
+ "PT-010103": {
+  "name": "Aguada de Cima",
+  "kind": "parish",
+  "description": "Diário da República 113, 3rd series A, 16 May 2001"
+ },
+ "PT-010109": {
+  "name": "Fermentelos",
+  "kind": "parish",
+  "description": "Diário da República 75, 3rd series A, 31 March 1997"
+ },
+ "PT-010112": {
+  "name": "Macinhata do Vouga",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 10 November 1999"
+ },
+ "PT-010119": {
+  "name": "Valongo do Vouga",
+  "kind": "parish",
+  "description": "Diário da República 6, 2nd series H, 9 January 2020"
+ },
+ "PT-010128": {
+  "name": "Agadão",
+  "kind": "parish",
+  "description": "Diário da República 175, 3rd series A, 29 July 1999"
+ },
+ "PT-010129": {
+  "name": "Aguada de Baixo",
+  "kind": "parish",
+  "description": "Diário da República 162, 3rd series A, 16 July 2002"
+ },
+ "PT-010130": {
+  "name": "Águeda (parish)",
+  "kind": "parish",
+  "description": "Diário da República 114, 3rd series A, 17 May 1997"
+ },
+ "PT-010131": {
+  "name": "Barrô",
+  "kind": "parish",
+  "description": "Diário da República 143, 2nd series E, 26 July 2006"
+ },
+ "PT-010132": {
+  "name": "Belazaima do Chão",
+  "kind": "parish",
+  "description": "Diário da República 295, 3rd series A, 21 December 1996"
+ },
+ "PT-010133": {
+  "name": "Borralha",
+  "kind": "parish",
+  "description": "Diário da República 126, 3rd series A, 31 May 2001"
+ },
+ "PT-010134": {
+  "name": "Castanheira do Vouga",
+  "kind": "parish",
+  "description": "Diário da República 29, 3rd series A, 4 February 2000"
+ },
+ "PT-010304": {
+  "name": "Avelãs de Caminho",
+  "kind": "parish",
+  "description": "Diário da República 6, 3rd series A, 10 January 2005"
+ },
+ "PT-010305": {
+  "name": "Avelãs de Cima",
+  "kind": "parish",
+  "description": "Diário da República 137, 2nd series H, 17 July 2012"
+ },
+ "PT-010307": {
+  "name": "Moita (parish)",
+  "kind": "parish",
+  "description": "Diário da República 142, 3rd series A, 18 June 2004"
+ },
+ "PT-010309": {
+  "name": "Sangalhos",
+  "kind": "parish",
+  "description": "Diário da República 220, 3rd series A, 23 September 2003"
+ },
+ "PT-010310": {
+  "name": "São Lourenço do Bairro",
+  "kind": "parish",
+  "description": "Diário da República 98, 3rd series A, 28 April 1997"
+ },
+ "PT-010312": {
+  "name": "Vila Nova de Monsarros",
+  "kind": "parish",
+  "description": "Diário da República 19, 3rd series A, 23 January 2002"
+ },
+ "PT-010313": {
+  "name": "Vilarinho do Bairro",
+  "kind": "parish",
+  "description": "Diário da República 53, 3rd series A, 16 March 2005"
+ },
  "PT-010402": {
   "name": "Alvarenga",
   "kind": "parish",
@@ -14,10 +104,135 @@
   "kind": "parish",
   "description": "Diário da República 244, 3rd series A, 22 October 2002"
  },
+ "PT-010413": {
+  "name": "Mansores",
+  "kind": "parish",
+  "description": "Diário da República 202, 3rd series A, 1 September 2000"
+ },
+ "PT-010414": {
+  "name": "Moldes",
+  "kind": "parish",
+  "description": "Diário da República 258, 3rd series A, 8 November 2002"
+ },
+ "PT-010415": {
+  "name": "Rossas",
+  "kind": "parish",
+  "description": "Diário da República 205, 3rd series A, 31 August 2004"
+ },
+ "PT-010416": {
+  "name": "Santa Eulália",
+  "kind": "parish",
+  "description": "Diário da República 268, 3rd series A, 19 November 2003"
+ },
+ "PT-010417": {
+  "name": "São Miguel do Mato",
+  "kind": "parish",
+  "description": "Diário da República 205, 3rd series A, 31 August 2004"
+ },
+ "PT-010418": {
+  "name": "Tropeço",
+  "kind": "parish",
+  "description": "Diário da República 124, 2nd series H, 30 June 2008"
+ },
+ "PT-010419": {
+  "name": "Urrô",
+  "kind": "parish",
+  "description": "Diário da República 25, 3rd series A, 30 January 2001"
+ },
+ "PT-010420": {
+  "name": "Várzea",
+  "kind": "parish",
+  "description": "Diário da República 203, 3rd series A, 21 October 2005"
+ },
  "PT-010422": {
   "name": "Cabreiros e Albergaria da Serra",
   "kind": "parish",
   "description": "Diário da República 53, 2nd series H, 17 March 2015"
+ },
+ "PT-010602": {
+  "name": "Fornos",
+  "kind": "parish",
+  "description": "approved by the heraldry commission on 24 April 2003, not published in the Diário da República"
+ },
+ "PT-010606": {
+  "name": "Real",
+  "kind": "parish",
+  "description": "Diário da República 125, 3rd series A, 30 May 1995"
+ },
+ "PT-010607": {
+  "name": "Santa Maria de Sardoura",
+  "kind": "parish",
+  "description": "Diário da República 252, 3rd series A, 31 October 1994"
+ },
+ "PT-010608": {
+  "name": "São Martinho de Sardoura",
+  "kind": "parish",
+  "description": "Diário da República 295, 3rd series A, 21 December 1996"
+ },
+ "PT-010612": {
+  "name": "Bairros",
+  "kind": "parish",
+  "description": "approved by the heraldry commission on 5 May 1997, not published in the Diário da República"
+ },
+ "PT-010613": {
+  "name": "Paraíso",
+  "kind": "parish",
+  "description": "Diário da República 189, 3rd series A, 17 August 1995"
+ },
+ "PT-010614": {
+  "name": "Pedorido",
+  "kind": "parish",
+  "description": "Diário da República 26, 3rd series A, 31 January 1997"
+ },
+ "PT-010615": {
+  "name": "Raiva",
+  "kind": "parish",
+  "description": "Diário da República 168, 3rd series A, 22 July 1996"
+ },
+ "PT-010616": {
+  "name": "Sobrado",
+  "kind": "parish",
+  "description": "Diário da República 148, 3rd series A, 28 June 2001"
+ },
+ "PT-010704": {
+  "name": "Paramos",
+  "kind": "parish",
+  "description": "Diário da República 93, 3rd series A, 19 April 1996"
+ },
+ "PT-010705": {
+  "name": "Silvalde",
+  "kind": "parish",
+  "description": "Diário da República 295, 3rd series A, 23 December 1994"
+ },
+ "PT-010708": {
+  "name": "Guetim",
+  "kind": "parish",
+  "description": "Diário da República 108, 3rd series A, 10 May 1995"
+ },
+ "PT-010902": {
+  "name": "Arrifana",
+  "kind": "parish",
+  "description": "Diário da República 25, 2nd series H, 5 February 2018"
+ },
+ "PT-010904": {
+  "name": "Escapães",
+  "kind": "parish",
+  "description": "Diário da República 271, 3rd series A, 22 November 1996"
+ },
+ "PT-010908": {
+  "name": "Fornos",
+  "kind": "parish",
+  "description": "Diário da República 126, 3rd series A, 4 July 2005"
+ },
+ "PT-010914": {
+  "name": "Milheirós de Poiares",
+  "kind": "parish",
+  "description": "Diário da República 7, 3rd series A, 9 January 2001"
+ },
+ "PT-010916": {
+  "name": "Mozelos",
+  "kind": "parish",
+  "description": "Diário da República 143, 2nd series H, 26 July 2007"
  },
  "PT-030102": {
   "name": "Barreiros",
