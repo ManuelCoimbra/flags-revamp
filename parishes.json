@@ -1931,6 +1931,156 @@
   "kind": "parish",
   "description": "Diário da República 6, 2nd series H, 9 January 2017"
  },
+ "PT-100901": {
+  "name": "Amor",
+  "kind": "parish",
+  "description": "Diário da República 32, 3rd series A, 8 February 2000"
+ },
+ "PT-100902": {
+  "name": "Arrabal",
+  "kind": "parish",
+  "description": "Diário da República 19, 3rd series, 23 January 1997"
+ },
+ "PT-100907": {
+  "name": "Caranguejeira",
+  "kind": "parish",
+  "description": "Diário da República 133, 2nd series H, 12 July 2013"
+ },
+ "PT-100909": {
+  "name": "Coimbrão",
+  "kind": "parish",
+  "description": "Diário da República 134, 3rd series A, 12 June 1997"
+ },
+ "PT-100913": {
+  "name": "Maceira",
+  "kind": "parish",
+  "description": "Diário da República 131, 3rd series A, 6 June 2000"
+ },
+ "PT-100915": {
+  "name": "Milagres",
+  "kind": "parish",
+  "description": "Diário da República 101, 3rd series A, 2 May 1998"
+ },
+ "PT-100921": {
+  "name": "Regueira de Pontes",
+  "kind": "parish",
+  "description": "Diário da República 193, 3rd series A, 22 August 1997"
+ },
+ "PT-100925": {
+  "name": "Bajouca",
+  "kind": "parish",
+  "description": "Diário da República 24, 3rd series A, 29 January 2002"
+ },
+ "PT-100926": {
+  "name": "Bidoeira de Cima",
+  "kind": "parish",
+  "description": "Diário da República 170, 3rd series A, 24 July 1996"
+ },
+ "PT-100934": {
+  "name": "Marrazes e Barosa",
+  "kind": "parish",
+  "description": "Diário da República 217, 2nd series H, 12 November 2019"
+ },
+ "PT-100935": {
+  "name": "Monte Real e Carvide",
+  "kind": "parish",
+  "description": "Diário da República 233, 2nd series H, 27 November 2015"
+ },
+ "PT-100937": {
+  "name": "Parceiros e Azoia",
+  "kind": "parish",
+  "description": "Diário da República 165, 2nd series H, 27 August 2024"
+ },
+ "PT-100941": {
+  "name": "Carreira",
+  "kind": "parish",
+  "description": "Diário da República 62, 3rd series A, 14 March 2000"
+ },
+ "PT-100942": {
+  "name": "Monte Redondo",
+  "kind": "parish",
+  "description": "Diário da República 284, 3rd series A, 9 December 1996"
+ },
+ "PT-100943": {
+  "name": "Ortigosa",
+  "kind": "parish",
+  "description": "Diário da República 191, 3rd series A, 20 August 1997"
+ },
+ "PT-100944": {
+  "name": "Souto da Carpalhosa",
+  "kind": "parish",
+  "description": "Diário da República 67, 3rd series A, 20 March 2001"
+ },
+ "PT-101101": {
+  "name": "Famalicão",
+  "kind": "parish",
+  "description": "Diário da República 258, 3rd series A, 8 November 2002"
+ },
+ "PT-101102": {
+  "name": "Nazaré (parish)",
+  "kind": "parish",
+  "description": "Diário da República 255, 3rd series A, 5 November 2002"
+ },
+ "PT-101103": {
+  "name": "Valado dos Frades",
+  "kind": "parish",
+  "description": "Diário da República 268, 3rd series A, 15 November 2004"
+ },
+ "PT-101201": {
+  "name": "A dos Negros",
+  "kind": "parish",
+  "description": "Diário da República 74, 3rd series A, 28 March 2002"
+ },
+ "PT-101202": {
+  "name": "Amoreira",
+  "kind": "parish",
+  "description": "Diário da República 95, 2nd series H, 18 May 2009"
+ },
+ "PT-101203": {
+  "name": "Olho Marinho",
+  "kind": "parish",
+  "description": "Diário da República 219, 3rd series A, 21 September 1994"
+ },
+ "PT-101207": {
+  "name": "Vau",
+  "kind": "parish",
+  "description": "Diário da República 154, 3rd series A, 6 July 1995"
+ },
+ "PT-101208": {
+  "name": "Gaeiras",
+  "kind": "parish",
+  "description": "Diário da República 30, 3rd series A, 5 February 2002"
+ },
+ "PT-101209": {
+  "name": "Usseira",
+  "kind": "parish",
+  "description": "Diário da República 118, 3rd series A, 22 May 2002"
+ },
+ "PT-101210": {
+  "name": "Santa Maria, São Pedro e Sobral da Lagoa",
+  "kind": "parish",
+  "description": "Diário da República 89, 2nd series H, 8 May 2015"
+ },
+ "PT-101501": {
+  "name": "Abiul",
+  "kind": "parish",
+  "description": "Diário da República 65, 3rd series A, 18 March 2002"
+ },
+ "PT-101503": {
+  "name": "Almagreira",
+  "kind": "parish",
+  "description": "Diário da República 217, 3rd series A, 19 September 1997"
+ },
+ "PT-101504": {
+  "name": "Carnide",
+  "kind": "parish",
+  "description": "Diário da República 141, 3rd series A, 21 June 2002"
+ },
+ "PT-101520": {
+  "name": "Albergaria dos Doze",
+  "kind": "parish",
+  "description": "Diário da República 57, 3rd series A, 8 March 2000"
+ },
  "PT-110106": {
   "name": "Carnota",
   "kind": "parish",
