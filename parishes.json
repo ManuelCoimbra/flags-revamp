@@ -1,4 +1,89 @@
 {
+ "PT-030102": {
+  "name": "Barreiros",
+  "kind": "parish",
+  "description": "Diário da República 58, 3rd series A, 23 March 2005"
+ },
+ "PT-030104": {
+  "name": "Bico",
+  "kind": "parish",
+  "description": "Diário da República 260, 3rd series A, 11 November 2002"
+ },
+ "PT-030105": {
+  "name": "Caires",
+  "kind": "parish",
+  "description": "Diário da República 89, 3rd series A, 16 April 2001"
+ },
+ "PT-030107": {
+  "name": "Carrazedo",
+  "kind": "parish",
+  "description": "Diário da República 84, 3rd series A, 2 May 2005"
+ },
+ "PT-030108": {
+  "name": "Dornelas",
+  "kind": "parish",
+  "description": "Diário da República 106, 3rd series A, 6 May 2004"
+ },
+ "PT-030111": {
+  "name": "Fiscal",
+  "kind": "parish",
+  "description": "Diário da República 185, 2nd series H, 25 September 2014"
+ },
+ "PT-030112": {
+  "name": "Goães",
+  "kind": "parish",
+  "description": "Diário da República 71, 3rd series A, 10 April 2006"
+ },
+ "PT-030113": {
+  "name": "Lago",
+  "kind": "parish",
+  "description": "Diário da República 113, 3rd series A, 16 May 2000"
+ },
+ "PT-030118": {
+  "name": "Rendufe",
+  "kind": "parish",
+  "description": "Diário da República 23, 3rd series A, 28 January 2003"
+ },
+ "PT-030119": {
+  "name": "Bouro (Santa Maria)",
+  "kind": "parish",
+  "description": "Diário da República 96, 3rd series A, 24 April 2003"
+ },
+ "PT-030120": {
+  "name": "Bouro (Santa Marta)",
+  "kind": "parish",
+  "description": "Diário da República 266, 3rd series A, 18 November 2002"
+ },
+ "PT-030201": {
+  "name": "Abade de Neiva",
+  "kind": "parish",
+  "description": "Diário da República 167, 3rd series A, 22 July 1997"
+ },
+ "PT-030203": {
+  "name": "Adães",
+  "kind": "parish",
+  "description": "Diário da República 22, 3rd series A, 27 January 2004"
+ },
+ "PT-030205": {
+  "name": "Airó",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 12 November 2001"
+ },
+ "PT-030206": {
+  "name": "Aldreu",
+  "kind": "parish",
+  "description": "Diário da República 115, 3rd series A, 6 June 2000"
+ },
+ "PT-030208": {
+  "name": "Alvelos",
+  "kind": "parish",
+  "description": "Diário da República 27, 3rd series A, 2 February 2004"
+ },
+ "PT-030291": {
+  "name": "Alvito (São Pedro e São Martinho) e Couto",
+  "kind": "parish",
+  "description": "Diário da República 162, 2nd series H, 20 August 2015"
+ },
  "PT-110106": {
   "name": "Carnota",
   "kind": "parish",
@@ -1300,6 +1385,16 @@
   "name": "São Félix da Marinha",
   "kind": "parish",
   "description": "Diário República 127, 3rd series A, 2 June 2003"
+ },
+ "PT-131806": {
+  "name": "Covelas",
+  "kind": "parish",
+  "description": "Diário da República 74, 3rd series A, 28 March 2000"
+ },
+ "PT-131811": {
+  "name": "Coronado (São Romão e São Mamede)",
+  "kind": "parish",
+  "description": "Diário da República 81, 2nd series H, 27 April 2015"
  },
  "PT-150104": {
   "name": "Torrão",

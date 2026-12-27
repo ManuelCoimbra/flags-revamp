@@ -2110,3 +2110,31 @@ def gold_eagle_with_two_heads():
 
 
 T["131717"] = lambda: arms("y", B, 4, "S. FÉLIX DA MARINHA", (gold_eagle_with_two_heads(), 50, 28, 44), (c.sun(G, 16, visage=False), 25, 64, 38), (sails(S, G), 75, 64, 38), tide(92, [S, V, S], 3, 3))
+
+
+def black_rail():
+    """The end of a rail. 20 wide, 20 high."""
+    return path("M-5.500 -10H5.500C7 -10 7 -5 5.500 -5L2 -3.500V4C3 6 8 6.500 10 7V10H-10V7C-8 6.500 -3 6 -2 4V-3.500L-5.500 -5C-7 -5 -7 -10 -5.500 -10z", K, S, .4)
+
+
+def red_mallet_and_gouge():
+    """Crossed. 34 wide, 34 high."""
+    mallet_ = path("M-1.500 22V-12H1.500V22z", R, width=.5) + path("M-8 -13L-7 -23H7L8 -13z", R, width=.55)
+    gouge = path("M-2 22V4H2V22z", R, width=.5) + path("M-1.200 4V-16C-1.200 -19 -2.500 -21 -3 -23C0 -21.500 0 -21.500 3 -23C2.500 -21 1.200 -19 1.200 -16V4z", R, width=.5)
+    return turned(gouge, 42) + turned(mallet_, -42)
+
+
+def vair(rows, high, size=20):
+    """Bells of silver and blue in rows from the upper edge."""
+    out = rect(-2, -2, 104, rows * high + 2, B, .7)
+    for r_ in range(rows):
+        y = r_ * high
+        for x in range(-size, 121, size):
+            m = x + (0 if r_ % 2 else size / 2)
+            q = size / 4
+            out += path(f"M{m - q} {y}H{m + q}V{y + high * .55}L{m + 2 * q} {y + high}H{m - 2 * q}L{m - q} {y + high * .55}z", S, width=.55)
+    return out + path("".join(f"M-2 {high * r_}H102" for r_ in range(1, rows + 1)), width=.6)
+
+
+T["131811"] = lambda: arms("Q ry", G, 4, "UNIÃO DAS FREGUESIAS DE\n=CORONADO (SÃO ROMÃO E SÃO MAMEDE)", vair(2, 17), (red_mallet_and_gouge(), 50, 57, 29), *pair(black_rail(), 17, 57, 19), tide(80, [B, S, B, S, B, S], 3, 3))
+T["131806"] = lambda: arms("b", S, 3, "COVELAS - TROFA", (torn_cape(B), 50, 23, 38), (circle(0, 0, 14, R) + f'<circle r="14" fill="none" stroke="{K}" stroke-width=".6"/>' + rect(-2.500, -2.500, 5, 5, S, .5), 50, 67, 40), *pair(cob(G, V), 15, 68, 40), tide(95, [B, S, B], 2.400, 3))
