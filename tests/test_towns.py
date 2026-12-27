@@ -53,6 +53,7 @@ def check(name, listed, folder, kinds, strangers, lengths, simple=False):
     print(name, len(towns), "towns,", len(order), "glyphs: all checks passed")
 
 
-check("FlagsRevampTowns", "towns.json", "towns", {"municipality", "parish"}, ("PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX", "AO-NLIS"), {"parish": 9})
+check("FlagsRevampTowns", "towns.json", "towns", {"municipality"}, ("PT-151103", "PT-20", "PT-30", "PT-15", "PT-1599", "GB-ENG", "US-TX", "AO-NLIS"), {})
+check("FlagsRevampParishes", "parishes.json", "parishes", {"parish"}, ("PT-1511", "PT-15", "PT-151199", "GB-ENG"), {"parish": 9})
 check("FlagsRevampOverseasTowns", "overseas.json", "towns-overseas", {"city", "town", "village", "territory"}, ("AO-LUA", "AO-ZZZZ", "MZ-L", "MZ", "PT-1512", "GB-ENG"), {"city": 7})
 check("FlagsRevampRegions", "regions.json", "regions", None, ("NL-FR", "IT-25", "IT", "NL", "GB-ENG", "PT-1512"), {}, simple=True)

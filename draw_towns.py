@@ -692,8 +692,8 @@ def caldas_da_rainha():
     return gyronny(PURPLE_, GOLD) + sheen.defs() + out
 
 
-# The codes are those of Portugal's statistics office: four digits for a municipality, six for a parish in one.
-TOWNS = {"PT-1511": sesimbra, "PT-151103": quinta_do_conde, "PT-151209": azeitao, "PT-1512": setubal, "PT-1106": lisboa,
+# The codes are those of Portugal's statistics office: four digits for a municipality. Its parishes, with six, are in parishes.py.
+TOWNS = {"PT-1511": sesimbra, "PT-1512": setubal, "PT-1106": lisboa,
          "PT-1312": porto, "PT-0603": coimbra, "PT-0303": braga, "PT-0705": evora, "PT-0805": faro,
          "PT-1006": caldas_da_rainha}
 

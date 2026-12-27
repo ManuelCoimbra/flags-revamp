@@ -23,6 +23,9 @@ for (const [code, year] of Object.entries(TREE.past)) {
 }
 TREE.within[PAST] = Object.keys(TREE.past).map(c => `${c}~`);
 for (const p of places.values()) if (p.up) places.get(p.up).kids.push(p);
+// The parishes of Portugal, 3,259 of them, come later: their names for a search, their borders by district when a municipality opens
+const inner = p => p.view || !p.code ? 0 : TREE.inner[p.code] || 0, localOf = p => p.code.slice(0, 5), count = p => p.kids.length || inner(p);
+const addParish = (code, name) => { if (!places.has(code)) { const p = {code, up: code.slice(0, 7), name, today: "", kids: [], land: [], plain: plain(name)}; places.set(code, p); places.get(p.up).kids.push(p) } };
 const order = [WORLD, "150", "002", "142", "019", "009", PAST];
 const views = Object.fromEntries(order.map(code => [code, {code, up: "", view: true, name: NAMES[code] || T.past, kids: (TREE.within[code] || [...places.keys()].filter(c => !places.get(c).up && !places.get(c).now)).map(c => places.get(c))}]));
 const find = code => places.get(code) || views[code];
@@ -38,17 +41,19 @@ const sequence = code => TREE.wears[code] ? sequence(worn(code)) : code.endsWith
 
 // ---- Borders: a file at a time, in degrees
 const files = new Map(), waiting = new Map(), sheets = {};
+const armsOn = name => { if (!sheets[name]) { const image = sheets[name] = new Image(); image.onload = () => redraw(); image.src = name } return sheets[name] };
 globalThis.ATLAS = {got(name, data) {
   const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
   const file = {name, lines, land: [], sheet: data.sheet};
+  if (/^PT-/.test(name)) for (const row of data.parts) addParish(row[0], row.pop());
   for (const [code, up, polygons, mid, cloth, cell, source, capital] of data.parts) {
     const part = {file, polygons, mid, fit: cell === undefined ? cloth : null, cloth: cell === undefined ? null : cloth, cell, source, capital};
     const p = places.get(code), around = places.get(up || name.replace("-past", "~"));
     if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") around.land.push(part) }
   }
-  if (data.sheet && !sheets[data.sheet]) { const image = sheets[data.sheet] = new Image(); image.onload = () => redraw(); image.src = data.sheet }
+  if (data.sheet) armsOn(data.sheet);
   files.set(name, file);
-}};
+}, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(up + end, name); files.set("parishes", {}) }};
 const load = name => {
   if (files.has(name)) return Promise.resolve();
   if (!waiting.has(name)) waiting.set(name, new Promise((done, failed) => {
@@ -57,7 +62,7 @@ const load = name => {
   return waiting.get(name);
 };
 const fileOf = p => { const {now, code} = country(p); return now ? `${now.code}-past` : code }, hasFile = p => TREE.files.includes(fileOf(p));
-const ready = p => (p.kids.length || p.land.length) && files.has(fileOf(p));
+const ready = p => (p.kids.length || p.land.length) && files.has(inner(p) ? localOf(p) : fileOf(p));
 
 // ---- Projections, both of true areas: Equal Earth for the world, and Lambert's from the middle of what is open
 const equalEarth = ([lon, lat]) => {
@@ -109,7 +114,7 @@ function look(p) {
 function shapeOf(part) {
   const {made} = sight;
   if (made.has(part)) return made.get(part);
-  const {lines} = part.file, own = part.file.name === sight.key, groups = [], beyond = new Set(), path = new Path2D(), outline = new Path2D();
+  const {lines} = part.file, own = part.file.name.replace(/-\d+$/, "") === sight.key, groups = [], beyond = new Set(), path = new Path2D(), outline = new Path2D();
   for (const polygon of part.polygons) {
     const start = lines[polygon[0][0] < 0 ? ~polygon[0][0] : polygon[0][0]][0];
     const inset = sight.insets.find(({box: b}) => start[0] >= b[0] && start[0] <= b[2] && start[1] >= b[1] && start[1] <= b[3]);
@@ -172,7 +177,7 @@ function whole(p) {
   const parts = partsOf(p);
   if (!parts.length) return {path: new Path2D(), outline: new Path2D(), groups: [], box: null, mid: null, room: 0, fit: null};  // its file is still on the way
   const found = parts.map(shapeOf).filter(s => s.box);
-  const path = new Path2D(), outline = new Path2D(), count = new Map(), own = parts[0].file.name === sight.key;
+  const path = new Path2D(), outline = new Path2D(), count = new Map(), own = parts[0].file.name.replace(/-\d+$/, "") === sight.key;
   for (const s of found) path.addPath(s.path);
   for (const q of parts) for (const i of q.polygons.flat(2)) count.set(i < 0 ? ~i : i, (count.get(i < 0 ? ~i : i) || 0) + 1);
   const spot = q => { const inset = own && sight.insets.find(({box: b}) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]); return (inset || sight).project(q) };
@@ -201,6 +206,7 @@ const visible = b => b && b[2] * at.k + at.x > -spare[0] && b[0] * at.k + at.x <
 const across = b => Math.hypot(b[2] - b[0], b[3] - b[1]) * at.k;
 // Everything at once: a place opens as soon as its parts have room
 function unfold(p, out) {
+  if (inner(p) && (open.code === "PT" || open.view)) return void out.shown.push(p);  // parishes only from a district on
   const box = ready(p) && whole(p).box, rooms = p.kids.map(q => (q.part?.mid[2] || 0) * at.k).sort((a, b) => a - b);
   if (box && visible(box) && (!open.view || rooms[rooms.length >> 1] > .300)) { if (p.part?.polygons.length || !p.part) out.under.push(p); p.kids.forEach(q => unfold(q, out)); out.over.push(p) } else out.shown.push(p);
 }
@@ -697,8 +703,8 @@ function* paint({under, borders, around, lands, small, arms, few, least, r}) {
   for (const p of borders) { line(whole(p).outline, (open.view ? .900 : p.up ? 1.300 : 1.900) * thick); yield }
   // Arms last, the small ones above the large: every town shows its own, even if they are larger than its land
   for (const [p, s] of arms) {
-    const image = sheets[p.part.file.sheet], high = Math.max(s.room * 1.800, (few ? least : Math.min(least, Math.max(7, s.room * 2.400 * k))) / k), wide = high * CELL[0] / CELL[1];
-    if (high * k > 4 && image?.complete && image.naturalWidth) ctx.drawImage(image, p.part.cell % COLUMNS * CELL[0], Math.floor(p.part.cell / COLUMNS) * CELL[1], ...CELL, s.mid[0] - wide / 2, s.mid[1] - high / 2, wide, high);
+    const near = p.part.file.sheet ? 1 : 2, image = armsOn(p.part.file.sheet || `arms/${p.up}.webp`), [CW, CH] = [CELL[0] * near, CELL[1] * near], columns = near > 1 ? 5 : COLUMNS, high = Math.max(s.room * 1.800, (few ? least : Math.min(least, Math.max(7, s.room * 2.400 * k))) / k), wide = high * CELL[0] / CELL[1];
+    if (high * k > 4 && image?.complete && image.naturalWidth) ctx.drawImage(image, p.part.cell % columns * CW, Math.floor(p.part.cell / columns) * CH, CW, CH, s.mid[0] - wide / 2, s.mid[1] - high / 2, wide, high);
     yield;
   }
   for (const [, s] of small) { ctx.beginPath(); ctx.arc(...s.mid, r / k, 0, 7); ctx.fillStyle = "#ffcb1f"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = .9 / k; ctx.stroke() }  // a country too small to see: a dot
@@ -867,6 +873,7 @@ const mainBox = p => {  // what fills the map when a place is open
   if (sight.insets.length && !p.up) return join([...sight.insets.map(i => i.frame), s.box]);
   const large = s.groups.map(g => [g, (g.box[2] - g.box[0]) * (g.box[3] - g.box[1])]).sort((a, b) => b[1] - a[1]);
   const most = large.filter(([, a]) => a > large[0][1] * .015 || large.length < 3).slice(0, p.code === "US" ? 2 : 6).reduce((b, [g]) => join([b, g.box]), large[0][0].box), size = b => (b[2] - b[0]) * (b[3] - b[1]);
+  if (inner(p) && size(large[0][0].box) * 10 < size(s.box)) return large[0][0].box;  // Funchal, without the Selvagens far to its south
   return p.up || (p.kids.length > 0 && p.kids.length < 6) || size(s.box) < size(most) * 1.500 ? s.box : most;  // few parts: all of them, as in Fiji
 };
 function resize() {
@@ -884,7 +891,7 @@ function resize() {
 let turn = 0;
 async function enter(p, then) {
   const mine = ++turn, land = p.view ? null : country(p);
-  try { await load("world"); if (p.code === PAST) await load("IN-past"); if (land && hasFile(land)) await load(fileOf(land)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
+  try { await load("world"); if (p.code === PAST) await load("IN-past"); if (land && hasFile(land)) await load(fileOf(land)); if (inner(p)) await load(localOf(p)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
   if (mine !== turn) return false;
   const next = look(p), anchor = p.view ? null : land, was = sight && anchor && whole(anchor).box, old = at;
   if (p.view) from = p.code; else if (land.now) from = PAST; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
@@ -910,6 +917,7 @@ async function unveil() {  // the files of what shows its parts and is large eno
   if (!all) return;
   const room = p => { const s = whole(p); return s.box && visible(s.box) ? across(s.box) : 0 };
   const need = (open.view ? open.kids.filter(parted).map(p => [p, room(p)]).filter(([, a]) => a > 9).sort((a, b) => b[1] - a[1]).map(([p]) => p) : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c) && !waiting.has(c));
+  if (/^PT[-.]/.test(open.code)) for (const c of new Set(open.kids.filter(inner).map(localOf))) if (!files.has(c) && !waiting.has(c)) need.push(c);
   const some = need.length;
   await Promise.all(Array.from({length: Math.max(0, 4 - fetching)}, async () => { fetching++; for (let c; all && (c = need.shift());) { await load(c).catch(() => {}); if (!globe()) redraw() } if (!--fetching && globe() && some) redraw() }));  // the globe is painted once, at the end
 }
@@ -921,14 +929,14 @@ function bars() {
   $("views").hidden = !open.view;
   $("views").innerHTML = order.map(c => views[c]).map(v => `<button data-open="${v.code}" aria-pressed="${v === open}">${esc(v.name)}</button>`).join("");
   const now = $("views").querySelector("[aria-pressed=true]"), room = $("views"); if (now) room.scrollLeft = now.offsetLeft + now.offsetWidth / 2 - room.clientWidth / 2;
-  const more = open.view ? open.kids.some(p => p.kids.length) : open.kids.some(p => p.kids.length);
+  const more = open.kids.some(p => open.view || open.code === "PT" ? p.kids.length : count(p));
   $("all").hidden = !more; $("all").setAttribute("aria-pressed", all); $("form").hidden = !round(open) || !ballReady(); for (const b of $("form").children) b.setAttribute("aria-pressed", (b.dataset.z === "globe") === !!globe());
 }
 
 // ---- The card of a place
 const fonts = new Map(), loaded = new Set(), font = code => {
   code = worn(code);
-  const id = code.startsWith("PT-") ? code.slice(0, 5) : code.slice(0, 2);
+  const id = /^PT-\d{4}\w\w$/.test(code) ? code.slice(0, 7) : code.startsWith("PT-") ? code.slice(0, 5) : code.slice(0, 2);
   if (!fonts.has(id)) { const f = new FontFace(`Towns ${id}`, `url(towns/${id}.woff2)`); document.fonts.add(f); fonts.set(id, f.load().then(() => { loaded.add(id); redraw() }, () => fonts.delete(id))) }
   return `"Towns ${id}"`;
 };
@@ -946,12 +954,12 @@ const claim = p => {  // what the part of Antarctica is, in law
 function card(p) {
   $("town").hidden = !p; $("say").hidden = !!p;
   if (!p) return;
-  const town = isTown(p), capital = p.part?.capital, bearer = capital || worn(p.code), flag = town || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), count = p.kids.length;
-  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : p.up === ICE ? claim(p) : flag ? "" : T.flagless;
+  const town = isTown(p), capital = p.part?.capital, bearer = capital || worn(p.code), flag = town && !!p.part?.cloth || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), parts = count(p);
+  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town && flag ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : p.up === ICE ? claim(p) : flag ? "" : T.flagless;
   const more = (p.now && TREE.more[p.now.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button> <button data-save="${c}">${esc(PICTURE.SAVE)}</button></figure>`).join("");
   $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(bearer) ? ` style='font-family:${font(bearer)}'` : ""} aria-hidden="true">${sequence(bearer)}</i>` : "") +
     `<h2>${esc(p.up ? district(p) : p.name)}</h2><div>${p.today || up ? `<p>${esc(p.today ? T.today.replace("{}", p.today) : "")}${p.today && up ? "<br>" : ""}${esc(up)}</p>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div>` +
-    `<div class="do">${flag ? `<button data-copy="${bearer}">${T.copy}</button>` : ""}${flag ? `<button data-save="${bearer.replace("~", "")}" class="plain">${esc(PICTURE.SAVE)}</button>` : ""}${count && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", count))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
+    `<div class="do">${flag ? `<button data-copy="${bearer}">${T.copy}</button>` : ""}${flag ? `<button data-save="${bearer.replace("~", "")}" class="plain">${esc(PICTURE.SAVE)}</button>` : ""}${parts && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", parts))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
     (more ? `<details class="more"><summary>${esc(T.colony)}</summary><div>${more}</div></details>` : "") + `<button id="close" aria-label="${T.close}">×</button>`;
   $("town").classList.toggle("bare", !flag);
   document.body.classList.remove("listing"); $("open").setAttribute("aria-expanded", false); $("open").textContent = T.list;
@@ -962,7 +970,7 @@ const address = () => { try { history.replaceState(null, "", (chosen || open).co
 async function choose(p, move = true) {
   chosen = p;
   if (p) {
-    const target = p.kids.length ? p : p.up ? places.get(p.up) : open.view && open.kids.includes(p) ? open : open.view ? views[WORLD] : p;
+    const target = count(p) ? p : p.up ? places.get(p.up) : open.view && open.kids.includes(p) ? open : open.view ? views[WORLD] : p;
     if (!files.has(p.up ? fileOf(p) : "world") || (target !== open && !(all && within(p, open)))) {
       const stay = target.up && !target.view && p !== target;
       if (!await enter(target, p !== target ? () => {} : null)) return;
@@ -978,7 +986,7 @@ const within = (p, q) => q.view ? q.kids.includes(country(p)) : path(p).includes
 const mark = () => { for (const b of $("list").querySelectorAll("[data-n]")) b.toggleAttribute("aria-current", chosen?.code === b.dataset.n) };
 
 // ---- The list and the search
-function row(p) { const flag = !isTown(p) && flagged(p); return `<button data-n="${p.code}">${flag ? `<i${apart.has(p.code) ? ` style='font-family:${font(p.code)}'` : ""} aria-hidden="true">${sequence(p.code)}</i>` : ""}<span>${esc(p.today ? `${p.name} (${p.today})` : p.name)}</span>${p.kids.length ? `<small>${p.kids.length}</small>` : ""}</button>` }
+function row(p) { const flag = !isTown(p) && flagged(p); return `<button data-n="${p.code}">${flag ? `<i${apart.has(p.code) ? ` style='font-family:${font(p.code)}'` : ""} aria-hidden="true">${sequence(p.code)}</i>` : ""}<span>${esc(p.today ? `${p.name} (${p.today})` : p.name)}</span>${count(p) ? `<small>${count(p)}</small>` : ""}</button>` }
 function list() {
   const words = plain($("search").value.trim()).split(/\s+/).filter(Boolean), by = (a, b) => sort(a.name, b.name);
   $("clear").hidden = !$("search").value;
@@ -1075,7 +1083,7 @@ $("path").onclick = $("views").onclick = opener;
 $("all").onclick = () => { all = !all; bars(); list(); if (!globe()) { sheet = null; redraw() } else if (!all) redraw(); if (all) { unveil(); if (!fetching) redraw() } };
 $("list").onclick = e => { const b = e.target.closest("[data-n]"); if (b) choose(places.get(b.dataset.n)) };
 $("open").onclick = () => listing(!document.body.classList.contains("listing"));
-$("search").oninput = () => { list(); if (!document.body.classList.contains("listing")) listing(true) };
+$("search").oninput = () => { if (!files.has("parishes")) load("parishes").then(() => { if ($("search").value) list() }, () => {}); list(); if (!document.body.classList.contains("listing")) listing(true) };
 $("search").onkeydown = e => { const first = $("list").querySelector("[data-n]"); if (e.key === "Enter" && first && $("search").value.trim()) { choose(places.get(first.dataset.n)); $("search").blur() } };
 $("clear").onclick = () => { $("search").value = ""; list(); $("search").focus() };
 $("town").onclick = async e => {
@@ -1084,13 +1092,13 @@ $("town").onclick = async e => {
   const saved = e.target.dataset.save;
   if (saved) { const now = $("town").querySelector(".picture"); if (now) now.remove(); else (e.target.closest(".do") || e.target).after(PICTURE.panel(saved.length === 2 && e.target.closest("#town") && chosen?.now ? "PT" : saved, chosen?.name || saved)); return }
   const code = e.target.dataset.copy;
-  if (code) { const done = await copy(sequence(code)); $("note").textContent = done ? `${T.copied}. ${code.length > 6 || apart.has(code) ? T.note.replace("{}", apart.has(code) ? "Flags Revamp Regions" : code.startsWith("PT-") ? "Flags Revamp Towns" : "Flags Revamp Overseas Towns") : ""}` : T.failed }
+  if (code) { const done = await copy(sequence(code)); $("note").textContent = done ? `${T.copied}. ${code.length > 6 || apart.has(code) ? T.note.replace("{}", apart.has(code) ? "Flags Revamp Regions" : /^PT-\d{4}\w\w$/.test(code) ? "Flags Revamp Parishes" : code.startsWith("PT-") ? "Flags Revamp Towns" : "Flags Revamp Overseas Towns") : ""}` : T.failed }
 };
 dark.onchange = redraw; narrow.onchange = list;
 new MutationObserver(redraw).observe(document.documentElement, {attributeFilter: ["data-theme"]});
 new ResizeObserver(resize).observe($("map"));
 const there = () => { const h = decodeURIComponent(location.hash.slice(1)); return h.toLowerCase() === "europe" ? views[150] : find(h) || find(h.toUpperCase()) || places.get(`PT-${h}`) || null };
-const start = async () => { const p = there(); if (p && !p.view) { await enter(p.kids.length ? p : p.up ? places.get(p.up) : views[WORLD], p.kids.length ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
+const start = async () => { if (/^#(PT-)?\d{4}\w\w$/i.test(location.hash)) await load("parishes").catch(() => {}); const p = there(); if (p && !p.view) { await enter(count(p) ? p : p.up ? places.get(p.up) : views[WORLD], count(p) ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
 globalThis.MAPS = {places, views, choose, roll: rollTo, spot: p => { if (globe()) return facing(onWorld(p).mid); const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, check: (code, steps = 26) => { const p = places.get(code), out = []; for (const g of whole(p).groups) if (g.laid?.placed) for (const [n, x, y, w, h] of g.laid.placed) { let on = 0; for (let i = 0; i < steps; i++) for (let j = 0; j < steps; j++) on += g.laid.inside(x + (i / (steps - 1) - .500) * w, y + (j / (steps - 1) - .500) * h); out.push([n, Math.round(100 * on / steps ** 2), Math.round(1000 * w * h / ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]))) / 1000]) } return out }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked && !job && !ball.job, globe: globe() && [ball.lon, ball.lat, ball.size]}), hit};  // for the tests
 addEventListener("hashchange", start);
 start(); wantFonts();

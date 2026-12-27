@@ -33,6 +33,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     const p = await open('map.html', wide);
     const wrong = await p.evaluate(async codes => {
       const { places, choose, spot, state, hit } = MAPS, wrong = [], box = document.getElementById('canvas').getBoundingClientRect(), frame = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      await new Promise(done => { const s = document.createElement('script'); s.src = 'atlas/parishes.js'; s.onload = done; document.head.append(s) });
       for (const code of codes) {
         const place = places.get(code);
         await choose(place); await frame(); await frame();
@@ -50,7 +51,10 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     await p.context().close();
     return wrong;
   };
-  const codes = all.map(p => p[0]).filter((c, i) => i % parts === part - 1), pages = parts > 1 ? 2 : 4;
+  // Of the parishes of Portugal one in four, in turn; their names come with a file of their own
+  const parishes = await page.evaluate(async () => { await new Promise(done => { const s = document.createElement('script'); s.src = 'atlas/parishes.js'; s.onload = done; document.head.append(s) }); return [...MAPS.places.keys()].filter(c => /^PT-\d{4}\w\w$/.test(c)) });
+  assert.equal(parishes.length, 3259); for (const c of Object.keys(read('parishes.json'))) assert(parishes.includes(c), c);
+  const codes = [...all.map(p => p[0]), ...parishes.filter((c, i) => i % 4 === 1)].filter((c, i) => i % parts === part - 1), pages = parts > 1 ? 2 : 4;
   const every = Promise.all(Array.from({ length: pages }, (_, n) => share(codes.filter((c, i) => i % pages === n)))).then(wrong => wrong.flat(), error => [String(error)]);  // goes on during the other checks
   const done = async what => {
     assert.deepEqual(await every, []);

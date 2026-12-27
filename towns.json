@@ -1545,16 +1545,5 @@
   "name": "Corvo",
   "kind": "municipality",
   "description": "Diário do Governo 180, 2nd series, 4 August 1948"
- },
- "PT-151103": {
-  "name": "Quinta do Conde",
-  "kind": "parish",
-  "description": "Diário da República 111, 3rd series A, 13 May 1999"
- },
- "PT-151209": {
-  "name": "Azeitão",
-  "kind": "parish",
-  "description": "Diário da República 39, 2nd series H, 25 February 2015",
-  "official": "Azeitão (São Lourenço e São Simão)"
  }
 }

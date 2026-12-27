@@ -1,0 +1,137 @@
+{
+ "PT-150203": {
+  "name": "São Francisco (Alcochete)",
+  "kind": "parish",
+  "description": "Diário da República 103, 3rd series A, 5 May 1997"
+ },
+ "PT-150303": {
+  "name": "Costa da Caparica",
+  "kind": "parish",
+  "description": "Diário da República 151, 3rd series A, 8 August 2005"
+ },
+ "PT-150501": {
+  "name": "Azinheira dos Barros",
+  "kind": "parish",
+  "description": "Diário da República 13, 3rd series A, 19 January 2005",
+  "official": "Azinheira dos Barros e São Mamede do Sádão"
+ },
+ "PT-150503": {
+  "name": "Melides",
+  "kind": "parish",
+  "description": "Diário da República 224, 3rd series A, 26 September 2001"
+ },
+ "PT-150505": {
+  "name": "Carvalhal (Grândola)",
+  "kind": "parish",
+  "description": "Diário da República 294, 3rd series A, 20 December 2002"
+ },
+ "PT-150603": {
+  "name": "Moita (parish)",
+  "kind": "parish",
+  "description": "Diário da República 166, 3rd series A, 20 July 1994"
+ },
+ "PT-150711": {
+  "name": "Pegões",
+  "kind": "parish",
+  "description": "Diário da República 96, 2nd series H, 18 May 2016"
+ },
+ "PT-150802": {
+  "name": "Palmela (parish)",
+  "kind": "parish",
+  "description": "Diário da República 208, 2nd series H, 27 October 2008"
+ },
+ "PT-150803": {
+  "name": "Pinhal Novo",
+  "kind": "parish",
+  "description": "Diário da República 191, 3rd series A, 20 August 2003"
+ },
+ "PT-150804": {
+  "name": "Quinta do Anjo",
+  "kind": "parish",
+  "description": "Diário da República 279, 3rd series A, 3 December 1994"
+ },
+ "PT-150901": {
+  "name": "Abela",
+  "kind": "parish",
+  "description": "Diário da República, 3rd series A, 20 January 1998"
+ },
+ "PT-150902": {
+  "name": "Alvalade (Santiago do Cacém)",
+  "kind": "parish",
+  "description": "Diário da República 258, 3rd series A, 7 November 2003"
+ },
+ "PT-150903": {
+  "name": "Cercal do Alentejo",
+  "kind": "parish",
+  "description": "Diário da República 290, 3rd series A, 18 December 1995"
+ },
+ "PT-150904": {
+  "name": "Ermidas-Sado",
+  "kind": "parish",
+  "description": "Diário da República 256, 3rd series A, 30 October 2004"
+ },
+ "PT-150907": {
+  "name": "Santo André",
+  "kind": "parish",
+  "description": "Diário da República 271, 3rd series A, 23 November 1995"
+ },
+ "PT-150910": {
+  "name": "São Francisco da Serra",
+  "kind": "parish",
+  "description": "Diário da República 157, 3rd series A, 9 July 2001"
+ },
+ "PT-151002": {
+  "name": "Amora",
+  "kind": "parish",
+  "description": "Diário da República 27, 3rd series A, 1 February 1995"
+ },
+ "PT-151005": {
+  "name": "Corroios",
+  "kind": "parish",
+  "description": "Diário da República 270, 3rd series A, 22 November 1994"
+ },
+ "PT-151006": {
+  "name": "Fernão Ferro",
+  "kind": "parish",
+  "description": "Diário da República 57, 3rd series A, 8 March 1995"
+ },
+ "PT-151101": {
+  "name": "Castelo (Sesimbra)",
+  "kind": "parish",
+  "description": "Diário da República 126, 3rd series A, 30 May 1996",
+  "official": "Sesimbra (Castelo)"
+ },
+ "PT-151102": {
+  "name": "Santiago (Sesimbra)",
+  "kind": "parish",
+  "description": "Diário da República 289, 3rd series A, 16 December 1994",
+  "official": "Sesimbra (Santiago)"
+ },
+ "PT-151103": {
+  "name": "Quinta do Conde",
+  "kind": "parish",
+  "description": "Diário da República 111, 3rd series A, 13 May 1999"
+ },
+ "PT-151205": {
+  "name": "São Sebastião (Setúbal)",
+  "kind": "parish",
+  "description": "Diário da República 87, 3rd series A, 12 April 2000",
+  "official": "Setúbal (São Sebastião)"
+ },
+ "PT-151207": {
+  "name": "Gâmbia-Pontes-Alto da Guerra",
+  "kind": "parish",
+  "description": "Diário da República 197, 2nd series H, 13 October 2016"
+ },
+ "PT-151208": {
+  "name": "Sado",
+  "kind": "parish",
+  "description": "Diário da República 128, 2nd series H, 6 July 2011"
+ },
+ "PT-151209": {
+  "name": "Azeitão",
+  "kind": "parish",
+  "description": "Diário da República 39, 2nd series H, 25 February 2015",
+  "official": "Azeitão (São Lourenço e São Simão)"
+ }
+}

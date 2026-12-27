@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Write source/caop/limits.json, the borders for the map, from the simplified files of source/caop/README.md.
+"""Write source/caop/limits.json and parishes.json, the borders for the map, from the simplified files of source/caop/README.md.
 
-Usage: limits.py folder, with c.json (mainland), a.json and o.json (Azores), m.json (Madeira) in it.
+Usage: limits.py folder, with c.json (mainland), a.json and o.json (Azores), m.json (Madeira) in it: the municipalities,
+and pc.json and so on: the parishes that these were joined from, so that both have the same lines.
 Everything has one scale: the islands are only moved closer, into frames.
 """
 import json
@@ -21,10 +22,10 @@ FRAMES = {
 }
 
 
-def main(folder):
+def write(folder, before, name_of_code, about, count, out):
     arcs, towns, frames = [], {}, {}
     for frame, (name, (west, south, east, north), (left, top)) in FRAMES.items():
-        topology = json.loads((folder / f"{name}.json").read_text())
+        topology = json.loads((folder / f"{before}{name}.json").read_text())
         inside = [all(west * 1000 <= x <= east * 1000 and south * 1000 <= y <= north * 1000 for x, y in arc) for arc in topology["arcs"]]
         number = {}
         for i, arc in enumerate(topology["arcs"]):
@@ -38,14 +39,14 @@ def main(folder):
             polygons = [shape["arcs"]] if shape["type"] == "Polygon" else shape["arcs"]
             here = [[[number[i] if i >= 0 else ~number[~i] for i in ring] for ring in polygon] for polygon in polygons if (polygon[0][0] if polygon[0][0] >= 0 else ~polygon[0][0]) in number]
             if here:
-                about = shape["properties"]
-                town = towns.setdefault("PT-" + about["dtmn"], [about["distrito_ilha"], []])
-                town[1] += here
-    assert len(towns) == 308, len(towns)
-    out = ROOT / "source/caop/limits.json"
+                known = shape["properties"]
+                towns.setdefault("PT-" + known[name_of_code], [known[about], []])[1] += here
+    assert len(towns) == count, len(towns)
+    out = ROOT / "source/caop" / out
     out.write_text(json.dumps({"unit": UNIT, "frames": frames, "arcs": arcs, "towns": dict(sorted(towns.items()))}, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(out.stat().st_size, "bytes,", len(arcs), "lines,", sum(map(len, arcs)) // 2, "points")
+    print(out.name, out.stat().st_size, "bytes,", len(arcs), "lines,", sum(map(len, arcs)) // 2, "points")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    write(Path(sys.argv[1]), "", "dtmn", "distrito_ilha", 308, "limits.json")
+    write(Path(sys.argv[1]), "p", "dtmnfr", "designacao_simplificada", 3259, "parishes.json")

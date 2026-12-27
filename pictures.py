@@ -1,6 +1,6 @@
 """The shapes of every flag, for saving a flag as an SVG: dist/pictures/*.json, taken from the fonts, so that both are always the same.
 
-One file for the countries (world), one for each country with flags of its regions, one for each Portuguese district. Shapes that
+One file for the countries (world), one for each country with flags of its regions, one for each Portuguese district, one for the parishes of each municipality. Shapes that
 several flags share are in it once. dist/export.js puts the SVG together in the browser; PNG, JPEG and WebP it draws with the font.
 python3 pictures.py
 """
@@ -128,7 +128,7 @@ class Flags:
 
 
 def file_of(code):
-    return "world" if len(code) == 2 else "others" if "-" not in code else code[:5] if code.startswith("PT-") and len(code) > 5 else code[:2]
+    return "world" if len(code) == 2 else "others" if "-" not in code else code[:7] if len(code) == 9 and code.startswith("PT-") else code[:5] if code.startswith("PT-") and len(code) > 5 else code[:2]
 
 
 def write(job):
@@ -166,6 +166,7 @@ def wanted():
     for code in sorted(towns | {c for row in tree["more"].values() for c in row}):
         if len(code) > 6 and code[2] == "-" or code not in towns:
             out.setdefault("FlagsRevampTowns.ttf" if code.startswith("PT-") else "FlagsRevampOverseasTowns.ttf", []).append(code)
+    out["FlagsRevampParishes.ttf"] = sorted(json.loads((ROOT / "parishes.json").read_text()))
     rows = [json.loads(line.rstrip(",\n")) for line in (ROOT / "dist/picker.js").read_text("utf-8").splitlines() if line.startswith('["')]
     main_font = out["FlagsRevamp.ttf"]
     for text, _, group, code, *_ in rows:

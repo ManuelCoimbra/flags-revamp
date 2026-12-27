@@ -267,7 +267,8 @@ def part(job):
 
 
 # The font, its list, its drawings, and how much of a code names the part of it that a page can fetch
-FONTS = ((FAMILY, "towns.json", "towns", 5), ("Flags Revamp Overseas Towns", "overseas.json", "towns-overseas", 2), ("Flags Revamp Regions", "regions.json", "regions", 2))
+FONTS = ((FAMILY, "towns.json", "towns", 5), ("Flags Revamp Overseas Towns", "overseas.json", "towns-overseas", 2), ("Flags Revamp Regions", "regions.json", "regions", 2),
+         ("Flags Revamp Parishes", "parishes.json", "parishes", 7))
 
 
 def main():

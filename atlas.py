@@ -22,6 +22,7 @@ from shapely.ops import polylabel, unary_union
 import draw_towns
 import flag_fit
 import overseas
+import parishes
 import picker
 import portugal
 from build_towns import sequence
@@ -130,17 +131,17 @@ def middle(shapes, wide=1.200):
     return [round(point.x / narrow / KM, 4), round(point.y / KM, 4), round(flat.exterior.distance(point), 2)]
 
 
-def picture(code, art, box=CROP):
+def picture(code, art, box=CROP, size=1):
     x, y, w, h = box
     art = re.sub(r'(id="|url\(#|href="#)([\w-]+)', rf"\g<1>p{code}\g<2>", art)
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{CELL[0]}" height="{CELL[1]}" viewBox="{x} {y} {w} {h}">{art}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{CELL[0] * size}" height="{CELL[1] * size}" viewBox="{x} {y} {w} {h}">{art}</svg>'
 
 
-def sheet(pages, path):
+def sheet(pages, path, columns=COLUMNS, size=1):
     with tempfile.TemporaryDirectory() as tmp:
         for i, svg in enumerate(pages):
             (Path(tmp) / f"{i}.svg").write_text(svg, "utf-8")
-        subprocess.run(["node", str(ROOT / "atlas_sheet.js"), tmp, str(len(pages)), str(COLUMNS), *map(str, CELL), str(path)], check=True)
+        subprocess.run(["node", str(ROOT / "atlas_sheet.js"), tmp, str(len(pages)), str(columns), *(str(v * size) for v in CELL), str(path)], check=True)
 
 
 # ---------------------------------------------------------------- Portugal, whose borders have a file of their own
@@ -169,9 +170,9 @@ def degrees(east, north, lon0, lat0, k, fe, fn):
     return lon0 + math.degrees(math.atan2(math.sinh(y), math.cos(x))), math.degrees(lat)
 
 
-def portuguese():
-    """The borders of source/caop in degrees, with districts and islands between the country and its municipalities."""
-    limits, per = json.loads((ROOT / "source/caop/limits.json").read_text()), 4000
+def caop(name):
+    """The borders of a file of source/caop in degrees."""
+    limits, per = json.loads((ROOT / "source/caop" / name).read_text()), 4000
     arcs = []
     for arc in limits["arcs"]:
         x = y = 0
@@ -186,8 +187,14 @@ def portuguese():
             lon, lat = degrees((x * UNIT / 1000 - left + west) * 1000, (north + top - y * UNIT / 1000) * 1000, *TM[frame])
             out.append((round(lon * per), round(lat * per)))
         arcs.append([v for i, p in enumerate(out) for v in (p if not i else (p[0] - out[i - 1][0], p[1] - out[i - 1][1]))])
+    return per, arcs, limits["towns"]
+
+
+def portuguese():
+    """Portugal, with districts and islands between the country and its municipalities."""
+    per, arcs, limits = caop("limits.json")
     groups, towns = {}, []
-    for code, (district, polygons) in limits["towns"].items():
+    for code, (district, polygons) in limits.items():
         if code < "PT-3":
             group = code[:5]
             groups[group] = [group, "", [], district]
@@ -198,6 +205,19 @@ def portuguese():
             groups[group] = [group, region, [], district]
         towns.append([code, group, polygons])
     return {"per": per, "arcs": arcs, "parts": [*groups.values(), *towns]}
+
+
+def parish_files():
+    """{district or island: its parishes}, each a file that the map fetches when one of the municipalities in it opens."""
+    per, arcs, limits = caop("parishes.json")
+    files = {}
+    for code, (name, polygons) in limits.items():
+        file = files.setdefault(code[:5], {"per": per, "arcs": [], "parts": [], "number": {}})
+        mine = lambda i: file["number"].setdefault(i, len(file["number"]))
+        file["parts"].append([code, code[:7], [[[mine(i) if i >= 0 else ~mine(~i) for i in ring] for ring in p] for p in polygons], name])
+    for file in files.values():
+        file["arcs"] = [arcs[i] for i in file.pop("number")]
+    return files
 
 
 # ---------------------------------------------------------------- names
@@ -262,7 +282,11 @@ def main():
     files = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "source/borders").glob("*.json")) if p.stem not in ("places", "codes", "names")} | {"PT": portuguese()}
     for c in PAST:  # today's provinces are not those of colonial times: the towns are parts of the colony itself
         files[f"{c}-past"]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[f"{c}-past"]["parts"] if polygons]
-    pages, tree, drawn = {"PT": [], "": []}, [], set()
+    local = parish_files()
+    towns |= json.loads((ROOT / "parishes.json").read_text())
+    draw |= {f"PT-{c}": d for c, d in parishes.T.items()}
+    files |= local
+    pages, tree, drawn, inner = {"PT": [], "": []}, [], set(), {}
     for country in sorted(files, key=lambda c: (c != "world", c)):
         data, base = files[country], country[:2]
         whole = "" if country == "world" else f"{base}~" if country.endswith("-past") else country  # what the parts are parts of
@@ -288,14 +312,17 @@ def main():
             if main and shape_of.get(code):  # where the land has most room for something with these proportions
                 row.append(middle([unary_union(shape_of[code])] if not polygons else shape_of[code], (main[3] - main[1]) / (main[2] - main[0])))
             if code in draw:
-                known, pile = towns[code], pages["PT" if country == "PT" else ""]
-                cloth, art = flag_parts(draw[code]) if country == "PT" else overseas_parts(draw[code])
+                known, pile = towns[code], pages.setdefault(code[:7] if country in local else country if base == "PT" else "", [])
+                cloth, art = flag_parts(draw[code]) if base == "PT" else overseas_parts(draw[code])
                 row += [cloth, len(pile), source(known["description"])]
-                pile.append(picture(code[3:] if country == "PT" else code, art, (75, -115, 600, 729) if base == "MO" else CROP))
+                pile.append(picture(code[3:] if base == "PT" else code, art, (75, -115, 600, 729) if base == "MO" else CROP, 2 if country in local else 1))
                 drawn.add(code)
-            rows.append(row)
+            rows.append(row + name if country in local else row)
             if code:
                 known = towns.get(code)
+                if country in local:
+                    inner.setdefault(parent, []).append([code[7:], name[0]])
+                    continue
                 tree.append([code, parent or whole, known["name"] if known else name[0] if name else 0, *([known["today"]] if known and known.get("today", known["name"]) != known["name"] else [])])
         if country == "PT":  # districts have no flags: they wear the one of their capital, which has the same name
             for row in rows:
@@ -303,7 +330,7 @@ def main():
                     name = next(p[3] for p in data["parts"] if p[0] == row[0])
                     capital, = [r for r in rows if r[1] == row[0] and towns[r[0]]["name"] == name]
                     row += [*capital[4:7], capital[0]]
-        write(f"{country}.js", f"ATLAS.got({json.dumps(country)}, " + compact({"per": data["per"], "arcs": data["arcs"], "parts": rows, **({"sheet": "map-arms.webp" if country == "PT" else "map-overseas.webp"} if any(len(r) > 4 for r in rows) else {})}) + ");\n")
+        write(f"{country}.js", f"ATLAS.got({json.dumps(country)}, " + compact({"per": data["per"], "arcs": data["arcs"], "parts": rows, **({"sheet": "map-arms.webp" if country == "PT" else "map-overseas.webp"} if any(len(r) > 4 for r in rows) and country not in local else {})}) + ");\n")
     assert drawn == set(draw), drawn ^ set(draw)
     codes = [t[0] for t in tree]
     assert len(set(codes)) == len(codes)
@@ -313,18 +340,24 @@ def main():
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values()]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()))), "files": sorted(set(files) - {"world"}), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values()]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()))), "files": sorted(set(files) - {"world"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head["inner"] = {c: len(p) for c, p in inner.items()}
     head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
     assert set(PAST) == set(more)
     write("tree.js", "// Written by atlas.py. Every place on the map: code, what it is part of, name, name today. Then the box of each flag in the font.\nconst TREE = " + compact(head) + ";\n")
+    write("parishes.js", "// Written by atlas.py. The names of the parishes of Portugal, from CAOP 2025 (Direção-Geral do Território, CC BY 4.0): by municipality.\nATLAS.parishes(" + compact(inner) + ");\n")
     for lang in ("en", "pt", "pt-BR", *picker.TRANSLATED):
         names = names_in(lang, codes)
         lost = [c for c, _, name, *_ in tree if not name and c not in names]
         assert not lost, (lang, lost)
         write(f"names-{lang}.js", "// Written by atlas.py. Names: Unicode CLDR (Unicode License).\nconst NAMES = " + compact(names) + ";\n")
     if "--no-sheets" not in sys.argv:
+        (ROOT / "dist/arms").mkdir(exist_ok=True)
         for key, pile in pages.items():
-            sheet(pile, ROOT / f"dist/{'map-arms' if key else 'map-overseas'}.webp")
+            if len(key) > 2:  # the parishes of a municipality, larger, since they are seen from nearer
+                sheet(pile, ROOT / f"dist/arms/{key}.webp", 5, 2)
+            else:
+                sheet(pile, ROOT / f"dist/{'map-arms' if key else 'map-overseas'}.webp")
     print(len(tree), "places,", len(shown), "flags,", sum(p.stat().st_size for p in OUT.iterdir()), "bytes in dist/atlas")
 
 

@@ -11,7 +11,7 @@ const TEXTS = {
 };
 const [SAVE, WIDTH, SAVED, LOADING, FAILED, DECLINED] = TEXTS[document.documentElement.lang] || TEXTS.en;
 const packs = new Map(), KINDS = {svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp"};
-const fileOf = code => code.length === 2 ? "world" : !code.includes("-") ? "others" : code.startsWith("PT-") && code.length > 5 ? code.slice(0, 5) : code.slice(0, 2);
+const fileOf = code => code.length === 2 ? "world" : !code.includes("-") ? "others" : /^PT-\d{4}\w\w$/.test(code) ? code.slice(0, 7) : code.startsWith("PT-") && code.length > 5 ? code.slice(0, 5) : code.slice(0, 2);
 const get = name => {
   if (!packs.has(name)) packs.set(name, (async () => {
     const answer = await fetch(`pictures/${name}.json`); if (!answer.ok) throw Error(name);
