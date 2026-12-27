@@ -134,8 +134,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 
 ### Parishes
 
-`FlagsRevampParishes.ttf` is for the parishes of Portugal. There are 3,259, and about 60 glyphs go to each flag, so that all of
-them will need three or four fonts. `parishes.json` lists those that are drawn, and `parishes.py` draws them, in the same way as
+`FlagsRevampParishes.ttf` is for the parishes of Portugal. There are 3,259, and about 75 glyphs go to each flag, so that all of
+them will need four or five fonts. `parishes.json` lists those that are drawn, and `parishes.py` draws them, in the same way as
 the municipalities: our own drawings after the official descriptions, compared by eye with published pictures. Many parishes,
 mostly those joined in 2013, have no arms that are known.
 
