@@ -31,7 +31,7 @@ label{display:flex;gap:10px;align-items:center;margin-left:auto}input{accent-col
 #flags{background:var(--night);color:#f6f0df}#flags a{color:var(--sun)}
 .wall{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:clamp(30px,4.4vw,50px);line-height:1.12;justify-content:space-between}
 .wall span{content-visibility:auto;contain-intrinsic-size:auto 1.6em auto 1.12em;white-space:nowrap}
-#emojis .wall{font-size:clamp(38px,5.4vw,60px);line-height:1.25}
+.wall span.wait{opacity:0}#emojis .wall{font-size:clamp(38px,5.4vw,60px);line-height:1.25}
 #emojis button{background:var(--card);font-size:28px;padding:4px 8px}#emojis [aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}#tones{gap:7px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
 .cards li{background:var(--card);border-radius:12px;padding:12px 16px;font-size:25px;line-height:1.4}.cards small{display:block;font-size:15px;color:var(--soft)}
@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:15px}
 <section id="flags"><h2>Bandeiras que os outros deixam de fora</h2>
 <p><span id="count"></span></p><div class="wall" id="countries"></div>
 <h2 style="margin-top:40px">Também estados, províncias e cantões</h2>
-<p><span>Todos os dos Estados Unidos, do Canadá, do Brasil, da Alemanha, da Áustria, da Suíça e de Espanha, a maior parte dos de Itália, e outras regiões, como a Madeira e o Curdistão. <a href="picker-pt-br.html">Ver com os nomes</a>.</span></p><div class="wall" id="regions"></div></section>
+<p><span>1.007 regiões de 89 países: dos estados do Brasil e dos cantões da Suíça às províncias do Japão, aos condados da Suécia, à Madeira e ao Curdistão. <a href="map-pt-br.html">Encontre-as no mapa de bandeiras</a>.</span></p><div class="wall" id="regions"></div></section>
 
 <section><h2>Um mapa em que cada país veste a sua bandeira</h2>
 <p><span>Gire o globo e toque em um país para abrir as suas regiões e depois as suas cidades. Portugal é o que vai mais longe: os 308 municípios e as primeiras 946 das suas 3.259 freguesias.</span></p><p><a class="get" href="map-pt-br.html">Abrir o mapa das bandeiras</a></p>
@@ -110,6 +110,7 @@ for (const i of ITEMS) {
 }
 }
 </script>
+<script src="regions.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), of = g => ITEMS.filter(i => i[2] === g);
@@ -117,7 +118,22 @@ const span = (text, name) => `<span title="${name.replace(/"/g, "&quot;")}">${te
 const countries = of("Countries"), regions = of("Regions");
 $("count").textContent = `${countries.length} países e territórios, alguns deles já extintos. O Windows não tem bandeiras para nenhum, só letras.`;
 $("countries").innerHTML = countries.map(i => span(i[0], i[1])).join("");
-$("regions").innerHTML = regions.map(i => span(i[0], `${i[1]}, ${i[6]}`)).join("");
+const home = new Map(countries.map(i => [i[3], i[1]])), tag = code => "\u{1f3f4}" + [...code.replace("-", "").toLowerCase()].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt())).join("") + "\u{e007f}";
+// The regions in the main font and those of the extra one, together and by country
+const all = [...regions.map(i => [i[3], span(i[0], `${i[1]}, ${i[6]}`)]), ...MORE.map(([code, name]) => [code, `<span class="wait" data-c="${code.slice(0, 2)}" title="${name.replace(/"/g, "&quot;")}, ${home.get(code.slice(0, 2)) || code.slice(0, 2)}">${tag(code)}</span>`])];
+$("regions").innerHTML = all.sort((a, b) => a[0].localeCompare(b[0])).map(x => x[1]).join("");
+// A country's flags are one file, fetched when the first of them comes near
+const fetched = new Set(), near = new IntersectionObserver(seen => {
+  for (const {isIntersecting, target} of seen) {
+    const c = target.dataset.c;
+    if (!isIntersecting || fetched.has(c)) continue;
+    fetched.add(c);
+    const face = new FontFace(`Regions ${c}`, `url(towns/${c}.woff2)`);
+    document.fonts.add(face);
+    face.load().then(() => { for (const s of $("regions").querySelectorAll(`[data-c="${c}"]`)) { s.style.fontFamily = `"Regions ${c}"`; s.classList.remove("wait"); near.unobserve(s) } }, () => fetched.delete(c));
+  }
+}, {rootMargin: "600px"});
+for (const s of $("regions").querySelectorAll("[data-c]")) near.observe(s);
 
 const PLACES = [["🇪🇹","ኢትዮጵያ","Etiópia"],["🇬🇷","Ελλάδα","Grécia"],["🇺🇦","Україна","Ucrânia"],["🇸🇦","السعودية","Arábia Saudita"],["🇮🇱","ישראל","Israel"],["🇮🇳","भारत","Índia"],["🇧🇩","বাংলাদেশ","Bangladesh"],["🇱🇰","ශ්‍රී ලංකාව · இலங்கை","Sri Lanka"],["🇹🇭","ประเทศไทย","Tailândia"],["🇱🇦","ປະເທດລາວ","Laos"],["🇰🇭","កម្ពុជា","Camboja"],["🇲🇲","မြန်မာ","Mianmar (Birmânia)"],["🇦🇲","Հայաստան","Armênia"],["🇬🇪","საქართველო","Geórgia"],["🇲🇻","ދިވެހިރާއްޖެ","Maldivas"],["🇧🇹","འབྲུག་ཡུལ","Butão"],["🇻🇳","Việt Nam","Vietnã"],["🏴󠁣󠁡󠁮󠁵󠁿","ᓄᓇᕗᑦ","Nunavut"]];
 $("scripts").innerHTML = PLACES.map(([f, n, e]) => `<li>${f} <bdi>${n}</bdi><small>${e}</small></li>`).join("");
