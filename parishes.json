@@ -1,4 +1,24 @@
 {
+ "PT-010402": {
+  "name": "Alvarenga",
+  "kind": "parish",
+  "description": "Diário da República 184, 3rd series A, 6 August 2004"
+ },
+ "PT-010407": {
+  "name": "Chave",
+  "kind": "parish",
+  "description": "Diário da República 134, 2nd series H, 13 July 2007"
+ },
+ "PT-010409": {
+  "name": "Escariz",
+  "kind": "parish",
+  "description": "Diário da República 244, 3rd series A, 22 October 2002"
+ },
+ "PT-010422": {
+  "name": "Cabreiros e Albergaria da Serra",
+  "kind": "parish",
+  "description": "Diário da República 53, 2nd series H, 17 March 2015"
+ },
  "PT-030102": {
   "name": "Barreiros",
   "kind": "parish",
@@ -1050,6 +1070,141 @@
   "name": "Ruivães",
   "kind": "parish",
   "description": "Diário da República 236, 3rd series A, 12 October 2000"
+ },
+ "PT-031304": {
+  "name": "Atiães",
+  "kind": "parish",
+  "description": "Diário da República 289, 3rd series A, 11 December 2004"
+ },
+ "PT-031308": {
+  "name": "Cabanelas",
+  "kind": "parish",
+  "description": "Diário da República 218, 3rd series A, 17 September 1999"
+ },
+ "PT-031309": {
+  "name": "Cervães",
+  "kind": "parish",
+  "description": "Diário da República 131, 3rd series A, 6 June 2003"
+ },
+ "PT-031311": {
+  "name": "Coucieiro",
+  "kind": "parish",
+  "description": "Diário da República 42, 3rd series A, 1 March 2005"
+ },
+ "PT-031313": {
+  "name": "Dossãos",
+  "kind": "parish",
+  "description": "Diário da República 211, 2nd series H, 2 November 2007"
+ },
+ "PT-031316": {
+  "name": "Freiriz",
+  "kind": "parish",
+  "description": "Diário da República 29, 3rd series A, 10 February 2005"
+ },
+ "PT-031317": {
+  "name": "Gême",
+  "kind": "parish",
+  "description": "Diário da República 127, 2nd series E, 4 July 2006"
+ },
+ "PT-031323": {
+  "name": "Lage",
+  "kind": "parish",
+  "description": "Diário da República 201, 3rd series A, 30 August 2001"
+ },
+ "PT-031324": {
+  "name": "Lanhas",
+  "kind": "parish",
+  "description": "Diário da República 95, 3rd series A, 22 April 2004"
+ },
+ "PT-031325": {
+  "name": "Loureira",
+  "kind": "parish",
+  "description": "Diário da República 221, 2nd series E, 16 November 2006"
+ },
+ "PT-031328": {
+  "name": "Moure",
+  "kind": "parish",
+  "description": "Diário da República 75, 3rd series A, 29 March 2004"
+ },
+ "PT-031330": {
+  "name": "Oleiros (parish)",
+  "kind": "parish",
+  "description": "Diário da República 286, 3rd series A, 11 December 2002"
+ },
+ "PT-031331": {
+  "name": "Parada de Gatim",
+  "kind": "parish",
+  "description": "Diário da República 59, 3rd series A, 11 March 2003"
+ },
+ "PT-031335": {
+  "name": "Pico",
+  "kind": "parish",
+  "description": "Diário da República 211, 2nd series H, 2 November 2007"
+ },
+ "PT-031337": {
+  "name": "Ponte",
+  "kind": "parish",
+  "description": "Diário da República 256, 3rd series A, 30 October 2004"
+ },
+ "PT-031340": {
+  "name": "Sabariz",
+  "kind": "parish",
+  "description": "Diário da República 151, 3rd series A, 8 August 2005"
+ },
+ "PT-031350": {
+  "name": "Prado (São Miguel)",
+  "kind": "parish",
+  "description": "Diário da República 77, 3rd series A, 1 April 2003"
+ },
+ "PT-031352": {
+  "name": "Soutelo",
+  "kind": "parish",
+  "description": "Diário da República 69, 3rd series A, 8 April 2005"
+ },
+ "PT-031355": {
+  "name": "Valdreu",
+  "kind": "parish",
+  "description": "Diário da República 240, 2nd series H, 16 December 2011"
+ },
+ "PT-031359": {
+  "name": "Aboim da Nóbrega e Gondomar",
+  "kind": "parish",
+  "description": "Diário da República 13, 2nd series H, 20 January 2015"
+ },
+ "PT-031366": {
+  "name": "Pico de Regalados, Gondiães e Mós",
+  "kind": "parish",
+  "description": "Diário da República 13, 2nd series H, 18 January 2018"
+ },
+ "PT-031370": {
+  "name": "Vila Verde e Barbudo",
+  "kind": "parish",
+  "description": "Diário da República 163, 2nd series H, 21 August 2015"
+ },
+ "PT-031401": {
+  "name": "Santa Eulália",
+  "kind": "parish",
+  "description": "Diário da República 182, 3rd series A, 8 August 2003"
+ },
+ "PT-031404": {
+  "name": "Infias",
+  "kind": "parish",
+  "description": "Diário da República 163, 3rd series A, 17 July 2000"
+ },
+ "PT-031406": {
+  "name": "Vizela (Santo Adrião)",
+  "kind": "parish",
+  "description": "Diário da República 142, 3rd series A, 21 June 2000"
+ },
+ "PT-031408": {
+  "name": "Caldas de Vizela (São Miguel e São João)",
+  "kind": "parish",
+  "description": "Diário da República 100, 2nd series H, 24 May 2023"
+ },
+ "PT-031410": {
+  "name": "Tagilde",
+  "kind": "parish",
+  "description": "Diário da República 287, 3rd series A, 12 December 2002"
  },
  "PT-110106": {
   "name": "Carnota",
