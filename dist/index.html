@@ -34,7 +34,7 @@ label{display:flex;gap:10px;align-items:center;margin-left:auto}input{accent-col
 #emojis button{background:var(--card);font-size:28px;padding:4px 8px}#emojis [aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}#tones{gap:7px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
 .cards li{background:var(--card);border-radius:12px;padding:12px 16px;font-size:25px;line-height:1.4}.cards small{display:block;font-size:15px;color:var(--soft)}
-#get{background:var(--card)}#get .cards li{background:var(--bg);font-size:16px;line-height:1.5}
+#next .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}#next .cards li{font-size:16px;line-height:1.5}#get{background:var(--card)}#get .cards li{background:var(--bg);font-size:16px;line-height:1.5}
 .get{background:var(--red);color:#fff;font-weight:700;margin:6px 0}
 pre{overflow-x:auto;background:var(--night);color:#f6f0df;border-radius:12px;padding:16px;font-size:15px}
 footer{color:var(--soft);font-size:15px}
@@ -82,6 +82,16 @@ footer{color:var(--soft);font-size:15px}
 <li><h3>Websites</h3>Copy the <code>web</code> folder to your site. Browsers fetch only what a page uses: about 80 KB for English text.</li></ul>
 <pre><code>&lt;link rel="stylesheet" href="web/flags-revamp.css"&gt;
 &lt;style&gt;body { font-family: "Flags Revamp", sans-serif }&lt;/style&gt;</code></pre></section>
+
+<section id="next"><h2>What comes next</h2>
+<p><span>These are plans, without dates yet.</span></p>
+<ul class="cards">
+<li><h3>A font for coding</h3>Every letter equally wide, with the flags and emojis built in.</li>
+<li><h3>More scripts</h3>Writing systems that are still missing, in an extra font.</li>
+<li><h3>The remaining flags</h3>More regions of the world and more of Portugal’s parishes.</li>
+<li><h3>Catalan and Basque lands</h3>Their towns, comarques and regions, and then the regions of France.</li>
+<li><h3>A timeline</h3>Scroll the map from today back to 1640, with the flags of each year.</li>
+<li><h3>Facts about each place</h3>Capital, population, area, history and what makes it special.</li></ul></section>
 
 <section><h2>Good to know</h2>
 <p><span>Others see the flags only if they have the font, or if your page or program brings it along. In a message, they see what their own device draws.</span></p>

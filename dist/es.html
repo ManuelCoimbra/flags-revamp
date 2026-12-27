@@ -35,7 +35,7 @@ label{display:flex;gap:10px;align-items:center;margin-left:auto}input{accent-col
 #emojis button{background:var(--card);font-size:28px;padding:4px 8px}#emojis [aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}#tones{gap:7px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
 .cards li{background:var(--card);border-radius:12px;padding:12px 16px;font-size:25px;line-height:1.4}.cards small{display:block;font-size:15px;color:var(--soft)}
-#get{background:var(--card)}#get .cards li{background:var(--bg);font-size:16px;line-height:1.5}
+#next .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}#next .cards li{font-size:16px;line-height:1.5}#get{background:var(--card)}#get .cards li{background:var(--bg);font-size:16px;line-height:1.5}
 .get{background:var(--red);color:#fff;font-weight:700;margin:6px 0}
 pre{overflow-x:auto;background:var(--night);color:#f6f0df;border-radius:12px;padding:16px;font-size:15px}
 footer{color:var(--soft);font-size:15px}
@@ -83,6 +83,16 @@ footer{color:var(--soft);font-size:15px}
 <li><h3>Sitios web</h3>Copia la carpeta <code>web</code> en tu sitio. El navegador solo descarga lo que usa la página: unos 80 KB para un texto en español.</li></ul>
 <pre><code>&lt;link rel="stylesheet" href="web/flags-revamp.css"&gt;
 &lt;style&gt;body { font-family: "Flags Revamp", sans-serif }&lt;/style&gt;</code></pre></section>
+
+<section id="next"><h2>Lo que viene después</h2>
+<p><span>Son planes, todavía sin fechas.</span></p>
+<ul class="cards">
+<li><h3>Un tipo de letra para programar</h3>Todas las letras con el mismo ancho, con las banderas y los emojis incluidos.</li>
+<li><h3>Más escrituras</h3>Los sistemas de escritura que aún faltan, en un tipo de letra aparte.</li>
+<li><h3>Las banderas que faltan</h3>Más regiones del mundo y más freguesías de Portugal.</li>
+<li><h3>Tierras catalanas y vascas</h3>Sus municipios, comarcas y regiones, y después las regiones de Francia.</li>
+<li><h3>Una línea del tiempo</h3>Recorre el mapa desde hoy hasta 1640, con las banderas de cada año.</li>
+<li><h3>Datos de cada lugar</h3>Capital, población, superficie, historia y lo que lo hace especial.</li></ul></section>
 
 <section><h2>Conviene saber</h2>
 <p><span>Los demás solo ven estas banderas si tienen el tipo de letra o si tu página o programa lo incluye. En un mensaje, ven lo que dibuja su propio dispositivo.</span></p>
