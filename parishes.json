@@ -359,10 +359,35 @@
   "kind": "parish",
   "description": "Diário da República 288, 3rd series A, 10 December 2004"
  },
+ "PT-030356": {
+  "name": "Tadim",
+  "kind": "parish",
+  "description": "Diário da República 266, 3rd series A, 17 November 2003"
+ },
+ "PT-030357": {
+  "name": "Tebosa",
+  "kind": "parish",
+  "description": "Diário da República 35, 2nd series H, 19 February 2007"
+ },
  "PT-030376": {
   "name": "Morreira e Trandeiras",
   "kind": "parish",
   "description": "Diário da República 221, 2nd series H, 11 November 2015"
+ },
+ "PT-030601": {
+  "name": "Antas",
+  "kind": "parish",
+  "description": "Diário da República 241, 3rd series A, 17 October 1997"
+ },
+ "PT-030608": {
+  "name": "Forjães",
+  "kind": "parish",
+  "description": "Diário da República 242, 3rd series A, 18 October 1997"
+ },
+ "PT-030610": {
+  "name": "Gemeses",
+  "kind": "parish",
+  "description": "Diário da República 143, 3rd series A, 24 June 1997"
  },
  "PT-110106": {
   "name": "Carnota",
@@ -1616,6 +1641,31 @@
   "kind": "parish",
   "description": "Diário República 43, 3rd series A, 20 February 2003"
  },
+ "PT-131316": {
+  "name": "Aguçadoura",
+  "kind": "parish",
+  "description": "Diário da República 288, 3rd series A, 10 December 2004"
+ },
+ "PT-131317": {
+  "name": "Amorim",
+  "kind": "parish",
+  "description": "Diário da República 120, 3rd series A, 24 May 2001"
+ },
+ "PT-131318": {
+  "name": "Argivai",
+  "kind": "parish",
+  "description": "Diário da República 88, 3rd series A, 6 May 2005"
+ },
+ "PT-131321": {
+  "name": "Navais",
+  "kind": "parish",
+  "description": "Diário da República 195, 3rd series A, 19 August 2004"
+ },
+ "PT-131323": {
+  "name": "Terroso",
+  "kind": "parish",
+  "description": "Diário da República 118, 3rd series A, 20 May 2004"
+ },
  "PT-131401": {
   "name": "Agrela",
   "kind": "parish",
@@ -1760,6 +1810,46 @@
   "name": "Bagunte, Ferreiró, Outeiro Maior e Parada",
   "kind": "parish",
   "description": "Diário da República 184, 2nd series H, 24 September 2018"
+ },
+ "PT-131638": {
+  "name": "Arcos",
+  "kind": "parish",
+  "description": "Diário da República 19, 3rd series A, 27 January 2005"
+ },
+ "PT-131639": {
+  "name": "Canidelo",
+  "kind": "parish",
+  "description": "Diário da República 104, 3rd series A, 6 May 2003"
+ },
+ "PT-131640": {
+  "name": "Fornelo",
+  "kind": "parish",
+  "description": "Diário da República 101, 3rd series A, 2 May 2000"
+ },
+ "PT-131641": {
+  "name": "Malta",
+  "kind": "parish",
+  "description": "Diário da República 198, 3rd series A, 27 August 1996"
+ },
+ "PT-131642": {
+  "name": "Retorta",
+  "kind": "parish",
+  "description": "Diário da República 282, 3rd series A, 7 December 1995"
+ },
+ "PT-131643": {
+  "name": "Rio Mau",
+  "kind": "parish",
+  "description": "Diário da República 8, 3rd series A, 10 January 2001"
+ },
+ "PT-131644": {
+  "name": "Tougues",
+  "kind": "parish",
+  "description": "Diário da República 98, 3rd series A, 27 April 2000"
+ },
+ "PT-131645": {
+  "name": "Vairão",
+  "kind": "parish",
+  "description": "Diário da República 159, 3rd series A, 12 July 2000"
  },
  "PT-131704": {
   "name": "Canidelo",
