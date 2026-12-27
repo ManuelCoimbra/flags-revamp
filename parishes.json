@@ -479,6 +479,103 @@
   "kind": "parish",
   "description": "Diário da República 174, 2nd series, 29 July 1994"
  },
+ "PT-030705": {
+  "name": "Armil",
+  "kind": "parish",
+  "description": "Diário da República 188, 3rd series A, 17 August 1998"
+ },
+ "PT-030708": {
+  "name": "Estorãos",
+  "kind": "parish",
+  "description": "Diário da República 63, 3rd series A, 16 March 1999"
+ },
+ "PT-030709": {
+  "name": "Fafe (parish)",
+  "kind": "parish",
+  "description": "Diário da República 169, 3rd series A, 24 July 1997"
+ },
+ "PT-030712": {
+  "name": "Fornelos",
+  "kind": "parish",
+  "description": "Diário da República 107, 3rd series A, 9 May 1997"
+ },
+ "PT-030714": {
+  "name": "Golães",
+  "kind": "parish",
+  "description": "Diário da República 47, 3rd series A, 7 March 2006"
+ },
+ "PT-030716": {
+  "name": "Medelo",
+  "kind": "parish",
+  "description": "Diário da República 303, 3rd series A, 31 December 1999"
+ },
+ "PT-030719": {
+  "name": "Paços",
+  "kind": "parish",
+  "description": "approved by the heraldry commission on 9 December 1999, not published in the Diário da República"
+ },
+ "PT-030722": {
+  "name": "Quinchães",
+  "kind": "parish",
+  "description": "Diário da República 116, 3rd series A, 20 May 2002"
+ },
+ "PT-030723": {
+  "name": "Regadas",
+  "kind": "parish",
+  "description": "Diário da República 118, 3rd series A, 21 June 2006"
+ },
+ "PT-030724": {
+  "name": "Revelhe",
+  "kind": "parish",
+  "description": "Diário da República 112, 3rd series A, 15 May 2003"
+ },
+ "PT-030725": {
+  "name": "Ribeiros",
+  "kind": "parish",
+  "description": "Diário da República 126, 3rd series A, 31 May 1999"
+ },
+ "PT-030726": {
+  "name": "Arões (Santa Cristina)",
+  "kind": "parish",
+  "description": "Diário da República 185, 3rd series A, 12 August 1997"
+ },
+ "PT-030728": {
+  "name": "São Gens",
+  "kind": "parish",
+  "description": "Diário da República 28, 3rd series A, 3 February 2000"
+ },
+ "PT-030729": {
+  "name": "Silvares (São Martinho)",
+  "kind": "parish",
+  "description": "Diário da República 121, 3rd series A, 25 May 1999"
+ },
+ "PT-030730": {
+  "name": "Arões (São Romão)",
+  "kind": "parish",
+  "description": "Diário da Republica 87, 2nd series H, 5 May 2010"
+ },
+ "PT-030733": {
+  "name": "Travassós",
+  "kind": "parish",
+  "description": "Diário da República 184, 3rd series A, 9 August 2001"
+ },
+ "PT-030736": {
+  "name": "Vinhós",
+  "kind": "parish",
+  "description": "Diário da República 205, 2nd series E, 24 October 2006"
+ },
+ "PT-030741": {
+  "name": "Cepães e Fareja",
+  "kind": "parish",
+  "description": "Diário da República 135, 2nd series H, 14 July 2015",
+  "official": "União de freguesias de Cepães e Fareja"
+ },
+ "PT-030743": {
+  "name": "Monte e Queimadela",
+  "kind": "parish",
+  "description": "Diário da República 163, 2nd series H, 21 August 2015",
+  "official": "União de freguesias de Monte e Queimadela"
+ },
  "PT-030801": {
   "name": "Aldão",
   "kind": "parish",
@@ -633,6 +730,101 @@
   "name": "Airão (Santa Maria)",
   "kind": "parish",
   "description": "Diário da República 289, 3rd series A, 14 December 1999"
+ },
+ "PT-030894": {
+  "name": "Calvos",
+  "kind": "parish",
+  "description": "Diário da República 117, 3rd series A, 21 June 2005"
+ },
+ "PT-030895": {
+  "name": "Conde",
+  "kind": "parish",
+  "description": "Diário da República 136, 3rd series A, 16 June 1998"
+ },
+ "PT-030896": {
+  "name": "Corvite",
+  "kind": "parish",
+  "description": "Diário da República 238, 2nd series H, 10 December 2008"
+ },
+ "PT-030897": {
+  "name": "Gandarela",
+  "kind": "parish",
+  "description": "Diário da República 159, 3rd series A, 19 August 2005"
+ },
+ "PT-0308FB": {
+  "name": "São Faustino",
+  "kind": "parish",
+  "description": "Diário da República 13, 3rd series A, 18 January 2006"
+ },
+ "PT-0308FC": {
+  "name": "Serzedo",
+  "kind": "parish",
+  "description": "Diário da República 98, 3rd series A, 27 April 2000"
+ },
+ "PT-0308FD": {
+  "name": "Tabuadelo",
+  "kind": "parish",
+  "description": "Diário da República 138, 3rd series A, 14 June 2004"
+ },
+ "PT-0308FE": {
+  "name": "Vermil",
+  "kind": "parish",
+  "description": "Diário da República 41, 3rd series A, 27 February 2006"
+ },
+ "PT-031001": {
+  "name": "Balança",
+  "kind": "parish",
+  "description": "Diário da República 105, 3rd series A, 7 May 2003"
+ },
+ "PT-031003": {
+  "name": "Campo do Gerês",
+  "kind": "parish",
+  "description": "Diário da República 148, 3rd series A, 3 August 2005"
+ },
+ "PT-031004": {
+  "name": "Carvalheira",
+  "kind": "parish",
+  "description": "Diário da República 128, 3rd series A, 6 July 2005"
+ },
+ "PT-031008": {
+  "name": "Covide",
+  "kind": "parish",
+  "description": "Diário da República 201, 2nd series E, 18 October 2006"
+ },
+ "PT-031009": {
+  "name": "Gondoriz",
+  "kind": "parish",
+  "description": "Diário da República 135, 3rd series A, 9 June 2004"
+ },
+ "PT-031010": {
+  "name": "Moimenta",
+  "kind": "parish",
+  "description": "Diário da República 281, 3rd series A, 5 December 2002"
+ },
+ "PT-031012": {
+  "name": "Ribeira",
+  "kind": "parish",
+  "description": "Diário da República 12, 2nd series H, 19 January 2009"
+ },
+ "PT-031013": {
+  "name": "Rio Caldo",
+  "kind": "parish",
+  "description": "Diário da República 146, 3rd series A, 1 August 2005"
+ },
+ "PT-031014": {
+  "name": "Souto",
+  "kind": "parish",
+  "description": "Diário da República 13, 3rd series A, 16 January 2004"
+ },
+ "PT-031015": {
+  "name": "Valdosende",
+  "kind": "parish",
+  "description": "Diário da República 43, 3rd series A, 20 February 2003"
+ },
+ "PT-031017": {
+  "name": "Vilar da Veiga",
+  "kind": "parish",
+  "description": "Diário da República 186, 3rd series A, 13 August 1998"
  },
  "PT-110106": {
   "name": "Carnota",
@@ -2149,7 +2341,7 @@
  "PT-131741": {
   "name": "Santa Marinha",
   "kind": "parish",
-  "description": "approved by the heraldry commission on 22 July 2004, never published in the Diário da República"
+  "description": "approved by the heraldry commission on 22 July 2004, not published in the Diário da República"
  },
  "PT-131742": {
   "name": "São Pedro da Afurada",
