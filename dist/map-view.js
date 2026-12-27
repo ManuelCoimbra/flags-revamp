@@ -847,10 +847,10 @@ function rollTo([lon, lat], size = ball.size) {
   const step = now => { const s = still.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 500)), e = 1 - (1 - s) ** 3; ball.lon = was[0] + by * e; ball.lat = was[1] + (Math.max(-85, Math.min(85, lat)) - was[1]) * e; ball.size = was[2] + (size - was[2]) * e; stirred = now; show(); if (s < 1) flight = requestAnimationFrame(step) };
   flight = requestAnimationFrame(step);
 }
-const SIZES = [.700, 5], swell = v => Math.min(SIZES[1], Math.max(SIZES[0], v));
+const SIZES = [.600, 10], swell = v => Math.min(SIZES[1], Math.max(SIZES[0], v));
 
 // ---- Moving
-const limits = () => [home.k * .8, Math.max(home.k * 40, 6)];
+const limits = () => [home.k * .6, Math.max(home.k * 120, 20)];
 const keep = v => {
   const [lo, hi] = limits(), k = Math.min(hi, Math.max(lo, v.k)), b = home.reach, f = k / v.k;
   v = {x: width / 2 - (width / 2 - v.x) * f, y: height / 2 - (height / 2 - v.y) * f};
