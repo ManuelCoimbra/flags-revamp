@@ -5,7 +5,11 @@
 **The whole world in a font.**<br>
 2,693 flags · every emoji in every skin tone · text in more than 25 scripts
 
-<img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag">
+### 🌐 [Open the website](https://manuelcoimbra.github.io/flags-revamp/)
+
+<a href="https://manuelcoimbra.github.io/flags-revamp/dist/map.html"><img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag"></a>
+
+[Website](https://manuelcoimbra.github.io/flags-revamp/) · [Find and copy](https://manuelcoimbra.github.io/flags-revamp/dist/picker.html) · [Flag map](https://manuelcoimbra.github.io/flags-revamp/dist/map.html) · [Test your device](https://manuelcoimbra.github.io/flags-revamp/dist/test.html)
 
 [Install](#install) · [On a website](#use-it-on-a-website) · [The flag map](#the-flag-map) · [What is in it](#what-is-in-it) · [How it is made](BUILDING.md)
 
