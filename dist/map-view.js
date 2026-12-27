@@ -283,6 +283,11 @@ function designOf(code) {
     const [W, H] = [d.W, d.H], x0 = -W, x1 = 2 * W, band = (a, b) => [x0, a(x0), x1, a(x1), x1, b(x1), x0, b(x0)], line = (x, y) => v => y + (v - x) * m, m = -H * .755 / W * .997;
     d.cloth = [[d.cloth[0][0], [x0, -2 * H, x1, -2 * H, x1, 3 * H, x0, 3 * H]], [d.cloth[1][0], band(line(0, .750 * H, m), line(73, H, m))], [d.cloth[2][0], band(line(0, .800 * H, m), line(0, H, m))]];
   }
+  if (code === "NA") {  // the same for Namibia
+    const [W, H] = [d.W, d.H], x0 = -W, x1 = 2 * W, m = -702 / 1053, line = (x, y) => v => y + (v - x) * m;
+    const half = (a, y) => [x0, a(x0), x1, a(x1), x1, y, x0, y], band = (a, b) => [x0, a(x0), x1, a(x1), x1, b(x1), x0, b(x0)];
+    d.cloth = [[d.cloth[0][0], [x0, -4 * H, x1, -4 * H, x1, 5 * H, x0, 5 * H]], [d.cloth[1][0], half(line(1053, 0), -4 * H)], [d.cloth[2][0], half(line(266, H), 5 * H)], [d.cloth[3][0], band(line(1121, 0), line(197, H))]];
+  }
   if (code === "GE") d.charges = [];  // a long low land has no room for the four small crosses
   if (code === "IT-88") d.cross = true;  // between four heads
   if (code === "IT-42" || code === "CH-VD") { d.main = 0; d.cross = false }
@@ -366,7 +371,9 @@ const BALL = new Set(["US"]);
 // A round emblem that is made small enough to lie whole within the land: Kyrgyzstan's sun
 const WHOLE = new Set(["KG"]);
 // A flag kept in its own shape in the middle of the land, its diagonal going on to the borders: DR Congo
-const THROUGH = new Set(["CD"]);
+const THROUGH = new Set(["CD", "NA"]);
+// The hoist starts at the west coast half way up, not at the westmost tip of the land, so its triangle is in sight: South Africa
+const HOIST = new Set(["ZA"]);
 function lay(land, angle, cut) {
   if (land.laid?.cut === cut && land.laid.angle === angle) return land.laid;
   const b = cut || land.box, mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], {project} = sight, [lon, lat] = project.back?.(mid) || [0, 90], round = Math.abs(lat) < 78 && (land.bent || project.flat), sin = Math.sin(lat * RAD), cos = Math.cos(lat * RAD);
@@ -564,6 +571,11 @@ function wear(p, s) {
       const k = Math.min(w / W, h / H) * .920;  // the true shape of the flag, so the star is in its corner and not stretched away
       fx = v => cx + (v - W / 2) * k; fy = v => cy + (v - H / 2) * k; u = k;
     }
+    if (HOIST.has(p.code)) {
+      const west = g.west ??= (() => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); let i = 0; while (i < 60 && !g.inside(x0 + w * (i + .5) / 60, y0 + h * .550)) i++; ctx.restore(); return i < 60 ? x0 + w * i / 60 : x0 })();
+      const tall = sy, wide = (x1 - west) / W;
+      fx = v => v < 1.500 ? Math.min(g.box[0], x0) : west + v * wide; fy = v => y0 + v * tall; u = Math.sqrt(wide * tall);
+    }
     if (main) {  // the main charge in its place, or a little beside it if most of it would lie in the sea
       const mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, mw = (main[2] - main[0]) * u / 2, mh = (main[3] - main[1]) * u / 2;
       g.seat ||= SEAT[p.code] && !seen ? [x0 + w * SEAT[p.code], fy(my)] : (() => {
@@ -589,7 +601,7 @@ function wear(p, s) {
         rigid = [mx, my, at0, at1, share];
       }
     }
-    if (cut && !THROUGH.has(p.code)) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
+    if (cut && !THROUGH.has(p.code) && !HOIST.has(p.code)) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
     ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
     for (const [colour, path] of g.cloth ||= clothOf(d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
     if (loose && !g.moves && (d.jack || d.charges.length < 7) && across(land.box) > 22) g.moves = settle(d, g, fx, fy, u);
