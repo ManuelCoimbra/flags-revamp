@@ -1,0 +1,26 @@
+Where the borders of the map come from. All were simplified, and some joined or cut.
+
+| File | From | Licence |
+| --- | --- | --- |
+| `AO-past.js` | [geoBoundaries](https://www.geoboundaries.org/) AGO ADM2 (2006), and ADM3 (2014, Instituto Nacional de Estatística) for the communes of Nsosso, Massangano and Viana | Public domain; CC BY 3.0 |
+| `CV-past.js`, `GW-past.js`, `ST-past.js` | geoBoundaries CPV ADM1, GNB ADM2, STP ADM2 (2017), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| `MO-past.js` | © OpenStreetMap contributors, December 2026 | ODbL 1.0 |
+| `MZ-past.js` | geoBoundaries MOZ ADM2 (2019), Instituto Nacional de Estatística, OCHA ROSEA | CC BY 3.0 IGO |
+| `TL-past.js` | geoBoundaries TLS ADM2 (2020), WHO, OCHA ROAP; the posts of Dili joined | CC BY 3.0 IGO |
+| `IN-past.js` | geoBoundaries IND ADM1 (2011), DataMeet India community: the state of Goa and the districts of Daman and Diu | CC BY 2.5 IN |
+| `BH.js`, `BW.js`, `CD.js`, `CV.js`, `CY.js`, `EE.js`, `FI.js`, `GH.js`, `GQ.js`, `GT.js`, `GW.js`, `IR.js`, `IS.js`, `KH.js`, `KI.js`, `KN.js`, `LA.js`, `LK.js`, `LU.js`, `MA.js`, `MU.js`, `MV.js`, `MW.js`, `PL.js`, `RS.js`, `SO.js`, `TH.js`, `TJ.js`, `TN.js`, `TV.js`, `TW.js`, `UG.js`, `YE.js` | geoBoundaries ADM1, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL 1.0 |
+| `AF.js`, `BD.js`, `BI.js`, `DO.js`, `KE.js`, `LB.js`, `LC.js`, `PK.js`, `SB.js`, `TM.js`, `VN.js` | geoBoundaries ADM1, after Wikimedia Commons, Natural Earth (`DO`, `SB`) and RCMRD (`KE`); the 5 provinces of Burundi (2025) and the 34 of Vietnam (2025) are joined from the older ones | Public domain, CC0 |
+| `BS.js`, `CI.js`, `CZ.js`, `LV.js`, `QA.js`, `SC.js`, `TD.js`, `TZ.js` | geoBoundaries ADM1: Haiti GeoPortal; World Bank and OCHA Côte d’Ivoire; Czech Office for Surveying; Geoportal of Latvia; Qatar Open Data Portal; Simple Maps; UNHCR; Tanzania National Bureau of Statistics | CC BY 4.0 |
+| `GN.js`, `LR.js`, `MD.js`, `NP.js`, `PG.js`, `ZA.js` | geoBoundaries ADM1: World Food Programme and OCHA ROWCA; UNMIL and OCHA ROWCA; UNHCR and OCHA FISS; Survey Department of Nepal; National Statistics Office of Papua New Guinea and OCHA ROAP; Municipal Demarcation Board and OCHA ROSEA | CC BY 3.0 IGO |
+| `GL.js` | geoBoundaries GRL ADM1 (2020), after Wikipedia | CC BY-SA 3.0 |
+| `AO.js`, `BF.js`, `CG.js`, `DZ.js`, `ET.js`, `MG.js`, `ML.js`, `MM.js`, `MR.js`, `MZ.js`, `NA.js`, `OM.js`, `PA.js`, `PH.js`, `SD.js`, `ST.js`, `TL.js`, `TT.js` | © OpenStreetMap contributors, December 2026, by way of the [country files of OpenStreetMap France](https://download.openstreetmap.fr/extracts/). The 17 regions of Burkina Faso (2025) are joined from its provinces; Darién in `PA` is Natural Earth's | ODbL 1.0 |
+| `KZ.js`, `ME.js`, `SI.js`, `SL.js`, `XK.js` | geoBoundaries ADM1 (`SI`: ADM2; `SL`: Government of Sierra Leone, OCHA ROWCA, CC BY 3.0 IGO), © OpenStreetMap contributors; the regions made since 2017 are from OpenStreetMap, December 2026 | ODbL 1.0 |
+| `ID.js` | geoBoundaries IDN ADM1 (2017), © OpenStreetMap contributors; the six provinces of Papua (2022) are joined from ADM2 (2020), Badan Pusat Statistik, WFP | ODbL 1.0; CC BY 3.0 IGO |
+| `AZ.js` | geoBoundaries AZE ADM2 (2020), after Wikipedia | CC BY-SA 3.0 |
+| `GR.js`, `MK.js` | geoBoundaries ADM2 (2016), EuroGeographics; the five old municipalities of Kičevo are joined | CC BY 4.0 |
+| `PS.js` | geoBoundaries PSE ADM2 (2017), Open Data Watch | CC BY 4.0 |
+| `KP.js` | geoBoundaries PRK ADM1 (2018), World Food Programme, OCHA ROAP; Rason is Natural Earth's | CC BY 3.0 IGO |
+| `LY.js` | geoBoundaries LBY ADM1, after Natural Earth | Public domain |
+| `places.js` | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
+
+Without a line here: Natural Earth, public domain.

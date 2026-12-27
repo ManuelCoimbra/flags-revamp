@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="eu">
+<!-- Written by translate.py --><head><meta charset="utf-8">
+<title>Flags Revamp gailu honetan probatzea</title>
+<meta name="claude:search" content="Test page for the Flags Revamp font. Each row shows how a sample of flags, emojis or text should look above what this device draws, and says whether they match. It ends with a short report to copy. Yellow header, plain rows. Also a font check, emoji support test.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<style>
+/* The installed fonts, by both kinds of name that systems use */
+@font-face{font-family:"Installed";src:local("Flags Revamp"),local("FlagsRevamp")}
+@font-face{font-family:"Installed";font-weight:700;src:local("Flags Revamp Bold"),local("FlagsRevamp-Bold")}
+@font-face{font-family:"Installed";font-style:italic;src:local("Flags Revamp Italic"),local("FlagsRevamp-Italic")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#635c49,#b8af97);--card:light-dark(#efe9d8,#2c281d);--good:light-dark(#17692f,#7fdc98);--bad:light-dark(#b3161b,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* For browsers before Chrome 123, such as Huawei's own */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#635c49;--card:#efe9d8;--good:#17692f;--bad:#b3161b}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--good:#7fdc98;--bad:#ff9a8f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--good:#7fdc98;--bad:#ff9a8f}}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-x:clip}
+header{background:#ffcb1f;color:#1d1a12;padding-block:20px}
+header,main{padding-inline:max(4vw,16px)}header>*,main>*{max-width:900px;margin-inline:auto}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin-block:0 8px}h2{font-size:26px;margin-block:36px 4px}p{margin-block:0 12px}
+article{background:var(--card);border-radius:14px;padding:14px 16px;margin-block:12px}
+h3{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:18px;margin:0 0 8px}h3 b{margin-left:auto}.good{color:var(--good)}.bad{color:var(--bad)}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft)}img{display:block;width:100%;max-width:640px;height:auto;background:#fff;border-radius:6px}
+small{font-size:15px}
+textarea{width:100%;height:190px;font:15px/1.5 ui-monospace,monospace;padding:12px;border-radius:10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:#d8262c;color:#fff;cursor:pointer;margin-block:8px 40px}
+:focus-visible{outline:3px solid #d8262c;outline-offset:2px}
+.languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
+.languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}.languages summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.languages div{position:absolute;z-index:5;top:48px;right:0;min-width:100%;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 24px #0005}
+.languages a{color:inherit;text-decoration:none;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:7px;display:flex;align-items:center;gap:8px}
+.languages a span{width:28px;text-align:center}.languages a:hover{background:#ffe9a3}.languages [aria-current]{font-weight:700}
+header .languages{margin:0 auto 14px max(0px,50% - 450px)}.languages div{right:auto;left:0}
+</style></head><body>
+<header><!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span><span>Euskara</span></summary><div><a href="test.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="test-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="test-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="test-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="test-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="test-eu.html" hreflang="eu" lang="eu" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --><h1>Gailu honetan funtzionatzen du?</h1><p id="sum" role="status">Laginak marrazten…</p></header>
+<main><h2>Webgune honetatik</h2><p>Nabigatzaileak letra-tipoa deskargatzen du. Edozein mugikor edo ordenagailutan funtzionatu beharko luke.</p><div id="web"></div>
+<h2>Gailu honetan instalatuta</h2><p id="note"></p><div id="local"></div>
+<h2>Zure programetan</h2><p>Letra-tipoa instalatuta dagoela, aukeratu Flags Revamp Word bezalako programa batean, itsatsi lerro hau eta alderatu goiko irudiekin:</p>
+<article style="font-family:'Flags Revamp';font-size:26px;overflow-wrap:anywhere">🇬🇹 🏴󠁵󠁳󠁯󠁨󠁿 😀 👍🏽 👩🏻‍❤️‍👨🏿 👩‍🚀 São Tomé</article>
+<h2>Txostena</h2><p>Kopiatu hau eta bidali gaizki ikusi duzun guztiarekin batera.</p>
+<textarea id="report" readonly aria-label="Txostena"></textarea><button id="copy">Kopiatu txostena</button>
+</main>
+<script src="test.js"></script>
+<script>
+{
+const TEXTS = {"Country flags": "Herrialdeen banderak", "Regions": "Eskualdeak", "Special flags": "Bandera bereziak", "Emojis": "Emojiak", "Skin tones": "Azal-tonuak", "Couples in two tones": "Bi tonuko bikoteak", "Joined emojis": "Emoji konbinatuak", "Signs": "Zeinuak", "Regular": "Arrunta", "Bold": "Lodia", "Italic": "Etzana", "Other scripts": "Beste idazkera batzuk", "Letters instead of flags mean that the font is not used.": "Banderen ordez letrak: letra-tipoa ez da erabiltzen ari.", "Black flags mean that this program does not join tag characters.": "Bandera beltzak: programa honek ez ditu etiketa-karaktereak elkartzen.", "Two pictures instead of one mean that joining does not work.": "Irudi baten ordez bi: konbinazioak ez du funtzionatzen.", "Another style means that this program prefers its own emojis.": "Beste estilo bat: programa honek bere emojiak nahiago ditu.", "Coloured squares mean that tones are not joined.": "Koloretako karratuak: tonuak ez dira konbinatzen.", "All yellow is expected in older programs.": "Dena horiz agertzea normala da programa zaharretan.", "Plain digits must stay text.": "Zifra soilek testu izaten jarraitu behar dute."};
+for (const s of SAMPLES) [s.name, s.hint] = [TEXTS[s.name], TEXTS[s.hint] || ""];
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), BLOCK = 8, LIMIT = 48;
+const pixels = (picture, w, h) => {
+  const c = document.createElement("canvas"); [c.width, c.height] = [w, h];
+  const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(picture, 0, 0, w, h);
+  return x.getImageData(0, 0, w, h).data;
+};
+// The largest difference between two pictures, in blocks of pixels, so that smoother or bolder edges do not count
+const differ = (a, b, w, h) => {
+  let most = 0;
+  for (let y = 0; y + BLOCK <= h; y += BLOCK) for (let x = 0; x + BLOCK <= w; x += BLOCK) for (let k = 0; k < 3; k++) {
+    let sum = 0;
+    for (let j = 0; j < BLOCK; j++) for (let i = 0; i < BLOCK; i++) { const p = ((y + j) * w + x + i) * 4 + k; sum += a[p] - b[p] }
+    most = Math.max(most, Math.abs(sum) / BLOCK ** 2);
+  }
+  return Math.round(most);
+};
+const draw = async (sample, family) => {
+  const c = document.createElement("canvas"), x = c.getContext("2d"), font = `${sample.style} ${SIZE * 2}px ${family}`;
+  [c.width, c.height] = [WIDTH * 2, HEIGHT * 2];
+  // Text on the page fetches only the files that it needs; fonts.load() would fetch each file that has a space
+  const text = document.createElement("span"); text.style.cssText = `font:${font};position:absolute;visibility:hidden;white-space:nowrap;left:0`;
+  text.textContent = sample.text; document.body.append(text); text.getBoundingClientRect();
+  await document.fonts.ready; text.remove();
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#000"; x.font = font; x.fillText(sample.text, 8, HEIGHT * 1.4);
+  return c;
+};
+const run = async (place, family) => {
+  const results = [];
+  for (const sample of SAMPLES) {
+    const picture = new Image(); picture.src = sample.picture; picture.alt = `${sample.name}, izan behar duen bezala`; await picture.decode();
+    const drawn = await draw(sample, family), w = WIDTH, h = HEIGHT;
+    const value = differ(pixels(picture, w, h), pixels(drawn, w, h), w, h), good = value <= LIMIT;
+    const row = document.createElement("article");
+    row.innerHTML = `<h3>${sample.name}<b class="${good ? "good" : "bad"}">${good ? "Berdina" : "Desberdina"}</b></h3><figure><figcaption>Izan behar du</figcaption></figure><figure><figcaption>Gailu hau</figcaption></figure>${good ? "" : `<small>${sample.hint}</small>`}`;
+    // As a picture, too: browsers shrink a canvas more roughly, which would look like a difference
+    const shown = new Image(); shown.src = drawn.toDataURL(); shown.alt = `${sample.name}, gailu honek marrazten duen bezala`; await shown.decode();
+    const [a, b] = row.querySelectorAll("figure"); a.append(picture); b.append(shown);
+    $(place).append(row);
+    results.push([sample.name, value, good]);
+  }
+  return results;
+};
+const tell = (title, r) => `${title}: ${r.filter(x => x[2]).length} of ${r.length} match\n` + r.filter(x => !x[2]).map(x => `  different: ${x[0]} (${x[1]})\n`).join("");
+(async () => {
+  const lines = [navigator.userAgent, `Screen ${screen.width}x${screen.height}, ${devicePixelRatio}x`];
+  const web = await run("web", '"Flags Revamp"');
+  // With a font that is not there, a browser reports an error for local()
+  const there = await document.fonts.load(`${SIZE}px Installed`, "A").then(f => f.length > 0 && f.every(x => x.status === "loaded"), () => false);
+  $("note").textContent = there ? "Letra-tipoa hemen instalatuta dago, eta lerro hauek erabiltzen dute. Askok itxura desberdina badute, bertsio zaharrago bat egon daiteke instalatuta: kendu hori lehenik."
+    : "Letra-tipoa ez dago hemen instalatuta, edo nabigatzaileak ezkutatzen du. Ordenagailu batean, instalatu FlagsRevamp.ttf, berrabiarazi nabigatzailea eta ireki orri hau berriro.";
+  const own = there ? await run("local", "Installed") : null, wrong = [...web, ...own || []].filter(r => !r[2]).length;
+  $("sum").textContent = (wrong ? `Hemen, ${web.length + (own?.length || 0)} laginetatik ${wrong} ${wrong === 1 ? "desberdina da" : "desberdinak dira"}.` : `${web.length + (own?.length || 0)} laginak berdinak dira.`) + (there ? "" : " Letra-tipoa ez dago instalatuta.");
+  $("report").value = [...lines, tell("Website", web) + (own ? tell("Installed", own) : "Installed: not found\n")].join("\n");
+  document.documentElement.dataset.done = wrong;
+})().catch(e => { $("sum").textContent = "Proba gelditu egin da: " + e.message; $("report").value = navigator.userAgent + "\n" + e.stack; });
+$("copy").onclick = async () => {
+  let done = false;
+  try { await navigator.clipboard.writeText($("report").value); done = true } catch { $("report").select(); try { done = document.execCommand("copy") } catch {} }
+  $("copy").textContent = done ? "Kopiatuta" : "Hautatu goiko testua eta kopiatu";
+};
+}
+</script><script>
+addEventListener("click", e => { const d = document.querySelector(".languages"); if (!d.contains(e.target)) d.open = false });
+addEventListener("keydown", e => { const d = document.querySelector(".languages"); if (e.key === "Escape" && d.open) { d.open = false; d.firstChild.focus() } });
+</script>
+</body></html>

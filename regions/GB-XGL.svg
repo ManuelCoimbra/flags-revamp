@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="774" height="432">
+<rect width="774" height="432" fill="#E0041D"/>
+<polyline id="chevron" points="-10,250 394,35 784,243" fill="none" stroke="#ffffff" stroke-width="38"/>
+<use xlink:href="#chevron" x="-1" y="86"/>
+<use xlink:href="#chevron" x="-1" y="171"/>
+</svg>

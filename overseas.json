@@ -1,0 +1,968 @@
+{
+ "AO-TRJA": {
+  "name": "31 de Janeiro",
+  "today": "Nsosso",
+  "kind": "village",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-GABE": {
+  "name": "Gabela",
+  "today": "Gabela",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-AMBZ": {
+  "name": "Ambriz",
+  "today": "Ambriz",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-AMBT": {
+  "name": "Ambrizete",
+  "today": "N'Zeto",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-NCAI": {
+  "name": "Nova Caipemba",
+  "today": "Nova Caipemba",
+  "kind": "village",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-BEMB": {
+  "name": "Bembe",
+  "today": "Bembe",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-BENG": {
+  "name": "Benguela",
+  "today": "Benguela",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 24, 1st series, 1st supplement, 17 June 1954"
+ },
+ "AO-RWIL": {
+  "name": "Robert Williams",
+  "today": "Caála",
+  "kind": "city",
+  "description": "Diário do Governo 251, 1st series, 26 October 1973"
+ },
+ "AO-CABI": {
+  "name": "Cabinda",
+  "today": "Cabinda",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-CACU": {
+  "name": "Cacuaco",
+  "today": "Cacuaco",
+  "kind": "town",
+  "description": "Diário do Governo 245 and 279, 1st series, 22 October and 2 December 1970"
+ },
+ "AO-DOND": {
+  "name": "Dondo",
+  "today": "Dondo",
+  "kind": "town",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-SALA": {
+  "name": "Salazar",
+  "today": "N'dalatando",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-CHIN": {
+  "name": "Chinguar",
+  "today": "Chinguar",
+  "kind": "town",
+  "description": "Diário do Governo 31, 1st series, 6 February 1959"
+ },
+ "AO-CUBA": {
+  "name": "Cubal",
+  "today": "Cubal",
+  "kind": "city",
+  "description": "Diário do Governo 96, 1st series, 22 April 1968"
+ },
+ "AO-CUIM": {
+  "name": "Cuimba",
+  "today": "Cuimba",
+  "kind": "village",
+  "description": "A later change of which no official text was found; the version before it: Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-DAMB": {
+  "name": "Damba",
+  "today": "Damba",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-CAXI": {
+  "name": "Caxito",
+  "today": "Caxito",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-QUIT": {
+  "name": "Quitexe",
+  "today": "Quitexe",
+  "kind": "village",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-QUIB": {
+  "name": "Quibaxe",
+  "today": "Quibaxe",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-MMAC": {
+  "name": "Mariano Machado",
+  "today": "Ganda",
+  "kind": "city",
+  "description": "Diário do Governo 177, 1st series, 30 July 1969"
+ },
+ "AO-GMAC": {
+  "name": "General Machado",
+  "today": "Camacupa",
+  "kind": "city",
+  "description": "Diário do Governo 122, 1st series, 23 May 1969"
+ },
+ "AO-NLIS": {
+  "name": "Nova Lisboa",
+  "today": "Huambo",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 23, 1st series, 2nd supplement, 12 June 1954"
+ },
+ "AO-CATE": {
+  "name": "Catete",
+  "today": "Catete",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-JAMB": {
+  "name": "Jamba",
+  "today": "Jamba",
+  "kind": "town",
+  "description": "Diário do Governo 159, 1st series, 10 July 1974"
+ },
+ "AO-LOBI": {
+  "name": "Lobito",
+  "today": "Lobito",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 34, 1st series, 3rd supplement, 18 June 1954"
+ },
+ "AO-LUAN": {
+  "name": "Luanda",
+  "today": "Luanda",
+  "kind": "city",
+  "description": "Diário do Governo 230, 1st series, 30 September 1964"
+ },
+ "AO-SABA": {
+  "name": "Sá da Bandeira",
+  "today": "Lubango",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 24, 1st series, 4th supplement, 19 June 1954"
+ },
+ "AO-SCRU": {
+  "name": "Santa Cruz",
+  "today": "Milunga",
+  "kind": "village",
+  "description": "A later change of which no official text was found; the version before it: Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-MASS": {
+  "name": "Massangano",
+  "today": "Massangano",
+  "kind": "town",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-GFRE": {
+  "name": "General Freire",
+  "today": "Muxaluando",
+  "kind": "town",
+  "description": "Diário do Governo, 1st series, 15 November 1962"
+ },
+ "AO-NEGA": {
+  "name": "Negage",
+  "today": "Negage",
+  "kind": "city",
+  "description": "Diário do Governo 206, 1st series, 5 September 1970"
+ },
+ "AO-NOQU": {
+  "name": "Noqui",
+  "today": "Noqui",
+  "kind": "town",
+  "description": "A later change of which no official text was found; the version before it: Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-NRED": {
+  "name": "Novo Redondo",
+  "today": "Sumbe",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-SPOM": {
+  "name": "Sanza Pombo",
+  "today": "Sanza Pombo",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-SONG": {
+  "name": "Songo",
+  "today": "Songo",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-TOMB": {
+  "name": "Tomboco",
+  "today": "Tomboco",
+  "kind": "town",
+  "description": "Diário do Governo 61, 1st series, 13 March 1970"
+ },
+ "AO-CARM": {
+  "name": "Carmona",
+  "today": "Uíge",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-VIAN": {
+  "name": "Viana",
+  "today": "Viana",
+  "kind": "town",
+  "description": "Diário do Governo 284, 1st series, 7 December 1967"
+ },
+ "AO-MZOM": {
+  "name": "Maquela do Zombo",
+  "today": "Maquela do Zombo",
+  "kind": "town",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-MUXI": {
+  "name": "Muxima",
+  "today": "Muxima",
+  "kind": "town",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-QUIM": {
+  "name": "Quimbele",
+  "today": "Quimbele",
+  "kind": "village",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-MUCA": {
+  "name": "Mucaba",
+  "today": "Mucaba",
+  "kind": "village",
+  "description": "A later change of which no official text was found; the version before it: Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-SCOM": {
+  "name": "Santa Comba",
+  "today": "Waku-Kungo",
+  "kind": "city",
+  "description": "Diário do Governo 208, 1st series, 8 September 1970"
+ },
+ "AO-SAZA": {
+  "name": "Santo António do Zaire",
+  "today": "Soyo",
+  "kind": "town",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-SSAL": {
+  "name": "São Salvador do Congo",
+  "today": "M'banza-Kongo",
+  "kind": "city",
+  "description": "Diário do Governo 58, 1st series, 15 March 1962"
+ },
+ "AO-SPOR": {
+  "name": "Silva Porto",
+  "today": "Cuíto",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 23, 1st series, 1st supplement, 11 June 1954"
+ },
+ "CV-SREI": {
+  "name": "Sal-Rei",
+  "today": "Sal-Rei",
+  "kind": "town",
+  "description": "Diário do Governo 144, 1st series, 1 July 1955"
+ },
+ "CV-NSIN": {
+  "name": "Nova Sintra",
+  "today": "Nova Sintra",
+  "kind": "town",
+  "description": "Boletim Oficial de Cabo Verde, 1st series, 13th supplement, 28 May 1955"
+ },
+ "CV-SFIL": {
+  "name": "São Filipe",
+  "today": "São Filipe",
+  "kind": "city",
+  "description": "Boletim Oficial de Cabo Verde, 1st series, 14th supplement, 24 May 1955"
+ },
+ "CV-MAIO": {
+  "name": "Vila do Maio",
+  "today": "Porto Inglês",
+  "kind": "town",
+  "description": "Diário do Governo 144, 1st series, 1 July 1955"
+ },
+ "CV-POMB": {
+  "name": "Vila das Pombas",
+  "today": "Pombas",
+  "kind": "town",
+  "description": "Diário do Governo 144, 1st series, 1 July 1955"
+ },
+ "CV-PNOV": {
+  "name": "Porto Novo",
+  "today": "Porto Novo",
+  "kind": "town",
+  "description": "Boletim Oficial de Cabo Verde, 1st series, 2nd supplement, 2 September 1966"
+ },
+ "CV-PRAI": {
+  "name": "Praia",
+  "today": "Praia",
+  "kind": "city",
+  "description": "A published description that names no official gazette"
+ },
+ "CV-VMAR": {
+  "name": "Vila Maria Pia",
+  "today": "Ponta do Sol",
+  "kind": "town",
+  "description": "Boletim Oficial de Cabo Verde, 1st series, 12th supplement, 22 May 1955"
+ },
+ "CV-SMAR": {
+  "name": "Santa Maria",
+  "today": "Santa Maria",
+  "kind": "town",
+  "description": "Diário do Governo 144, 1st series, 1 July 1955"
+ },
+ "CV-ASSO": {
+  "name": "Assomada",
+  "today": "Assomada",
+  "kind": "town",
+  "description": "A published description that names no official gazette"
+ },
+ "CV-RBRA": {
+  "name": "Ribeira Brava",
+  "today": "Ribeira Brava",
+  "kind": "town",
+  "description": "Boletim Oficial de Cabo Verde 20, 1st series, 11th supplement, 19 May 1955"
+ },
+ "CV-MIND": {
+  "name": "Mindelo",
+  "today": "Mindelo",
+  "kind": "city",
+  "description": "A published description that names no official gazette"
+ },
+ "CV-TARR": {
+  "name": "Tarrafal",
+  "today": "Tarrafal",
+  "kind": "town",
+  "description": "Diário do Governo 144, 1st series, 1 July 1955"
+ },
+ "GW-BAFA": {
+  "name": "Bafatá",
+  "today": "Bafatá",
+  "kind": "town",
+  "description": "A published description that names no official gazette"
+ },
+ "GW-BISS": {
+  "name": "Bissau",
+  "today": "Bissau",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "GW-BSRA": {
+  "name": "Bissorã",
+  "today": "Bissorã",
+  "kind": "town",
+  "description": "Boletim Oficial da Guiné 5, 1st series, 3 February 1968"
+ },
+ "GW-BOLA": {
+  "name": "Bolama",
+  "today": "Bolama",
+  "kind": "city",
+  "description": "Boletim Oficial da Guiné, 1st series, 3rd supplement, 6 May 1955"
+ },
+ "GW-TPIN": {
+  "name": "Teixeira Pinto",
+  "today": "Canchungo",
+  "kind": "town",
+  "description": "Boletim Oficial da Guiné 5, 1st series, 3 February 1968"
+ },
+ "GW-CATI": {
+  "name": "Catió",
+  "today": "Catió",
+  "kind": "town",
+  "description": "Boletim Oficial da Guiné 5, 1st series, 3 February 1968"
+ },
+ "GW-FARI": {
+  "name": "Farim",
+  "today": "Farim",
+  "kind": "town",
+  "description": "Boletim Oficial da Guiné 5, 1st series, 3 February 1968"
+ },
+ "GW-NLAM": {
+  "name": "Nova Lamego",
+  "today": "Gabú",
+  "kind": "town",
+  "description": "Boletim Oficial da Guiné 5, 1st series, 3 February 1968"
+ },
+ "GW-MANS": {
+  "name": "Mansoa",
+  "today": "Mansoa",
+  "kind": "town",
+  "description": "Boletim Oficial da Guiné 5, 1st series, 3 February 1968"
+ },
+ "IN-DAMA": {
+  "name": "Damão",
+  "today": "Daman",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "IN-GOAX": {
+  "name": "Goa",
+  "today": "Panaji",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "MO-NDEU": {
+  "name": "Macau",
+  "today": "Macau",
+  "kind": "city",
+  "description": "Diário do Governo 173, 1st series, 27 July 1961"
+ },
+ "MO-ILHA": {
+  "name": "Ilhas",
+  "today": "Taipa and Coloane",
+  "kind": "town",
+  "description": "Diário do Governo 159, 1st series, 2nd supplement, 10 July 1974"
+ },
+ "ST-SANT": {
+  "name": "Santo António",
+  "today": "Santo António",
+  "kind": "city",
+  "description": "Boletim Oficial de São Tomé e Príncipe, 1st series, 2nd supplement, 25 May 1954"
+ },
+ "ST-STOM": {
+  "name": "São Tomé",
+  "today": "São Tomé",
+  "kind": "city",
+  "description": "A published description that names no official gazette"
+ },
+ "TL-DILI": {
+  "name": "Díli",
+  "today": "Díli",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "MZ-AMOL": {
+  "name": "Alto Molócuè",
+  "today": "Alto Molócuè",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-NFRE": {
+  "name": "Nova Freixo",
+  "today": "Cuamba",
+  "kind": "city",
+  "description": "Diário do Governo 15, 1st series, 19 January 1972"
+ },
+ "MZ-VCOU": {
+  "name": "Vila Coutinho",
+  "today": "Ulónguè",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-AENE": {
+  "name": "António Enes",
+  "today": "Angoche",
+  "kind": "city",
+  "description": "Diário do Governo 279, 1st series, 2 December 1970"
+ },
+ "MZ-TMOR": {
+  "name": "Trigo de Morais",
+  "today": "Chókwè",
+  "kind": "city",
+  "description": "Diário do Governo 298, 1st series, 22 December 1971"
+ },
+ "MZ-VGOU": {
+  "name": "Vila Gouveia",
+  "today": "Catandica",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 3rd supplement, 29 July 1964"
+ },
+ "MZ-BEIR": {
+  "name": "Beira",
+  "today": "Beira",
+  "kind": "city",
+  "description": "Boletim Oficial de Moçambique 32, 1st series, 3rd supplement, 12 August 1956"
+ },
+ "MZ-MACI": {
+  "name": "Macia",
+  "today": "Macia",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 37, 1st series, 4th supplement, 20 September 1962"
+ },
+ "MZ-NLUS": {
+  "name": "Nova Lusitânia",
+  "today": "Búzi",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 3rd supplement, 29 July 1964"
+ },
+ "MZ-ACHA": {
+  "name": "Vila Alferes Chamusca",
+  "today": "Guijá",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 1st supplement, 26 July 1964"
+ },
+ "MZ-INHA": {
+  "name": "Inhaminga",
+  "today": "Inhaminga",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 41, 1st series, 2nd supplement, 14 October 1962"
+ },
+ "MZ-CHIB": {
+  "name": "Chibuto",
+  "today": "Chibuto",
+  "kind": "city",
+  "description": "Diário do Governo 16, 1st series, 20 January 1972"
+ },
+ "MZ-VPER": {
+  "name": "Vila Pery",
+  "today": "Chimoio",
+  "kind": "city",
+  "description": "Diário do Governo 222, 1st series, 22 September 1969"
+ },
+ "MZ-CHIN": {
+  "name": "Chinde",
+  "today": "Chinde",
+  "kind": "town",
+  "description": "Diário do Governo 13, 1st series, 16 January 1961"
+ },
+ "MZ-DOND": {
+  "name": "Dondo",
+  "today": "Dondo",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 37, 1st series, 3rd supplement, 18 September 1962"
+ },
+ "MZ-NAMP": {
+  "name": "Namapa",
+  "today": "Namapa",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 31, 1st series, 1st supplement, 3 August 1964"
+ },
+ "MZ-NACA": {
+  "name": "Nacala",
+  "today": "Nacala",
+  "kind": "city",
+  "description": "Diário do Governo 17, 1st series, 21 January 1972"
+ },
+ "MZ-JBEL": {
+  "name": "João Belo",
+  "today": "Xai-Xai",
+  "kind": "city",
+  "description": "Diário do Governo 97, 1st series, 24 April 1963"
+ },
+ "MZ-VJUN": {
+  "name": "Vila Junqueiro",
+  "today": "Gurúè",
+  "kind": "city",
+  "description": "Diário do Governo 84, 1st series, 10 April 1972"
+ },
+ "MZ-HOMO": {
+  "name": "Homoíne",
+  "today": "Homoíne",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 2nd supplement, 28 July 1964"
+ },
+ "MZ-INHB": {
+  "name": "Inhambane",
+  "today": "Inhambane",
+  "kind": "city",
+  "description": "Boletim Oficial de Moçambique 32, 1st series, 2nd supplement, 12 August 1956"
+ },
+ "MZ-MALV": {
+  "name": "Malvérnia",
+  "today": "Chicualacuala",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 1st supplement, 26 July 1964"
+ },
+ "MZ-LMAR": {
+  "name": "Lourenço Marques",
+  "today": "Maputo",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "MZ-FURA": {
+  "name": "Furancungo",
+  "today": "Furancungo",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MAGA": {
+  "name": "Maganja da Costa",
+  "today": "Maganja da Costa",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MAGU": {
+  "name": "Magude",
+  "today": "Magude",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 1st supplement, 26 July 1964"
+ },
+ "MZ-MNHI": {
+  "name": "Manhiça",
+  "today": "Manhiça",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 37, 1st series, 4th supplement, 20 September 1962"
+ },
+ "MZ-MANI": {
+  "name": "Manica",
+  "today": "Manica",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 32, 1st series, 5th supplement, 14 August 1956"
+ },
+ "MZ-BVIS": {
+  "name": "Bela Vista",
+  "today": "Bela Vista",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 29, 1st series, 2nd supplement, 23 July 1964"
+ },
+ "MZ-VLUI": {
+  "name": "Vila Luísa",
+  "today": "Marracuene",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 1st supplement, 26 July 1964"
+ },
+ "MZ-MARR": {
+  "name": "Marromeu",
+  "today": "Marromeu",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 3rd supplement, 29 July 1964"
+ },
+ "MZ-MASS": {
+  "name": "Massinga",
+  "today": "Massinga",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 2nd supplement, 28 July 1964"
+ },
+ "MZ-SALA": {
+  "name": "Salazar",
+  "today": "Matola",
+  "kind": "city",
+  "description": "Diário do Governo 104, 1st series, 3 May 1972"
+ },
+ "MZ-MAXI": {
+  "name": "Maxixe",
+  "today": "Maxixe",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 2nd supplement, 28 July 1964"
+ },
+ "MZ-MECO": {
+  "name": "Meconta",
+  "today": "Meconta",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 31, 1st series, 1st supplement, 3 August 1964"
+ },
+ "MZ-MILA": {
+  "name": "Milange",
+  "today": "Milange",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MOAT": {
+  "name": "Moatize",
+  "today": "Moatize",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MOCA": {
+  "name": "Moçambique",
+  "today": "Ilha de Moçambique",
+  "kind": "city",
+  "description": "Boletim Oficial de Moçambique 34, 1st series, 1st supplement, 25 August 1956"
+ },
+ "MZ-MOCU": {
+  "name": "Mocuba",
+  "today": "Mocuba",
+  "kind": "city",
+  "description": "Diário do Governo 134, 1st series, 8 June 1971"
+ },
+ "MZ-MOMA": {
+  "name": "Moma",
+  "today": "Moma",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 31, 1st series, 1st supplement, 3 August 1964"
+ },
+ "MZ-MONA": {
+  "name": "Monapo",
+  "today": "Monapo",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 31, 1st series, 1st supplement, 3 August 1964"
+ },
+ "MZ-MORR": {
+  "name": "Morrumbene",
+  "today": "Morrumbene",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 2nd supplement, 28 July 1964"
+ },
+ "MZ-MOSS": {
+  "name": "Mossuril",
+  "today": "Mossuril",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MANJ": {
+  "name": "Manjacaze",
+  "today": "Mandlakazi",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 37, 1st series, 4th supplement, 20 September 1962"
+ },
+ "MZ-DANA": {
+  "name": "Dona Ana",
+  "today": "Nhamayábuè",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-NAMA": {
+  "name": "Namaacha",
+  "today": "Namaacha",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 29, 1st series, 2nd supplement, 23 July 1964"
+ },
+ "MZ-NMCU": {
+  "name": "Namacurra",
+  "today": "Namacurra",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-NPLA": {
+  "name": "Nampula",
+  "today": "Nampula",
+  "kind": "city",
+  "description": "Boletim Oficial de Moçambique, 1st series, 6th supplement, 22 August 1956"
+ },
+ "MZ-QUEL": {
+  "name": "Quelimane",
+  "today": "Quelimane",
+  "kind": "city",
+  "description": "Boletim Oficial de Moçambique, 1st series, 2nd supplement, 25 August 1956"
+ },
+ "MZ-RIBA": {
+  "name": "Ribáuè",
+  "today": "Ribáuè",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 31, 1st series, 1st supplement, 3 August 1964"
+ },
+ "MZ-MOAM": {
+  "name": "Moamba",
+  "today": "Moamba",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 29, 1st series, 2nd supplement, 23 July 1964"
+ },
+ "MZ-VFON": {
+  "name": "Vila Fontes",
+  "today": "Caia",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 3rd supplement, 29 July 1964"
+ },
+ "MZ-TETE": {
+  "name": "Tete",
+  "today": "Tete",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique, 1st series, 1st supplement, 18 August 1956"
+ },
+ "MZ-VCAB": {
+  "name": "Vila Cabral",
+  "today": "Lichinga",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "MZ-VLAN": {
+  "name": "Vilanculos",
+  "today": "Vilankulo",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 2nd supplement, 28 July 1964"
+ },
+ "AO-MALA": {
+  "name": "Malange",
+  "today": "Malanje",
+  "kind": "city",
+  "description": "Boletim Oficial de Angola 22, 1st series, 1st supplement, 5 June 1954"
+ },
+ "AO-HCAR": {
+  "name": "Henrique de Carvalho",
+  "today": "Saurimo",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-LUSO": {
+  "name": "Luso",
+  "today": "Luena",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "AO-MOCA": {
+  "name": "Moçâmedes",
+  "today": "Moçâmedes",
+  "kind": "city",
+  "description": "Diário do Governo 291, 1st series, 17 December 1966"
+ },
+ "AO-PALE": {
+  "name": "Porto Alexandre",
+  "today": "Tômbwa",
+  "kind": "city",
+  "description": "Diário do Governo 202, 1st series, 30 August 1967"
+ },
+ "AO-SPIN": {
+  "name": "Serpa Pinto",
+  "today": "Menongue",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-TSOU": {
+  "name": "Teixeira de Sousa",
+  "today": "Luau",
+  "kind": "town",
+  "description": "Diário do Governo 104, 1st series, 2 May 1967"
+ },
+ "MZ-IBOO": {
+  "name": "Ibo",
+  "today": "Ibo",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 38, 1st series, 1st supplement, 23 September 1962"
+ },
+ "MZ-MACO": {
+  "name": "Macomia",
+  "today": "Macomia",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MUED": {
+  "name": "Mueda",
+  "today": "Mueda",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 30, 1st series, 4th supplement, 31 July 1964"
+ },
+ "MZ-MOCI": {
+  "name": "Mocímboa da Praia",
+  "today": "Mocímboa da Praia",
+  "kind": "town",
+  "description": "Boletim Oficial de Moçambique 37, 1st series, 3rd supplement, 18 September 1962"
+ },
+ "MZ-MONT": {
+  "name": "Montepuez",
+  "today": "Montepuez",
+  "kind": "city",
+  "description": "Diário do Governo 7, 1st series, 10 January 1972"
+ },
+ "MZ-PAME": {
+  "name": "Porto Amélia",
+  "today": "Pemba",
+  "kind": "city",
+  "description": "Diário do Governo 129, 1st series, 18 June 1958"
+ },
+ "IN-DIUU": {
+  "name": "Diu",
+  "today": "Diu",
+  "kind": "city",
+  "description": "Diário do Governo 226, 1st series, 1 October 1962"
+ },
+ "AO-ARMS": {
+  "name": "Angola, arms",
+  "today": "Angola",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "AO-PROV": {
+  "name": "Angola, proposed flag",
+  "today": "Angola",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "CV-ARMS": {
+  "name": "Cabo Verde, arms",
+  "today": "Cabo Verde",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "CV-PROV": {
+  "name": "Cabo Verde, proposed flag",
+  "today": "Cabo Verde",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "GW-ARMS": {
+  "name": "Guiné, arms",
+  "today": "Guinea-Bissau",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "GW-PROV": {
+  "name": "Guiné, proposed flag",
+  "today": "Guinea-Bissau",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "IN-ARMS": {
+  "name": "Estado da Índia, arms",
+  "today": "Goa, Daman and Diu",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "IN-PROV": {
+  "name": "Estado da Índia, proposed flag",
+  "today": "Goa, Daman and Diu",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "MO-ARMS": {
+  "name": "Macau, arms",
+  "today": "Macau",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "MO-PROV": {
+  "name": "Macau, proposed flag",
+  "today": "Macau",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "MZ-ARMS": {
+  "name": "Moçambique, arms",
+  "today": "Mozambique",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "MZ-PROV": {
+  "name": "Moçambique, proposed flag",
+  "today": "Mozambique",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "ST-ARMS": {
+  "name": "São Tomé e Príncipe, arms",
+  "today": "São Tomé and Príncipe",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "ST-PROV": {
+  "name": "São Tomé e Príncipe, proposed flag",
+  "today": "São Tomé and Príncipe",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "TL-ARMS": {
+  "name": "Timor, arms",
+  "today": "East Timor",
+  "kind": "territory",
+  "description": "Diário do Governo 104, 1st series, 8 May 1935"
+ },
+ "TL-PROV": {
+  "name": "Timor, proposed flag",
+  "today": "East Timor",
+  "kind": "territory",
+  "description": "Proposed by F. P. de Almeida Langhans in 1965; never approved"
+ },
+ "MO-GOVT": {
+  "name": "Macau, government",
+  "today": "Macau",
+  "kind": "territory",
+  "description": "Used by the government of Macau from 1976 to 1999; never published in the official journal"
+ }
+}

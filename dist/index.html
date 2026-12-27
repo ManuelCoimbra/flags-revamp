@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Flags Revamp font</title>
+<meta name="claude:search" content="Website of the Flags Revamp font, a type specimen with a text field to try it. Shows a wall of country flags, glossy emojis in every skin tone, and greetings in many scripts, with downloads and install steps. Bright yellow header, large type. Also a font landing page, flag font, emoji font.">
+<meta name="description" content="A font with every country's flag, all emojis in every skin tone, and text in more than 25 scripts.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#635c49,#b8af97);--card:light-dark(#efe9d8,#2c281d);--link:light-dark(#b3161b,#ff9a8f);--sun:#ffcb1f;--night:#1d1a12;--red:#d8262c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* For browsers before Chrome 123, such as Huawei's own */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#635c49;--card:#efe9d8;--link:#b3161b}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--link:#ff9a8f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--link:#ff9a8f}}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,5vw,64px) max(4vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin-block:0 12px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin-block:0 12px}h3{font-size:19px;margin:0 0 4px}
+p{max-width:68ch;margin-block:0 16px}.lead{font-size:20px}
+section>p,header>p{max-width:1240px}section>p>span,header>p>span{display:block;max-width:62ch}
+a{color:var(--link)}
+header{background:var(--sun);color:#1d1a12;padding-bottom:clamp(20px,3vw,36px)}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}.top{display:flex;gap:12px;justify-content:space-between;align-items:start;margin-bottom:clamp(20px,4vw,44px)}nav a{color:inherit;min-height:44px;display:flex;align-items:center}
+#type{background:#fff;color:#1d1a12;border-radius:16px;padding:18px 22px;min-height:3.2em;line-height:1.35;overflow-wrap:anywhere;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}
+button,.get{font:inherit;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:#fff4c9;color:#1d1a12;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover{background:#fff}#styles [aria-pressed=true]{background:#1d1a12;color:#fff}
+label{display:flex;gap:10px;align-items:center;margin-left:auto}input{accent-color:var(--red);width:150px;height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#flags{background:var(--night);color:#f6f0df}#flags a{color:var(--sun)}
+.wall{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:clamp(30px,4.4vw,50px);line-height:1.12;justify-content:space-between}
+.wall span{content-visibility:auto;contain-intrinsic-size:auto 1.6em auto 1.12em;white-space:nowrap}
+#emojis .wall{font-size:clamp(38px,5.4vw,60px);line-height:1.25}
+#emojis button{background:var(--card);font-size:28px;padding:4px 8px}#emojis [aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}#tones{gap:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
+.cards li{background:var(--card);border-radius:12px;padding:12px 16px;font-size:25px;line-height:1.4}.cards small{display:block;font-size:15px;color:var(--soft)}
+#get{background:var(--card)}#get .cards li{background:var(--bg);font-size:16px;line-height:1.5}
+.get{background:var(--red);color:#fff;font-weight:700;margin:6px 0}
+pre{overflow-x:auto;background:var(--night);color:#f6f0df;border-radius:12px;padding:16px;font-size:15px}
+footer{color:var(--soft);font-size:15px}
+.wall::after,#people::after{content:"";flex:1000 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#emojis button{background:#efe9d8}
+.languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
+.languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}.languages summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.languages div{position:absolute;z-index:5;top:48px;right:0;min-width:100%;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 24px #0005}
+.languages a{color:inherit;text-decoration:none;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:7px;display:flex;align-items:center;gap:8px}
+.languages a span{width:28px;text-align:center}.languages a:hover{background:#ffe9a3}.languages [aria-current]{font-weight:700}
+@media(max-width:720px){header .top{flex-wrap:wrap;align-items:center;justify-content:start;gap:4px 18px}header .top nav{display:contents}header .top .languages{margin-left:auto}header .top summary{padding:0 10px;gap:6px}}
+@media(max-width:520px){header .top{column-gap:14px}header .top summary{font-size:20px;position:relative}header .top summary span+span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:380px){header .top{column-gap:9px}header .top summary{font-size:18px;padding:0 7px;gap:4px}}
+</style></head><body>
+<!-- testing --><p id="testing" role="note" style="margin:0;max-width:none;padding:10px max(4vw,16px);background:#1d1a12;color:#fff4c9;font-size:15px">In testing until the last devices have been tried. Some things may still change or look wrong.</p><!-- /testing -->
+<header><div class="top"><nav><a href="picker.html">Find and copy</a><a href="map.html">Flag map</a><a href="#get">Download</a><a href="test.html">Test your device</a></nav><!-- languages --><details class="languages"><summary><span aria-hidden="true">🇺🇸</span><span>English</span></summary><div><a href="index.html" hreflang="en" lang="en" aria-current=page><span aria-hidden="true">🇺🇸</span> English</a><a href="pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></div>
+<h1>Flags Revamp</h1>
+<p class="lead"><span>Every country’s flag, every emoji and text in more than 25 scripts, in one font. Try it:</span></p>
+<div id="type" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text to try the font" spellcheck="false">Olá, São Tomé! 🇸🇹 Guatemala 🇬🇹 Ohio 🏴󠁵󠁳󠁯󠁨󠁿 😀🔥👍🏽</div>
+<div class="row" id="styles"><button data-s="400 normal">Regular</button><button data-s="700 normal">Bold</button><button data-s="400 italic">Italic</button><button data-s="700 italic">Bold Italic</button>
+<label>Size <input id="size" type="range" min="18" max="96" value="44"></label></div></header>
+
+<section id="flags"><h2>Flags that others leave out</h2>
+<p><span id="count"></span></p><div class="wall" id="countries"></div>
+<h2 style="margin-top:40px">States, provinces and cantons too</h2>
+<p><span>All of the United States, Canada, Brazil, Germany, Austria, Switzerland and Spain, most of Italy, and other regions, such as Madeira and Kurdistan. <a href="picker.html">See them with their names</a>.</span></p><div class="wall" id="regions"></div></section>
+
+<section><h2>A map where every country wears its flag</h2>
+<p><span>Turn the globe and tap a country to open its regions, then its towns. Portugal goes furthest: all 308 municipalities, and the first 946 of its 3,259 parishes.</span></p><p><a class="get" href="map.html">Open the flag map</a></p>
+<img src="maps.webp" alt="" width="1824" height="912" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px"></section>
+
+<section id="emojis"><h2>Glossy emojis, in every skin tone</h2>
+<p><span>All 1,665 emojis, drawn after Google’s Noto 3D, and 2,040 more for the skin tones, couples included.</span></p>
+<div class="row" id="tones" style="padding-bottom:16px" role="group" aria-label="Skin tone"></div><div class="wall" id="people"></div></section>
+
+<section><h2>Text the world writes</h2>
+<p><span>Noto Sans for more than 25 scripts, with real bold and italics. Chinese, Japanese and Korean are not included.</span></p>
+<ul class="cards" id="scripts"></ul></section>
+
+<section id="get"><h2>Get it</h2>
+<ul class="cards">
+<li><h3>Windows, Mac and Linux</h3><a class="get" href="FlagsRevamp.ttf" download>Regular, 34 MB</a><br>Open the file and choose Install. For real bold and italics, add <a href="FlagsRevamp-Bold.ttf" download>Bold</a>, <a href="FlagsRevamp-Italic.ttf" download>Italic</a> and <a href="FlagsRevamp-BoldItalic.ttf" download>Bold Italic</a>. Then pick Flags Revamp in your program.</li>
+<li><h3>Phones</h3>Phones mostly keep to their own fonts. The font works on websites, and in apps that let you add a font file.</li>
+<li><h3>Only the flags</h3><a class="get" href="FlagsRevampOnly.ttf" download>Flags, 5 MB</a><br>To put next to a font you already use, for example in your own program.</li>
+<li><h3>Websites</h3>Copy the <code>web</code> folder to your site. Browsers fetch only what a page uses: about 80 KB for English text.</li></ul>
+<pre><code>&lt;link rel="stylesheet" href="web/flags-revamp.css"&gt;
+&lt;style&gt;body { font-family: "Flags Revamp", sans-serif }&lt;/style&gt;</code></pre></section>
+
+<section><h2>Good to know</h2>
+<p><span>Others see the flags only if they have the font, or if your page or program brings it along. In a message, they see what their own device draws.</span></p>
+<p><span>Older programs show about half of the skin tones in yellow, such as those of couples; hands and faces always have theirs. Where colour fonts do not work at all, flags and emojis are black and white.</span></p></section>
+<footer><p>Based on BabelStone Flags by Andrew West, who did not make or endorse this version. SIL Open Font License 1.1. Text from Google’s Noto fonts, emojis traced from Google’s Noto 3D pictures, added flags from Wikimedia Commons.</p></footer>
+<script src="picker.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), of = g => ITEMS.filter(i => i[2] === g);
+const span = (text, name) => `<span title="${name.replace(/"/g, "&quot;")}">${text}</span>`;
+const countries = of("Countries"), regions = of("Regions");
+$("count").textContent = `${countries.length} countries and territories, some of them former ones. Windows has no flags for any of them, only letters.`;
+$("countries").innerHTML = countries.map(i => span(i[0], i[1])).join("");
+$("regions").innerHTML = regions.map(i => span(i[0], `${i[1]}, ${i[6]}`)).join("");
+
+const PLACES = [["🇪🇹","ኢትዮጵያ","Ethiopia"],["🇬🇷","Ελλάδα","Greece"],["🇺🇦","Україна","Ukraine"],["🇸🇦","السعودية","Saudi Arabia"],["🇮🇱","ישראל","Israel"],["🇮🇳","भारत","India"],["🇧🇩","বাংলাদেশ","Bangladesh"],["🇱🇰","ශ්‍රී ලංකාව · இலங்கை","Sri Lanka"],["🇹🇭","ประเทศไทย","Thailand"],["🇱🇦","ປະເທດລາວ","Laos"],["🇰🇭","កម្ពុជា","Cambodia"],["🇲🇲","မြန်မာ","Myanmar"],["🇦🇲","Հայաստան","Armenia"],["🇬🇪","საქართველო","Georgia"],["🇲🇻","ދިވެހިރާއްޖެ","Maldives"],["🇧🇹","འབྲུག་ཡུལ","Bhutan"],["🇻🇳","Việt Nam","Vietnam"],["🏴󠁣󠁡󠁮󠁵󠁿","ᓄᓇᕗᑦ","Nunavut"]];
+$("scripts").innerHTML = PLACES.map(([f, n, e]) => `<li>${f} <bdi>${n}</bdi><small>${e}</small></li>`).join("");
+
+const TONES = ["", "🏻", "🏼", "🏽", "🏾", "🏿"], NAMES = ["Yellow", "Light", "Medium-light", "Medium", "Medium-dark", "Dark"];
+const PEOPLE = "👋 👍 👏 🙏 💪 🫶 ✌ 🤞 👌 🤝 👶 🧒 👩 👨 🧔 👵 👮 👷 💂 🥷 🤴 👸 🦸 🧙 🧚 🧜 🧝 🤷 🙋 💃 🕺 🏃 🏄 🏋 🚴 🛀 👩~🚀 👨~🍳 🧑~💻 👩~🎤 👨~🚒 🧑~🎨 👫 💑 💏".split(" ");
+const bases = new Set(TONE_BASES);
+const wear = (text, t) => [...text].map(c => c === "~" ? "\u200d" : bases.has(c) ? c + t : c).join("");
+const others = "😀 😂 🥰 😎 🥳 😭 🤯 👻 ❤️ 🔥 ✨ 🎉 🐶 🦊 🦄 🦋 🌻 🍕 🍓 🧋 ⚽ 🎮 🎸 🚀 🌈 🌙 💎 🫧".split(" ");
+const dress = t => {
+  $("tones").innerHTML = TONES.map((x, i) => `<button data-t="${x}" aria-label="${NAMES[i]}" title="${NAMES[i]}" aria-pressed="${x === t}">✋${x}</button>`).join("");
+  $("people").innerHTML = PEOPLE.map(p => `<span>${wear(p, t)}</span>`).concat(others.map(o => `<span>${o}</span>`)).join("");
+};
+$("tones").onclick = e => { const t = e.target.dataset.t; if (t !== undefined) { dress(t); $("tones").querySelector("[aria-pressed=true]").focus({preventScroll: true}) } };
+
+const type = $("type"), look = s => {
+  [type.style.fontWeight, type.style.fontStyle] = s.split(" ");
+  for (const b of $("styles").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.s === s);
+};
+$("styles").onclick = e => e.target.dataset.s && look(e.target.dataset.s);
+const size = () => type.style.fontSize = $("size").value + "px";
+$("size").oninput = size;
+type.addEventListener("paste", e => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")) });
+window.claude?.hot?.snapshot?.(() => ({text: type.textContent, size: $("size").value}));
+const start = d => { if (d?.text) { type.textContent = d.text; $("size").value = d.size } look("400 normal"); size(); dress("🏽") };
+if (innerWidth < 600) $("size").value = 32;
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script><script>
+addEventListener("click", e => { const d = document.querySelector(".languages"); if (!d.contains(e.target)) d.open = false });
+addEventListener("keydown", e => { const d = document.querySelector(".languages"); if (e.key === "Escape" && d.open) { d.open = false; d.firstChild.focus() } });
+</script>
+</body></html>

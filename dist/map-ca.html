@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ca">
+<!-- Written by translate.py --><head><meta charset="utf-8">
+<title>Mapamundi de banderes</title>
+<meta name="claude:search" content="Mapa interactiu de les banderes del món. Cada país és ple de la seva bandera i s’obre en estats, regions, comtats o districtes, fins als 308 municipis de Portugal i 144 localitats de les antigues colònies. Cerca un lloc, apropa’t i toca’l per veure la bandera sencera.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="map.css"></head><body>
+<header><h1>Mapa de banderes</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Cerca un lloc" aria-label="Cerca un lloc"><button id="clear" aria-label="Esborra la cerca" hidden>×</button></div>
+<!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span><span>Català</span></summary><div><a href="map.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="map-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-ca.html" hreflang="ca" lang="ca" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa de banderes. La llista té els mateixos llocs."></canvas>
+<nav class="bar" id="path" aria-label="On ets"></nav>
+<div class="bar" id="views" role="group" aria-label="Parts del món" hidden></div>
+<button class="bar" id="all" aria-pressed="false" hidden>Mostra-ho tot</button>
+<div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globus</button><button data-z="flat" aria-pressed="false">Pla</button></div>
+<div class="bar" id="zoom"><button data-z="in" aria-label="Apropa">+</button><button data-z="out" aria-label="Allunya">−</button><button data-z="all" aria-label="Mostra el mapa sencer">⤢</button></div>
+<div id="tip" hidden></div></div>
+<aside><section id="town" aria-live="polite" hidden></section>
+<p id="hint"><span id="say">Toca un lloc per obrir-ne les parts.</span><button id="open" aria-expanded="false">Llista</button></p>
+<div id="list"></div>
+<footer><p>Cada bandera és redibuixada perquè encaixi en el seu territori: la tela en pren la forma, i les estrelles i els escuts conserven la seva. Toca el lloc per veure la bandera real. Els punts grocs són llocs massa petits per veure’s. Les illes de Portugal i les Canàries són en realitat més lluny.</p><p>Les antigues colònies mostren només la bandera actual. Les banderes de les seves localitats a l’època colonial són en un mapa propi, «Passat colonial», on cadascuna ocupa el municipi actual on es troba; la majoria té avui altres símbols.</p><p>Les fronteres en disputa segueixen en general les Nacions Unides: aquí Crimea és a Ucraïna i els alts del Golan a Síria. Kosovo, Palestina, Taiwan i el Sàhara Occidental tenen les seves pròpies banderes.</p><p><b>Límits, simplificats</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; comtats britànics: aquest mapa ha fet servir dades proporcionades per l’<a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cap Verd, Guinea Bissau, Macau, São Tomé i Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Moçambic i Timor Oriental: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>; molts altres països: geoBoundaries, col·laboradors d’OpenStreetMap i altres, <a href="atlas/borders.txt">amb les seves llicències aquí</a>. Posicions: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<script src="atlas/tree.js"></script>
+<script src="atlas/names-ca.js"></script>
+<script>
+const T = {district: "Districte de {}",
+  today: "Avui: {}",
+  open: "Obre les seves {} parts",
+  copy: "Copia la bandera",
+  copied: "Copiat",
+  failed: "No s’ha pogut copiar",
+  close: "Tanca",
+  hide: "Tanca la llista",
+  list: "Llista",
+  none: "Cap lloc té aquest nom.",
+  note: "En un altre lloc, només es veu on s’usa el tipus de lletra {}.",
+  published: "Escut descrit a: {}",
+  unpublished: "No es coneix cap publicació del seu escut al diari oficial.",
+  later: "Una versió posterior, de la qual no es coneix cap text oficial.",
+  historical: "Bandera de l’època colonial.",
+  flagless: "Aquest tipus de lletra encara no en té la bandera.",
+  capital: "El districte no té bandera pròpia; aquesta és la de la seva capital, {}.",
+  colony: "Símbols de la colònia",
+  until: "{}, fins al {}",
+  india: "Índia Portuguesa",
+  past: "Passat colonial",
+  ruled: "Governat per Portugal fins al {}; aquí onejava la bandera portuguesa.",
+  unclaimed: "Cap país no la reclama: és la terra més gran del món que no és de ningú.",
+  claimed: "Reclamat per: {}.",
+  overlap: "Les reclamacions de l’Argentina, Xile i el Regne Unit se superposen; aquí cadascun té un terç de la zona.",
+  treaty: "El Tractat Antàrtic de 1959 deixa obertes totes les reclamacions.",
+  flagOf: "Bandera de: {}.",
+  before: "Mostra abans del {}",
+  now: "Mostra avui",
+  ARMS: "Escut, 1935",
+  PROV: "Bandera proposada el 1965, mai aprovada",
+  GOVT: "Govern, 1976–1999",
+  offline: "No s’han pogut carregar els límits. Comprova la connexió."};
+</script>
+<script src="export.js"></script>
+<script src="map-view.js"></script>
+</body></html>

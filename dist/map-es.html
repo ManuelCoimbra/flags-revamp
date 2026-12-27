@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Written by translate.py --><head><meta charset="utf-8">
+<title>Mapamundi de banderas</title>
+<meta name="claude:search" content="Mapa interactivo de las banderas del mundo. Cada país está relleno con su bandera y se abre en estados, regiones, condados o distritos, hasta los 308 municipios de Portugal y 144 localidades de sus antiguas colonias. Busca un lugar, acércate y tócalo para ver la bandera entera.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="map.css"></head><body>
+<header><h1>Mapa de banderas</h1>
+<div id="find" role="search"><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Buscar un lugar" aria-label="Buscar un lugar"><button id="clear" aria-label="Borrar la búsqueda" hidden>×</button></div>
+<!-- languages --><details class="languages"><summary><span aria-hidden="true">🇪🇸</span><span>Español</span></summary><div><a href="map.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="map-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="map-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="map-es.html" hreflang="es" lang="es" aria-current=page><span aria-hidden="true">🇪🇸</span> Español</a><a href="map-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="map-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --></header>
+<main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa de banderas. La lista tiene los mismos lugares."></canvas>
+<nav class="bar" id="path" aria-label="Dónde estás"></nav>
+<div class="bar" id="views" role="group" aria-label="Partes del mundo" hidden></div>
+<button class="bar" id="all" aria-pressed="false" hidden>Mostrar todo</button>
+<div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globo</button><button data-z="flat" aria-pressed="false">Plano</button></div>
+<div class="bar" id="zoom"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="all" aria-label="Mostrar el mapa entero">⤢</button></div>
+<div id="tip" hidden></div></div>
+<aside><section id="town" aria-live="polite" hidden></section>
+<p id="hint"><span id="say">Toca un lugar para abrir sus partes.</span><button id="open" aria-expanded="false">Lista</button></p>
+<div id="list"></div>
+<footer><p>Cada bandera está redibujada para encajar en su territorio: el paño toma su forma, y las estrellas y los escudos conservan la suya. Toca el lugar para ver la bandera real. Los puntos amarillos son lugares demasiado pequeños para verse. Las islas de Portugal y las Canarias están en realidad más lejos.</p><p>Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en un mapa propio, «Pasado colonial», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos.</p><p>Las fronteras en disputa siguen en general a las Naciones Unidas: aquí Crimea está en Ucrania y los Altos del Golán en Siria. Kosovo, Palestina, Taiwán y el Sáhara Occidental tienen sus propias banderas.</p><p><b>Límites, simplificados</b>: <a href="https://www.naturalearthdata.com/">Natural Earth</a>; Portugal: <a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop">Direção-Geral do Território, CAOP 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; condados británicos: este mapa ha usado datos proporcionados por el <a href="https://county-borders.co.uk">Historic County Borders Project</a>; Cabo Verde, Guinea-Bisáu, Macao, Santo Tomé y Príncipe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Mozambique y Timor Oriental: INE, WHO, OCHA, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>; Angola: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, INE, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; India: DataMeet, <a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>; muchos otros países: geoBoundaries, colaboradores de OpenStreetMap y otros, <a href="atlas/borders.txt">con sus licencias aquí</a>. Posiciones: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></footer></aside></main>
+<script src="atlas/tree.js"></script>
+<script src="atlas/names-es.js"></script>
+<script>
+const T = {district: "Distrito de {}",
+  today: "Hoy: {}",
+  open: "Abrir sus {} partes",
+  copy: "Copiar bandera",
+  copied: "Copiado",
+  failed: "No se pudo copiar",
+  close: "Cerrar",
+  hide: "Cerrar la lista",
+  list: "Lista",
+  none: "Ningún lugar tiene ese nombre.",
+  note: "En otro sitio, solo se ve donde se usa la fuente {}.",
+  published: "Escudo descrito en: {}",
+  unpublished: "No se conoce ninguna publicación de su escudo en el diario oficial.",
+  later: "Una versión posterior, de la que no se conoce texto oficial.",
+  historical: "Bandera de la época colonial.",
+  flagless: "Esta fuente aún no tiene su bandera.",
+  capital: "El distrito no tiene bandera propia; esta es la de su capital, {}.",
+  colony: "Símbolos de la colonia",
+  until: "{}, hasta {}",
+  india: "India portuguesa",
+  past: "Pasado colonial",
+  ruled: "Gobernado por Portugal hasta {}; aquí ondeaba la bandera portuguesa.",
+  unclaimed: "Ningún país la reclama: es la mayor tierra del mundo que no es de nadie.",
+  claimed: "Reclamado por: {}.",
+  overlap: "Las reclamaciones de Argentina, Chile y el Reino Unido se superponen; aquí cada uno tiene un tercio de la zona.",
+  treaty: "El Tratado Antártico de 1959 deja abiertas todas las reclamaciones.",
+  flagOf: "Bandera de: {}.",
+  before: "Ver antes de {}",
+  now: "Ver hoy",
+  ARMS: "Escudo, 1935",
+  PROV: "Bandera propuesta en 1965, nunca aprobada",
+  GOVT: "Gobierno, 1976–1999",
+  offline: "No se pudieron cargar los límites. Comprueba la conexión."};
+</script>
+<script src="export.js"></script>
+<script src="map-view.js"></script>
+</body></html>

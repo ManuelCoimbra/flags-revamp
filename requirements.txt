@@ -1,0 +1,7 @@
+fonttools
+brotli
+skia-pathops
+picosvg
+pyclipper
+uharfbuzz
+lxml
