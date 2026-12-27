@@ -209,6 +209,26 @@
   "kind": "parish",
   "description": "Diário da República 139, 3rd series A, 19 June 1997"
  },
+ "PT-030261": {
+  "name": "Pousa",
+  "kind": "parish",
+  "description": "Diário da República 138, 3rd series A, 16 June 1999"
+ },
+ "PT-030263": {
+  "name": "Remelhe",
+  "kind": "parish",
+  "description": "Diário da República 155, 3rd series A, 6 July 1999"
+ },
+ "PT-030264": {
+  "name": "Roriz",
+  "kind": "parish",
+  "description": "Diário da República 40, 3rd series A, 16 February 2001"
+ },
+ "PT-030265": {
+  "name": "Rio Covo (Santa Eugénia)",
+  "kind": "parish",
+  "description": "Diário da República 161, 3rd series A, 13 July 1999"
+ },
  "PT-030268": {
   "name": "Galegos (Santa Maria)",
   "kind": "parish",
@@ -219,10 +239,45 @@
   "kind": "parish",
   "description": "Diário da República 32, 3rd series A, 8 February 1999"
  },
+ "PT-030277": {
+  "name": "Tamel (São Veríssimo)",
+  "kind": "parish",
+  "description": "Diário da República 135, 3rd series A, 14 June 2002"
+ },
+ "PT-030279": {
+  "name": "Silva",
+  "kind": "parish",
+  "description": "Diário da República 72, 3rd series A, 26 March 1999"
+ },
+ "PT-030282": {
+  "name": "Ucha",
+  "kind": "parish",
+  "description": "Diário da República 41, 3rd series A, 28 February 2005"
+ },
+ "PT-030283": {
+  "name": "Várzea",
+  "kind": "parish",
+  "description": "Diário da República 267, 3rd series A, 19 November 2002"
+ },
+ "PT-030287": {
+  "name": "Vila Seca",
+  "kind": "parish",
+  "description": "Diário da República 251, 3rd series A, 30 October 1998"
+ },
  "PT-030291": {
   "name": "Alvito (São Pedro e São Martinho) e Couto",
   "kind": "parish",
   "description": "Diário da República 162, 2nd series H, 20 August 2015"
+ },
+ "PT-0302FD": {
+  "name": "Sequeade e Bastuço (São João e Santo Estevão)",
+  "kind": "parish",
+  "description": "Diário da República 191, 2nd series H, 3 October 2014"
+ },
+ "PT-0302FF": {
+  "name": "Tamel (Santa Leocádia) e Vilar do Monte",
+  "kind": "parish",
+  "description": "Diário da República 227, 2nd series H, 24 November 2014"
  },
  "PT-110106": {
   "name": "Carnota",
@@ -1131,6 +1186,61 @@
   "kind": "parish",
   "description": "Diário da República 233, 2nd series H, 27 November 2015"
  },
+ "PT-130742": {
+  "name": "Paços de Gaiolo",
+  "kind": "parish",
+  "description": "Diário da República 41, 2nd series H, 1 March 2010"
+ },
+ "PT-130743": {
+  "name": "Penha Longa",
+  "kind": "parish",
+  "description": "Diário da República 172, 3rd series A, 27 July 2000"
+ },
+ "PT-130815": {
+  "name": "Custóias",
+  "kind": "parish",
+  "description": "Diário da República 298, 3rd series A, 27 December 2003"
+ },
+ "PT-130816": {
+  "name": "Guifões",
+  "kind": "parish",
+  "description": "Diário da República 94, 2nd series H, 14 May 2010"
+ },
+ "PT-130817": {
+  "name": "Lavra",
+  "kind": "parish",
+  "description": "Diário da República 117, 3rd series A, 19 May 2004"
+ },
+ "PT-130818": {
+  "name": "Leça da Palmeira",
+  "kind": "parish",
+  "description": "Diário da República 251, 3rd series A, 25 October 2004"
+ },
+ "PT-130819": {
+  "name": "Leça do Balio",
+  "kind": "parish",
+  "description": "Diário da República 182, 3rd series A, 8 August 1997"
+ },
+ "PT-130820": {
+  "name": "Matosinhos (parish)",
+  "kind": "parish",
+  "description": "Diário da República 89, 3rd series A, 16 April 1998"
+ },
+ "PT-130821": {
+  "name": "Perafita",
+  "kind": "parish",
+  "description": "Diário da República 160, 3rd series A, 22 August 2005"
+ },
+ "PT-130823": {
+  "name": "São Mamede de Infesta",
+  "kind": "parish",
+  "description": "Diário da República 69, 3rd series A, 22 March 2002"
+ },
+ "PT-130824": {
+  "name": "Senhora da Hora",
+  "kind": "parish",
+  "description": "Diário da República 176, 2nd series H, 13 September 2011"
+ },
  "PT-130902": {
   "name": "Carvalhosa",
   "kind": "parish",
@@ -1175,6 +1285,11 @@
   "name": "Seroa",
   "kind": "parish",
   "description": "Diário da República 127, 2nd series H, 4 July 2025"
+ },
+ "PT-130920": {
+  "name": "Arreigada",
+  "kind": "parish",
+  "description": "Diário da República 76, 3rd series A, 1 April 1997"
  },
  "PT-130925": {
   "name": "Paços de Ferreira (parish)",
