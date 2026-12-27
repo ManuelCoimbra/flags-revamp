@@ -991,6 +991,12 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Corsica.svg"
  },
+ "FR-972": {
+  "name": "Martinique",
+  "commons": "Flag of Martinique",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Martinique.svg"
+ },
  "FR-973": {
   "name": "French Guiana",
   "commons": "Flag of French Guiana",
@@ -1002,6 +1008,11 @@
   "commons": "Flag of the region Auvergne-Rhône-Alpes",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_region_Auvergne-Rhône-Alpes.svg"
+ },
+ "FR-BFC": {
+  "name": "Burgundy-Franche-Comté",
+  "drawing": "ours",
+  "description": "The arms shown to the public on 12 July 2017, as a banner: modern Burgundy, twice Franche-Comté, old Burgundy. The lion and the fleurs-de-lis come from public-domain flags"
  },
  "FR-CVL": {
   "name": "Centre-Val de Loire",
@@ -1032,6 +1043,17 @@
   "commons": "Flag of Normandie",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Normandie.svg"
+ },
+ "FR-OCC": {
+  "name": "Occitania",
+  "commons": "Flag of Occitania",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Occitania.svg"
+ },
+ "FR-PAC": {
+  "name": "Provence-Alpes-Côte d’Azur",
+  "drawing": "ours",
+  "description": "Adopted by the regional council in 1999: Provence, Dauphiné and Nice. The dolphin and the eagle come from public-domain flags"
  },
  "FR-PDL": {
   "name": "Pays-de-la-Loire",
@@ -4511,5 +4533,89 @@
   "commons": "Flag of Mpumalanga Province",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mpumalanga_Province.svg"
+ },
+ "SK-BC": {
+  "name": "Banská Bystrica",
+  "drawing": "ours",
+  "description": "By-law 1/2002: quartered blue, white, white and red"
+ },
+ "SK-BL": {
+  "name": "Bratislava",
+  "drawing": "ours",
+  "description": "By-law 3/2003: quartered yellow, blue, blue and white"
+ },
+ "SK-NI": {
+  "name": "Nitra",
+  "drawing": "ours",
+  "description": "By-law 6/2003: quartered blue, yellow, red and blue"
+ },
+ "SK-PV": {
+  "name": "Prešov",
+  "drawing": "ours",
+  "description": "By-law 1/2002: white, yellow, blue and red, 2:1:1:2"
+ },
+ "SK-TA": {
+  "name": "Trnava",
+  "drawing": "ours",
+  "description": "Adopted on 24 April 2003: seven bands of blue and yellow, 2:1:1:1:1:1:2"
+ },
+ "SK-TC": {
+  "name": "Trenčín",
+  "drawing": "ours",
+  "description": "By-law 2/2002: blue, white, red and blue, 1:2:2:1"
+ },
+ "SK-ZI": {
+  "name": "Žilina",
+  "drawing": "ours",
+  "description": "Adopted in 2002: quartered yellow, blue, green and red"
+ },
+ "MD-BS": {
+  "name": "Basarabeasca",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Moldova (Law 230/2022, article 8 c)",
+  "source": "https://basarabeasca.md/ro/stema-si-drapelul-raionului/"
+ },
+ "MD-CS": {
+  "name": "Căușeni",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Moldova (Law 230/2022, article 8 c)",
+  "source": "https://causeni.md/raionul-causeni/stema-raionului/"
+ },
+ "MD-DO": {
+  "name": "Dondușeni",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Moldova (Law 230/2022, article 8 c)",
+  "source": "https://donduseni.md/simbolurile-raionului/"
+ },
+ "MD-OR": {
+  "name": "Orhei",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Moldova (Law 230/2022, article 8 c)",
+  "source": "https://or.md/ro/simbolurile/111"
+ },
+ "MD-ST": {
+  "name": "Strășeni",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Moldova (Law 230/2022, article 8 c)",
+  "source": "https://www.crstraseni.md/index.php?pag=page&id=796&l=ro"
+ },
+ "MD-TE": {
+  "name": "Telenești",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Moldova (Law 230/2022, article 8 c)",
+  "source": "https://telenesti.md/simbolurile-raionului/"
+ },
+ "RO-BV": {
+  "name": "Brașov",
+  "drawing": "traced from the official picture",
+  "licence": "Public domain",
+  "basis": "Official symbol, not protected by copyright in Romania (Law 8/1996, article 9 c)",
+  "source": "https://bizbrasov.ro/2026/08/20/steag-brasov-aprobat-element-stema/"
  }
 }

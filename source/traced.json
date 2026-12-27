@@ -1,0 +1,9 @@
+{
+ "MD-BS": {"crop": [0.8, 0, 100, 99.6], "colours": "cc0d2e fecb00 008266 ffffff 6a4a12"},
+ "MD-CS": {"colours": "e6332c 111111 ffffff ef7e2d", "thin": 0.6},
+ "MD-DO": {"crop": [16.8, 23.2, 87.6, 54.9], "colours": "ffffff fe4c36 64b148 f5af12 6a4a12"},
+ "MD-OR": {"rim": 5, "colours": "ffffff fe0000 2a58a5 ffff01 088715 111111"},
+ "MD-TE": {"rim": 10},
+ "RO-BV": {"colours": "4068b2 d42639 008cd2 00834b cfd0d2 f5a82e a5125e 111111"},
+ "RO-TM": {"crop": [22.55, 10.3, 83.75, 82.2], "colours": "ffffff d5102b 0a57a5 e5b84d c5cbd6 5a3a10"}
+}
