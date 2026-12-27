@@ -381,6 +381,8 @@ const BALL = new Set(["US"]);
 const WHOLE = new Set(["KG"]);
 // A flag kept in its own shape in the middle of the land, its diagonal going on to the borders: DR Congo
 const THROUGH = new Set(["CD", "NA"]);
+// Charges drawn larger than on the flag, to be seen on the map, and moved inland by so many of the flag's units: Namibia's sun
+const BIG = {NA: [1.650, 165, -210]};
 // The hoist starts at the west coast half way up, so its triangle is in sight, and the flag keeps its shape, so both
 // arms of the Y are alike: South Africa
 const HOIST = new Set(["ZA"]);
@@ -652,11 +654,12 @@ function wear(p, s) {
         continue;
       }
       if (g.moves?.[n][3]) continue;
-      const size = (g.moves?.[n][2] || 1) * u * (stars ? stars.size : own && rigid[4] || 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u * (rigid[4] || 1), rigid[3] + (my - rigid[1]) * u * (rigid[4] || 1)] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
-      if (land === largest) (g.placed = n && g.placed || []).push([n, px, py, (b[2] - b[0]) * size, (b[3] - b[1]) * size]);
+      const size = (g.moves?.[n][2] || 1) * u * (BIG[p.code]?.[0] || 1) * (stars ? stars.size : own && rigid[4] || 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u * (rigid[4] || 1), rigid[3] + (my - rigid[1]) * u * (rigid[4] || 1)] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
+      const [, east = 0, south = 0] = BIG[p.code] || [], ax0 = px + east * u, ay0 = py + south * u;
+      if (land === largest) (g.placed = n && g.placed || []).push([n, ax0, ay0, (b[2] - b[0]) * size, (b[3] - b[1]) * size]);
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
       image ||= picture(p.code, H * u * at.k * ratio);
-      const [ax, ay] = g.go(px, py), [bx, by] = g.go(px + 1, py);
+      const [ax, ay] = g.go(ax0, ay0), [bx, by] = g.go(ax0 + 1, ay0);
       ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax)); ctx.scale(size * g.wide, size); ctx.translate(-mx, -my); ctx.clip(path); ctx.drawImage(image, 0, 0, W, H); ctx.restore();
     }
     if (FRAME[p.code]) frame(p, land, largest.box);
