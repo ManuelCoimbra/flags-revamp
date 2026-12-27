@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#6a6350,#b5ac94);--hit:light-dark(#fff1bf,#3b331a);--sun:#ffcb1f;--red:#d8262c}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#6a6350,#b5ac94);--hit:light-dark(#fff1bf,#3b331a);--sun:#ffcb1f;--red:#d8262c;--c1:light-dark(#efe9d8,#2c281d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* For browsers before Chrome 123, such as Huawei's own */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#6a6350;--hit:#fff1bf;--c1:#efe9d8}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b5ac94;--hit:#3b331a;--c1:#2c281d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b5ac94;--hit:#3b331a;--c1:#2c281d}}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
@@ -32,7 +34,7 @@ h2 button{font:inherit;font-size:15px;font-weight:400;min-height:44px;border:0;b
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px}
 .wide{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .grid button{font:inherit;font-size:14px;line-height:1.25;color:inherit;background:none;border:0;border-radius:12px;padding:6px 2px;cursor:pointer;overflow-wrap:break-word;display:flex;flex-direction:column;align-items:center;gap:4px;content-visibility:auto;contain-intrinsic-size:auto 60px auto 62px}
-.wide button{background:light-dark(#efe9d8,#2c281d);padding:8px 2px;contain-intrinsic-size:auto 104px auto 95px}
+.wide button{background:var(--c1);padding:8px 2px;contain-intrinsic-size:auto 104px auto 95px}
 .grid button:hover,.grid .done{background:var(--hit)}
 .grid i{font-style:normal;font-size:42px;line-height:1.2;white-space:nowrap}.wide i{font-size:58px;line-height:1.05}
 #none{font-size:18px;margin:32px 0}

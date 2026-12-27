@@ -4547,5 +4547,195 @@
   "name": "Porto Covo",
   "kind": "parish",
   "description": "Diário da República 119, 3rd series A, 23 May 1997"
+ },
+ "PT-180101": {
+  "name": "Aldeias",
+  "kind": "parish",
+  "description": "Diário da República 34, 3rd series A, 9 February 2001"
+ },
+ "PT-180104": {
+  "name": "Cimbres",
+  "kind": "parish",
+  "description": "Diário da República 63, 3rd series A, 15 March 2001"
+ },
+ "PT-180106": {
+  "name": "Folgosa",
+  "kind": "parish",
+  "description": "Diário da República 245, 3rd series A, 22 October 1996"
+ },
+ "PT-180107": {
+  "name": "Fontelo",
+  "kind": "parish",
+  "description": "Diário da República 230, 3rd series A, 3 October 1996"
+ },
+ "PT-180109": {
+  "name": "Queimada",
+  "kind": "parish",
+  "description": "Diário da República 21, 3rd series A, 25 January 2001"
+ },
+ "PT-180110": {
+  "name": "Queimadela",
+  "kind": "parish",
+  "description": "Diário da República 53, 3rd series A, 3 March 2001"
+ },
+ "PT-180111": {
+  "name": "Santa Cruz (parish)",
+  "kind": "parish",
+  "description": "Diário da República 221, 2nd series E, 16 November 2006"
+ },
+ "PT-180114": {
+  "name": "São Cosmado",
+  "kind": "parish",
+  "description": "Diário da República 124, 3rd series A, 29 May 2001"
+ },
+ "PT-180115": {
+  "name": "São Martinho das Chãs",
+  "kind": "parish",
+  "description": "Diário da República 108, 3rd series A, 5 June 2006"
+ },
+ "PT-180118": {
+  "name": "Vacalar",
+  "kind": "parish",
+  "description": "Diário da República 41, 3rd series A, 28 February 2005"
+ },
+ "PT-180120": {
+  "name": "Armamar (parish)",
+  "kind": "parish",
+  "description": "Diário da República 221, 2nd series H, 14 November 2014"
+ },
+ "PT-180123": {
+  "name": "Vila Seca e Santo Adrião",
+  "kind": "parish",
+  "description": "Diário da República 236, 2nd series H, 5 December 2024"
+ },
+ "PT-180301": {
+  "name": "Almofala",
+  "kind": "parish",
+  "description": "Diário da República 101, 3rd series A, 2 May 2001"
+ },
+ "PT-180303": {
+  "name": "Cabril",
+  "kind": "parish",
+  "description": "Diário da República 264, 3rd series A, 14 November 2001"
+ },
+ "PT-180304": {
+  "name": "Castro Daire (parish)",
+  "kind": "parish",
+  "description": "Diário da República 9, 3rd series A, 11 January 2001"
+ },
+ "PT-180305": {
+  "name": "Cujó",
+  "kind": "parish",
+  "description": "Diário da República 90, 3rd series A, 10 May 2005"
+ },
+ "PT-180309": {
+  "name": "Gosende",
+  "kind": "parish",
+  "description": "Diário da República 155, 2nd series E, 11 August 2006"
+ },
+ "PT-180312": {
+  "name": "Mões",
+  "kind": "parish",
+  "description": "Diário da República 26, 2nd series H, 6 February 2009"
+ },
+ "PT-180313": {
+  "name": "Moledo",
+  "kind": "parish",
+  "description": "Diário da República 108, 3rd series A, 10 May 2001"
+ },
+ "PT-180314": {
+  "name": "Monteiras",
+  "kind": "parish",
+  "description": "Diário da República 235, 3rd series A, 6 October 2004"
+ },
+ "PT-180317": {
+  "name": "Pepim",
+  "kind": "parish",
+  "description": "Diário da República 41, 3rd series A, 28 February 2005"
+ },
+ "PT-180319": {
+  "name": "Pinheiro",
+  "kind": "parish",
+  "description": "Diário da República 124, 3rd series A, 29 May 2001"
+ },
+ "PT-180322": {
+  "name": "São Joaninho",
+  "kind": "parish",
+  "description": "Diário da República 14, 3rd series A, 17 January 2001"
+ },
+ "PT-180323": {
+  "name": "Mamouros, Alva e Ribolhos",
+  "kind": "parish",
+  "description": "Diário da República 165, 2nd series H, 25 August 2015"
+ },
+ "PT-180324": {
+  "name": "Mezio e Moura Morta",
+  "kind": "parish",
+  "description": "Diário da República 188, 2nd series H, 30 September 2014"
+ },
+ "PT-180326": {
+  "name": "Picão e Ermida",
+  "kind": "parish",
+  "description": "Diário da República 229, 2nd series H, 26 November 2014"
+ },
+ "PT-180327": {
+  "name": "Reriz e Gafanhão",
+  "kind": "parish",
+  "description": "Diário da República 95, 2nd series H, 18 May 2015"
+ },
+ "PT-180403": {
+  "name": "Cinfães (parish)",
+  "kind": "parish",
+  "description": "Diário da República 19, 3rd series A, 27 January 2005"
+ },
+ "PT-180404": {
+  "name": "Espadanedo",
+  "kind": "parish",
+  "description": "Diário da República 79, 3rd series A, 22 April 2005"
+ },
+ "PT-180405": {
+  "name": "Ferreiros de Tendais",
+  "kind": "parish",
+  "description": "Diário da República 166, 3rd series A, 30 August 2005"
+ },
+ "PT-180406": {
+  "name": "Fornelos",
+  "kind": "parish",
+  "description": "Diário da República 215, 3rd series A, 14 September 1999"
+ },
+ "PT-180408": {
+  "name": "Moimenta",
+  "kind": "parish",
+  "description": "Diário da República 231, 2nd series E, 30 November 2006"
+ },
+ "PT-180410": {
+  "name": "Oliveira do Douro",
+  "kind": "parish",
+  "description": "Diário da República 15, 3rd series A, 18 January 2001"
+ },
+ "PT-180412": {
+  "name": "Santiago de Piães",
+  "kind": "parish",
+  "description": "Diário da República 131, 3rd series A, 11 July 2005"
+ },
+ "PT-180413": {
+  "name": "São Cristóvão de Nogueira",
+  "kind": "parish",
+  "description": "Diário da República 170, 3rd series A, 5 September 2005"
+ },
+ "PT-180415": {
+  "name": "Tarouquela",
+  "kind": "parish",
+  "description": "Diário da República 90, 3rd series A, 10 May 2005"
+ },
+ "PT-180416": {
+  "name": "Tendais",
+  "kind": "parish",
+  "description": "Diário da República 45, 3rd series A, 3 March 2006"
+ },
+ "PT-180417": {
+  "name": "Travanca",
+  "kind": "parish",
+  "description": "Diário da República 258, 3rd series A, 7 November 2001"
  }
 }

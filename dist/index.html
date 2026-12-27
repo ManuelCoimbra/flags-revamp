@@ -8,6 +8,8 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#635c49,#b8af97);--card:light-dark(#efe9d8,#2c281d);--link:light-dark(#b3161b,#ff9a8f);--sun:#ffcb1f;--night:#1d1a12;--red:#d8262c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* For browsers before Chrome 123, such as Huawei's own */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#635c49;--card:#efe9d8;--link:#b3161b}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--link:#ff9a8f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--link:#ff9a8f}}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
 section,header,footer{padding:clamp(28px,5vw,64px) max(4vw,16px)}
@@ -56,6 +58,10 @@ footer{color:var(--soft);font-size:15px}
 <p><span id="count"></span></p><div class="wall" id="countries"></div>
 <h2 style="margin-top:40px">States, provinces and cantons too</h2>
 <p><span>All of the United States, Canada, Brazil, Germany, Austria, Switzerland and Spain, most of Italy, and other regions, such as Madeira and Kurdistan. <a href="picker.html">See them with their names</a>.</span></p><div class="wall" id="regions"></div></section>
+
+<section><h2>A map where every country wears its flag</h2>
+<p><span>Turn the globe and tap a country to open its regions, then its towns. Portugal goes furthest: all 308 municipalities, and the first 946 of its 3,259 parishes.</span></p><p><a class="get" href="map.html">Open the flag map</a></p>
+<img src="maps.webp" alt="" width="1824" height="912" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px"></section>
 
 <section id="emojis"><h2>Glossy emojis, in every skin tone</h2>
 <p><span>All 1,665 emojis, drawn after Google’s Noto 3D, and 2,040 more for the skin tones, couples included.</span></p>

@@ -9,6 +9,8 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#635c49,#b8af97);--card:light-dark(#efe9d8,#2c281d);--link:light-dark(#b3161b,#ff9a8f);--sun:#ffcb1f;--night:#1d1a12;--red:#d8262c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* For browsers before Chrome 123, such as Huawei's own */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#635c49;--card:#efe9d8;--link:#b3161b}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--link:#ff9a8f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--link:#ff9a8f}}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
 section,header,footer{padding:clamp(28px,5vw,64px) max(4vw,16px)}
@@ -57,6 +59,10 @@ footer{color:var(--soft);font-size:15px}
 <p><span id="count"></span></p><div class="wall" id="countries"></div>
 <h2 style="margin-top:40px">També estats, províncies i cantons</h2>
 <p><span>Tots els dels Estats Units, el Canadà, el Brasil, Alemanya, Àustria, Suïssa i Espanya, la majoria dels d’Itàlia i altres regions, com ara Madeira i el Kurdistan. <a href="picker-ca.html">Mostra-les amb els noms</a>.</span></p><div class="wall" id="regions"></div></section>
+
+<section><h2>Un mapa on cada país porta la seva bandera</h2>
+<p><span>Gira el globus i toca un país per obrir-ne les regions i després els municipis. Portugal és el que arriba més lluny: els 308 municipis i les primeres 946 de les seves 3.259 freguesies.</span></p><p><a class="get" href="map-ca.html">Obre el mapa de banderes</a></p>
+<img src="maps.webp" alt="" width="1824" height="912" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px"></section>
 
 <section id="emojis"><h2>Emojis brillants, en tots els tons de pell</h2>
 <p><span>Els 1.665 emojis, dibuixats a partir de Noto 3D de Google, i 2.040 més per als tons de pell, parelles incloses.</span></p>
