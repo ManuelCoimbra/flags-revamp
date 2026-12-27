@@ -846,10 +846,160 @@
   "kind": "parish",
   "description": "Diário da República 154, 3rd series A, 2 July 2004"
  },
+ "PT-131021": {
+  "name": "Sobrosa",
+  "kind": "parish",
+  "description": "Diário da República 150, 2nd series H, 6 August 2013"
+ },
  "PT-131025": {
   "name": "Paredes (parish)",
   "kind": "parish",
   "description": "Diário da República 95, 2nd series H, 18 May 2015"
+ },
+ "PT-131101": {
+  "name": "Abragão",
+  "kind": "parish",
+  "description": "Diário da República 168, 3rd series A, 23 July 2003"
+ },
+ "PT-131102": {
+  "name": "Boelhe",
+  "kind": "parish",
+  "description": "Diário da República 79, 3rd series A, 3 April 2000"
+ },
+ "PT-131103": {
+  "name": "Bustelo",
+  "kind": "parish",
+  "description": "Diário da República 263, 3rd series A, 9 November 2004"
+ },
+ "PT-131104": {
+  "name": "Cabeça Santa",
+  "kind": "parish",
+  "description": "Diário da República 13, 3rd series A, 16 January 2004"
+ },
+ "PT-131105": {
+  "name": "Canelas",
+  "kind": "parish",
+  "description": "Diário da República 121, 3rd series A, 26 May 1997"
+ },
+ "PT-131106": {
+  "name": "Capela",
+  "kind": "parish",
+  "description": "Diário da República 50, 3rd series A, 1 March 1999"
+ },
+ "PT-131107": {
+  "name": "Castelões",
+  "kind": "parish",
+  "description": "Diário da República 294, 3rd series A, 17 December 2004"
+ },
+ "PT-131108": {
+  "name": "Croca",
+  "kind": "parish",
+  "description": "Diário da República 281, 3rd series A, 30 November 2004"
+ },
+ "PT-131109": {
+  "name": "Duas Igrejas",
+  "kind": "parish",
+  "description": "Diário da República 137, 3rd series A, 19 July 2005"
+ },
+ "PT-131110": {
+  "name": "Eja",
+  "kind": "parish",
+  "description": "Diário da República 285, 3rd series A, 11 December 1997"
+ },
+ "PT-131112": {
+  "name": "Fonte Arcada",
+  "kind": "parish",
+  "description": "Diário da República 193, 3rd series A, 22 August 2003"
+ },
+ "PT-131113": {
+  "name": "Galegos",
+  "kind": "parish",
+  "description": "Diário da República 238, 3rd series A, 14 October 1997"
+ },
+ "PT-131115": {
+  "name": "Irivo",
+  "kind": "parish",
+  "description": "Diário da República 73, 3rd series A, 27 March 2001"
+ },
+ "PT-131121": {
+  "name": "Oldrões",
+  "kind": "parish",
+  "description": "Diário da República 32, 3rd series A, 8 February 2000"
+ },
+ "PT-131122": {
+  "name": "Paço de Sousa",
+  "kind": "parish",
+  "description": "Diário da República 188, 3rd series A, 13 August 1999"
+ },
+ "PT-131125": {
+  "name": "Perozelo",
+  "kind": "parish",
+  "description": "Diário da República 152, 3rd series A, 3 July 2001"
+ },
+ "PT-131128": {
+  "name": "Rans",
+  "kind": "parish",
+  "description": "Diário da República 248, 3rd series A, 25 October 1997"
+ },
+ "PT-131129": {
+  "name": "Rio de Moinhos",
+  "kind": "parish",
+  "description": "Diário da República 165, 3rd series A, 19 July 1995"
+ },
+ "PT-131132": {
+  "name": "Recezinhos (São Mamede)",
+  "kind": "parish",
+  "description": "Diário da República 88, 3rd series A, 15 April 2002"
+ },
+ "PT-131133": {
+  "name": "Recezinhos (São Martinho)",
+  "kind": "parish",
+  "description": "Diário da República 173, 2nd series H, 7 September 2007"
+ },
+ "PT-131134": {
+  "name": "Sebolido",
+  "kind": "parish",
+  "description": "Diário da República 236, 3rd series A, 12 October 2000"
+ },
+ "PT-131136": {
+  "name": "Valpedre",
+  "kind": "parish",
+  "description": "Diário da República 76, 3rd series A, 1 April 2002"
+ },
+ "PT-131138": {
+  "name": "Rio Mau",
+  "kind": "parish",
+  "description": "Diário da República 32, 3rd series A, 8 February 1999"
+ },
+ "PT-131139": {
+  "name": "Penafiel (parish)",
+  "kind": "parish",
+  "description": "Diário da República 232, 2nd series H, 5 December 2016"
+ },
+ "PT-131140": {
+  "name": "Luzim e Vila Cova",
+  "kind": "parish",
+  "description": "Diário da República 50, 2nd series H, 12 March 2015"
+ },
+ "PT-131141": {
+  "name": "Guilhufe e Urrô",
+  "kind": "parish",
+  "description": "Diário da República 143, 2nd series H, 28 July 2014"
+ },
+ "PT-131142": {
+  "name": "Lagares e Figueira",
+  "kind": "parish",
+  "description": "Diário da República 118, 2nd series H, 19 June 2015"
+ },
+ "PT-131143": {
+  "name": "Termas de São Vicente",
+  "kind": "parish",
+  "description": "Diário da República 12, 2nd series H, 19 January 2015"
+ },
+ "PT-131202": {
+  "name": "Bonfim",
+  "kind": "parish",
+  "description": "Diário da República 66, 3rd series A, 19 March 2002"
  },
  "PT-150104": {
   "name": "Torrão",
