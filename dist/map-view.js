@@ -217,12 +217,19 @@ function unfold(p, out) {
 }
 // With everything shown, a country gives way to its parts only where most of these have a flag of their own
 const parted = p => hasFile(p) && (p.parted ??= p.now != null || p.up.length > 0 || p.kids.filter(q => flagged(q) || q.part?.cloth || q.kids.length).length * 2 > p.kids.length);
+// A country with flags for only some of its parts keeps its own, and those parts wear theirs on top of it
+const patchy = p => hasFile(p) && !parted(p) && p.kids.some(flagged);
+function patch(p, out) {
+  out.shown.push(p);
+  const box = ready(p) && whole(p).box, rooms = p.kids.map(q => (q.part?.mid[2] || 0) * at.k).sort((a, b) => a - b);
+  if (box && visible(box) && rooms[rooms.length >> 1] > .300) out.shown.push(...p.kids.filter(flagged));
+}
 function scene() {
   const out = {under: [], shown: [], over: [], muted: []};
   if (open.view) {
     const inside = new Set(open.kids);
     out.muted = open.code === WORLD ? [] : views[WORLD].kids.filter(p => !inside.has(p) && !(p.old && inside.has(p.old) && !p.old.scattered));
-    for (const p of open.kids) all && parted(p) ? unfold(p, out) : out.shown.push(p);
+    for (const p of open.kids) all && parted(p) ? unfold(p, out) : all && patchy(p) ? patch(p, out) : out.shown.push(p);
   } else {
     out.muted = views[WORLD].kids.filter(p => p !== country(open) && p !== country(open).now);
     if (!ready(open)) out.shown.push(open);
@@ -923,7 +930,7 @@ let fetching = 0;
 async function unveil() {  // the files of what shows its parts and is large enough on the screen, four at a time
   if (!all) return;
   const room = p => { const s = whole(p); return s.box && visible(s.box) ? across(s.box) : 0 };
-  const need = (open.view ? open.kids.filter(parted).map(p => [p, room(p)]).filter(([, a]) => a > 9).sort((a, b) => b[1] - a[1]).map(([p]) => p) : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c) && !waiting.has(c));
+  const need = (open.view ? open.kids.filter(p => parted(p) || patchy(p)).map(p => [p, room(p)]).filter(([, a]) => a > 9).sort((a, b) => b[1] - a[1]).map(([p]) => p) : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c) && !waiting.has(c));
   if (/^PT[-.]/.test(open.code)) for (const c of new Set(open.kids.filter(inner).map(localOf))) if (!files.has(c) && !waiting.has(c)) need.push(c);
   const some = need.length;
   await Promise.all(Array.from({length: Math.max(0, 4 - fetching)}, async () => { fetching++; for (let c; all && (c = need.shift());) { await load(c).catch(() => {}); if (!globe()) redraw() } if (!--fetching && globe() && some) redraw() }));  // the globe is painted once, at the end
