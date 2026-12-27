@@ -350,6 +350,8 @@ function cutOf(g) {
 // The frame in which a flag is laid out. Its lines are straight, on the globe too, where they are the shortest ways. Only on lands as
 // large as Russia across is along the parallels and down along the meridians, so that the flag bends. It may also be turned. `go` leads from the frame to the map, `back` from the map to the frame
 const BENT = new Set(["RU", "AQ"]);
+// On the globe alone: the flag runs with the parallels, as the long northern border of the United States does
+const BALL = new Set(["US"]);
 function lay(land, angle, cut) {
   if (land.laid?.cut === cut && land.laid.angle === angle) return land.laid;
   const b = cut || land.box, mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], {project} = sight, [lon, lat] = project.back?.(mid) || [0, 90], round = Math.abs(lat) < 78 && (land.bent || project.flat), sin = Math.sin(lat * RAD), cos = Math.cos(lat * RAD);
@@ -502,7 +504,7 @@ function wear(p, s) {
   const d = designOf(p.code), {W, H, main} = d, groups = groupsOf(p, s);
   let largest = groups[0];
   for (const g of groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
-  for (const g of groups) g.bent = BENT.has(p.code) && !cutOf(g);  // Russia in Europe: straight, on the part in view
+  for (const g of groups) g.bent = (BENT.has(p.code) || sight.key === "globe" && BALL.has(p.code)) && !cutOf(g);  // Russia in Europe: straight, on the part in view
   let angle = (TURN[p.code] || 0) * Math.PI / 180;
   const part = largest && cutOf(largest);
   if (!angle && largest && (largest.upright == null || largest.of !== part))  // upright in the middle, and bent with the globe from there
@@ -553,7 +555,21 @@ function wear(p, s) {
     for (const [colour, path] of g.cloth ||= clothOf(d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
     if (loose && !g.moves && (d.jack || d.charges.length < 7) && across(land.box) > 22) g.moves = settle(d, g, fx, fy, u);
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];
-    const stars = p.code === "US" && land === largest;  // all fifty on land: the coast leaves no room for them in the outer corner
+    // The fifty stars are spread over as much of the blue as is on land, from the stripes and the lowest stripe of the
+    // canton outwards: the largest block that the coast and the border leave
+    const stars = p.code === "US" && land === largest && (g.canton ||= (() => {
+      const right = fx(.400 * W), bottom = fy(.538 * H), left = fx(0), top = fy(0);
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      const dry = (l, t) => { let n = 0; for (let i = 0; i <= 14; i++) for (let j = 0; j <= 10; j++) n += g.inside(l + (right - l) * (.060 + .880 * i / 14), t + (bottom - t) * (.070 + .860 * j / 10)); return n / 165 };
+      let best = [0, left + (right - left) * .200, top + (bottom - top) * .200];
+      for (let i = 0; i <= 14; i++) for (let j = 0; j <= 14; j++) {
+        const l = left + (right - left) * i / 40, t = top + (bottom - top) * j / 40, area = (right - l) * (bottom - t);
+        if (area > best[0] && dry(l, t) > .985) best = [area, l, t];
+      }
+      ctx.restore();
+      const [, l, t] = best;
+      return {l, t, wide: right - l, high: bottom - t, size: Math.min(1.150, (right - l) / (.400 * W * u), (bottom - t) / (.538 * H * u))};
+    })());
     let image;
     for (const [n, {path, box: b}] of d.charges.entries()) {
       const mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, own = rigid && (d.kind === "plain" || (mx > main[0] && mx < main[2] && my > main[1] && my < main[3]));
@@ -575,7 +591,7 @@ function wear(p, s) {
         continue;
       }
       if (g.moves?.[n][3]) continue;
-      const size = (g.moves?.[n][2] || 1) * u, [px, py] = own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx + stars * (.400 * W - mx) * .110) + (g.moves?.[n][0] || 0), fy(my + stars * (.538 * H - my) * .080) + (g.moves?.[n][1] || 0)];
+      const size = (g.moves?.[n][2] || 1) * u * (stars ? stars.size : 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u, rigid[3] + (my - rigid[1]) * u] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
       if (land === largest) (g.placed = n && g.placed || []).push([n, px, py, (b[2] - b[0]) * size, (b[3] - b[1]) * size]);
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
       image ||= picture(p.code, H * u * at.k * ratio);
