@@ -430,3 +430,18 @@ def carding_wheel():
 
 
 T["130920"] = lambda: arms("w", R, 3, "ARREIGADA", (crossed_keys(G, S, S, 66), 50, 23, None, 84), (carding_wheel(), 50, 66, None, 82), bar(96, 6, S, 2.400, 4), bar(102, 6, B, 2.400, 4), bar(108, 6, S, 2.400, 4), folds="looped")
+
+
+def torn_mantle():
+    """A purple mantle torn in two halves that hang from the sides and meet below. 90 wide, 72 high."""
+    half = piece(P, [(0, 30), (-18, 28), (-28, 12), (-36, -36)], [(-36, -36), (-44, 0)], [(-44, 0), (-41, 2)], [(-41, 2), (-42, 8)], [(-42, 8), (-37, 10)], [(-37, 10), (-37, 16)], [(-37, 16), (-31, 18)], [(-31, 18), (-29, 24)], [(-29, 24), (-22, 26)], [(-22, 26), (-18, 32)], [(-18, 32), (-9, 33)], [(-9, 33), (0, 36)], [(0, 36), (0, 30)], width=.65) + strokes([(-37, -20), (-36, 2), (-24, 22)], [(-34, 2), (-26, 16), (-14, 28)], line=S, width=.6)
+    return half + M(half)
+
+
+def black_dagger():
+    """A black sword, its point down. 14 wide, 72 high."""
+    return path("M-3 -22H3V20L0 36L-3 20z", K, S, .5) + path("M0 -20V24", line=S, width=.7) + path("M-8 -26H8V-22H-8z", K, S, .4) + rect(-1.500, -34, 3, 8, K, .3) + circle(0, -35, 2.500, K)
+
+
+T["131507"] = lambda: arms("b", S, 4, "CAMPO - VALONGO", (torn_mantle(), 50, 61, None, 84), (black_dagger(), 50, 38, 68), *pair(c.ear(V, stalk=14, beard=7, n=6), 37, 42, 44), *pair(path("M-4 -8H4V-5.500H-4zM-3 -5.500H3L6 8H-6z", B, width=.6), 14, 14, 16), bar(99, 6, B, 2.600, 2.500), bar(111, 6, B, 2.600, 2.500))
+T["131508"] = lambda: arms("Q gw", S, 4, "SOBRADO - VALONGO", (path("M-24 -14C-27 24 27 24 24 -14C20 13 -20 13 -24 -14z", B, width=.7), 50, 38, 36), (c.rose(R, G, V), 50, 25, 36), *pair(c.ear(V, stalk=20, beard=14, n=8), 14, 40, 62), mound(76, 98, V, 14, 34), mound(76, 98, V, 86, 34), mound(66, 104, V, 50, 40))

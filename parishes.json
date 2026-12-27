@@ -279,6 +279,91 @@
   "kind": "parish",
   "description": "Diário da República 227, 2nd series H, 24 November 2014"
  },
+ "PT-030301": {
+  "name": "Adaúfe",
+  "kind": "parish",
+  "description": "Diário da República 47, 3rd series A, 25 February 1997"
+ },
+ "PT-030312": {
+  "name": "Espinho (parish)",
+  "kind": "parish",
+  "description": "Diário da República 250, 3rd series A, 28 October 2000"
+ },
+ "PT-030313": {
+  "name": "Esporões",
+  "kind": "parish",
+  "description": "Diário da República 265, 3rd series A, 15 November 1997"
+ },
+ "PT-030315": {
+  "name": "Figueiredo",
+  "kind": "parish",
+  "description": "Diário da República 189, 3rd series A, 18 August 1998"
+ },
+ "PT-030319": {
+  "name": "Gualtar",
+  "kind": "parish",
+  "description": "Diário da República 246, 3rd series A, 24 October 2000"
+ },
+ "PT-030322": {
+  "name": "Lamas",
+  "kind": "parish",
+  "description": "Diário da República 174, 3rd series A, 29 July 1995"
+ },
+ "PT-030325": {
+  "name": "Mire de Tibães",
+  "kind": "parish",
+  "description": "Diário da República 231, 2nd series E, 30 November 2006"
+ },
+ "PT-030330": {
+  "name": "Padim da Graça",
+  "kind": "parish",
+  "description": "Diário da República 54, 3rd series A, 17 March 2005"
+ },
+ "PT-030331": {
+  "name": "Palmeira",
+  "kind": "parish",
+  "description": "Diário da República 106, 2nd series H, 3 June 2025"
+ },
+ "PT-030334": {
+  "name": "Pedralva",
+  "kind": "parish",
+  "description": "Diário da República 49, 3rd series A, 27 February 2001"
+ },
+ "PT-030336": {
+  "name": "Priscos",
+  "kind": "parish",
+  "description": "Diário da República 131, 3rd series A, 6 June 2003"
+ },
+ "PT-030338": {
+  "name": "Ruilhe",
+  "kind": "parish",
+  "description": "Diário da República 285, 3rd series A, 9 December 1999"
+ },
+ "PT-030349": {
+  "name": "Braga (São Vicente)",
+  "kind": "parish",
+  "description": "Diário da República 182, 3rd series A, 8 August 2003"
+ },
+ "PT-030351": {
+  "name": "Braga (São Vítor)",
+  "kind": "parish",
+  "description": "Diário da República 44, 3rd series A, 22 February 1993"
+ },
+ "PT-030354": {
+  "name": "Sequeira",
+  "kind": "parish",
+  "description": "Diário da República 117, 3rd series A, 20 May 2000"
+ },
+ "PT-030355": {
+  "name": "Sobreposta",
+  "kind": "parish",
+  "description": "Diário da República 288, 3rd series A, 10 December 2004"
+ },
+ "PT-030376": {
+  "name": "Morreira e Trandeiras",
+  "kind": "parish",
+  "description": "Diário da República 221, 2nd series H, 11 November 2015"
+ },
  "PT-110106": {
   "name": "Carnota",
   "kind": "parish",
@@ -1596,6 +1681,16 @@
   "kind": "parish",
   "description": "Diário da República 6, 3rd series A, 8 January 1999"
  },
+ "PT-131507": {
+  "name": "Campo",
+  "kind": "parish",
+  "description": "Diário da República 259, 3rd series A, 8 November 2001"
+ },
+ "PT-131508": {
+  "name": "Sobrado",
+  "kind": "parish",
+  "description": "Diário da República 178, 3rd series A, 4 August 2003"
+ },
  "PT-131602": {
   "name": "Árvore",
   "kind": "parish",
@@ -1685,6 +1780,11 @@
   "name": "São Félix da Marinha",
   "kind": "parish",
   "description": "Diário República 127, 3rd series A, 2 June 2003"
+ },
+ "PT-131723": {
+  "name": "Vilar de Andorinho",
+  "kind": "parish",
+  "description": "Diário da República 107, 3rd series A, 8 May 1996"
  },
  "PT-131806": {
   "name": "Covelas",

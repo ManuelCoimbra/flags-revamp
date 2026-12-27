@@ -2138,3 +2138,27 @@ def vair(rows, high, size=20):
 
 T["131811"] = lambda: arms("Q ry", G, 4, "UNIÃO DAS FREGUESIAS DE\n=CORONADO (SÃO ROMÃO E SÃO MAMEDE)", vair(2, 17), (red_mallet_and_gouge(), 50, 57, 29), *pair(black_rail(), 17, 57, 19), tide(80, [B, S, B, S, B, S], 3, 3))
 T["131806"] = lambda: arms("b", S, 3, "COVELAS - TROFA", (torn_cape(B), 50, 23, 38), (circle(0, 0, 14, R) + f'<circle r="14" fill="none" stroke="{K}" stroke-width=".6"/>' + rect(-2.500, -2.500, 5, 5, S, .5), 50, 67, 40), *pair(cob(G, V), 15, 68, 40), tide(95, [B, S, B], 2.400, 3))
+
+
+def green_onion():
+    """A green onion with its leaves and roots. 18 wide, 28 high."""
+    out = "".join(piece(V, [(-1.500, 0), (x * .5, -8), (x, y)], [(x, y), (x * .5 + 1.500, -7), (1.500, 0)], width=.5) for x, y in ((-7, -12), (-2.500, -15), (3, -15), (7, -11)))
+    return out + path("M0 -2C3 0 9 2 9 7C9 11 4 12 0 12C-4 12 -9 11 -9 7C-9 2 -3 0 0 -2z", V, width=.6) + path("M0 -1V12M-1 0C-5 3 -6 8 -3 12M1 0C5 3 6 8 3 12", width=.45) + path("M-3 12L-4 15M0 12V16M3 12L4 15", line=V, width=1)
+
+
+def red_mural_crown():
+    """A low red crown of battlements. 42 wide, 16 high."""
+    out = path("M-20 8L-21 -4H-17L-16 0H-13L-14 -6H-9L-8 -1H-4V-7H4V-1H8L9 -6H14L13 0H16L17 -4H21L20 8C12 11 -12 11 -20 8z", R, width=.65)
+    return out + path("M-20 2C-12 5 12 5 20 2M-19.800 5C-12 8 12 8 19.800 5M-12 3.500V6.500M-4 4.300V7.300M4 4.300V7.300M12 3.500V6.500", line=S, width=.6)
+
+
+def perched_swallow():
+    """A black swallow with a white breast that sits, its wings half open, to the left. 48 wide, 28 high."""
+    out = piece(K, [(4, 4), (16, 8), (25, 13)], [(25, 13), (15, 11), (4, 9)], [(4, 9), (4, 4)], width=.6)
+    out += piece(K, [(-6, 0), (4, -10), (18, -12), (25, -13)], [(25, -13), (18, -5), (6, 1)], [(6, 1), (-2, 5), (-6, 0)], width=.6) + piece(K, [(-4, 2), (8, 0), (22, -2)], [(22, -2), (12, 6), (0, 7)], [(0, 7), (-4, 2)], width=.6)
+    out += piece(S, [(-16, -3), (-12, 4), (-4, 8), (6, 7)], [(6, 7), (0, 0), (-10, -5)], [(-10, -5), (-16, -3)], width=.55)
+    out += piece(K, [(-24, -5), (-20, -6), (-17, -9), (-12, -9), (-6, -4), (4, 2)], [(4, 2), (-6, 2), (-14, -1), (-18, -3)], [(-18, -3), (-24, -5)], width=.6)
+    return out + circle(-16.500, -6, .7, S) + path("M-6 7V11M-2 8V11.500M-9 11H0", line=K, width=1)
+
+
+T["131723"] = lambda: arms("w", S, 3, "VILAR DE ANDORINHO", (red_mural_crown(), 50, 17, 16), *pair(green_onion(), 16, 21, 27), path("M34 92L36 82L42 74L43 66L48 60L56 61L62 72L65 82L69 92z", K, S, .5), path("M46 64L44 78L47 90M55 63L53 76L57 90M61 74L60 88", line=S, width=.7), (perched_swallow(), 50, 49, None, 50), tide(87, [B, S, B, S, B, S], 2.200, 4))
