@@ -2076,10 +2076,125 @@
   "kind": "parish",
   "description": "Diário da República 141, 3rd series A, 21 June 2002"
  },
+ "PT-101505": {
+  "name": "Carriço",
+  "kind": "parish",
+  "description": "Diário da República 79, 3rd series A, 2 April 1996"
+ },
+ "PT-101506": {
+  "name": "Louriçal",
+  "kind": "parish",
+  "description": "Diário da República 282, 3rd series A, 6 December 1996"
+ },
+ "PT-101508": {
+  "name": "Pelariga",
+  "kind": "parish",
+  "description": "Diário da República 32, 3rd series A, 7 February 2003"
+ },
+ "PT-101509": {
+  "name": "Pombal (parish)",
+  "kind": "parish",
+  "description": "Diário da República 132, 3rd series A, 7 June 2000"
+ },
+ "PT-101510": {
+  "name": "Redinha",
+  "kind": "parish",
+  "description": "Diário da República 118, 3rd series A, 22 May 2002"
+ },
+ "PT-101513": {
+  "name": "Vermoil",
+  "kind": "parish",
+  "description": "Diário da República 55, 3rd series A, 6 March 2000"
+ },
+ "PT-101514": {
+  "name": "Vila Cã",
+  "kind": "parish",
+  "description": "Diário da República 89, 3rd series A, 9 May 2005"
+ },
+ "PT-101515": {
+  "name": "Meirinhas",
+  "kind": "parish",
+  "description": "Diário da República 167, 3rd series A, 20 July 2001"
+ },
  "PT-101520": {
   "name": "Albergaria dos Doze",
   "kind": "parish",
   "description": "Diário da República 57, 3rd series A, 8 March 2000"
+ },
+ "PT-101521": {
+  "name": "Guia",
+  "kind": "parish",
+  "description": "Diário da República 37, 3rd series A, 13 February 2004"
+ },
+ "PT-101522": {
+  "name": "Ilha",
+  "kind": "parish",
+  "description": "Diário da República 118, 3rd series A, 22 May 2002"
+ },
+ "PT-101523": {
+  "name": "Mata Mourisca",
+  "kind": "parish",
+  "description": "Diário da República 121, 3rd series A, 25 May 2000"
+ },
+ "PT-101524": {
+  "name": "Santiago de Litém",
+  "kind": "parish",
+  "description": "Diário da República 291, 3rd series A, 16 December 1999"
+ },
+ "PT-101525": {
+  "name": "São Simão de Litém",
+  "kind": "parish",
+  "description": "Diário da República 163, 3rd series A, 16 July 1996"
+ },
+ "PT-101602": {
+  "name": "Alqueidão da Serra",
+  "kind": "parish",
+  "description": "Diário da República 126, 3rd series A, 2 June 1997"
+ },
+ "PT-101605": {
+  "name": "Calvaria de Cima",
+  "kind": "parish",
+  "description": "Diário da República 177, 3rd series A, 2 August 2002"
+ },
+ "PT-101606": {
+  "name": "Juncal",
+  "kind": "parish",
+  "description": "Diário da República 262, 3rd series A, 13 November 2000"
+ },
+ "PT-101608": {
+  "name": "Mira de Aire",
+  "kind": "parish",
+  "description": "Diário da República 113, 2nd series H, 14 June 2010"
+ },
+ "PT-101609": {
+  "name": "Pedreiras",
+  "kind": "parish",
+  "description": "Diário da República 51, 3rd series A, 2 March 1999"
+ },
+ "PT-101610": {
+  "name": "São Bento",
+  "kind": "parish",
+  "description": "Diário da República 50, 3rd series A, 28 February 2001"
+ },
+ "PT-101613": {
+  "name": "Serro Ventoso",
+  "kind": "parish",
+  "description": "Diário da República 113, 3rd series A, 12 June 2006"
+ },
+ "PT-101614": {
+  "name": "Porto de Mós - São João Baptista e São Pedro",
+  "kind": "parish",
+  "description": "Diário da República 209, 2nd series H, 31 October 2016"
+ },
+ "PT-101615": {
+  "name": "Alvados e Alcaria",
+  "kind": "parish",
+  "description": "Diário da República 250, 2nd series H, 30 December 2016"
+ },
+ "PT-101616": {
+  "name": "Arrimal e Mendiga",
+  "kind": "parish",
+  "description": "Diário da República 90, 2nd series H, 10 May 2017"
  },
  "PT-110106": {
   "name": "Carnota",
