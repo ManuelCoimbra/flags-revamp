@@ -751,23 +751,24 @@ function ballReady() {
   if (!gl) return ball.gl = false;
   const shader = (type, text) => { const q = gl.createShader(type); gl.shaderSource(q, `#version 300 es\nprecision highp float;${text}`); gl.compileShader(q); return q }, program = gl.createProgram();
   gl.attachShader(program, shader(gl.VERTEX_SHADER, "void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}"));
-  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `uniform vec3 at;uniform vec2 turn;uniform vec3 sea;uniform vec3 sky;uniform sampler2D skin;uniform sampler2D ice;out vec4 colour;
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `uniform vec3 at;uniform vec2 turn;uniform vec3 sea;uniform vec3 sky;uniform sampler2D skin;uniform sampler2D ice;uniform sampler2D near;uniform vec4 box;out vec4 colour;
     void main(){vec2 p=(gl_FragCoord.xy-at.xy)/at.z;float q=dot(p,p),r=sqrt(q),edge=1.5/at.z;if(r>1.12){colour=vec4(0);return;}
     float z=sqrt(max(0.,1.-q)),s=sin(turn.y),c=cos(turn.y),lat=asin(clamp(p.y*c+z*s,-1.,1.)),lon=turn.x+atan(p.x,z*c-p.y*s);
     lon-=6.2831853*floor((lon+3.14159265)/6.2831853);vec2 u=vec2((lon+3.14159265)/6.4926248,(1.5707963-lat)/3.14159265);
     float around=6.2831853/6.4926248;vec2 a=dFdx(u),b=dFdy(u);a.x-=around*round(a.x/around);b.x-=around*round(b.x/around);
     vec4 t=textureGrad(skin,u,a,b);if(lon<-2.9){vec4 e=textureGrad(skin,u+vec2(around,0),a,b);t=e+t*(1.-e.a);}
+    float ln=lon<box.x?lon+6.2831853:lon;if(box.z>box.x&&ln<=box.z&&lat>=box.y&&lat<=box.w)t=textureLod(near,vec2((ln-box.x)/(box.z-box.x),(box.w-lat)/(box.w-box.y)),0.);
     vec2 w=vec2(sin(lon),-cos(lon))*sin((lat+1.5707963)/2.)/.5176381+.5;vec4 cap=lat<-1.0471976?texture(ice,w):vec4(0);t=cap+t*(1.-cap.a);
     vec3 land=(sea*(1.-t.a)+t.rgb)*(.80+.20*pow(z,.6));float on=1.-smoothstep(1.-edge,1.,r),glow=(1.-on)*pow(max(0.,1.-(r-1.)/.12),3.)*.5;
     colour=vec4(land*on+sky*glow,on+glow);}`));
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return ball.gl = false;
   gl.useProgram(program); gl.bindVertexArray(gl.createVertexArray());
-  ball.at = Object.fromEntries(["at", "turn", "sea", "sky"].map(n => [n, gl.getUniformLocation(program, n)]));
+  ball.at = Object.fromEntries(["at", "turn", "sea", "sky", "box"].map(n => [n, gl.getUniformLocation(program, n)]));
   const sharp = gl.getExtension("EXT_texture_filter_anisotropic");
-  for (const [n, name] of [[1, "ice"], [0, "skin"]]) {
+  for (const [n, name] of [[2, "near"], [1, "ice"], [0, "skin"]]) {
     gl.activeTexture(gl.TEXTURE0 + n); gl.uniform1i(gl.getUniformLocation(program, name), n);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, n === 2 ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.generateMipmap(gl.TEXTURE_2D);
     if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 4);
   }
@@ -781,9 +782,56 @@ const onSkin = f => {  // everything that paints a map paints the skin as well
   ctx = ball.skin; at = {k, x: 180 * RAD * R * k, y: 90 * RAD * R * k}; sight = ball.sight; ratio = 1; width = ball.wide; height = Math.round(ball.wide * 180 / 372); spare[0] = spare[1] = 0; home = {k, x: 0, y: 0};
   try { return f(k) } finally { [ctx, at, sight, ratio, width, height, spare[0], spare[1], home] = was }
 };
+// Close up, the skin is too coarse. What is in view, and some way around it, is painted once more at the screen's own
+// size and laid over the skin: again and again while the globe is dragged or pinched, a little at a time
+const sharpen = () => { ball.near = ball.fine = ball.seen = null };
+function paintFine(ms) {
+  const [, , r] = ballFrame();
+  if (r * ratio < ball.wide / (372 * RAD) * 1.300) { sharpen(); return false }
+  const key = `${ball.lon.toFixed(2)} ${ball.lat.toFixed(2)} ${ball.size.toFixed(3)} ${width} ${height}`;
+  if (ball.seen === key) return false;
+  // What is being painted is finished even if the globe has moved on, unless the view has left it
+  const seenFrom = b => b && ((ball.lon - b[0]) % 360 + 360) % 360 <= b[2] - b[0] && ball.lat >= b[1] && ball.lat <= b[3];
+  if (ball.fine && !(seenFrom(ball.fine.box) && ball.size < ball.fine.size * 1.600 && ball.size > ball.fine.size / 1.600)) ball.fine = null;
+  if (!ball.fine) {
+    const middle = ((ball.lon + 540) % 360 + 360) % 360 - 180;
+    let west = 0, east = 0, south = ball.lat, north = ball.lat;
+    for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) {
+      const q = under(width * i / 24, height * j / 24); if (!q) continue;
+      const d = ((q[0] - middle + 540) % 360 + 360) % 360 - 180;
+      west = Math.min(west, d); east = Math.max(east, d); south = Math.min(south, q[1]); north = Math.max(north, q[1]);
+    }
+    let x0 = middle + west, x1 = middle + east;
+    if (x0 < -180 && x1 + 360 <= 192) { x0 += 360; x1 += 360 }
+    const aside = (x1 - x0) * .150, along = (north - south) * .150;  // to spare, for a finger that goes on
+    x0 = Math.max(-180, x0 - aside); x1 = Math.min(192, x1 + aside); south = Math.max(-90, south - along); north = Math.min(90, north + along);
+    let k = r / R, wide = (x1 - x0) * RAD * R * k, high = (north - south) * RAD * R * k;
+    const shrink = Math.min(1, Math.sqrt((LITTLE ? 2e6 : 5e6) / (wide * high * ratio * ratio)), ball.wide / (wide * ratio), ball.wide / (high * ratio));
+    k *= shrink; wide *= shrink; high *= shrink;
+    const c = document.createElement("canvas"); c.width = Math.ceil(wide * ratio); c.height = Math.ceil(high * ratio);
+    ball.fine = {key, size: ball.size, k, wide: c.width / ratio, high: c.height / ratio, pen: c.getContext("2d"), box: [x0, north - c.height / ratio / k / R / RAD, x0 + c.width / ratio / k / R / RAD, north]};
+    onFine(() => { const p = plan(); ball.fine.job = paint({...p, small: []}) });
+  }
+  const moving = fingers.size || ball.spin.some(v => v) || performance.now() - stirred < 140, until = performance.now() + (moving ? 6 : ms);
+  let end = false;
+  onFine(() => { ctx.setTransform(at.k * ratio, 0, 0, at.k * ratio, at.x * ratio, at.y * ratio); ctx.lineJoin = "round"; ctx.imageSmoothingQuality = "high"; while (!end && performance.now() < until) end = ball.fine.job.next().done });
+  if (!end) return true;
+  const {gl} = ball; gl.activeTexture(gl.TEXTURE2); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  let laid = true;
+  try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ball.fine.pen.canvas) } catch { laid = false }  // opened as a file: the arms may not be read back
+  gl.activeTexture(gl.TEXTURE0); ball.fine.pen.canvas.width = 1;
+  ball.seen = ball.fine.key; ball.near = laid ? ball.fine.box : null; ball.fine = null;
+  show();
+  return ball.seen !== key;
+}
+const onFine = f => {
+  const was = [ctx, at, sight, width, height, spare[0], spare[1], home], {k, wide, high, pen, box} = ball.fine;
+  ctx = pen; at = {k, x: -box[0] * RAD * R * k, y: box[3] * RAD * R * k}; sight = ball.sight; width = wide; height = high; spare[0] = spare[1] = 0; home = {k, x: 0, y: 0};
+  try { return f() } finally { [ctx, at, sight, width, height, spare[0], spare[1], home] = was }
+};
 function paintBall(ms) {
   if (ball.stale || ball.view !== open.code) {
-    ball.view = open.code;
+    ball.view = open.code; sharpen();
     const c = ball.skin?.canvas || document.createElement("canvas"); c.width = ball.wide; c.height = Math.round(ball.wide * 180 / 372);
     ball.stale = false; ball.skin = c.getContext("2d"); ball.sight = {key: "globe", project: sheetOf, insets: [], made: ball.sight?.made || new Map()}; ball.shown = 0;
     onSkin(() => { const p = plan(); ball.drawn = drawn; ball.marks = p.small; ball.job = paint({...p, small: []}) });
@@ -841,6 +889,7 @@ function turnBall() {
   const more = paintBall(now - stirred < 140 ? 5 : 22), [cx, cy, r] = ballFrame(), sea = SEA[dim ? "night" : "day"];
   gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform3f(ball.at.at, cx * ratio, c.height - cy * ratio, r * ratio); gl.uniform2f(ball.at.turn, ball.lon * RAD, ball.lat * RAD); gl.uniform3f(ball.at.sea, ...sea[0]); gl.uniform3f(ball.at.sky, ...(dim ? [.35, .5, .6] : [1, 1, 1]));
+  gl.uniform4f(ball.at.box, ...(ball.near ? ball.near.map(v => v * RAD) : [0, 0, 0, 0]));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   face.setTransform(1, 0, 0, 1, 0, 0); face.clearRect(0, 0, canvas.width, canvas.height); face.setTransform(ratio, 0, 0, ratio, 0, 0); face.lineJoin = "round";
   const dot = Math.min(4.500, 2.200 * ball.size);
@@ -850,7 +899,8 @@ function turnBall() {
     for (const i of new Set(onWorld(p).polygons.flat(2).map(i => i < 0 ? ~i : i))) { let pen = false; for (const q of onWorld(p).file.lines[i]) { const [x, y, z] = facing(q); if (z < 0) { pen = false; continue } if (pen) face.lineTo(x, y); else face.moveTo(x, y); pen = true } }
     const w = p === chosen ? 3.500 : 1.500; face.strokeStyle = INK; face.lineWidth = w * 2.200; face.stroke(); face.strokeStyle = "#fff"; face.lineWidth = w; face.stroke();
   }
-  if (more || ball.stale || ball.spin.some(v => v)) show();
+  const finer = !more && !ball.stale && paintFine(14);
+  if (more || finer || ball.stale || ball.spin.some(v => v)) show();
 }
 function rollTo([lon, lat], size = ball.size) {
   cancelAnimationFrame(flight); ball.spin = [0, 0];
