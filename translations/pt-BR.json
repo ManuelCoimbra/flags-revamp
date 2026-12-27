@@ -43,7 +43,21 @@
     "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "países e territórios, alguns deles já extintos. O Windows não tem bandeiras para nenhum, só letras.",
     "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Amarelo\", \"Claro\", \"Médio-claro\", \"Médio\", \"Médio-escuro\", \"Escuro\"]",
     ">Flag map<": ">Mapa de bandeiras<",
-    "In testing until the last devices have been tried. Some things may still change or look wrong.": "Em fase de testes até experimentarmos os últimos dispositivos. Algumas coisas ainda podem mudar ou aparecer erradas."
+    "In testing until the last devices have been tried. Some things may still change or look wrong.": "Em fase de testes até experimentarmos os últimos dispositivos. Algumas coisas ainda podem mudar ou aparecer erradas.",
+    "<h2>What comes next</h2>": "<h2>O que vem a seguir</h2>",
+    "These are plans, without dates yet.": "São planos, ainda sem datas.",
+    "<h3>A font for coding</h3>": "<h3>Uma fonte para programar</h3>",
+    "Every letter equally wide, with the flags and emojis built in.": "Todas as letras com a mesma largura, com as bandeiras e os emojis incluídos.",
+    "<h3>More scripts</h3>": "<h3>Mais escritas</h3>",
+    "Writing systems that are still missing, in an extra font.": "Os sistemas de escrita que ainda faltam, em uma fonte à parte.",
+    "<h3>The remaining flags</h3>": "<h3>As bandeiras que faltam</h3>",
+    "More regions of the world and more of Portugal’s parishes.": "Mais regiões do mundo e mais freguesias de Portugal.",
+    "<h3>Catalan and Basque lands</h3>": "<h3>Terras catalãs e bascas</h3>",
+    "Their towns, comarques and regions, and then the regions of France.": "As suas cidades, comarcas e regiões, e depois as regiões da França.",
+    "<h3>A timeline</h3>": "<h3>Uma linha do tempo</h3>",
+    "Scroll the map from today back to 1640, with the flags of each year.": "Percorra o mapa de hoje até 1640, com as bandeiras de cada ano.",
+    "<h3>Facts about each place</h3>": "<h3>Fatos sobre cada lugar</h3>",
+    "Capital, population, area, history and what makes it special.": "Capital, população, área, história e o que o torna especial."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Bandeiras e emojis para copiar</title>",

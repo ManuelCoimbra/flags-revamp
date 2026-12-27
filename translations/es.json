@@ -43,7 +43,21 @@
     "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "países y territorios, algunos de ellos ya desaparecidos. Windows no tiene bandera para ninguno, solo letras.",
     "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Amarillo\", \"Claro\", \"Claro medio\", \"Medio\", \"Oscuro medio\", \"Oscuro\"]",
     ">Flag map<": ">Mapa de banderas<",
-    "In testing until the last devices have been tried. Some things may still change or look wrong.": "En fase de pruebas hasta que probemos los últimos dispositivos. Algunas cosas aún pueden cambiar o verse mal."
+    "In testing until the last devices have been tried. Some things may still change or look wrong.": "En fase de pruebas hasta que probemos los últimos dispositivos. Algunas cosas aún pueden cambiar o verse mal.",
+    "<h2>What comes next</h2>": "<h2>Lo que viene después</h2>",
+    "These are plans, without dates yet.": "Son planes, todavía sin fechas.",
+    "<h3>A font for coding</h3>": "<h3>Un tipo de letra para programar</h3>",
+    "Every letter equally wide, with the flags and emojis built in.": "Todas las letras con el mismo ancho, con las banderas y los emojis incluidos.",
+    "<h3>More scripts</h3>": "<h3>Más escrituras</h3>",
+    "Writing systems that are still missing, in an extra font.": "Los sistemas de escritura que aún faltan, en un tipo de letra aparte.",
+    "<h3>The remaining flags</h3>": "<h3>Las banderas que faltan</h3>",
+    "More regions of the world and more of Portugal’s parishes.": "Más regiones del mundo y más freguesías de Portugal.",
+    "<h3>Catalan and Basque lands</h3>": "<h3>Tierras catalanas y vascas</h3>",
+    "Their towns, comarques and regions, and then the regions of France.": "Sus municipios, comarcas y regiones, y después las regiones de Francia.",
+    "<h3>A timeline</h3>": "<h3>Una línea del tiempo</h3>",
+    "Scroll the map from today back to 1640, with the flags of each year.": "Recorre el mapa desde hoy hasta 1640, con las banderas de cada año.",
+    "<h3>Facts about each place</h3>": "<h3>Datos de cada lugar</h3>",
+    "Capital, population, area, history and what makes it special.": "Capital, población, superficie, historia y lo que lo hace especial."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderas y emojis para copiar</title>",

@@ -99,6 +99,17 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | `*.woff2`, `*.woff` | Websites that want one file for each style |
 | `OFL.txt`, `LICENSES.txt` | The licences of the fonts and of the picker's names |
 
+## What comes next
+
+These are plans, without dates yet:
+
+- **A font for coding:** every letter equally wide, with the flags and emojis built in.
+- **More scripts:** writing systems that are still missing, in an extra font.
+- **The remaining flags:** more regions of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
+- **Catalan and Basque lands:** their towns, comarques and regions, and then the regions of France.
+- **A timeline:** scroll the map from today back to 1640, with the flags of each year.
+- **Facts about each place:** capital, population, area, history and what makes it special.
+
 ## Good to know
 
 - Older programs show about half of the skin tones in yellow: those of couples and of many people with a job or a sport.

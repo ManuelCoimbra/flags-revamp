@@ -43,7 +43,21 @@
     "countries and territories, some of them former ones. Windows has no flags for any of them, only letters.": "països i territoris, alguns dels quals ja no existeixen. Windows no té bandera per a cap, només lletres.",
     "[\"Yellow\", \"Light\", \"Medium-light\", \"Medium\", \"Medium-dark\", \"Dark\"]": "[\"Groc\", \"Clar\", \"Mitjà-clar\", \"Mitjà\", \"Mitjà-fosc\", \"Fosc\"]",
     ">Flag map<": ">Mapa de banderes<",
-    "In testing until the last devices have been tried. Some things may still change or look wrong.": "En fase de proves fins que provem els últims dispositius. Algunes coses encara poden canviar o veure’s malament."
+    "In testing until the last devices have been tried. Some things may still change or look wrong.": "En fase de proves fins que provem els últims dispositius. Algunes coses encara poden canviar o veure’s malament.",
+    "<h2>What comes next</h2>": "<h2>Què vindrà després</h2>",
+    "These are plans, without dates yet.": "Són plans, encara sense dates.",
+    "<h3>A font for coding</h3>": "<h3>Un tipus de lletra per programar</h3>",
+    "Every letter equally wide, with the flags and emojis built in.": "Totes les lletres de la mateixa amplada, amb les banderes i els emojis inclosos.",
+    "<h3>More scripts</h3>": "<h3>Més escriptures</h3>",
+    "Writing systems that are still missing, in an extra font.": "Els sistemes d’escriptura que encara falten, en un tipus de lletra a part.",
+    "<h3>The remaining flags</h3>": "<h3>Les banderes que falten</h3>",
+    "More regions of the world and more of Portugal’s parishes.": "Més regions del món i més freguesies de Portugal.",
+    "<h3>Catalan and Basque lands</h3>": "<h3>Terres catalanes i basques</h3>",
+    "Their towns, comarques and regions, and then the regions of France.": "Els seus municipis, comarques i regions, i després les regions de França.",
+    "<h3>A timeline</h3>": "<h3>Una línia del temps</h3>",
+    "Scroll the map from today back to 1640, with the flags of each year.": "Recorre el mapa des d’avui fins al 1640, amb les banderes de cada any.",
+    "<h3>Facts about each place</h3>": "<h3>Dades de cada lloc</h3>",
+    "Capital, population, area, history and what makes it special.": "Capital, població, superfície, història i què el fa especial."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderes i emojis per copiar</title>",
