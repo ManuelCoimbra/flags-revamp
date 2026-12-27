@@ -88,7 +88,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
 | `FlagsRevampRegions.ttf` | 790 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
-| `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Centre`, `…South` | The first 792 parishes of Portugal, out of 3,259, in a font for each part of the country |
+| `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Centre`, `…South` | The first 817 parishes of Portugal, out of 3,259, in a font for each part of the country |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
