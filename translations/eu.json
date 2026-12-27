@@ -165,6 +165,8 @@
     "; many other countries: geoBoundaries, OpenStreetMap contributors and others, ": "; beste herrialde asko: geoBoundaries, OpenStreetMap-eko laguntzaileak eta beste batzuk, ",
     "with their licences here": "lizentziak hemen",
     ". Positions: ": ". Kokapenak: ",
+    "districts: \"Districts\"": "districts: \"Barrutiak\"",
+    "autonomous: \"Autonomous regions\"": "autonomous: \"Eskualde autonomoak\"",
     "district: \"District of {}\"": "district: \"Barrutia: {}\"",
     "today: \"Today: {}\"": "today: \"Gaur: {}\"",
     "open: \"Open its {} parts\"": "open: \"Ireki bere {} zatiak\"",

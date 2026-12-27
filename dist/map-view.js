@@ -189,10 +189,12 @@ function whole(p) {
   for (const s of found) for (const g of s.groups) groups.push({inset: g.inset, box: g.box, shape: g.shape, rings: g.rings, area: g.area, size: Math.hypot(g.box[2] - g.box[0], g.box[3] - g.box[1])});
   const shape = {path, outline, groups: [], box: join(found.map(s => s.box)), mid: part?.mid[2] ? spot(part.mid) : null, room: part?.mid[2] || 0, fit: part?.fit && spot(part.fit) ? [...spot(part.fit), part.fit[2]] : null};
   // one flag for each group of islands
-  const near = (a, b) => a[0] - 25 < b[2] && b[0] - 25 < a[2] && a[1] - 25 < b[3] && b[1] - 25 < a[3];
+  const boxes = (a, b) => a[0] - 25 < b[2] && b[0] - 25 < a[2] && a[1] - 25 < b[3] && b[1] - 25 < a[3];
+  // Islands of their own are told apart by their coasts: the boxes around two of them can overlap
+  const near = !APART.test(p.code) ? (a, b) => boxes(a.box, b.box) : (a, b) => { const by = Math.max(a.box[2] - a.box[0], b.box[2] - b.box[0]) * .040; return a.rings.some(q => q.some(([x, y]) => b.rings.some(r => r.some(([u, v]) => Math.hypot(x - u, y - v) < by)))) };
   for (const g of groups) {
     const mine = {inset: g.inset, shape: new Path2D(), box: g.box, rings: [...g.rings], area: g.area}; mine.shape.addPath(g.shape);
-    for (let i; (i = shape.groups.findIndex(h => h.inset === mine.inset && near(mine.box, h.box))) >= 0;) { const [h] = shape.groups.splice(i, 1); mine.shape.addPath(h.shape); mine.rings.push(...h.rings); mine.area += h.area; mine.box = join([mine.box, h.box]) }
+    for (let i; (i = shape.groups.findIndex(h => h.inset === mine.inset && near(mine, h))) >= 0;) { const [h] = shape.groups.splice(i, 1); mine.shape.addPath(h.shape); mine.rings.push(...h.rings); mine.area += h.area; mine.box = join([mine.box, h.box]) }
     shape.groups.push(mine);
   }
   made.set(key, shape);
@@ -413,7 +415,7 @@ const LAID = {
   "BR-PE": [22, 8, 78, 92], "BR-ES": [18, 34, 82, 66], "BR-RR": [24, 12, 76, 88], "BQ-SE": [18, 14, 82, 86, 4, 6, 96, 94], "GB-FLN": [6, 4, 94, 96], "GB-XCR": [6, 20, 94, 80], "GB-XCA": [0, 0, 80, 100],
   "GB-SRY": [0, 0, 100, 100], "GB-NBL": [0, 0, 100, 100], "PT-20": [0, 0, 76, 90], "ES-MC": [6, 6, 94, 94], "NL-ZE": [24, 2, 76, 98], "PK-JK": [0, 0, 100, 100],
 };
-const CUT = new Set(["CA-NL", "US-CA", "SE-G", "SE-Y"]);
+const CUT = new Set(["PT-20", "PT-30", "CA-NL", "US-CA", "SE-G", "SE-Y"]);
 const COVER = new Set(["BA", "IO", "DG", "PS", "US-MD", "NL-UT", "IT-21", "LK", "GB-NBL", "GB-SRY", "KM"]), PLAIN = new Set(["GD"]);  // cut sooner than going on beyond the edge; and those that go on in one colour
 // Frames follow the coast: colour and width, in hundredths of the land's size, from the outside in
 const FRAME = {"CO-VAC": [["#e4e4e4", 3]], "LK-4": [["#2b2bff", 4]], "AR-K": [["#ffd42a", 3]], "MY-11": [["#ffffff", 9]], "IT-21": [["#003f98", 4]], NP: [["#003893", 3]], LK: [["#ffbe29", 5]], ME: [["#d3ae3b", 4.500]], "US-RI": [["#ffc20e", 3]], "US-WV": [["#003f73", 4.500]], "CA-PE": [["#ffffff", 2.500], ["#dd4a45", 2.500, 1]], "US-WY": [["#c10e2c", 5], ["#ffffff", 2.500]], "BQ-SE": [["#dc241f", 3.500]]};
@@ -469,7 +471,9 @@ function clothOf(d, g, fx, fy) {
   });
 }
 // One flag goes on over all pieces of a land, islands and exclaves too; only what is far away has one of its own
-const FAR = {US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020};
+// The Azores and Madeira: every island has a whole flag of its own, not a slice of one across the sea
+const APART = /^PT-[23]0$/;
+const FAR = {"PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020};
 function groupsOf(p, s) {
   if (s.joined) return s.joined;
   const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = FAR[p.code] ?? .650;
@@ -989,9 +993,9 @@ const within = (p, q) => q.view ? q.kids.includes(country(p)) : path(p).includes
 const mark = () => { for (const b of $("list").querySelectorAll("[data-n]")) b.toggleAttribute("aria-current", chosen?.code === b.dataset.n) };
 
 // ---- The list and the search
-function row(p) { const flag = !isTown(p) && flagged(p); return `<button data-n="${p.code}">${flag ? `<i${apart.has(p.code) ? ` style='font-family:${font(p.code)}'` : ""} aria-hidden="true">${sequence(p.code)}</i>` : ""}<span>${esc(p.today ? `${p.name} (${p.today})` : p.name)}</span>${count(p) ? `<small>${count(p)}</small>` : ""}</button>` }
+function row(p) { const capital = !isTown(p) && p.part?.capital, flag = capital || !isTown(p) && flagged(p), bearer = capital || p.code; return `<button data-n="${p.code}">${flag ? `<i${capital || apart.has(bearer) ? ` style='font-family:${font(bearer)}'` : ""} aria-hidden="true">${sequence(bearer)}</i>` : ""}<span>${esc(p.today ? `${district(p)} (${p.today})` : district(p))}</span>${count(p) ? `<small>${count(p)}</small>` : ""}</button>` }
 function list() {
-  const words = plain($("search").value.trim()).split(/\s+/).filter(Boolean), by = (a, b) => sort(a.name, b.name);
+  const words = plain($("search").value.trim()).split(/\s+/).filter(Boolean), plainly = p => district(p).replace(/^(Distrito (de|da|do)|District of) /, ""), by = (a, b) => sort(plainly(a), plainly(b));
   $("clear").hidden = !$("search").value;
   if (narrow.matches && !document.body.classList.contains("listing")) { $("list").textContent = ""; return }  // a phone does not see it now
   if (words.length) {
@@ -1003,7 +1007,9 @@ function list() {
     const group = p => { const inner = p.kids.filter(q => q.kids.length), rest = p.kids.filter(q => !q.kids.length || !all); return [rest, all ? inner : []] };
     const html = p => { const [rest, inner] = group(p); return [...rest].sort(by).map(row).join("") + [...inner].sort(by).map(q => `<h3><button data-n="${q.code}">${esc(district(q))}</button></h3>${html(q)}`).join("") };
     const shown = open.view || open.kids.length ? open : open.up ? places.get(open.up) : views[from];
-    $("list").innerHTML = html(shown);
+    // Portugal: the districts of the mainland, then the islands, which govern themselves
+    const section = (name, kids) => `<h3>${esc(name)}</h3>${[...kids].sort(by).map(row).join("")}`;
+    $("list").innerHTML = shown.code === "PT" && !all ? section(T.districts, shown.kids.filter(q => !APART.test(q.code))) + section(T.autonomous, shown.kids.filter(q => APART.test(q.code))) : html(shown);
   }
   mark();
 }
