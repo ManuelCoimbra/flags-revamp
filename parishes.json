@@ -1,4 +1,176 @@
 {
+ "PT-110106": {
+  "name": "Carnota",
+  "kind": "parish",
+  "description": "Diário da República 181, 2nd series H, 19 September 2022"
+ },
+ "PT-110114": {
+  "name": "Vila Verde dos Francos",
+  "kind": "parish",
+  "description": "Diário da República 35, 3rd series A, 11 February 1997"
+ },
+ "PT-110117": {
+  "name": "Abrigada e Cabanas de Torres",
+  "kind": "parish",
+  "description": "Diário da República 19, 2nd series H, 26 January 2024"
+ },
+ "PT-110119": {
+  "name": "Alenquer (parish)",
+  "kind": "parish",
+  "description": "Diário da República 29, 2nd series H, 11 February 2015",
+  "official": "Alenquer (Santo Estêvão e Triana)"
+ },
+ "PT-110301": {
+  "name": "Alcoentre",
+  "kind": "parish",
+  "description": "Diário da República 168, 3rd series A, 22 July 1995"
+ },
+ "PT-110302": {
+  "name": "Aveiras de Baixo",
+  "kind": "parish",
+  "description": "Diário da República 172, 3rd series A, 28 July 1992"
+ },
+ "PT-110303": {
+  "name": "Aveiras de Cima",
+  "kind": "parish",
+  "description": "Diário da República 162, 3rd series A, 16 July 2003"
+ },
+ "PT-110304": {
+  "name": "Azambuja (parish)",
+  "kind": "parish",
+  "description": "Diário da República 281, 3rd series A, 5 December 1996"
+ },
+ "PT-110306": {
+  "name": "Vale do Paraíso",
+  "kind": "parish",
+  "description": "Diário da República 167, 3rd series A, 22 July 1992"
+ },
+ "PT-110307": {
+  "name": "Vila Nova da Rainha (Azambuja)",
+  "kind": "parish",
+  "description": "Diário da República, 3rd series A, 15 April 1997"
+ },
+ "PT-110310": {
+  "name": "Manique do Intendente",
+  "kind": "parish",
+  "description": "Diário da República 141, 2nd series H, 22 July 2015",
+  "official": "Manique do Intendente, Vila Nova de São Pedro e Maçussa"
+ },
+ "PT-110411": {
+  "name": "Cadaval e Pêro Moniz",
+  "kind": "parish",
+  "description": "Diário da República 15, 2nd series H, 22 January 2016"
+ },
+ "PT-110413": {
+  "name": "Painho e Figueiros",
+  "kind": "parish",
+  "description": "Diário da República 104, 2nd series H, 29 May 2015"
+ },
+ "PT-110662": {
+  "name": "Parque das Nações",
+  "kind": "parish",
+  "description": "Diário da República 149, 2nd series H, 3 August 2015"
+ },
+ "PT-110664": {
+  "name": "Santa Clara",
+  "kind": "parish",
+  "description": "Diário da República 100, 2nd series H, 26 May 2025"
+ },
+ "PT-110666": {
+  "name": "Santo António",
+  "kind": "parish",
+  "description": "Diário da República 24, 2nd series H, 2 February 2023"
+ },
+ "PT-110729": {
+  "name": "Santo Antão e São Julião do Tojal",
+  "kind": "parish",
+  "description": "Diário da República 210, 2nd series H, 30 October 2014"
+ },
+ "PT-110731": {
+  "name": "Camarate, Unhos e Apelação",
+  "kind": "parish",
+  "description": "Diário da República 202, 2nd series H, 20 October 2014"
+ },
+ "PT-110803": {
+  "name": "Moita dos Ferreiros",
+  "kind": "parish",
+  "description": "Diário da República 9, 3rd series A, 12 January 2000"
+ },
+ "PT-110918": {
+  "name": "Azueira e Sobral da Abelheira",
+  "kind": "parish",
+  "description": "Diário da República 141, 2nd series H, 24 July 2017"
+ },
+ "PT-110919": {
+  "name": "Enxara do Bispo, Gradil e Vila Franca do Rosário",
+  "kind": "parish",
+  "description": "Diário da República 103, 2nd series H, 30 May 2016"
+ },
+ "PT-110920": {
+  "name": "Igreja Nova e Cheleiros",
+  "kind": "parish",
+  "description": "Diário da República 108, 2nd series H, 5 June 2017"
+ },
+ "PT-110922": {
+  "name": "Venda do Pinheiro e Santo Estêvão das Galés",
+  "kind": "parish",
+  "description": "Diário da República 27, 2nd series H, 7 February 2019"
+ },
+ "PT-111013": {
+  "name": "Carnaxide e Queijas",
+  "kind": "parish",
+  "description": "Diário da República 49, 2nd series H, 11 March 2025"
+ },
+ "PT-111102": {
+  "name": "Algueirão-Mem Martins",
+  "kind": "parish",
+  "description": "Diário da República 88, 3rd series A, 15 April 1997"
+ },
+ "PT-111108": {
+  "name": "Rio de Mouro",
+  "kind": "parish",
+  "description": "Diário da República 141, 3rd series A, 20 June 1996"
+ },
+ "PT-111201": {
+  "name": "Santo Quintino",
+  "kind": "parish",
+  "description": "Diário da República 294, 3rd series A, 22 December 1998"
+ },
+ "PT-111202": {
+  "name": "Sapataria",
+  "kind": "parish",
+  "description": "Diário da República 181, 3rd series A, 6 August 2001"
+ },
+ "PT-111203": {
+  "name": "Sobral de Monte Agraço",
+  "kind": "parish",
+  "description": "Diário da República 109, 3rd series A, 11 May 2001"
+ },
+ "PT-111314": {
+  "name": "São Pedro da Cadeira",
+  "kind": "parish",
+  "description": "Diário da República 63, 3rd series A, 15 March 2003"
+ },
+ "PT-111322": {
+  "name": "Campelos e Outeiro da Cabeça",
+  "kind": "parish",
+  "description": "Diário da República 13, 2nd series H, 18 January 2023"
+ },
+ "PT-111323": {
+  "name": "Carvoeira e Carmões",
+  "kind": "parish",
+  "description": "Diário da República 78, 2nd series H, 22 April 2015"
+ },
+ "PT-111409": {
+  "name": "Vila Franca de Xira",
+  "kind": "parish",
+  "description": "Diário da República 198, 2nd series H, 16 April 2020"
+ },
+ "PT-111415": {
+  "name": "Póvoa de Santa Iria e Forte da Casa",
+  "kind": "parish",
+  "description": "Diário da República 20, 2nd series H, 29 January 2015"
+ },
  "PT-150203": {
   "name": "São Francisco (Alcochete)",
   "kind": "parish",

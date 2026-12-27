@@ -146,6 +146,8 @@ class Arms:
             small, text = self.motto.split("\n")
             return scrolls.double(self.scroll) + arc_text(small, 68, 65.4, 8.6, -46, 46) + arc_text(text, 88, 71, 10.5, -64, 64)
         text, _, small = self.motto.partition("\n")
+        if small.startswith("="):  # two lines of the same size
+            return scrolls.around(self.scroll, True) + arc_text(text, 68, 64, 7, -58, 58) + arc_text(small[1:], 68, 73.500, 7, -58, 58)
         if small.startswith("+"):  # a device in small letters above the name
             return scrolls.around(self.scroll, True) + arc_text(text, 68, 64, 5.6, -58, 58) + arc_text(small[1:], 68, 74, 8.6, -38, 38)
         out = scrolls.looped(self.scroll) if self.folds == "looped" else scrolls.around(self.scroll, bool(small))

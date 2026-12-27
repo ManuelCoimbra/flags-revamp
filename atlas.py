@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from shapely import affinity
@@ -29,6 +30,7 @@ from build_towns import sequence
 from limits import FRAMES, UNIT
 
 ROOT = Path(__file__).resolve().parent
+CACHE = ROOT / ".cache"
 OUT, KM = ROOT / "dist/atlas", 111.200
 ROWS = [json.loads(line.rstrip(",\n")) for line in (ROOT / "dist/picker.js").read_text("utf-8").splitlines() if line.startswith('["')]
 REGIONS = json.loads((ROOT / "regions.json").read_text())  # those with their flag in Flags Revamp Regions
@@ -138,10 +140,17 @@ def picture(code, art, box=CROP, size=1):
 
 
 def sheet(pages, path, columns=COLUMNS, size=1):
+    """Draw the pages in one picture, if they or the way to draw them changed since the last time."""
+    mark = CACHE / f"sheet-{path.stem}"
+    now = hashlib.sha256(repr([pages, columns, size, CELL, (ROOT / "atlas_sheet.js").read_text("utf-8")]).encode()).hexdigest()
+    if path.exists() and mark.exists() and mark.read_text() == now + hashlib.sha256(path.read_bytes()).hexdigest():
+        return
     with tempfile.TemporaryDirectory() as tmp:
         for i, svg in enumerate(pages):
             (Path(tmp) / f"{i}.svg").write_text(svg, "utf-8")
         subprocess.run(["node", str(ROOT / "atlas_sheet.js"), tmp, str(len(pages)), str(columns), *(str(v * size) for v in CELL), str(path)], check=True)
+    CACHE.mkdir(exist_ok=True)
+    mark.write_text(now + hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 # ---------------------------------------------------------------- Portugal, whose borders have a file of their own
@@ -284,7 +293,7 @@ def main():
         files[f"{c}-past"]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[f"{c}-past"]["parts"] if polygons]
     local = parish_files()
     towns |= json.loads((ROOT / "parishes.json").read_text())
-    draw |= {f"PT-{c}": d for c, d in parishes.T.items()}
+    draw |= {f"PT-{c}": d for c, d in parishes.everything().items()}
     files |= local
     pages, tree, drawn, inner = {"PT": [], "": []}, [], set(), {}
     for country in sorted(files, key=lambda c: (c != "world", c)):
@@ -353,11 +362,8 @@ def main():
         write(f"names-{lang}.js", "// Written by atlas.py. Names: Unicode CLDR (Unicode License).\nconst NAMES = " + compact(names) + ";\n")
     if "--no-sheets" not in sys.argv:
         (ROOT / "dist/arms").mkdir(exist_ok=True)
-        for key, pile in pages.items():
-            if len(key) > 2:  # the parishes of a municipality, larger, since they are seen from nearer
-                sheet(pile, ROOT / f"dist/arms/{key}.webp", 5, 2)
-            else:
-                sheet(pile, ROOT / f"dist/{'map-arms' if key else 'map-overseas'}.webp")
+        with ThreadPoolExecutor(3) as pool:  # those of the parishes are larger, since they are seen from nearer
+            list(pool.map(lambda p: sheet(p[1], ROOT / f"dist/arms/{p[0]}.webp", 5, 2) if len(p[0]) > 2 else sheet(p[1], ROOT / f"dist/{'map-arms' if p[0] else 'map-overseas'}.webp"), pages.items()))
     print(len(tree), "places,", len(shown), "flags,", sum(p.stat().st_size for p in OUT.iterdir()), "bytes in dist/atlas")
 
 

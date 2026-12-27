@@ -2,6 +2,7 @@
 
 The keys are the official codes of the parishes. Most have a crown of three silver towers (Law 53/91), those that are towns four.
 """
+import importlib
 import json
 import math
 import random
@@ -497,10 +498,24 @@ T["151006"] = lambda: arms("Q wr", B, 3, "FERNÃO FERRO", *pair(hanging_cone(), 
 T["151103"] = d.quinta_do_conde
 T["151209"] = d.azeitao
 
-if __name__ == "__main__":
+
+
+def everything():
+    """The drawings of all districts: those of Setúbal are in this file, the others in parishes_DD.py."""
+    for file in sorted(d.ROOT.glob("parishes_*.py")):
+        T.update(importlib.import_module(file.stem).T)
+    return T
+
+
+def main():
     names, out = json.loads((d.ROOT / "parishes.json").read_text()), d.ROOT / "parishes"
+    everything()
     assert set(names) == {f"PT-{c}" for c in T}, set(names) ^ {f"PT-{c}" for c in T}
     out.mkdir(exist_ok=True)
     for code, draw in T.items():
         (out / f"PT-{code}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{d.W}" height="{d.H}" viewBox="0 0 {d.W} {d.H}">{draw()}</svg>\n')
     print(len(T), "parishes")
+
+
+if __name__ == "__main__":
+    importlib.import_module("parishes").main()  # as a module, so that the files of the districts add to the same list
