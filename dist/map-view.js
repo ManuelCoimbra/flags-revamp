@@ -288,6 +288,15 @@ function designOf(code) {
     const half = (a, y) => [x0, a(x0), x1, a(x1), x1, y, x0, y], band = (a, b) => [x0, a(x0), x1, a(x1), x1, b(x1), x0, b(x0)];
     d.cloth = [[d.cloth[0][0], [x0, -4 * H, x1, -4 * H, x1, 5 * H, x0, 5 * H]], [d.cloth[1][0], half(line(1053, 0), -4 * H)], [d.cloth[2][0], half(line(266, H), 5 * H)], [d.cloth[3][0], band(line(1121, 0), line(197, H))]];
   }
+  if (code === "ZA") {  // the fields and the arms of the Y go on beyond the flag
+    const [W, H] = [d.W, d.H], [, red, blue, green, gold, black] = d.cloth.map(([c]) => c), [white] = d.cloth[0];
+    const far = 3 * H, mirror = c => c.map((v, i) => i % 2 ? H - v : v);
+    const along = (x, y, m, v) => y + (v - x) * m, slope = 295 / 440;  // the diagonals of the Y, and where they end far off
+    const upper = [-far, -far, 2 * W + far, -far, 2 * W + far, 295, 706, 295, 706 - (295 + far) / slope, -far];
+    const middle = [159 - far / slope, -far, 684, 352, 2 * W + far, 352, 2 * W + far, H - 352, 684, H - 352, 159 - far / slope, H + far, -2 * far, H + far, -2 * far, -far];
+    const triangle = (x, y, m) => [-W, along(x, y, -m, -W), x, y, -W, H - along(x, y, -m, -W)];
+    d.cloth = [[white, [-2 * far, -far, 2 * W + far, -far, 2 * W + far, H + far, -2 * far, H + far]], [red, upper], [blue, mirror(upper)], [green, middle], [gold, triangle(500, H / 2, 333 / 500)], [black, triangle(391, H / 2, 263 / 391)]];
+  }
   if (code === "GE") d.charges = [];  // a long low land has no room for the four small crosses
   if (code === "IT-88") d.cross = true;  // between four heads
   if (code === "IT-42" || code === "CH-VD") { d.main = 0; d.cross = false }
@@ -372,7 +381,8 @@ const BALL = new Set(["US"]);
 const WHOLE = new Set(["KG"]);
 // A flag kept in its own shape in the middle of the land, its diagonal going on to the borders: DR Congo
 const THROUGH = new Set(["CD", "NA"]);
-// The hoist starts at the west coast half way up, not at the westmost tip of the land, so its triangle is in sight: South Africa
+// The hoist starts at the west coast half way up, so its triangle is in sight, and the flag keeps its shape, so both
+// arms of the Y are alike: South Africa
 const HOIST = new Set(["ZA"]);
 function lay(land, angle, cut) {
   if (land.laid?.cut === cut && land.laid.angle === angle) return land.laid;
@@ -572,9 +582,9 @@ function wear(p, s) {
       fx = v => cx + (v - W / 2) * k; fy = v => cy + (v - H / 2) * k; u = k;
     }
     if (HOIST.has(p.code)) {
-      const west = g.west ??= (() => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); let i = 0; while (i < 60 && !g.inside(x0 + w * (i + .5) / 60, y0 + h * .550)) i++; ctx.restore(); return i < 60 ? x0 + w * i / 60 : x0 })();
-      const tall = sy, wide = (x1 - west) / W;
-      fx = v => v < 1.500 ? Math.min(g.box[0], x0) : west + v * wide; fy = v => y0 + v * tall; u = Math.sqrt(wide * tall);
+      const west = g.west ??= (() => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); let i = 0; while (i < 60 && !g.inside(x0 + w * (i + .5) / 60, y0 + h * .600)) i++; ctx.restore(); return i < 60 ? x0 + w * i / 60 : x0 })();
+      const k = (x1 - west) / W;
+      fx = v => west + v * k; fy = v => y0 + h * .600 + (v - H / 2) * k; u = k;
     }
     if (main) {  // the main charge in its place, or a little beside it if most of it would lie in the sea
       const mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, mw = (main[2] - main[0]) * u / 2, mh = (main[3] - main[1]) * u / 2;
