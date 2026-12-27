@@ -57,7 +57,8 @@
     "<h3>A timeline</h3>": "<h3>Denbora-lerroa</h3>",
     "Scroll the map from today back to 1640, with the flags of each year.": "Ibili mapan gaurtik 1640ra arte, urte bakoitzeko banderekin.",
     "<h3>Facts about each place</h3>": "<h3>Leku bakoitzari buruzko datuak</h3>",
-    "Capital, population, area, history and what makes it special.": "Hiriburua, biztanleak, azalera, historia eta zerk egiten duen berezi."
+    "Capital, population, area, history and what makes it special.": "Hiriburua, biztanleak, azalera, historia eta zerk egiten duen berezi.",
+    "The project on GitHub": "Proiektua GitHuben"
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",
