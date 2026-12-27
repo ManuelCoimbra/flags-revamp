@@ -197,3 +197,7 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
   `export.js` look in the packs when the page loads `packs.js` before them; `dist/` itself needs none of this.
 - `pictures.py` writes every flag as shapes to `dist/pictures/`, and `dist/export.js` makes SVG, PNG, JPEG or WebP of them. Run it
   after a change to a font.
+
+## Mending the sources
+
+`python3 mend.py` fills the gap that the source font misses between two bars in the sun of Kyrgyzstan. It changes the fonts in `source/` and `dist/` and leaves what is already mended alone. Run it again after putting in a new BabelStone Flags.
