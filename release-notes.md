@@ -1,6 +1,6 @@
 The first release of Flags Revamp: a font with every country's flag, every emoji in every skin tone, and text.
 
-![Flags, emojis and text set in Flags Revamp](https://raw.githubusercontent.com/ManuelCoimbra/babelstone-revamp/main/images/preview.png)
+![Flags, emojis and text set in Flags Revamp](https://raw.githubusercontent.com/ManuelCoimbra/flags-revamp/main/images/preview.png)
 
 ## Download
 
