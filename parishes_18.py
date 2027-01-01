@@ -494,3 +494,64 @@ def anchored_mill_iron():
 
 
 T["180417"] = lambda: arms("y", V, 3, "TRAVANCA - CINFÃES", (anchored_mill_iron(), 50, 47, 84), *((c.star(7, G), x, y, 25) for x, y in ((19, 18), (81, 18), (19, 76), (81, 76))), tide(94, [S, B, S], 2.200, 4))
+
+
+# Carregal do Sal
+from figures import coronet
+
+def gold_cobs():
+    """Three gold cobs with their gold leaves, fanned. 50 wide, 40 high."""
+    return "".join(turned(cob(G, G), a, a * .5, abs(a) * .1) for a in (-26, 26, 0))
+
+
+def balance_on_flaming_sword():
+    """A gold balance that hangs from a sword with a waved silver blade and a gold hilt, point down. 60 wide, 60 high."""
+    blade = "M-2 -14C1 -8 -5 -3 -2 3C1 9 -5 14 -2 20L0 30L2 20C-1 14 5 9 2 3C-1 -3 5 -8 2 -14z"
+    out = path(blade, S, width=.55) + path("M-9 -17.500C-4 -15 4 -15 9 -17.500V-13.500C4 -12 -4 -12 -9 -13.500zM-1.600 -26H1.600V-17H-1.600z", G, width=.45) + circle(0, -28.500, 2.800, G, .45)
+    return group(scales(G), 0, -8, 1.300) + out
+
+
+T["180208"] = lambda: arms("y", R, 3, "PARADA - CARREGAL DO SAL", (balance_on_flaming_sword(), 50, 53, 62), (c.bunch(P), 20, 20, 30), (gold_cobs(), 80, 21, 31), tide(88, [S, B, S, B, S], 2.600, 3))
+T["180206"] = lambda: arms("Q yp", P, 4, "OLIVEIRA DO CONDE", (coronet(G), 50, 21, 27), (leafy_tree(S, stem=S, fruit=K, w=72, high=68, leaves=130, seed=4, long=9, thick=6), 50, 71, 74))
+
+
+# Lamego
+def fountain_in_a_bowl():
+    """A silver cup on a foot, water that rises and falls in many threads. 40 wide, 40 high."""
+    jets = "".join(f"M0 -3V-12C0 -22 {x} -22 {x} -6" for x in (-15, -9, -4, 4, 9, 15))
+    return path(jets, line=S, width=.9) + path("M-16 -2H16C15 8 8 12 3 12V15L8 17V20H-8V17L-3 15V12C-8 12 -15 8 -16 -2z", S, width=.65) + path("M-15.500 1.500H15.500", width=.45)
+
+
+def green_cruet():
+    """An oil can: a round belly, a long spout to the left, a handle to the right. 40 wide, 36 high."""
+    out = path("M7 -6C19 -8 19 12 7 11", line=V, width=3) + path("M-5 -2L-19 -14L-17 -16L-3 -8z", V, width=.6)
+    out += path("M-5 -14H5L4 -6C14 -2 14 16 6 17H-6C-14 16 -14 -2 -4 -6z", V, width=.7) + path("M-6 -17H6V-14H-6z", V, width=.5)
+    return out + path("M-10 5C-3 7 3 7 10 5", width=.5)
+
+
+T["180505"] = lambda: arms("y", K, 3, "VILA DE CAMBRES", (turned(crescent(G), 90), 17, 16, 20), (c.star(5, G), 83, 16, 20), (fountain_in_a_bowl(), 50, 36, 40), d.waves(0, 58, 100, 12, 3, [S, B, S], 3), (c.bunch(G, G), 50, 89, 32))
+T["180517"] = lambda: arms("y", K, 3, "PENUDE", (leafy_tree(S, stem=G, w=72, high=70, leaves=130, seed=7, long=9, thick=7), 50, 47, 74), tide(89, [S, B, S], 2.600, 3))
+T["180520"] = lambda: arms("Q py", G, 4, "SANDE - LAMEGO", (scallop(P, S), 28, 32, 34), (recoloured(chalice_white(), S, R), 72, 32, 38), (green_cruet(), 50, 68, 38), tide(88, [B, S, B, S, B], 2.400, 3))
+
+
+# Mangualde and Nelas
+def rye_and_maize():
+    """Six green ears of rye and two gold cobs with green leaves, in one bunch tied below. 60 wide, 54 high."""
+    out = "".join(turned(c.ear(V, stalk=24, beard=5, n=8), a, 0, 16) for a in (-48, -32, -16, 16, 32, 48))
+    out += "".join(turned(group(cob(G, V), 0, -13), a, 0, 16) for a in (-7, 7))
+    return out + path("M0 16L-8 27M0 16L-3 29M0 16L3 29M0 16L8 27", line=V, width=1.800) + path("M-4 14H4V18H-4z", V, width=.5)
+
+
+def pillory_in_silver():
+    """A silver pillar with a pointed head on three steps. 34 wide, 88 high."""
+    out = path("M-17 44V39H17V44zM-13 39V35H13V39zM-9 35V31H9V35z", S, width=.65) + path("M-3 31L-2.400 -24H2.400L3 31z", S, width=.7)
+    return out + path("M-5 -24H5V-27H-5zM-3 -27L-4 -31H4L3 -27zM-6 -31H6V-33.500H-6zM-2.500 -33.500L0 -45L2.500 -33.500z", S, width=.55)
+
+
+def gold_horse_up():
+    """The rearing horse in gold with black lines."""
+    return black_horse().replace(f'fill="{S}" stroke="{S}"', f'fill="{G}" stroke="{K}"').replace(f'"{K}"', '"#k"').replace(f'"{S}"', f'"{K}"').replace('"#k"', f'"{G}"')
+
+
+T["180606"] = lambda: arms("b", G, 3, "ESPINHO - MANGUALDE", *((c.star(5, B), x, y, 15) for x in (27, 50, 73) for y in (13, 29)), (rye_and_maize(), 50, 61, 52), (c.bunch(S, V), 50, 99, 24))
+T["180901"] = lambda: arms("Q yr", R, 4, "VILA DE CANAS DE SENHORIM", (pillory_in_silver(), 50, 53, 88), (M(gold_horse_up()), 22, 55, 64), (gold_horse_up(), 78, 55, 64))

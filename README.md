@@ -32,7 +32,7 @@ down to every town hall and, step by step, to the parishes.
 | 🌍 **Countries** | Every country and territory, and flags such as the rainbow and pirate flags |
 | 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, the 21 counties of Sweden, all provinces of Argentina, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia and Lithuania, nearly all of Thailand, Ecuador and Panama, many regions of Myanmar, Mongolia, Malta, Latvia, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay and Uruguay, and more in Ethiopia, the United Kingdom (32 historic counties), France, Pakistan and elsewhere |
 | 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
-| ⛪ **Parishes** | The first 946 of Portugal's 3,259 parishes, drawn by us in the same way. The districts of Setúbal, Lisbon, Porto, Braga, Aveiro, Leiria and Santarém are done, as far as their arms are known |
+| ⛪ **Parishes** | The first 953 of Portugal's 3,259 parishes, drawn by us in the same way. The districts of Setúbal, Lisbon, Porto, Braga, Aveiro, Leiria and Santarém are done, as far as their arms are known |
 | 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
 | ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included |
 
@@ -98,7 +98,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
 | `FlagsRevampRegions.ttf` | 790 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
-| `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 946 parishes of Portugal, out of 3,259, in a font for each part of the country |
+| `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 953 parishes of Portugal, out of 3,259, in a font for each part of the country |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
 | `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
