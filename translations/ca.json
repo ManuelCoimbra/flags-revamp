@@ -205,6 +205,8 @@
     "past: \"Timeline\"": "past: \"Cronologia\"",
     "aria-label=\"Year\"": "aria-label=\"Any\"",
     "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Les antigues colònies mostren només la bandera actual. Les banderes de les seves localitats a l’època colonial són al mapa «Cronologia», on cadascuna ocupa el municipi actual on es troba; la majoria té avui altres símbols.",
-    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Quina bandera onejava a cada terra l’any triat, amb les fronteres d’avui. Una terra queda llisa quan no hi ha cap bandera dibuixada per a ella."
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Quina bandera onejava a cada terra l’any triat, amb les fronteres d’avui. Una terra queda llisa quan no hi ha cap bandera dibuixada per a ella.",
+    "continents: \"Continents\"": "continents: \"Continents\"",
+    "lands: \"Lands\"": "lands: \"Terres\""
   }
 }
