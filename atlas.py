@@ -251,7 +251,7 @@ def flags_of_font():
 # Places whose flag has another code. French Guiana: the flag that its council adopted in 2010, where the emoji GF is the flag of France.
 # The claims to Antarctica: the flag of their country, or of the province or territory they belong to there; Marie Byrd Land is nobody's
 WEARS = {"GF": "FR-973", "MQ": "FR-972", "AQ-XNO": "NO", "AQ-XAU": "AU", "AQ-XNZ": "NZ", "AQ-XFR": "TF", "AQ-XCL": "CL-MA", "AQ-XAR": "AR-V",
-         "XL-CT": "ES-CT", "XL-VC": "ES-VC", "XL-IB": "ES-IB", "XL-AD": "AD", "XL-CN": "ES-CT", "XL-FR": "ES-AR", "XB-PV": "ES-PV", "XB-NC": "ES-NC"}
+         "XL-CT": "ES-CT", "XL-VC": "ES-VC", "XL-IB": "ES-IB", "XL-AD": "AD", "XL-CN": "ES-CT", "XL-FR": "ES-AR", "XB-PV": "ES-PV", "XB-NC": "ES-NC", "XB-LA": "FR-XLA", "XB-NB": "FR-XNB", "XB-ZU": "FR-XSO"}
 
 
 def names_in(lang, codes):

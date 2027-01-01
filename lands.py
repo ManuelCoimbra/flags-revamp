@@ -3,7 +3,8 @@
 
 Usage: lands.py FOLDER, with these files in it and mapshaper (node_modules/.bin/mapshaper). Needs shapely.
 es3.geojson, it3.geojson: geoBoundaries ESP and ITA ADM3. ip.geojson, po.geojson: the communes of the Communauté
-d'agglomération du Pays Basque (200067106) and of the department 66, from geo.api.gouv.fr. source/lands/franja.txt
+d'agglomération du Pays Basque (200067106) and of the department 66, from geo.api.gouv.fr. source/lands/iparralde.txt has the communes of the three provinces in France,
+as the French Wikipedia lists them. source/lands/franja.txt
 has the municipalities of Aragon where Catalan is spoken, by province, as the Catalan Wikipedia lists them.
 """
 import difflib
@@ -46,6 +47,18 @@ def franja(towns):
     return codes
 
 
+def iparralde(folder):
+    """{code of a province: its communes}, among those of the community of the Pays Basque."""
+    towns = {bare(f["properties"]["nom"]): shape(f["geometry"]) for f in read(folder, "ip")}
+    of = {}
+    for line in (ROOT / "source/lands/iparralde.txt").read_text("utf-8").split("\n"):
+        if line:
+            code, names = line.split(":")
+            of[code] = [towns.pop(bare(n)) for n in names.split("|") if bare(n) in towns]  # a few are outside the community
+    assert not towns, set(towns)
+    return of
+
+
 def andorra():
     """All of it, from the parishes that the map has already."""
     data = json.loads((OUT / "AD.json").read_text())
@@ -65,6 +78,7 @@ def lands(folder):
     """{file: [(code, name, shapes)]}"""
     es, it = read(folder, "es3"), read(folder, "it3")
     strip = franja(es)
+    north = iparralde(folder)
 
     def of(*provinces):
         return [shape(f["geometry"]) for f in es if f["properties"]["source_shapeID"][:2] in provinces]
@@ -75,7 +89,7 @@ def lands(folder):
                ("XL-FR", "La Franja", [shape(f["geometry"]) for f in es if f["properties"]["source_shapeID"] in strip]),
                ("XL-AL", "Alghero", [shape(f["geometry"]) for f in it if f["properties"]["shapeName"] == "Alghero"])],
         "XB": [("XB-PV", "Basque Autonomous Community", of("01", "20", "48")), ("XB-NC", "Navarre", of("31")),
-               ("XB-IP", "Northern Basque Country", [shape(f["geometry"]) for f in read(folder, "ip")])]}
+               ("XB-LA", "Labourd", north["XB-LA"]), ("XB-NB", "Lower Navarre", north["XB-NB"]), ("XB-ZU", "Soule", north["XB-ZU"])]}
 
 
 def main(folder):

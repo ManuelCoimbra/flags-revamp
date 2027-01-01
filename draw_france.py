@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Two French regions whose pictures on Wikimedia Commons ask for more than these fonts can keep to.
+"""French regions and provinces whose pictures on Wikimedia Commons ask for more than these fonts can keep to.
 
 The fields follow the descriptions; the figures are not drawn here but taken from public-domain flags, see source/figures/.
 """
+import math
 import re
 from pathlib import Path
 
@@ -78,4 +79,34 @@ def burgundy_franche_comte():
     return 1000, 600, new + out + group(comte("c"), w, 0) + group(comte("d"), 0, h) + group(old, w, h)
 
 
-DRAWN = {"FR-BFC": burgundy_franche_comte, "FR-PAC": provence_alpes_cote_dazur}
+# The three provinces of the Basque lands in France, each as a banner of its arms, after their blazons
+def labourd():
+    """Per pale: gold with a red lion that holds a dart, point up; blue with a gold lily."""
+    red, blue, gold = "#da121a", "#0055a4", "#ffd203"
+    dart = path("M88 520V120h16v400z", red, width=0) + path("M96 44L138 150L96 124L54 150z", red, width=0)
+    return 900, 600, rect(0, 0, 450, 600, gold) + rect(450, 0, 450, 600, blue) + dart + figure("lion", 250, 316, 400, [("#f90000", red)]) + figure("lis", 675, 300, 380, [("#ffd700", gold)])
+
+
+def soule():
+    """Red, a gold lion."""
+    return 900, 600, rect(0, 0, 900, 600, "#da121a") + figure("lion", 450, 300, 480, [("#f90000", "#ffd203")])
+
+
+def lower_navarre():
+    """Red with the chains of Navarre in gold: a border, a cross and a saltire, and an emerald where they meet."""
+    red, gold = "#da121a", "#ffd203"
+    x0, y0, x1, y1, cx, cy = 210, 60, 690, 540, 450, 300
+    out = rect(0, 0, 900, 600, red)
+    lines = [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]
+    lines += [((cx, cy), end) for end in ((x0, y0), (cx, y0), (x1, y0), (x1, cy), (x1, y1), (cx, y1), (x0, y1), (x0, cy))]
+    for (ax, ay), (bx, by) in lines:
+        long = math.hypot(bx - ax, by - ay)
+        n = round(long / 40)
+        out += path(f"M{ax} {ay}L{bx} {by}", line=gold, width=9)
+        for i in range(n + 1):
+            x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+            out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="14" fill="{red}" stroke="{gold}" stroke-width="11"/>'
+    return 900, 600, out + path(f"M{cx - 34} {cy - 46}h68l18 20v52l-18 20h-68l-18 -20v-52z", "#009b48", gold, 9)
+
+
+DRAWN = {"FR-BFC": burgundy_franche_comte, "FR-PAC": provence_alpes_cote_dazur, "FR-XLA": labourd, "FR-XNB": lower_navarre, "FR-XSO": soule}
