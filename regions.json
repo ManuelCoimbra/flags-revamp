@@ -4617,5 +4617,20 @@
   "licence": "Public domain",
   "basis": "Official symbol, not protected by copyright in Romania (Law 8/1996, article 9 c)",
   "source": "https://bizbrasov.ro/2026/08/20/steag-brasov-aprobat-element-stema/"
+ },
+ "FR-XLA": {
+  "name": "Labourd",
+  "drawing": "ours",
+  "description": "A banner of the arms: a red lion that holds a dart, and a gold lily. The lion and the lily come from public-domain flags"
+ },
+ "FR-XNB": {
+  "name": "Lower Navarre",
+  "drawing": "ours",
+  "description": "A banner of the arms: the gold chains of Navarre on red"
+ },
+ "FR-XSO": {
+  "name": "Soule",
+  "drawing": "ours",
+  "description": "A banner of the arms: a gold lion on red. The lion comes from a public-domain flag"
  }
 }

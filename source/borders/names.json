@@ -192,7 +192,9 @@
   "XL-AL": "Alghero",
   "XB-PV": "Basque Autonomous Community",
   "XB-NC": "Navarre",
-  "XB-IP": "Northern Basque Country"
+  "XB-LA": "Labourd",
+  "XB-NB": "Lower Navarre",
+  "XB-ZU": "Soule"
  },
  "code in Unicode": {
   "IR-24": "IR-03",
@@ -246,7 +248,9 @@
   "XL-AL": "Alghero",
   "XB-PV": "Comunidade Autónoma Basca",
   "XB-NC": "Navarra",
-  "XB-IP": "País Basco do Norte"
+  "XB-LA": "Labourd",
+  "XB-NB": "Baixa Navarra",
+  "XB-ZU": "Soule"
  },
  "pt-BR": {
   "AQ-XNO": "Terra da Rainha Maud",
@@ -268,7 +272,9 @@
   "XL-AL": "Alghero",
   "XB-PV": "Comunidade Autônoma Basca",
   "XB-NC": "Navarra",
-  "XB-IP": "País Basco do Norte"
+  "XB-LA": "Labourd",
+  "XB-NB": "Baixa Navarra",
+  "XB-ZU": "Soule"
  },
  "es": {
   "AQ-XNO": "Tierra de la Reina Maud",
@@ -290,7 +296,9 @@
   "XL-AL": "Alguer",
   "XB-PV": "Comunidad Autónoma Vasca",
   "XB-NC": "Navarra",
-  "XB-IP": "País Vasco Norte"
+  "XB-LA": "Labort",
+  "XB-NB": "Baja Navarra",
+  "XB-ZU": "Sola"
  },
  "ca": {
   "AQ-XNO": "Terra de la Reina Maud",
@@ -312,7 +320,9 @@
   "XL-AL": "L'Alguer",
   "XB-PV": "Comunitat Autònoma Basca",
   "XB-NC": "Navarra",
-  "XB-IP": "País Basc del Nord"
+  "XB-LA": "Lapurdi",
+  "XB-NB": "Baixa Navarra",
+  "XB-ZU": "Sola"
  },
  "eu": {
   "AQ-XNO": "Maud Erreginaren Lurraldea",
@@ -334,6 +344,8 @@
   "XL-AL": "Alghero",
   "XB-PV": "Euskal Autonomia Erkidegoa",
   "XB-NC": "Nafarroa",
-  "XB-IP": "Ipar Euskal Herria"
+  "XB-LA": "Lapurdi",
+  "XB-NB": "Nafarroa Beherea",
+  "XB-ZU": "Zuberoa"
  }
 }
