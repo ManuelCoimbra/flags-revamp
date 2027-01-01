@@ -28,6 +28,7 @@ aside{width:360px;flex:none;overflow-y:auto;border-left:1px solid var(--c4);over
 #town{padding:16px 20px 18px;border-bottom:1px solid var(--c4);position:relative}
 #flag{font-size:172px;line-height:1.08;height:186px;white-space:nowrap;display:block;font-style:normal;overflow:hidden}
 #town h2{font-size:24px;line-height:1.15;margin:8px 48px 2px 0}#town p{margin:0 0 6px;text-wrap:pretty}#town small{font-size:14px;color:var(--soft);display:block}
+#town .facts{display:grid;grid-template-columns:auto 1fr;column-gap:10px;margin:8px 0 0;font-size:14px}#town .facts dt{color:var(--soft)}#town .facts dd{margin:0}
 #town .do{display:flex;gap:8px;margin-top:12px}#town .do button{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--sun);color:#1d1a12;font-weight:700}#town .do button:hover{background:#ffe07a}
 #close{position:absolute;right:10px;top:206px;width:44px;height:44px;font-size:26px;line-height:1;border:0;background:none;color:inherit}
 #list{padding:4px 12px 24px}#list h3{font-size:15px;margin:16px 8px 2px;color:var(--soft);font-weight:400}

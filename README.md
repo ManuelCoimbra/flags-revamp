@@ -111,7 +111,7 @@ These are plans, without dates yet:
 - **The remaining flags:** more regions of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
 - **Catalan and Basque lands:** their towns, comarques and regions, and then the regions of France.
 - **A timeline:** scroll the map from today back to 1640, with the flags of each year.
-- **Facts about each place:** capital, population, area, history and what makes it special.
+- **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 
 ## Good to know
