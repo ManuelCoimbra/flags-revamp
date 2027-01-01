@@ -100,7 +100,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
 
   // Old and new are never mixed: a former colony of today has no colonial town, and the colonial map no flag of today
   const { now, old, mixed } = await page.evaluate(() => {
-    const all = [...MAPS.places.values()], past = MAPS.views.past.kids;
+    const all = [...MAPS.places.values()], past = MAPS.views.past.kids.filter(p => p.now);  // Portugal and Brazil are there for the timeline alone
     return { now: past.map(p => [p.now.code, p.now.kids.filter(q => q.part?.cloth || p.kids.includes(q) || q.up !== p.now.code).length]), old: past.map(p => p.kids.length).reduce((a, b) => a + b), mixed: all.filter(p => p.up.endsWith('~') && !(p.code.length > 6)).map(p => p.code).concat(MAPS.views['001'].kids.filter(p => p.now).map(p => p.code)) };
   });
   assert.deepEqual(now, ['AO', 'CV', 'GW', 'IN', 'MO', 'MZ', 'ST', 'TL'].map(c => [c, 0]).sort()); assert.equal(old, 144); assert.deepEqual(mixed, []);

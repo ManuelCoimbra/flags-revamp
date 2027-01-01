@@ -54,12 +54,12 @@
     "<h3>Catalan and Basque lands</h3>": "<h3>Katalan eta euskal lurraldeak</h3>",
     "The map now shows each whole. Their comarques and towns come next, and then the regions of France.": "Mapak dagoeneko osorik erakusten ditu biak. Hurrengo, eskualdeak eta udalerriak, eta gero Frantziako eskualdeak.",
     "<h3>A timeline</h3>": "<h3>Denbora-lerroa</h3>",
-    "Scroll the map from today back to 1640, with the flags of each year.": "Ibili mapan gaurtik 1640ra arte, urte bakoitzeko banderekin.",
     "<h3>Facts about each place</h3>": "<h3>Leku bakoitzari buruzko datuak</h3>",
     "The map now shows capital, population and area. History and what makes it special come next.": "Mapak dagoeneko erakusten ditu hiriburua, biztanleak eta azalera. Historia eta berezi egiten duena datoz gero.",
     "<h3>Perfect border drawings</h3>": "<h3>Muga perfektuak</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Muga eta kosta finagoak eta zehatzagoak bandera-mapan.",
-    "The project on GitHub": "Proiektua GitHuben"
+    "The project on GitHub": "Proiektua GitHuben",
+    "The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.": "Bandera-mapak 1640tik gaurera arteko graduatzaile bat du orain, Portugalentzat eta hark gobernatutako lurrentzat; munduko gainerakoa gero etorriko da."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",
@@ -158,7 +158,6 @@
     "Tap a place to open its parts.": "Ukitu leku bat haren zatiak irekitzeko.",
     ">List</button></p>": ">Zerrenda</button></p>",
     "Each flag is redrawn to fit its land: the cloth takes its shape, and stars and arms keep theirs. Tap the place to see the real flag. Yellow dots are places too small to see. Portugal’s islands and the Canaries are really further away.": "Bandera bakoitza bere lurraldera egokitzeko berriz marraztuta dago: oihalak lurraldearen forma hartzen du, eta izarrek eta armarriek berea gordetzen dute. Ukitu lekua benetako bandera ikusteko. Puntu horiak ikusteko txikiegiak diren lekuak dira. Portugalgo uharteak eta Kanariak benetan urrunago daude.",
-    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on a map of their own, “Colonial past”, where each fills today’s municipality around it; most have other symbols now.": "Kolonia ohiek gaurko bandera bakarrik erakusten dute. Garai kolonialeko herrien banderak mapa berezi batean daude, «Iragan koloniala», eta bakoitzak gaur dagoen udalerria betetzen du; gehienek beste ikur batzuk dituzte gaur.",
     "Disputed borders mostly follow the United Nations: Crimea is in Ukraine here, and the Golan Heights in Syria. Kosovo, Palestine, Taiwan and Western Sahara have their own flags.": "Eztabaidatutako mugek, oro har, Nazio Batuei jarraitzen diete: hemen Krimea Ukrainan dago eta Golango gainak Sirian. Kosovok, Palestinak, Taiwanek eta Mendebaldeko Saharak beren banderak dituzte.",
     "<b>Borders, simplified</b>": "<b>Mugak, sinplifikatuak</b>",
     "; British counties: this map made use of data provided by the ": "; konderri britainiarrak: mapa honek proiektu honen datuak erabili ditu: ",
@@ -189,7 +188,6 @@
     "colony: \"Symbols of the colony\"": "colony: \"Koloniaren ikurrak\"",
     "until: \"{}, until {}\"": "until: \"{}, {} arte\"",
     "india: \"Portuguese India\"": "india: \"Portugaldar India\"",
-    "past: \"Colonial past\"": "past: \"Iragan koloniala\"",
     "ruled: \"Ruled by Portugal until {}; Portugal’s flag flew here.\"": "ruled: \"Portugalen mende {} arte; hemen Portugalgo bandera zegoen.\"",
     "before: \"See it before {}\"": "before: \"Ikusi {} baino lehen\"",
     "now: \"See it today\"": "now: \"Ikusi gaur\"",
@@ -203,6 +201,10 @@
     "claimed: \"Claimed by: {}.\"": "claimed: \"Aldarrikatzailea: {}.\"",
     "overlap: \"The claims of Argentina, Chile and the United Kingdom overlap; here each has a third of the area.\"": "overlap: \"Argentinaren, Txileren eta Erresuma Batuaren aldarrikapenak gainjarri egiten dira; hemen bakoitzak eremuaren herena du.\"",
     "treaty: \"The Antarctic Treaty of 1959 leaves all claims open.\"": "treaty: \"1959ko Antartikako Itunak aldarrikapen guztiak ebatzi gabe uzten ditu.\"",
-    "flagOf: \"Flag of: {}.\"": "flagOf: \"Honen bandera: {}.\""
+    "flagOf: \"Flag of: {}.\"": "flagOf: \"Honen bandera: {}.\"",
+    "past: \"Timeline\"": "past: \"Kronologia\"",
+    "aria-label=\"Year\"": "aria-label=\"Urtea\"",
+    "Whose flag flew over Portugal and the lands it ruled. It did not rule all of them in all of these years.": "Zein bandera zegoen Portugalen eta hark gobernatutako lurretan. Ez zituen guztiak urte hauetan guztietan gobernatu.",
+    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Kolonia ohiek gaurko bandera bakarrik erakusten dute. Garai kolonialeko herrien banderak «Kronologia» mapan daude, eta bakoitzak gaur dagoen udalerria betetzen du; gehienek beste ikur batzuk dituzte gaur."
   }
 }
