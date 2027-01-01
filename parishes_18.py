@@ -494,3 +494,22 @@ def anchored_mill_iron():
 
 
 T["180417"] = lambda: arms("y", V, 3, "TRAVANCA - CINFÃES", (anchored_mill_iron(), 50, 47, 84), *((c.star(7, G), x, y, 25) for x, y in ((19, 18), (81, 18), (19, 76), (81, 76))), tide(94, [S, B, S], 2.200, 4))
+
+
+# Carregal do Sal
+from figures import coronet
+
+def gold_cobs():
+    """Three gold cobs with their gold leaves, fanned. 50 wide, 40 high."""
+    return "".join(turned(cob(G, G), a, a * .5, abs(a) * .1) for a in (-26, 26, 0))
+
+
+def balance_on_flaming_sword():
+    """A gold balance that hangs from a sword with a waved silver blade and a gold hilt, point down. 60 wide, 60 high."""
+    blade = "M-2 -14C1 -8 -5 -3 -2 3C1 9 -5 14 -2 20L0 30L2 20C-1 14 5 9 2 3C-1 -3 5 -8 2 -14z"
+    out = path(blade, S, width=.55) + path("M-9 -17.500C-4 -15 4 -15 9 -17.500V-13.500C4 -12 -4 -12 -9 -13.500zM-1.600 -26H1.600V-17H-1.600z", G, width=.45) + circle(0, -28.500, 2.800, G, .45)
+    return group(scales(G), 0, -8, 1.300) + out
+
+
+T["180208"] = lambda: arms("y", R, 3, "PARADA - CARREGAL DO SAL", (balance_on_flaming_sword(), 50, 53, 62), (c.bunch(P), 20, 20, 30), (gold_cobs(), 80, 21, 31), tide(88, [S, B, S, B, S], 2.600, 3))
+T["180206"] = lambda: arms("Q yp", P, 4, "OLIVEIRA DO CONDE", (coronet(G), 50, 21, 27), (leafy_tree(S, stem=S, fruit=K, w=72, high=68, leaves=130, seed=4, long=9, thick=6), 50, 71, 74))
