@@ -4762,5 +4762,15 @@
   "name": "Sande",
   "kind": "parish",
   "description": "Diário da República 231, 3rd series, 6 October 2000"
+ },
+ "PT-180606": {
+  "name": "Espinho",
+  "kind": "parish",
+  "description": "Arms and flag as given by the parish council"
+ },
+ "PT-180901": {
+  "name": "Canas de Senhorim",
+  "kind": "parish",
+  "description": "Arms and flag as given by the parish council"
  }
 }

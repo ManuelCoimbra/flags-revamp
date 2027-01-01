@@ -532,3 +532,26 @@ def green_cruet():
 T["180505"] = lambda: arms("y", K, 3, "VILA DE CAMBRES", (turned(crescent(G), 90), 17, 16, 20), (c.star(5, G), 83, 16, 20), (fountain_in_a_bowl(), 50, 36, 40), d.waves(0, 58, 100, 12, 3, [S, B, S], 3), (c.bunch(G, G), 50, 89, 32))
 T["180517"] = lambda: arms("y", K, 3, "PENUDE", (leafy_tree(S, stem=G, w=72, high=70, leaves=130, seed=7, long=9, thick=7), 50, 47, 74), tide(89, [S, B, S], 2.600, 3))
 T["180520"] = lambda: arms("Q py", G, 4, "SANDE - LAMEGO", (scallop(P, S), 28, 32, 34), (recoloured(chalice_white(), S, R), 72, 32, 38), (green_cruet(), 50, 68, 38), tide(88, [B, S, B, S, B], 2.400, 3))
+
+
+# Mangualde and Nelas
+def rye_and_maize():
+    """Six green ears of rye and two gold cobs with green leaves, in one bunch tied below. 60 wide, 54 high."""
+    out = "".join(turned(c.ear(V, stalk=24, beard=5, n=8), a, 0, 16) for a in (-48, -32, -16, 16, 32, 48))
+    out += "".join(turned(group(cob(G, V), 0, -13), a, 0, 16) for a in (-7, 7))
+    return out + path("M0 16L-8 27M0 16L-3 29M0 16L3 29M0 16L8 27", line=V, width=1.800) + path("M-4 14H4V18H-4z", V, width=.5)
+
+
+def pillory_in_silver():
+    """A silver pillar with a pointed head on three steps. 34 wide, 88 high."""
+    out = path("M-17 44V39H17V44zM-13 39V35H13V39zM-9 35V31H9V35z", S, width=.65) + path("M-3 31L-2.400 -24H2.400L3 31z", S, width=.7)
+    return out + path("M-5 -24H5V-27H-5zM-3 -27L-4 -31H4L3 -27zM-6 -31H6V-33.500H-6zM-2.500 -33.500L0 -45L2.500 -33.500z", S, width=.55)
+
+
+def gold_horse_up():
+    """The rearing horse in gold with black lines."""
+    return black_horse().replace(f'fill="{S}" stroke="{S}"', f'fill="{G}" stroke="{K}"').replace(f'"{K}"', '"#k"').replace(f'"{S}"', f'"{K}"').replace('"#k"', f'"{G}"')
+
+
+T["180606"] = lambda: arms("b", G, 3, "ESPINHO - MANGUALDE", *((c.star(5, B), x, y, 15) for x in (27, 50, 73) for y in (13, 29)), (rye_and_maize(), 50, 61, 52), (c.bunch(S, V), 50, 99, 24))
+T["180901"] = lambda: arms("Q yr", R, 4, "VILA DE CANAS DE SENHORIM", (pillory_in_silver(), 50, 53, 88), (M(gold_horse_up()), 22, 55, 64), (gold_horse_up(), 78, 55, 64))
