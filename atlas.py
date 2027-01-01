@@ -248,7 +248,7 @@ def flags_of_font():
     return json.loads(cache.read_text())
 
 
-HISTORY = ("XH-A", "XH-B", "XH-C")  # the flags of the kings of Portugal, for the timeline, see history.py
+HISTORY = ("XH-A", "XH-B", "XH-C", "XH-E", "XH-M", "XH-V", "UN")  # the other flags of the timeline, see history.py
 
 # Places whose flag has another code. French Guiana: the flag that its council adopted in 2010, where the emoji GF is the flag of France.
 # The claims to Antarctica: the flag of their country, or of the province or territory they belong to there; Marie Byrd Land is nobody's

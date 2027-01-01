@@ -1133,18 +1133,18 @@ function resize() {
   draw();
 }
 
-// ---- The timeline: whose flag flew over Portugal and the lands it ruled, in each year since 1640. Nothing here is where the flag is not drawn yet
+// ---- The timeline: whose flag flew over Portugal and the lands it ruled, in each year since 1640. The old flags are drawn by history.py
 const ROYAL = y => y < 1816 ? "XH-A" : y < 1826 ? "XH-B" : y < 1830 ? "XH-A" : y < 1911 ? "XH-C" : "PT";
 const until = (end, then) => y => y <= end ? ROYAL(y) : then(y);
 const TIMELINE = {
   "PT~": ROYAL,
-  "BR~": until(1821, y => y < 1889 ? null : "BR"),
+  "BR~": until(1821, y => y < 1889 ? "XH-E" : "BR"),
   "AO~": until(1974, () => "AO"),
-  "CV~": until(1974, y => y < 1992 ? null : "CV"),
+  "CV~": until(1974, y => y < 1992 ? "XH-V" : "CV"),
   "GW~": until(1973, () => "GW"),
-  "MZ~": until(1974, y => y < 1983 ? null : "MZ"),
+  "MZ~": until(1974, y => y < 1983 ? "XH-M" : "MZ"),
   "ST~": until(1974, () => "ST"),
-  "TL~": until(1975, y => y < 1999 ? "ID" : y < 2002 ? null : "TL"),
+  "TL~": until(1975, y => y < 1999 ? "ID" : y < 2002 ? "UN" : "TL"),
   "IN~": until(1961, () => "IN"),
   "MO~": until(1999, () => "MO"),
 };
