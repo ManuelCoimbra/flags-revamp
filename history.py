@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """The old flags of the timeline of the map: regions/XH-*.svg.
 
+Those of Europe are plain shapes, as their descriptions give them; the lilies of France are the public-domain figure
+that the flags of its provinces use, and the shield of Savoy is a white cross on red under our crown.
+
 XH-A, XH-B and XH-C are the flags of the kings of Portugal; XH-E the Empire of Brazil, XH-M Mozambique from 1975 to
 1983, XH-V Cape Verde from 1975 to 1992. The last three are drawn from their descriptions. The book, the hoe and the
 rifle of Mozambique, and the black star of Cape Verde, are those of today's flags of Mozambique and Guinea-Bissau in
@@ -19,6 +22,7 @@ import uharfbuzz as hb
 
 from charges import branch, cob, cross_of_christ, shell, star
 from draw_flags import circle, group, path, rect
+from draw_france import figure
 from draw_lands import imperial_crown
 from parishes_11 import closed_crown
 
@@ -107,8 +111,54 @@ def brazil_empire():
     return field + group(out + group(imperial_crown(), 450, 216, .82), -135, -87, 1.3)
 
 
+def bands(*colours, down=False):
+    """Stripes of one width, one above the other, or from left to right."""
+    n = len(colours)
+    return "".join(rect(i * 900 / n, 0, 900 / n, 600, c) if down else rect(0, i * 600 / n, 900, 600 / n, c) for i, c in enumerate(colours))
+
+
+def cross(cx, cy, arm, wide, fill):
+    return rect(cx - arm, cy - wide / 2, 2 * arm, wide, fill) + rect(cx - wide / 2, cy - arm, wide, 2 * arm, fill)
+
+
+def burgundy():
+    """The red ragged saltire of Burgundy on white: two knotty boughs."""
+    out = rect(0, 0, 900, 600, WHITE)
+    length, turn = math.hypot(900, 600), math.degrees(math.atan2(600, 900))
+    stubs = "".join(path(f"M{x} {s * 20}l{26} {s * 34}h26l-8 {-s * 34}z", "#c8102e", width=0)
+                    for s, first in ((-1, -380), (1, -330)) for x in range(first, 360, 100))
+    bough = rect(-length / 2 + 40, -24, length - 80, 48, "#c8102e") + stubs
+    return out + "".join(f'<g transform="translate(450 300) rotate({a:.2f})">{bough}</g>' for a in (turn, -turn))
+
+
+def europe():
+    """{code: what is in the flag}."""
+    red, blue = "#c8102e", "#012169"
+    lilies = "".join(figure("lis", x, y, 130, [("#ffd700", "#d4af37")]) for x, y in ((450, 190), (330, 390), (570, 390)))
+    union = (rect(0, 0, 900, 600, blue) + path("M0 0L900 600M900 0L0 600", line=WHITE, width=120)
+             + cross(450, 300, 450, 200, WHITE) + cross(450, 300, 450, 120, red))
+    savoy = (bands("#009246", WHITE, "#ce2b37", down=True) + path("M372 220h156v110q0 80 -78 110q-78 -30 -78 -110z", blue, width=0)
+             + path("M386 234h128v96q0 66 -64 92q-64 -26 -64 -92z", red, width=0) + rect(386, 296, 128, 38, WHITE) + rect(431, 234, 38, 170, WHITE)
+             + group(closed_crown(), 450, 196, 4.2))
+    return {
+        "XH-ESB": burgundy(),
+        "XH-ESR": bands("#da121a", "#fcdd09", "#6e2c7b"),
+        "XH-FRK": rect(0, 0, 900, 600, WHITE) + lilies,
+        "XH-GBU": union,
+        "XH-NLO": bands("#ff7f00", WHITE, "#21468b"),
+        "XH-HAB": bands("#000000", "#ffd700"),
+        "XH-DEK": bands("#000000", WHITE, "#dd0000"),
+        "XH-ITK": savoy,
+        "XH-RUB": bands("#000000", "#ffcc00", WHITE),
+        "XH-YUK": bands("#0c4076", WHITE, "#de0000"),
+        "XH-CHH": bands("#009e49", "#d52b1e", "#ffd700"),
+        "XH-MTK": rect(0, 0, 900, 600, "#c8102e") + cross(450, 300, 450, 120, WHITE),
+        "XH-BYW": bands(WHITE, "#d22730", WHITE),
+    }
+
+
 def main():
-    for code, body in (("XH-E", brazil_empire()), ("XH-M", mozambique()), ("XH-V", cape_verde())):
+    for code, body in (("XH-E", brazil_empire()), ("XH-M", mozambique()), ("XH-V", cape_verde()), *europe().items()):
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="600" viewBox="0 0 900 600">'
                f"{body}</svg>\n")
         (ROOT / f"regions/{code}.svg").write_text(svg, "utf-8")

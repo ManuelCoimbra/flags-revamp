@@ -21,12 +21,76 @@ for (const [code, year] of Object.entries(TREE.past)) {
   const now = places.get(code), name = T.until.replace("{}", code === "IN" ? T.india : now.name).replace("{}", year), old = {code: `${code}~`, up: "", name, today: "", kids: [], land: [], plain: plain(name), now, year, scattered: code === "IN"};
   places.set(old.code, old); now.old = old; TREE.flags[old.code] = TREE.flags.PT;  // the flag that flew there
 }
-// Portugal itself and Brazil have a second place too, for the timeline alone: they have no towns of colonial times to show
-for (const code of ["PT", "BR"]) {
-  const now = places.get(code), old = {code: `${code}~`, up: "", name: now.name, today: "", twin: true, kids: [], land: [], plain: now.plain};
-  places.set(old.code, old); now.also = old; TREE.flags[old.code] = TREE.flags.PT;
+// The timeline: whose flag flew over each land in each year since 1640, on today's borders. A land is plain where no state flag of its own
+// or of its ruler is known or drawn. The old flags are drawn by history.py
+const ROYAL = y => y < 1816 ? "XH-A" : y < 1826 ? "XH-B" : y < 1830 ? "XH-A" : y < 1911 ? "XH-C" : "PT";
+const until = (end, then) => y => y <= end ? ROYAL(y) : then(y);
+const TIMELINE = {
+  "PT~": ROYAL,
+  "BR~": until(1821, y => y < 1889 ? "XH-E" : "BR"),
+  "AO~": until(1974, () => "AO"),
+  "CV~": until(1974, y => y < 1992 ? "XH-V" : "CV"),
+  "GW~": until(1973, () => "GW"),
+  "MZ~": until(1974, y => y < 1983 ? "XH-M" : "MZ"),
+  "ST~": until(1974, () => "ST"),
+  "TL~": until(1975, y => y < 1999 ? "ID" : y < 2002 ? "UN" : "TL"),
+  "IN~": until(1961, () => "IN"),
+  "MO~": until(1999, () => "MO"),
+};
+// Europe: from each year on, the flag; null where the land stays plain
+const since = (...spans) => y => spans.reduce((flag, [from, then]) => y >= from ? then : flag, null);
+const EUROPE = {
+  AL: [[1844, "TR"], [1912, "AL"]],
+  AT: [[1640, "XH-HAB"], [1919, "AT"], [1938, null], [1945, "AT"]],
+  BA: [[1844, "TR"], [1878, "XH-HAB"], [1918, "XH-YUK"], [1945, "YU"], [1992, null], [1998, "BA"]],
+  BE: [[1640, "XH-ESB"], [1795, "FR"], [1815, "NL"], [1831, "BE"]],
+  BG: [[1844, "TR"], [1879, "BG"]],
+  BY: [[1795, null], [1883, "RU"], [1918, "SU"], [1991, "XH-BYW"], [1995, "BY"]],
+  CH: [[1798, "XH-CHH"], [1803, null], [1848, "CH"]],
+  CY: [[1844, "TR"], [1879, "GB"], [1960, "CY"]],
+  CZ: [[1640, "XH-HAB"], [1918, null], [1920, "CZ"], [1939, null], [1945, "CZ"]],
+  DE: [[1867, "XH-DEK"], [1919, "DE"], [1933, "XH-DEK"], [1935, null], [1949, "DE"]],
+  DK: [[1640, "DK"]],
+  EE: [[1710, null], [1721, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "EE"], [1940, "SU"], [1991, "EE"]],
+  ES: [[1640, "XH-ESB"], [1785, "ES"], [1931, "XH-ESR"], [1939, "ES"]],
+  FI: [[1640, "SE"], [1809, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "FI"]],
+  FR: [[1640, "XH-FRK"], [1790, "FR"], [1815, "XH-FRK"], [1830, "FR"]],
+  GB: [[1640, "XH-GBU"], [1801, "GB"]],
+  GR: [[1830, "GR"]],
+  HR: [[1640, "XH-HAB"], [1918, "XH-YUK"], [1945, "YU"], [1991, "HR"]],
+  HU: [[1699, "XH-HAB"], [1848, "HU"], [1849, "XH-HAB"], [1867, "HU"]],
+  IE: [[1801, "GB"], [1922, "IE"]],
+  IS: [[1640, "DK"], [1918, "IS"]],
+  IT: [[1861, "XH-ITK"], [1946, "IT"]],
+  LT: [[1795, null], [1858, "XH-RUB"], [1883, "RU"], [1918, "LT"], [1940, "SU"], [1990, "LT"]],
+  LU: [[1640, "XH-ESB"], [1795, "FR"], [1815, "NL"], [1845, "LU"]],
+  LV: [[1721, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "LV"], [1940, "SU"], [1991, "LV"]],
+  MD: [[1812, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "RO"], [1940, "SU"], [1991, "MD"]],
+  ME: [[1918, "XH-YUK"], [1945, "YU"], [1992, "XH-YUK"], [2004, "ME"]],
+  MK: [[1844, "TR"], [1912, null], [1918, "XH-YUK"], [1945, "YU"], [1992, null], [1996, "MK"]],
+  MT: [[1640, "XH-MTK"], [1798, "FR"], [1800, "GB"], [1964, "MT"]],
+  NL: [[1640, "XH-NLO"], [1652, "NL"], [1810, "FR"], [1814, "NL"]],
+  NO: [[1640, "DK"], [1814, null], [1821, "NO"]],
+  PL: [[1919, "PL"]],
+  RO: [[1867, "RO"]],
+  RS: [[1878, null], [1918, "XH-YUK"], [1945, "YU"], [1992, "XH-YUK"], [2004, "RS"]],
+  RU: [[1696, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "SU"], [1991, "RU"]],
+  SE: [[1640, "SE"]],
+  SI: [[1640, "XH-HAB"], [1918, "XH-YUK"], [1945, "YU"], [1991, "SI"]],
+  SK: [[1699, "XH-HAB"], [1918, "CZ"], [1939, null], [1945, "CZ"], [1993, "SK"]],
+  TR: [[1844, "TR"]],
+  UA: [[1795, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1920, "SU"], [1991, "UA"]],
+  XK: [[1844, "TR"], [1912, null], [1918, "XH-YUK"], [1945, "YU"], [1999, null], [2008, "XK"]],
+};
+for (const [code, spans] of Object.entries(EUROPE)) TIMELINE[`${code}~`] = since(...spans);
+// Every other land of the timeline has a second place too: it has no towns of colonial times to show
+for (const key of Object.keys(TIMELINE)) {
+  const now = places.get(key.slice(0, -1));
+  if (!now || now.old) continue;
+  const old = {code: key, up: "", name: now.name, today: "", twin: true, kids: [], land: [], plain: now.plain};
+  places.set(key, old); now.also = old; TREE.flags[key] = TREE.flags.PT;
 }
-TREE.within[PAST] = ["PT~", "BR~", ...Object.keys(TREE.past).map(c => `${c}~`)];
+TREE.within[PAST] = [...new Set([...Object.keys(TREE.past).map(c => `${c}~`), ...Object.keys(TIMELINE)])].filter(key => places.has(key));
 for (const p of places.values()) if (p.up) places.get(p.up).kids.push(p);
 // The parishes of Portugal, 3,259 of them, come later: their names for a search, their borders by district when a municipality opens
 const inner = p => p.view || !p.code ? 0 : TREE.inner[p.code] || 0, localOf = p => p.code.slice(0, 5), count = p => p.kids.length || inner(p);
@@ -1133,21 +1197,6 @@ function resize() {
   draw();
 }
 
-// ---- The timeline: whose flag flew over Portugal and the lands it ruled, in each year since 1640. The old flags are drawn by history.py
-const ROYAL = y => y < 1816 ? "XH-A" : y < 1826 ? "XH-B" : y < 1830 ? "XH-A" : y < 1911 ? "XH-C" : "PT";
-const until = (end, then) => y => y <= end ? ROYAL(y) : then(y);
-const TIMELINE = {
-  "PT~": ROYAL,
-  "BR~": until(1821, y => y < 1889 ? "XH-E" : "BR"),
-  "AO~": until(1974, () => "AO"),
-  "CV~": until(1974, y => y < 1992 ? "XH-V" : "CV"),
-  "GW~": until(1973, () => "GW"),
-  "MZ~": until(1974, y => y < 1983 ? "XH-M" : "MZ"),
-  "ST~": until(1974, () => "ST"),
-  "TL~": until(1975, y => y < 1999 ? "ID" : y < 2002 ? "UN" : "TL"),
-  "IN~": until(1961, () => "IN"),
-  "MO~": until(1999, () => "MO"),
-};
 let year = 1960;
 const gone = p => open.code === PAST && p.now && year > TREE.past[p.now.code];  // its towns are of an earlier time than the one shown
 function era(to) {

@@ -59,7 +59,7 @@
     "<h3>Perfect border drawings</h3>": "<h3>Fronteiras perfeitas</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Fronteiras e litorais mais finos e exatos no mapa das bandeiras.",
     "The project on GitHub": "O projeto no GitHub",
-    "The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.": "O mapa de bandeiras já tem um controle deslizante de 1640 até hoje, para Portugal e as terras que governou; o resto do mundo vem a seguir."
+    "The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.": "O mapa de bandeiras já tem um controle deslizante de 1640 até hoje, para a Europa e as terras que Portugal governou; o resto do mundo vem a seguir."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Bandeiras e emojis para copiar</title>",
@@ -204,7 +204,7 @@
     "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandeira de: {}.\"",
     "past: \"Timeline\"": "past: \"Linha do tempo\"",
     "aria-label=\"Year\"": "aria-label=\"Ano\"",
-    "Whose flag flew over Portugal and the lands it ruled. It did not rule all of them in all of these years.": "Que bandeira tremulava em Portugal e nas terras que governou. Não governou todas em todos esses anos.",
-    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "As antigas colônias mostram só sua bandeira atual. As bandeiras das localidades na época colonial estão no mapa “Linha do tempo”, onde cada uma ocupa o município atual onde fica; a maioria tem hoje outros símbolos."
+    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "As antigas colônias mostram só sua bandeira atual. As bandeiras das localidades na época colonial estão no mapa “Linha do tempo”, onde cada uma ocupa o município atual onde fica; a maioria tem hoje outros símbolos.",
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Que bandeira tremulava em cada terra no ano escolhido, com as fronteiras de hoje. Uma terra fica lisa quando não há bandeira desenhada para ela."
   }
 }
