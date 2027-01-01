@@ -4747,5 +4747,20 @@
   "name": "Travanca",
   "kind": "parish",
   "description": "Diário da República 258, 3rd series A, 7 November 2001"
+ },
+ "PT-180505": {
+  "name": "Cambres",
+  "kind": "parish",
+  "description": "Diário da República, 3rd series, 12 May 1995"
+ },
+ "PT-180517": {
+  "name": "Penude",
+  "kind": "parish",
+  "description": "Arms and flag as given by the parish council"
+ },
+ "PT-180520": {
+  "name": "Sande",
+  "kind": "parish",
+  "description": "Diário da República 231, 3rd series, 6 October 2000"
  }
 }

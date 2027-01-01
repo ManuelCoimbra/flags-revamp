@@ -513,3 +513,22 @@ def balance_on_flaming_sword():
 
 T["180208"] = lambda: arms("y", R, 3, "PARADA - CARREGAL DO SAL", (balance_on_flaming_sword(), 50, 53, 62), (c.bunch(P), 20, 20, 30), (gold_cobs(), 80, 21, 31), tide(88, [S, B, S, B, S], 2.600, 3))
 T["180206"] = lambda: arms("Q yp", P, 4, "OLIVEIRA DO CONDE", (coronet(G), 50, 21, 27), (leafy_tree(S, stem=S, fruit=K, w=72, high=68, leaves=130, seed=4, long=9, thick=6), 50, 71, 74))
+
+
+# Lamego
+def fountain_in_a_bowl():
+    """A silver cup on a foot, water that rises and falls in many threads. 40 wide, 40 high."""
+    jets = "".join(f"M0 -3V-12C0 -22 {x} -22 {x} -6" for x in (-15, -9, -4, 4, 9, 15))
+    return path(jets, line=S, width=.9) + path("M-16 -2H16C15 8 8 12 3 12V15L8 17V20H-8V17L-3 15V12C-8 12 -15 8 -16 -2z", S, width=.65) + path("M-15.500 1.500H15.500", width=.45)
+
+
+def green_cruet():
+    """An oil can: a round belly, a long spout to the left, a handle to the right. 40 wide, 36 high."""
+    out = path("M7 -6C19 -8 19 12 7 11", line=V, width=3) + path("M-5 -2L-19 -14L-17 -16L-3 -8z", V, width=.6)
+    out += path("M-5 -14H5L4 -6C14 -2 14 16 6 17H-6C-14 16 -14 -2 -4 -6z", V, width=.7) + path("M-6 -17H6V-14H-6z", V, width=.5)
+    return out + path("M-10 5C-3 7 3 7 10 5", width=.5)
+
+
+T["180505"] = lambda: arms("y", K, 3, "VILA DE CAMBRES", (turned(crescent(G), 90), 17, 16, 20), (c.star(5, G), 83, 16, 20), (fountain_in_a_bowl(), 50, 36, 40), d.waves(0, 58, 100, 12, 3, [S, B, S], 3), (c.bunch(G, G), 50, 89, 32))
+T["180517"] = lambda: arms("y", K, 3, "PENUDE", (leafy_tree(S, stem=G, w=72, high=70, leaves=130, seed=7, long=9, thick=7), 50, 47, 74), tide(89, [S, B, S], 2.600, 3))
+T["180520"] = lambda: arms("Q py", G, 4, "SANDE - LAMEGO", (scallop(P, S), 28, 32, 34), (recoloured(chalice_white(), S, R), 72, 32, 38), (green_cruet(), 50, 68, 38), tide(88, [B, S, B, S, B], 2.400, 3))
