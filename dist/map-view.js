@@ -475,7 +475,7 @@ const THROUGH = new Set(["CD", "NA", "GB", "GB-SCT", "NL-FR", "TT"]);  // the fl
 // How wide the flag is beside the land, and how much taller than true
 const SPREAD = {GB: [1.100, 1], "GB-SCT": [1.100, 1], "NL-FR": [1.050, 1]};
 // Charges drawn larger than on the flag, to be seen on the map, and moved inland by so many of the flag's units: Namibia's sun
-const BIG = {NA: [1.650, 165, -210], MZ: [.700]};
+const BIG = {NA: [1.650, 165, -210], MZ: [.700], SU: [.550]};
 // The hoist starts at the west coast half way up, so its triangle is in sight, and the flag keeps its shape, so both
 // arms of the Y are alike: South Africa
 const HOIST = new Set(["ZA"]);
@@ -551,7 +551,7 @@ const LAID = {
   "BR-PE": [22, 8, 78, 92], "BR-ES": [18, 34, 82, 66], "BR-RR": [24, 12, 76, 88], "BQ-SE": [18, 14, 82, 86, 4, 6, 96, 94], "GB-FLN": [6, 4, 94, 96], "GB-XCR": [6, 20, 94, 80], "GB-XCA": [0, 0, 80, 100],
   "GB-SRY": [0, 0, 100, 100], "GB-NBL": [0, 0, 100, 100], "PT-20": [0, 0, 76, 90], "ES-MC": [6, 6, 94, 94], "NL-ZE": [24, 2, 76, 98], "PK-JK": [0, 0, 100, 100],
 };
-const CUT = new Set(["PT-20", "PT-30", "CA-NL", "US-CA", "SE-G", "SE-Y"]);
+const CUT = new Set(["PT-20", "PT-30", "CA-NL", "US-CA", "SE-G", "SE-Y", "XH-ESB"]);
 const COVER = new Set(["BA", "IO", "DG", "PS", "US-MD", "NL-UT", "IT-21", "LK", "GB-NBL", "GB-SRY", "KM"]), PLAIN = new Set(["GD"]);  // cut sooner than going on beyond the edge; and those that go on in one colour
 // Frames follow the coast: colour and width, in hundredths of the land's size, from the outside in
 const FRAME = {"CO-VAC": [["#e4e4e4", 3]], "LK-4": [["#2b2bff", 4]], "AR-K": [["#ffd42a", 3]], "MY-11": [["#ffffff", 9]], "IT-21": [["#003f98", 4]], NP: [["#003893", 3]], LK: [["#ffbe29", 5]], ME: [["#d3ae3b", 4.500]], "US-RI": [["#ffc20e", 3]], "US-WV": [["#003f73", 4.500]], "CA-PE": [["#ffffff", 2.500], ["#dd4a45", 2.500, 1]], "US-WY": [["#c10e2c", 5], ["#ffffff", 2.500]], "BQ-SE": [["#dc241f", 3.500]]};
@@ -609,10 +609,13 @@ function clothOf(d, g, fx, fy) {
 // One flag goes on over all pieces of a land, islands and exclaves too; only what is far away has one of its own
 // The Azores and Madeira: every island has a whole flag of its own, not a slice of one across the sea
 const APART = /^PT-[23]0$/;
-const FAR = {PT: 0, "PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020, FJ: .050};
+const FAR = {PT: 0, "PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020, FJ: .050, "XH-ESB": .300};
+// A place of the timeline has the same land as its country, and wears the flag of the year: the rules for a land go by the first,
+// those for a flag by the second
+const landOf = p => p.like || (p.code.endsWith("~") ? p.code.slice(0, -1) : p.code), flagOf = p => p.code.endsWith("~") && TREE.wears[p.code] || p.code;
 function groupsOf(p, s) {
   if (s.joined) return s.joined;
-  const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = FAR[p.code] ?? .650;
+  const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = FAR[flagOf(p)] ?? FAR[landOf(p)] ?? .650;
   while (left.length) {
     const [first] = left.splice(0, 1), most = Math.hypot(first.box[2] - first.box[0], first.box[3] - first.box[1]);
     let mine = first;
@@ -628,11 +631,11 @@ function groupsOf(p, s) {
 // Where the main charge stands from left to right, if not in the middle: India's wheel on the main land, not between it and the far northeast
 const SEAT = {IN: .400};
 function wear(p, s) {
-  const d = designOf(p.code), {W, H, main} = d, groups = groupsOf(p, s);
+  const code = flagOf(p), at_ = landOf(p), d = designOf(code), {W, H, main} = d, groups = groupsOf(p, s);
   let largest = groups[0];
   for (const g of groups) if ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) > (largest.box[2] - largest.box[0]) * (largest.box[3] - largest.box[1])) largest = g;
-  for (const g of groups) g.bent = (BENT.has(p.code) || sight.key === "globe" && BALL.has(p.code)) && !cutOf(g);  // Russia in Europe: straight, on the part in view
-  let angle = (TURN[p.code] || 0) * Math.PI / 180;
+  for (const g of groups) g.bent = (BENT.has(at_) || sight.key === "globe" && BALL.has(at_)) && !cutOf(g);  // Russia in Europe: straight, on the part in view
+  let angle = (TURN[at_] || 0) * Math.PI / 180;
   const part = largest && cutOf(largest);
   if (!angle && largest && (largest.upright == null || largest.of !== part))  // upright in the middle, and bent with the globe from there
     { const {go, box: a} = lay(largest, 0, null), b = part || a, q = go((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), e = go((b[0] + b[2]) / 2 + 1, (b[1] + b[3]) / 2); largest.upright = -Math.atan2(e[1] - q[1], e[0] - q[0]); largest.of = part }
@@ -640,21 +643,21 @@ function wear(p, s) {
   if (sight.key === "ice" && p.up) angle += p.part.mid[0] * RAD;  // on the globe, north is up for each of them
   for (const land of groups) {
     if (!visible(land.box)) continue;
-    if (across(land.box) < 9 && toneOf(p.code)) { ctx.fillStyle = toneOf(p.code); ctx.fill(land.shape); continue }
+    if (across(land.box) < 9 && toneOf(code)) { ctx.fillStyle = toneOf(code); ctx.fill(land.shape); continue }
     ctx.save(); ctx.clip(land.shape);
     const seen = cutOf(land), g = lay(land, angle, seen), cut = g.cut0, [x0, y0, x1, y1] = cut || g.box, w = x1 - x0, h = y1 - y0, sx = w / W, sy = h / H;
-    if (p.code === "PT" && land !== largest) {  // an island has the whole flag, right over it: not where the bent sheet would put it, far from the middle
+    if (code === "PT" && land !== largest) {  // an island has the whole flag, right over it: not where the bent sheet would put it, far from the middle
       const [a, b, c, e] = land.box, across = Math.max((c - a) / W, (e - b) / H);
-      ctx.drawImage(picture(p.code, H * across * at.k * ratio), (a + c - W * across) / 2, (b + e - H * across) / 2, W * across, H * across); ctx.restore(); continue;
+      ctx.drawImage(picture(code, H * across * at.k * ratio), (a + c - W * across) / 2, (b + e - H * across) / 2, W * across, H * across); ctx.restore(); continue;
     }
-    if (CUT.has(p.code)) {  // as it is, hardly stretched, over all of the land
+    if (CUT.has(code)) {  // as it is, hardly stretched, over all of the land
       const r = Math.max(.740, Math.min(1.350, sx / sy)), v = Math.max(sx / Math.sqrt(r), sy * Math.sqrt(r)), a = v * Math.sqrt(r), c = v / Math.sqrt(r), X = (x0 + x1) / 2, Y = (y0 + y1) / 2, [px, py] = g.go(X, Y), [qx, qy] = g.go(X + 1, Y);
-      ctx.fillStyle = p.code === "PT-30" ? d.cloth[0][0] : "#fff"; ctx.fill(land.shape); ctx.translate(px, py); ctx.rotate(Math.atan2(qy - py, qx - px)); ctx.scale(g.wide, 1); ctx.drawImage(picture(p.code, H * c * at.k * ratio), -W * a / 2, -H * c / 2, W * a, H * c); ctx.restore(); continue;
+      ctx.fillStyle = p.code === "PT-30" ? d.cloth[0][0] : "#fff"; ctx.fill(land.shape); ctx.translate(px, py); ctx.rotate(Math.atan2(qy - py, qx - px)); ctx.scale(g.wide, 1); ctx.drawImage(picture(code, H * c * at.k * ratio), -W * a / 2, -H * c / 2, W * a, H * c); ctx.restore(); continue;
     }
-    if (LAID[p.code]) { overlay(p, d, land, g, cut || g.box, seen); if (FRAME[p.code]) frame(p, land, largest.box); ctx.restore(); continue }
+    if (LAID[code]) { overlay({code}, d, land, g, cut || g.box, seen); if (FRAME[code]) frame({code}, land, largest.box); ctx.restore(); continue }
     if (!d.cloth) {  // as it is, cut at the edges
       const b = seen || land.box, a = (b[2] - b[0]) / W, c = (b[3] - b[1]) / H, across = Math.max(a, c / 1.500), down = Math.max(c, a / 1.500);  // a little stretched sooner than cut
-      ctx.drawImage(picture(p.code, H * down * at.k * ratio), b[0], (b[1] + b[3] - H * down) / 2, W * across, H * down); ctx.restore();
+      ctx.drawImage(picture(code, H * down * at.k * ratio), b[0], (b[1] + b[3] - H * down) / 2, W * across, H * down); ctx.restore();
       continue;
     }
     // Stripes and fields keep their shares of the flag, and what is on them its size: it is cut at the coast sooner than made smaller
@@ -671,26 +674,26 @@ function wear(p, s) {
       const left = d.hoist ? x0 : (x0 + x1 - W * tall) / 2, up = (y0 + y1 - H * flat) / 2;
       fx = v => left + v * tall; fy = v => up + v * flat; u = Math.sqrt(tall * flat);
     }
-    if (THROUGH.has(p.code)) {
+    if (THROUGH.has(at_)) {
       const [cx, cy] = g.heart ||= (() => { let n = 0, a = 0, b = 0; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const x = x0 + w * (i + .5) / 40, y = y0 + h * (j + .5) / 40; if (g.inside(x, y)) { n++; a += x; b += y } } ctx.restore(); return n ? [a / n, b / n] : [(x0 + x1) / 2, (y0 + y1) / 2] })();
-      const [wide, tall] = SPREAD[p.code] || [], k = wide ? Math.min(w / W * wide, h / H) : Math.min(w / W, h / H) * .920, down = k * (tall || 1);  // the true shape of the flag, so the star is in its corner and not stretched away
+      const [wide, tall] = SPREAD[at_] || [], k = wide ? Math.min(w / W * wide, h / H) : Math.min(w / W, h / H) * .920, down = k * (tall || 1);  // the true shape of the flag, so the star is in its corner and not stretched away
       fx = v => cx + (v - W / 2) * k; fy = v => cy + (v - H / 2) * down; u = k;
     }
-    if (HOIST.has(p.code)) {
+    if (HOIST.has(at_)) {
       const west = g.west ??= (() => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); let i = 0; while (i < 60 && !g.inside(x0 + w * (i + .5) / 60, y0 + h * .600)) i++; ctx.restore(); return i < 60 ? x0 + w * i / 60 : x0 })();
       const k = (x1 - west) / W;
       fx = v => west + v * k; fy = v => y0 + h * .600 + (v - H / 2) * k; u = k;
     }
     if (main) {  // the main charge in its place, or a little beside it if most of it would lie in the sea
       const mx = (main[0] + main[2]) / 2, my = (main[1] + main[3]) / 2, mw = (main[2] - main[0]) * u / 2, mh = (main[3] - main[1]) * u / 2;
-      g.seat ||= SEAT[p.code] && !seen ? [x0 + w * SEAT[p.code], fy(my)] : (() => {
+      g.seat ||= SEAT[at_] && !seen ? [x0 + w * SEAT[at_], fy(my)] : (() => {
         const on = (x, y) => { let n = 0; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) n += g.inside(x + mw * i / 3.500, y + mh * j / 3.500); return n / 49 }, from = [fx(mx), fy(my)];
         let best = [Math.max(0, .720 - on(...from)) * 1.500, ...from];
         if (best[0]) for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) { const x = x0 + w * i / 30, y = y0 + h * j / 30, c = Math.hypot((x - from[0]) / w, (y - from[1]) / h) + Math.max(0, .720 - on(x, y)) * 1.500; if (c < best[0] - .010) best = [c, x, y] }
         return best.slice(1);
       })();
       rigid = [mx, my, ...g.seat];
-      if (WHOLE.has(p.code)) {
+      if (WHOLE.has(code)) {
         const [at0, at1, share] = g.whole ||= (() => {
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
           const R0 = Math.max(main[2] - main[0], main[3] - main[1]) * u / 2;
@@ -706,8 +709,8 @@ function wear(p, s) {
         rigid = [mx, my, at0, at1, share];
       }
     }
-    if (cut && !THROUGH.has(p.code) && !HOIST.has(p.code)) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
-    if (p.code === "CL" && land === largest) {  // a land this thin: the blue is all its north, then the white, then the red
+    if (cut && !THROUGH.has(at_) && !HOIST.has(at_)) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
+    if (code === "CL" && land === largest) {  // a land this thin: the blue is all its north, then the white, then the red
       const half = (y0 + y1) / 2, blue = y0 + h * .170, y = y0 + h * .085;
       const [lx0, , lx1] = land.box, on = []; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       for (let i = 0; i < 200; i++) { const x = x0 + w * (i + .5) / 200; if (g.inside(x, y)) on.push(x) }
@@ -719,17 +722,17 @@ function wear(p, s) {
     ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
     for (const [colour, path] of g.cloth ||= clothOf(d.sloped ? {...d, cloth: d.sloped(Math.max(.600, Math.min(1.500, h / w)))} : d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
     if (loose && !g.moves && (d.jack || d.charges.length < 7) && across(land.box) > 22) g.moves = settle(d, g, fx, fy, u);
-    if (p.code === "OM" && g.moves) g.moves[0] = (() => {  // the emblem stays on the red by the hoist, as high as that has land
+    if (code === "OM" && g.moves) g.moves[0] = (() => {  // the emblem stays on the red by the hoist, as high as that has land
       const b = d.charges[0].box, x = fx(.125 * W), wide = (b[2] - b[0]) * u, tall = (b[3] - b[1]) * u; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       let found = null;
       for (let s = 1; !found && s > .300; s -= .100) for (let i = 0; !found && i < 60; i++) { const y = y0 + h * i / 60; if ([[-.500, 0], [.500, 0], [0, .500], [-.500, 1], [.500, 1]].every(([a, c]) => g.inside(x + a * wide * s, y + c * tall * s))) found = [x - fx((b[0] + b[2]) / 2), y + tall * s / 2 - fy((b[1] + b[3]) / 2), s, false] }
       ctx.restore(); return found || g.moves[0];
     })();
-    if (p.code === "TW" && g.jack) { const [px, py, jw, jh] = g.jack; ctx.fillStyle = "#000095"; ctx.fillRect(g.box[0] - w, g.box[1] - h, px + jw - g.box[0] + w, py + jh - g.box[1] + h) }  // the blue reaches the coast
+    if (code === "TW" && g.jack) { const [px, py, jw, jh] = g.jack; ctx.fillStyle = "#000095"; ctx.fillRect(g.box[0] - w, g.box[1] - h, px + jw - g.box[0] + w, py + jh - g.box[1] + h) }  // the blue reaches the coast
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];
     // The fifty stars are spread over as much of the blue as is on land, from the stripes and the lowest stripe of the
     // canton outwards: the largest block that the coast and the border leave
-    const stars = p.code === "US" && land === largest && (g.canton ||= (() => {
+    const stars = code === "US" && land === largest && (g.canton ||= (() => {
       const right = fx(.400 * W), bottom = fy(.538 * H), left = fx(0), top = fy(0);
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       const dry = (l, t) => { let n = 0; for (let i = 0; i <= 14; i++) for (let j = 0; j <= 10; j++) n += g.inside(l + (right - l) * (.060 + .880 * i / 14), t + (bottom - t) * (.070 + .860 * j / 10)); return n / 165 };
@@ -747,7 +750,7 @@ function wear(p, s) {
       const mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, own = rigid && (d.kind === "plain" || (mx > main[0] && mx < main[2] && my > main[1] && my < main[3]));
       if (!d.jack && (b[3] - b[1] > .700 * H && b[2] - b[0] < .300 * W && b[3] - b[1] > 2.500 * (b[2] - b[0])) || (b[2] - b[0] > .700 * W && b[3] - b[1] < .300 * H)) {  // along a side: as long as the cloth, bent with it
         const down = b[3] - b[1] > b[2] - b[0], from = b[down ? 1 : 0], span = b[down ? 3 : 2] - from, n = 12;
-        image ||= picture(p.code, H * u * at.k * ratio);
+        image ||= picture(code, H * u * at.k * ratio);
         if (down && d.kind === "plain" && g.shift == null) {  // where the land is high enough to show it
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
           const high = x => { let sum = 0; for (let i = 0; i < 30; i++) sum += g.inside(x, y0 + h * (i + .5) / 30); return sum / 30 }, x = fx((b[0] + b[2]) / 2);
@@ -763,15 +766,15 @@ function wear(p, s) {
         continue;
       }
       if (g.moves?.[n][3]) continue;
-      const size = (g.moves?.[n][2] || 1) * u * (BIG[p.code]?.[0] || 1) * (stars ? stars.size : own && rigid[4] || 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u * (rigid[4] || 1), rigid[3] + (my - rigid[1]) * u * (rigid[4] || 1)] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
-      const [, east = 0, south = 0] = BIG[p.code] || [], ax0 = px + east * u, ay0 = py + south * u;
+      const size = (g.moves?.[n][2] || 1) * u * (BIG[code]?.[0] || 1) * (stars ? stars.size : own && rigid[4] || 1), [px, py] = stars ? [stars.l + mx / (.400 * W) * stars.wide, stars.t + my / (.538 * H) * stars.high] : own ? [rigid[2] + (mx - rigid[0]) * u * (rigid[4] || 1), rigid[3] + (my - rigid[1]) * u * (rigid[4] || 1)] : [fx(mx) + (g.moves?.[n][0] || 0), fy(my) + (g.moves?.[n][1] || 0)];
+      const [, east = 0, south = 0] = BIG[code] || [], ax0 = px + east * u, ay0 = py + south * u;
       if (land === largest) (g.placed = n && g.placed || []).push([n, ax0, ay0, (b[2] - b[0]) * size, (b[3] - b[1]) * size]);
       if (Math.max(b[2] - b[0], b[3] - b[1]) * size * at.k < .8) continue;
-      image ||= picture(p.code, H * u * at.k * ratio);
+      image ||= picture(code, H * u * at.k * ratio);
       const [ax, ay] = g.go(ax0, ay0), [bx, by] = g.go(ax0 + 1, ay0);
       ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax)); ctx.scale(size * g.wide, size); ctx.translate(-mx, -my); ctx.clip(path); ctx.drawImage(image, 0, 0, W, H); ctx.restore();
     }
-    if (FRAME[p.code]) frame(p, land, largest.box);
+    if (FRAME[code]) frame({code}, land, largest.box);
     ctx.restore();
   }
 }
@@ -931,6 +934,24 @@ function stripes() {
   ctx.restore();
   ctx.setLineDash([3 / k, 2 / k]); ctx.strokeStyle = INK; ctx.lineWidth = .8 / k; ctx.stroke(area); ctx.setLineDash([]);
 }
+// On the timeline, the lands that fly one flag are painted as one: what two of them share is no border then
+function unified(lands) {
+  const alike = new Map(), rest = [];
+  for (const [p, s] of lands) {
+    const flag = p.code.endsWith("~") && p.world && TREE.wears[p.code];
+    if (flag) (alike.get(flag) || alike.set(flag, []).get(flag)).push([p, s]); else rest.push([p, s]);
+  }
+  for (const [flag, members] of alike) {
+    if (members.length < 2) { rest.push(...members); continue }
+    const code = `${flag}*${members.map(([p]) => p.code.slice(0, -1)).join("")}~`;
+    if (!(code in TREE.flags)) { TREE.wears[code] = flag; TREE.flags[code] = TREE.flags[flag]; if (apart.has(flag)) apart.add(code) }
+    // the rules for a land are those of the largest of them: Russia's flag is bent with the globe in the Soviet Union too
+    const size = ([, s]) => (s.box[2] - s.box[0]) * (s.box[3] - s.box[1]), [main] = [...members].sort((a, b) => size(b) - size(a))[0];
+    const whole_ = {code, like: main.code.slice(0, -1), up: "", name: "", kids: [], land: members.map(([p]) => p.world)};
+    rest.push([whole_, whole(whole_)]);
+  }
+  return rest;
+}
 function* paint({under, borders, around, lands, small, arms, few, least, r}) {
   const dim = night(), {x, y, k} = at, sea = dim ? "#1c2a33" : "#dbe7ee", land = dim ? "#39424a" : "#f4f0e4", coast = dim ? "#5f7683" : "#93aab6", line = (path, w, c = INK) => { ctx.strokeStyle = c; ctx.lineWidth = w / k; ctx.stroke(path) };
   if (sight.key === WORLD) {  // the edge of the world
@@ -945,6 +966,7 @@ function* paint({under, borders, around, lands, small, arms, few, least, r}) {
   for (const p of under) if (p.up && p.part?.polygons.length && flagged(p)) { ctx.globalAlpha = .28; wear(p, whole(p)); ctx.globalAlpha = 1; yield }
   const ice = sight.project.flat ? lands.filter(([p]) => country(p).code === ICE) : [];
   if (ice.length) { yield* paintIce(ice, 1.200); lands = lands.filter(q => !ice.includes(q)); borders = borders.filter(p => p.code !== ICE) }
+  if (open.code === PAST && !all) lands = unified(lands);
   for (const [p, s] of lands) {
     if (p.part?.cloth) dress(p, s);
     else if (flagged(p)) { const tone = across(s.box) < 7 && toneOf(p.code); if (tone) { ctx.fillStyle = tone; ctx.fill(s.path) } else wear(p, s) }
@@ -1254,6 +1276,18 @@ async function unveil() {  // the files of what shows its parts and is large eno
   await Promise.all(Array.from({length: Math.max(0, 4 - fetching)}, async () => { fetching++; for (let c; all && (c = need.shift());) { await load(c).catch(() => {}); if (!globe()) redraw() } if (!--fetching && globe() && some) redraw() }));  // the globe is painted once, at the end
 }
 const settled = () => { if (all && !fetching) unveil() };
+let menus = {};
+const fold = () => { $("menu").hidden = true; for (const b of $("views").querySelectorAll("[data-menu]")) b.setAttribute("aria-expanded", false) };
+function drop(b) {
+  const shut = b.getAttribute("aria-expanded") === "true", menu = $("menu"), room = $("views"); fold();
+  if (shut) return;
+  menu.innerHTML = menus[b.dataset.menu].map(p => `<button data-open="${p.code}" aria-pressed="${p === open}">${esc(p.name)}</button>`).join("");
+  menu.hidden = false; b.setAttribute("aria-expanded", true);
+  menu.style.left = `${Math.max(12, Math.min(room.offsetLeft + b.offsetLeft - room.scrollLeft, menu.offsetParent.clientWidth - menu.offsetWidth - 12))}px`;
+  menu.style.top = `${room.offsetTop + room.offsetHeight + 6}px`;
+}
+addEventListener("pointerdown", e => { if (!e.target.closest("#menu, [data-menu]")) fold() });
+addEventListener("keydown", e => { if (e.key === "Escape") fold() });
 function bars() {
   const steps = open.view ? [views[WORLD], ...(open.code === WORLD ? [] : [open])] : [views[WORLD], ...(from === WORLD ? [] : [views[from]]), ...path(open)];
   $("path").innerHTML = steps.map((p, i) => i < steps.length - 1 ? `<button data-open="${p.code}">${esc(p.name)}</button><span aria-hidden="true">›</span>` : `<b aria-current="location">${esc(p.name)}</b>`).join("");
@@ -1261,9 +1295,12 @@ function bars() {
   if (open.code !== "PT") nuts = 0;
   $("era").hidden = open.code !== PAST;
   $("views").hidden = !open.view && open.code !== "PT";
-  $("views").innerHTML = order.map(c => views[c]).map(v => `<button data-open="${v.code}" aria-pressed="${v === open}">${esc(v.name)}</button>`).join("");
-  const across = Object.keys(TREE.lands).map(c => places.get(c));  // those that cross the borders of states
-  $("views").innerHTML += across.map(p => `<button data-open="${p.code}" aria-pressed="${p === open}">${esc(p.name)}</button>`).join("");
+  // The world and the timeline have a tab of their own; the continents share one, and so do the lands that cross borders
+  const tab = p => `<button data-open="${p.code}" aria-pressed="${p === open}">${esc(p.name)}</button>`;
+  menus = {continents: order.filter(c => c !== WORLD && c !== PAST).map(c => views[c]), lands: Object.keys(TREE.lands).map(c => places.get(c))};
+  const group = key => { const on = menus[key].find(p => p === open); return `<button data-menu="${key}" aria-haspopup="true" aria-expanded="false" aria-pressed="${!!on}">${esc(on ? on.name : T[key])} <span aria-hidden="true">▾</span></button>` };
+  $("views").innerHTML = tab(views[WORLD]) + group("continents") + tab(views[PAST]) + group("lands");
+  fold();
   if (TREE.lands[open.code]) $("views").hidden = false;
   if (open.code === "PT") $("views").innerHTML = ["I", "II", "III"].map((n, i) => `<button data-nuts="${i + 1}" aria-pressed="${nuts === i + 1}">NUTS ${n}</button>`).join("");
   const now = $("views").querySelector("[aria-pressed=true]"), room = $("views"); if (now) room.scrollLeft = now.offsetLeft + now.offsetWidth / 2 - room.clientWidth / 2;
@@ -1430,12 +1467,16 @@ $("zoom").onclick = e => { const z = e.target.closest("[data-z]")?.dataset.z;
 const opener = e => { const b = e.target.closest("[data-open]"); if (b) { const p = find(b.dataset.open); if (p.view) { chosen = null; card(null); enter(p).then(address) } else choose(p) } };
 $("path").onclick = opener;
 $("views").onclick = async e => {
+  const m = e.target.closest("[data-menu]"); if (m) return drop(m);
+  fold();
   const b = e.target.closest("[data-nuts]"); if (!b) return opener(e);
   const n = Number(b.dataset.nuts);
   if (!window.NUTS) try { await load("nuts") } catch { $("say").textContent = T.offline; return }
   nuts = nuts === n ? 0 : n; picked = null; chosen = null; card(null); bars(); sheet = null; redraw();  // the card makes way for the map
 };
 $("all").onclick = () => { all = !all; bars(); list(); if (!globe()) { sheet = null; redraw() } else if (!all) redraw(); if (all) { unveil(); if (!fetching) redraw() } };
+$("menu").onclick = e => { fold(); opener(e) };
+$("views").onscroll = fold;
 $("list").onclick = e => { const b = e.target.closest("[data-n]"); if (b) choose(places.get(b.dataset.n)) };
 $("open").onclick = () => listing(!document.body.classList.contains("listing"));
 $("search").oninput = () => { if (!files.has("parishes")) load("parishes").then(() => { if ($("search").value) list() }, () => {}); list(); if (!document.body.classList.contains("listing")) listing(true) };

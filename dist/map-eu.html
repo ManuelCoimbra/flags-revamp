@@ -13,6 +13,7 @@
 <main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Banderen mapa. Zerrendak leku berberak ditu."></canvas>
 <nav class="bar" id="path" aria-label="Non zauden"></nav>
 <div class="bar" id="views" role="group" aria-label="Munduko zatiak" hidden></div>
+<div class="bar" id="menu" role="group" hidden></div>
 <button class="bar" id="all" aria-pressed="false" hidden>Erakutsi dena</button>
 <div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globoa</button><button data-z="flat" aria-pressed="false">Laua</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Hurbildu">+</button><button data-z="out" aria-label="Urrundu">−</button><button data-z="all" aria-label="Erakutsi mapa osoa">⤢</button></div>
@@ -46,6 +47,8 @@ const T = {districts: "Barrutiak", autonomous: "Eskualde autonomoak", district: 
   until: "{}, {} arte",
   india: "Portugaldar India",
   past: "Kronologia",
+  continents: "Kontinenteak",
+  lands: "Lurraldeak",
   ruled: "Portugalen mende {} arte; hemen Portugalgo bandera zegoen.",
   unclaimed: "Ez du inongo herrialdek aldarrikatzen: inorena ez den munduko lurralderik handiena da.",
   claimed: "Aldarrikatzailea: {}.",

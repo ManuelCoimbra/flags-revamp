@@ -136,7 +136,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   await hand.context().close();
 
   await page.click('#path [data-open="001"]'); await page.waitForTimeout(200);
-  await page.click('#views [data-open="150"]'); await page.waitForTimeout(200);
+  await page.click('#views [data-menu="continents"]'); await page.click('#menu [data-open="150"]'); await page.waitForTimeout(200);
   await click('DE'); assert.deepEqual(await page.locator('#path button').allTextContents(), ['World', 'Europe']);
   for (const [word, name] of [['nova lisboa', 'Nova Lisboa'], ['huambo', 'Huambo'], ['angola', 'Angola'], ['lourenco', 'Lourenço Marques'], ['dili', 'Dili'], ['setubal', 'District of Setúbal'], ['bavaria', 'Bavaria'], ['texas', 'Texas'], ['france', 'France'], ['yorkshire', 'Yorkshire']]) {
     await page.fill('#search', word); await page.press('#search', 'Enter'); await page.waitForTimeout(250);
@@ -158,7 +158,7 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
     const fits = () => phone.evaluate(() => document.documentElement.scrollWidth === 360 && innerWidth === 360 && [...document.querySelectorAll('.bar:not([hidden])')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= 360 && r.height > 0 }));
     assert(await fits(), lang);
     await phone.screenshot({ path: `${out}/world${lang}.png` });
-    await phone.tap('#views [data-open="150"]'); await phone.waitForTimeout(150); await phone.screenshot({ path: `${out}/europe${lang}.png` });
+    await phone.tap('#views [data-menu="continents"]'); await phone.tap('#menu [data-open="150"]'); await phone.waitForTimeout(150); await phone.screenshot({ path: `${out}/europe${lang}.png` });
     await phone.evaluate(() => MAPS.choose(MAPS.places.get('AO-NLIS'))); await phone.waitForTimeout(400);
     assert(await fits(), lang); await phone.screenshot({ path: `${out}/town${lang}.png` });
     if (lang) assert(!/Tap a place|Zoom in|Copy flag|Today:|Show all|Borders,|Disputed|colonies have/.test(await phone.content().then(t => t.replace(/<!--[\s\S]*?-->/g, ''))), lang);

@@ -13,6 +13,7 @@
 <main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa de bandeiras. A lista tem os mesmos lugares."></canvas>
 <nav class="bar" id="path" aria-label="Onde você está"></nav>
 <div class="bar" id="views" role="group" aria-label="Partes do mundo" hidden></div>
+<div class="bar" id="menu" role="group" hidden></div>
 <button class="bar" id="all" aria-pressed="false" hidden>Mostrar tudo</button>
 <div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globo</button><button data-z="flat" aria-pressed="false">Plano</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="all" aria-label="Mostrar o mapa inteiro">⤢</button></div>
@@ -46,6 +47,8 @@ const T = {districts: "Distritos", autonomous: "Regiões Autônomas", district: 
   until: "{}, até {}",
   india: "Índia Portuguesa",
   past: "Linha do tempo",
+  continents: "Continentes",
+  lands: "Terras",
   ruled: "Governado por Portugal até {}; aqui se hasteava a bandeira portuguesa.",
   unclaimed: "Nenhum país a reivindica: é a maior terra do mundo que não é de ninguém.",
   claimed: "Reivindicado por: {}.",

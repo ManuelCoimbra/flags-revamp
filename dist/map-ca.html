@@ -13,6 +13,7 @@
 <main><div id="map"><canvas id="canvas" tabindex="0" role="img" aria-label="Mapa de banderes. La llista té els mateixos llocs."></canvas>
 <nav class="bar" id="path" aria-label="On ets"></nav>
 <div class="bar" id="views" role="group" aria-label="Parts del món" hidden></div>
+<div class="bar" id="menu" role="group" hidden></div>
 <button class="bar" id="all" aria-pressed="false" hidden>Mostra-ho tot</button>
 <div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globus</button><button data-z="flat" aria-pressed="false">Pla</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Apropa">+</button><button data-z="out" aria-label="Allunya">−</button><button data-z="all" aria-label="Mostra el mapa sencer">⤢</button></div>
@@ -46,6 +47,8 @@ const T = {districts: "Districtes", autonomous: "Regions autònomes", district: 
   until: "{}, fins al {}",
   india: "Índia Portuguesa",
   past: "Cronologia",
+  continents: "Continents",
+  lands: "Terres",
   ruled: "Governat per Portugal fins al {}; aquí onejava la bandera portuguesa.",
   unclaimed: "Cap país no la reclama: és la terra més gran del món que no és de ningú.",
   claimed: "Reclamat per: {}.",

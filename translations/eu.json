@@ -205,6 +205,8 @@
     "past: \"Timeline\"": "past: \"Kronologia\"",
     "aria-label=\"Year\"": "aria-label=\"Urtea\"",
     "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Kolonia ohiek gaurko bandera bakarrik erakusten dute. Garai kolonialeko herrien banderak «Kronologia» mapan daude, eta bakoitzak gaur dagoen udalerria betetzen du; gehienek beste ikur batzuk dituzte gaur.",
-    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Aukeratutako urtean lurralde bakoitzean zein bandera zegoen, gaurko mugekin. Lurralde bat lau geratzen da harentzat banderarik marraztuta ez dagoenean."
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Aukeratutako urtean lurralde bakoitzean zein bandera zegoen, gaurko mugekin. Lurralde bat lau geratzen da harentzat banderarik marraztuta ez dagoenean.",
+    "continents: \"Continents\"": "continents: \"Kontinenteak\"",
+    "lands: \"Lands\"": "lands: \"Lurraldeak\""
   }
 }

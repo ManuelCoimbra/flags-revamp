@@ -205,6 +205,8 @@
     "past: \"Timeline\"": "past: \"Cronología\"",
     "aria-label=\"Year\"": "aria-label=\"Año\"",
     "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en el mapa «Cronología», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos.",
-    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Qué bandera ondeaba en cada tierra en el año elegido, con las fronteras de hoy. Una tierra queda lisa cuando no hay bandera dibujada para ella."
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Qué bandera ondeaba en cada tierra en el año elegido, con las fronteras de hoy. Una tierra queda lisa cuando no hay bandera dibujada para ella.",
+    "continents: \"Continents\"": "continents: \"Continentes\"",
+    "lands: \"Lands\"": "lands: \"Tierras\""
   }
 }
