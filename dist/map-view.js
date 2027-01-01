@@ -976,12 +976,17 @@ const under = (px, py) => {  // from the screen to degrees
   return [((ball.lon + Math.atan2(x, z * c - y * s) / RAD + 540) % 360 + 360) % 360 - 180, Math.asin(Math.max(-1, Math.min(1, y * c + z * s))) / RAD];
 };
 function hitBall(px, py) {
-  const near = ball.marks.map(([p]) => { const [x, y, z] = facing(onWorld(p).mid); return [z > .100 ? Math.hypot(x - px, y - py) : 99, p] }).sort((a, b) => a[0] - b[0])[0];
-  if (near?.[0] < 11) return near[1];
-  const q = under(px, py); if (!q) return null;
-  const [x, y] = sheetOf(q);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  return ball.drawn.findLast(([, s]) => [x, x + ROUND].some(x => x >= s.box[0] && x <= s.box[2] && y >= s.box[1] && y <= s.box[3] && ctx.isPointInPath(s.path, x, y)))?.[0] || null;
+  const from = p => { const [x, y, z] = facing(onWorld(p).mid); return z > .100 ? Math.hypot(x - px, y - py) : 99 };
+  const near = ball.marks.map(([p]) => [from(p), p]).sort((a, b) => a[0] - b[0])[0], q = under(px, py);
+  let land = null;
+  if (q) {
+    const [x, y] = sheetOf(q);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    land = ball.drawn.findLast(([, s]) => [x, x + ROUND].some(x => x >= s.box[0] && x <= s.box[2] && y >= s.box[1] && y <= s.box[3] && ctx.isPointInPath(s.path, x, y)))?.[0] || null;
+  }
+  // The dot of a country too small to see takes a tap beside it, but not from a land that is tapped well off the dot or nearer its own middle
+  if (near?.[0] < 11 && !(land && land !== near[1] && (near[0] > 5 || from(land) < near[0]))) return near[1];
+  return land;
 }
 function turnBall() {
   const {gl} = ball, dim = night(), {canvas: c} = ball, now = performance.now();
