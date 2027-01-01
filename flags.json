@@ -1523,5 +1523,47 @@
   "name": "Madeira",
   "source": "Drawn by draw_flags.py after the official description",
   "licence": "Same as this font, with parts of public-domain flags"
+ },
+ "GF": {
+  "name": "French Guiana",
+  "source": "Wikimedia Commons",
+  "commons": "File:Flag of French Guiana.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "GP": {
+  "name": "Guadeloupe (local flag)",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Guadeloupe (local).svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "YT": {
+  "name": "Mayotte (local flag)",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Mayotte (local).svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "BL": {
+  "name": "Saint Barthélemy (local flag)",
+  "source": "svg-country-flags 1.2.10",
+  "commons": "File:Flag of Saint Barthélemy (local).svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "PM": {
+  "name": "Saint Pierre and Miquelon (local flag)",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Saint-Pierre and Miquelon.svg",
+  "licence": "Public domain",
+  "redrawn": true
+ },
+ "WF": {
+  "name": "Wallis and Futuna (local flag)",
+  "source": "region-flags 1.1.0",
+  "commons": "File:Flag of Wallis and Futuna.svg",
+  "licence": "Public domain",
+  "redrawn": true
  }
 }
