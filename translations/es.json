@@ -59,7 +59,7 @@
     "<h3>Perfect border drawings</h3>": "<h3>Fronteras perfectas</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Fronteras y costas más finas y exactas en el mapa de banderas.",
     "The project on GitHub": "El proyecto en GitHub",
-    "The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.": "El mapa de banderas ya tiene un control deslizante desde 1640 hasta hoy, para Europa y las tierras que gobernó Portugal; el resto del mundo viene después."
+    "The flag map now has a slider from 1640 to today, with the borders of the time for Europe, and the lands Portugal ruled; the rest of the world comes next.": "El mapa de banderas ya tiene un control deslizante desde 1640 hasta hoy, con las fronteras de la época en Europa, y las tierras que gobernó Portugal; el resto del mundo viene después."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderas y emojis para copiar</title>",
@@ -205,8 +205,8 @@
     "past: \"Timeline\"": "past: \"Cronología\"",
     "aria-label=\"Year\"": "aria-label=\"Año\"",
     "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en el mapa «Cronología», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos.",
-    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Qué bandera ondeaba en cada tierra en el año elegido, con las fronteras de hoy. Una tierra queda lisa cuando no hay bandera dibujada para ella.",
     "continents: \"Continents\"": "continents: \"Continentes\"",
-    "lands: \"Lands\"": "lands: \"Tierras\""
+    "lands: \"Lands\"": "lands: \"Tierras\"",
+    "Whose flag flew over each land in the chosen year. Europe has the borders of the time, from OpenHistoricalMap; the lands that Portugal ruled have today’s. A land stays plain where no flag is drawn for it.": "Qué bandera ondeaba en cada tierra en el año elegido. Europa tiene las fronteras de la época, de OpenHistoricalMap; las tierras que gobernó Portugal tienen las de hoy. Una tierra queda lisa cuando no hay bandera dibujada para ella."
   }
 }

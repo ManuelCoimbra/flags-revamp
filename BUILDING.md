@@ -217,6 +217,10 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
 
 ## The timeline of the map
 
-The years are in `TIMELINE` in `dist/map-view.js`: which flag each land of the “Timeline” view wears in each year; `EUROPE` there
-has Europe, as the years from which each flag flew. `history.py`
-draws the old ones into `regions/XH-*.svg`.
+The lands that Portugal ruled, with today's borders, are in `TIMELINE` in `dist/map-view.js`: which flag each wears in each year.
+`history.py` draws the old flags into `regions/XH-*.svg`.
+
+The states of Europe have the borders of their time, in `dist/atlas/history.js`. `python3 history_borders.py FOLDER` writes it
+from [OpenHistoricalMap](https://www.openhistoricalmap.org/), whose data is in the public domain (CC0), keeping what it downloads
+in `FOLDER`; it needs `mapshaper` (`npm install -g mapshaper`). Which flag each state flew, and from which year, is in `FLAGS` in
+that file. A state is plain, with its name, where no flag of its is drawn; `GAPS` fills years that are missing there.

@@ -21,12 +21,11 @@ for (const [code, year] of Object.entries(TREE.past)) {
   const now = places.get(code), name = T.until.replace("{}", code === "IN" ? T.india : now.name).replace("{}", year), old = {code: `${code}~`, up: "", name, today: "", kids: [], land: [], plain: plain(name), now, year, scattered: code === "IN"};
   places.set(old.code, old); now.old = old; TREE.flags[old.code] = TREE.flags.PT;  // the flag that flew there
 }
-// The timeline: whose flag flew over each land in each year since 1640, on today's borders. A land is plain where no state flag of its own
-// or of its ruler is known or drawn. The old flags are drawn by history.py
+// The timeline: whose flag flew where in each year since 1640. The lands that Portugal ruled have today's borders; the states of Europe
+// have theirs of the time, from atlas/history.js (see history_borders.py). A state is plain where no flag of its is known or drawn
 const ROYAL = y => y < 1816 ? "XH-A" : y < 1826 ? "XH-B" : y < 1830 ? "XH-A" : y < 1911 ? "XH-C" : "PT";
 const until = (end, then) => y => y <= end ? ROYAL(y) : then(y);
 const TIMELINE = {
-  "PT~": ROYAL,
   "BR~": until(1821, y => y < 1889 ? "XH-E" : "BR"),
   "AO~": until(1974, () => "AO"),
   "CV~": until(1974, y => y < 1992 ? "XH-V" : "CV"),
@@ -37,52 +36,6 @@ const TIMELINE = {
   "IN~": until(1961, () => "IN"),
   "MO~": until(1999, () => "MO"),
 };
-// Europe: from each year on, the flag; null where the land stays plain
-const since = (...spans) => y => spans.reduce((flag, [from, then]) => y >= from ? then : flag, null);
-const EUROPE = {
-  AL: [[1844, "TR"], [1912, "AL"]],
-  AT: [[1640, "XH-HAB"], [1919, "AT"], [1938, null], [1945, "AT"]],
-  BA: [[1844, "TR"], [1878, "XH-HAB"], [1918, "XH-YUK"], [1945, "YU"], [1992, null], [1998, "BA"]],
-  BE: [[1640, "XH-ESB"], [1795, "FR"], [1815, "NL"], [1831, "BE"]],
-  BG: [[1844, "TR"], [1879, "BG"]],
-  BY: [[1795, null], [1883, "RU"], [1918, "SU"], [1991, "XH-BYW"], [1995, "BY"]],
-  CH: [[1798, "XH-CHH"], [1803, null], [1848, "CH"]],
-  CY: [[1844, "TR"], [1879, "GB"], [1960, "CY"]],
-  CZ: [[1640, "XH-HAB"], [1918, null], [1920, "CZ"], [1939, null], [1945, "CZ"]],
-  DE: [[1867, "XH-DEK"], [1919, "DE"], [1933, "XH-DEK"], [1935, null], [1949, "DE"]],
-  DK: [[1640, "DK"]],
-  EE: [[1710, null], [1721, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "EE"], [1940, "SU"], [1991, "EE"]],
-  ES: [[1640, "XH-ESB"], [1785, "ES"], [1931, "XH-ESR"], [1939, "ES"]],
-  FI: [[1640, "SE"], [1809, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "FI"]],
-  FR: [[1640, "XH-FRK"], [1790, "FR"], [1815, "XH-FRK"], [1830, "FR"]],
-  GB: [[1640, "XH-GBU"], [1801, "GB"]],
-  GR: [[1830, "GR"]],
-  HR: [[1640, "XH-HAB"], [1918, "XH-YUK"], [1945, "YU"], [1991, "HR"]],
-  HU: [[1699, "XH-HAB"], [1848, "HU"], [1849, "XH-HAB"], [1867, "HU"]],
-  IE: [[1801, "GB"], [1922, "IE"]],
-  IS: [[1640, "DK"], [1918, "IS"]],
-  IT: [[1861, "XH-ITK"], [1946, "IT"]],
-  LT: [[1795, null], [1858, "XH-RUB"], [1883, "RU"], [1918, "LT"], [1940, "SU"], [1990, "LT"]],
-  LU: [[1640, "XH-ESB"], [1795, "FR"], [1815, "NL"], [1845, "LU"]],
-  LV: [[1721, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "LV"], [1940, "SU"], [1991, "LV"]],
-  MD: [[1812, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "RO"], [1940, "SU"], [1991, "MD"]],
-  ME: [[1918, "XH-YUK"], [1945, "YU"], [1992, "XH-YUK"], [2004, "ME"]],
-  MK: [[1844, "TR"], [1912, null], [1918, "XH-YUK"], [1945, "YU"], [1992, null], [1996, "MK"]],
-  MT: [[1640, "XH-MTK"], [1798, "FR"], [1800, "GB"], [1964, "MT"]],
-  NL: [[1640, "XH-NLO"], [1652, "NL"], [1810, "FR"], [1814, "NL"]],
-  NO: [[1640, "DK"], [1814, null], [1821, "NO"]],
-  PL: [[1919, "PL"]],
-  RO: [[1867, "RO"]],
-  RS: [[1878, null], [1918, "XH-YUK"], [1945, "YU"], [1992, "XH-YUK"], [2004, "RS"]],
-  RU: [[1696, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1918, "SU"], [1991, "RU"]],
-  SE: [[1640, "SE"]],
-  SI: [[1640, "XH-HAB"], [1918, "XH-YUK"], [1945, "YU"], [1991, "SI"]],
-  SK: [[1699, "XH-HAB"], [1918, "CZ"], [1939, null], [1945, "CZ"], [1993, "SK"]],
-  TR: [[1844, "TR"]],
-  UA: [[1795, "RU"], [1858, "XH-RUB"], [1883, "RU"], [1920, "SU"], [1991, "UA"]],
-  XK: [[1844, "TR"], [1912, null], [1918, "XH-YUK"], [1945, "YU"], [1999, null], [2008, "XK"]],
-};
-for (const [code, spans] of Object.entries(EUROPE)) TIMELINE[`${code}~`] = since(...spans);
 // Every other land of the timeline has a second place too: it has no towns of colonial times to show
 for (const key of Object.keys(TIMELINE)) {
   const now = places.get(key.slice(0, -1));
@@ -109,7 +62,7 @@ for (const [code, flag] of Object.entries(TREE.wears)) { TREE.flags[code] = TREE
 const sequence = code => TREE.wears[code] ? sequence(worn(code)) : code.endsWith("~") ? sequence("PT") : code.length === 2 ? [...code].map(c => String.fromCodePoint(0x1F1A5 + c.charCodeAt())).join("") : tag(code.replace("-", ""));
 
 // ---- Borders: a file at a time, in degrees
-const files = new Map(), waiting = new Map(), sheets = {};
+const files = new Map(), waiting = new Map(), sheets = {}, states = [];  // the states of the timeline, when it is first opened
 let facts = null;
 const armsOn = name => { if (!sheets[name]) { const image = sheets[name] = new Image(); image.onload = () => redraw(); packed(name).then(b => { image.src = b ? URL.createObjectURL(new Blob([b], {type: "image/webp"})) : name }, () => delete sheets[name]) } return sheets[name] };
 globalThis.ATLAS = {got(name, data) {
@@ -123,6 +76,15 @@ globalThis.ATLAS = {got(name, data) {
   }
   if (data.sheet) armsOn(data.sheet);
   files.set(name, file);
+}, history(data) {
+  const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
+  const file = {name: "history", lines, land: []}, language = Math.max(0, ["en", "pt", "pt-BR", "es", "ca", "eu"].indexOf(lang));
+  data.states.forEach(([first, last, names, spans, like, polygons, mid], i) => {
+    const code = `H${i}~`, name = names[language];
+    states.push({code, up: "", name, today: "", twin: true, state: {first, last, spans}, like: like || code, kids: [], land: [], plain: plain(`${name} ${names[0]}`), world: {file, polygons, mid, fit: null}});
+    places.set(code, states.at(-1)); TREE.within[PAST].push(code);
+  });
+  files.set("history", file);
 }, facts(all) { facts = all; files.set("facts", {}) }, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(up + end, name); files.set("parishes", {}) }};
 const load = name => {
   if (files.has(name)) return Promise.resolve();
@@ -615,7 +577,7 @@ const FAR = {PT: 0, "PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .3
 const landOf = p => p.like || (p.code.endsWith("~") ? p.code.slice(0, -1) : p.code), flagOf = p => p.code.endsWith("~") && TREE.wears[p.code] || p.code;
 function groupsOf(p, s) {
   if (s.joined) return s.joined;
-  const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = FAR[flagOf(p)] ?? FAR[landOf(p)] ?? .650;
+  const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = p.state ? .030 : FAR[flagOf(p)] ?? FAR[landOf(p)] ?? .650;  // a state of the timeline has a flag on each of its lands
   while (left.length) {
     const [first] = left.splice(0, 1), most = Math.hypot(first.box[2] - first.box[0], first.box[3] - first.box[1]);
     let mine = first;
@@ -938,7 +900,7 @@ function stripes() {
 function unified(lands) {
   const alike = new Map(), rest = [];
   for (const [p, s] of lands) {
-    const flag = p.code.endsWith("~") && p.world && TREE.wears[p.code];
+    const flag = p.code.endsWith("~") && !p.state && p.world && TREE.wears[p.code];
     if (flag) (alike.get(flag) || alike.set(flag, []).get(flag)).push([p, s]); else rest.push([p, s]);
   }
   for (const [flag, members] of alike) {
@@ -1219,6 +1181,7 @@ function resize() {
   draw();
 }
 
+const since = spans => y => spans.reduce((flag, [from, then]) => y >= from ? then : flag, null);
 let year = 1960;
 const gone = p => open.code === PAST && p.now && year > TREE.past[p.now.code];  // its towns are of an earlier time than the one shown
 function era(to) {
@@ -1230,12 +1193,21 @@ function era(to) {
     if (p.now) p.name = year > TREE.past[p.now.code] ? p.now.name : T.until.replace("{}", code === "IN~" ? T.india : p.now.name).replace("{}", TREE.past[p.now.code]);
     designs.delete(code); tones.delete(code);
   }
+  // Of the states, those of this year, the largest first, so that one inside another is on top of it
+  for (const p of states) {
+    const there = year >= p.state.first && year <= p.state.last, flag = there && since(p.state.spans)(year);
+    delete TREE.wears[p.code]; delete TREE.flags[p.code]; apart.delete(p.code);
+    if (flag) { TREE.wears[p.code] = flag; TREE.flags[p.code] = TREE.flags[flag]; if (apart.has(flag)) apart.add(p.code) }
+    p.gone = !there;
+  }
+  views[PAST].kids = [...new Set([...Object.keys(TREE.past).map(c => `${c}~`), ...Object.keys(TIMELINE)])].map(key => places.get(key)).filter(Boolean).concat(states.filter(p => !p.gone));
   for (const c of pictures.values()) c.width = 0;
   pictures.clear(); held = 0;
   if (sight) sight.made = new Map();
   if (ball.sight) ball.sight.made = new Map();
   if (open.code !== PAST) return;
-  list(); if (chosen) card(chosen); mark(); redraw();
+  if (chosen?.gone) chosen = null;
+  list(); card(chosen); mark(); redraw();
 }
 $("when").max = new Date().getFullYear();
 $("when").oninput = e => era(Number(e.target.value));
@@ -1244,10 +1216,10 @@ $("when").oninput = e => era(Number(e.target.value));
 let turn = 0;
 async function enter(p, then) {
   const mine = ++turn, land = p.view ? null : country(p);
-  try { await load("world"); if (p.code === PAST) await load("IN-past"); if (land && hasFile(land)) await load(fileOf(land)); if (inner(p)) await load(localOf(p)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
+  try { await load("world"); if (p.code === PAST) { await load("IN-past"); await load("history") } if (land && hasFile(land)) await load(fileOf(land)); if (inner(p)) await load(localOf(p)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
   if (mine !== turn) return false;
   const next = look(p), anchor = p.view ? null : land, was = sight && anchor && whole(anchor).box, old = at;
-  if (p.view) from = p.code; else if (land.now) from = PAST; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
+  if (p.view) from = p.code; else if (land.now || land.state) from = PAST; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
   if (p.code === PAST && open.code !== PAST) { ball.lon = 24; ball.lat = -4; ball.size = 1.150; ball.spin = [0, 0] } else if (p.code === WORLD && open.code === PAST) { ball.lon = 8; ball.lat = 24; ball.size = 1 }
   open = p; over = null;
   if (p.code === PAST) era(year);
@@ -1329,7 +1301,7 @@ const claim = p => {  // what the part of Antarctica is, in law
 function card(p) {
   $("town").hidden = !p; $("say").hidden = !!p;
   if (!p) return;
-  const town = isTown(p), capital = p.part?.capital, bearer = capital || worn(p.code), flag = town && !!p.part?.cloth || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), parts = count(p);
+  const town = isTown(p), capital = p.part?.capital, bearer = capital || (p.state && TREE.wears[p.code]) || worn(p.code), flag = town && !!p.part?.cloth || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), parts = count(p);
   const note = capital ? T.capital.replace("{}", places.get(capital).name) : town && flag ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : p.up === ICE ? claim(p) : flag || TREE.lands[p.code] ? "" : T.flagless;
   const more = (p.now && TREE.more[p.now.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button> <button data-save="${c}">${esc(PICTURE.SAVE)}</button></figure>`).join("");
   $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(bearer) ? ` style='font-family:${font(bearer)}'` : ""} aria-hidden="true">${sequence(bearer)}</i>` : "") +
@@ -1349,7 +1321,7 @@ function about(p) {
   const rows = [[capital, one.c?.[i]], [people, one.p && number(one.p[0]) + (one.p[1] ? ` (${one.p[1]})` : "")], [area, one.a && `${number(one.a)} km²`]];
   title.nextElementSibling.insertAdjacentHTML("beforeend", `<dl class="facts">${rows.filter(r => r[1]).map(([name, is]) => `<dt>${esc(name)}</dt><dd>${esc(is)}</dd>`).join("")}</dl>`);
 }
-const address = () => { try { history.replaceState(null, "", (chosen || open).code === WORLD ? location.pathname + location.search : `#${(chosen || open).code}`) } catch {} };
+const address = () => { try { history.replaceState(null, "", (chosen || open).code === WORLD ? location.pathname + location.search : `#${(chosen?.state ? open : chosen || open).code}`) } catch {} };
 // Choose a place. One with parts opens; one that is not in what is open opens what it is part of.
 async function choose(p, move = true) {
   chosen = p;
