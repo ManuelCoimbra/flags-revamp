@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),pat
 const OUT=process.argv[2]+'/',D=path.join(__dirname,'../dist/');
 (async()=>{const j=JSON.parse(fs.readFileSync(OUT+'pages.json'));
 const server=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p=='/')return r.writeHead(200,{'content-type':'text/html'}).end('<!DOCTYPE html>');const f=path.join(D,p);fs.existsSync(f)?r.end(fs.readFileSync(f)):r.writeHead(404).end()}).listen(0);
-const base='http://127.0.0.1:'+server.address().port;const b=await chromium.launch();
+const base='http://127.0.0.1:'+server.address().port;const b=await chromium.launch({args:['--font-render-hinting=none']});  // or machines round letters apart, differently for a part of a font
 const files={Regular:['',400,'normal'],Bold:['-Bold',700,'normal'],Italic:['-Italic',400,'italic'],BoldItalic:['-BoldItalic',700,'italic']};
 const whole='<style>'+Object.values(files).map(([f,w,s])=>`@font-face{font-family:"Flags Revamp";font-weight:${w};font-style:${s};src:url(${base}/FlagsRevamp${f}.woff2)}`).join('')+'</style>';
 const web=`<link rel="stylesheet" href="${base}/web/flags-revamp.css">`;const got={};
