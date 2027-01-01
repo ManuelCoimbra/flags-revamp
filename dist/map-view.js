@@ -41,6 +41,7 @@ const sequence = code => TREE.wears[code] ? sequence(worn(code)) : code.endsWith
 
 // ---- Borders: a file at a time, in degrees
 const files = new Map(), waiting = new Map(), sheets = {};
+let facts = null;
 const armsOn = name => { if (!sheets[name]) { const image = sheets[name] = new Image(); image.onload = () => redraw(); packed(name).then(b => { image.src = b ? URL.createObjectURL(new Blob([b], {type: "image/webp"})) : name }, () => delete sheets[name]) } return sheets[name] };
 globalThis.ATLAS = {got(name, data) {
   const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
@@ -53,7 +54,7 @@ globalThis.ATLAS = {got(name, data) {
   }
   if (data.sheet) armsOn(data.sheet);
   files.set(name, file);
-}, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(up + end, name); files.set("parishes", {}) }};
+}, facts(all) { facts = all; files.set("facts", {}) }, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(up + end, name); files.set("parishes", {}) }};
 const load = name => {
   if (files.has(name)) return Promise.resolve();
   if (!waiting.has(name)) waiting.set(name, new Promise((done, failed) => {
@@ -1204,7 +1205,16 @@ function card(p) {
     (more ? `<details class="more"><summary>${esc(T.colony)}</summary><div>${more}</div></details>` : "") + `<button id="close" aria-label="${T.close}">×</button>`;
   $("town").classList.toggle("bare", !flag);
   document.body.classList.remove("listing"); $("open").setAttribute("aria-expanded", false); $("open").textContent = T.list;
+  if (p.code.length === 2 || p.code[2] === "-") load("facts").then(() => about(p), () => {});  // without it, the card does as before
   document.querySelector("aside").scrollTop = 0;
+}
+// Capital, people and area of a country or region, under its name
+function about(p) {
+  const one = facts.places[p.code], title = $("town").querySelector("h2");
+  if (!one || chosen !== p || !title || $("town").querySelector(".facts")) return;
+  const i = Math.max(0, facts.langs.indexOf(lang)), [capital, people, area] = facts.words[facts.langs[i]], number = n => n.toLocaleString(lang);
+  const rows = [[capital, one.c?.[i]], [people, one.p && number(one.p[0]) + (one.p[1] ? ` (${one.p[1]})` : "")], [area, one.a && `${number(one.a)} km²`]];
+  title.nextElementSibling.insertAdjacentHTML("beforeend", `<dl class="facts">${rows.filter(r => r[1]).map(([name, is]) => `<dt>${esc(name)}</dt><dd>${esc(is)}</dd>`).join("")}</dl>`);
 }
 const address = () => { try { history.replaceState(null, "", (chosen || open).code === WORLD ? location.pathname + location.search : `#${(chosen || open).code}`) } catch {} };
 // Choose a place. One with parts opens; one that is not in what is open opens what it is part of.

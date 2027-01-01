@@ -135,6 +135,11 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 - The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
   (`source/belleza/OFL.txt`).
 
+### Facts on the cards
+
+`python3 facts.py` writes `dist/atlas/facts.js`, the capital, people and area of each country and first-level region, from
+Wikidata's answers kept in `source/facts.json` (CC0); `python3 facts.py --fetch` asks again.
+
 ### Parishes
 
 The fonts `FlagsRevampParishes*.ttf` are for the parishes of Portugal. There are 3,259, and a font has room for about 700: it can
