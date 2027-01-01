@@ -174,6 +174,7 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
 `dist/map.html` goes from the world to its countries, their parts and the towns in them. `dist/map-view.js` draws it.
 
 - The borders are in `source/borders/` and `source/caop/`; their readmes say where they are from. `borders.py` makes the first.
+- `nuts.py` writes `dist/atlas/nuts.js`, the NUTS I, II and III of Portugal that the map lays over its municipalities when asked (CAOP 2025 © Direção-Geral do Território, CC BY 4.0).
 - `atlas.py` writes `dist/atlas/`: `tree.js` has every place and flag, `names-*.js` the names in each language, and the others the
   borders, which the page loads when it needs them. A new country with parts needs a line in `borders.py` and its file.
 - Every country is divided into its first level of today, except those that have none or are too small, such as Monaco. Regions
