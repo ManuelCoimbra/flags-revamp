@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Write source/borders/XL.json and XB.json: the Catalan and the Basque lands, each whole, across the borders of states.
+
+Usage: lands.py FOLDER, with these files in it and mapshaper (node_modules/.bin/mapshaper). Needs shapely.
+es3.geojson, it3.geojson: geoBoundaries ESP and ITA ADM3. ip.geojson, po.geojson: the communes of the Communauté
+d'agglomération du Pays Basque (200067106) and of the department 66, from geo.api.gouv.fr. source/lands/franja.txt
+has the municipalities of Aragon where Catalan is spoken, by province, as the Catalan Wikipedia lists them.
+"""
+import difflib
+import json
+import subprocess
+import sys
+import tempfile
+import unicodedata
+from pathlib import Path
+
+from shapely.geometry import Polygon, mapping, shape
+from shapely.ops import unary_union
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "source/borders"
+PER = 10000
+
+
+def read(folder, name):
+    return json.loads((folder / f"{name}.geojson").read_text())["features"]
+
+
+def bare(name):
+    return "".join(c for c in unicodedata.normalize("NFD", name.lower()) if c.isalnum())
+
+
+def franja(towns):
+    """The codes of the municipalities listed, found by name within their province."""
+    codes = set()
+    for line in (ROOT / "source/lands/franja.txt").read_text("utf-8").split("\n"):
+        if not line:
+            continue
+        province, names = line.split(":")
+        here = {f["properties"]["source_shapeID"]: f["properties"]["shapeName"] for f in towns if f["properties"]["source_shapeID"].startswith(province)}
+        for want in names.split("|"):
+            score = lambda code: max(difflib.SequenceMatcher(None, bare(want), bare(x.removesuffix(", La"))).ratio() for x in here[code].split("/"))
+            best = max(here, key=score)
+            assert score(best) > .95 and best not in codes, (want, here[best])
+            codes.add(best)
+    return codes
+
+
+def andorra():
+    """All of it, from the parishes that the map has already."""
+    data = json.loads((OUT / "AD.json").read_text())
+    lines = []
+    for arc in data["arcs"]:
+        x = y = 0
+        line = []
+        for dx, dy in zip(arc[::2], arc[1::2]):
+            x, y = x + dx, y + dy
+            line.append((x / data["per"], y / data["per"]))
+        lines.append(line)
+    ring = lambda r: [p for i in r for p in (lines[i] if i >= 0 else lines[~i][::-1])]
+    return [Polygon(ring(p[0]), [ring(r) for r in p[1:]]).buffer(0) for _, _, polygons, *_ in data["parts"] for p in polygons]
+
+
+def lands(folder):
+    """{file: [(code, name, shapes)]}"""
+    es, it = read(folder, "es3"), read(folder, "it3")
+    strip = franja(es)
+
+    def of(*provinces):
+        return [shape(f["geometry"]) for f in es if f["properties"]["source_shapeID"][:2] in provinces]
+
+    return {
+        "XL": [("XL-CT", "Catalonia", of("08", "17", "25", "43")), ("XL-VC", "Valencia", of("03", "12", "46")), ("XL-IB", "Balearic Islands", of("07")),
+               ("XL-AD", "Andorra", andorra()), ("XL-CN", "Northern Catalonia", [shape(f["geometry"]) for f in read(folder, "po")]),
+               ("XL-FR", "La Franja", [shape(f["geometry"]) for f in es if f["properties"]["source_shapeID"] in strip]),
+               ("XL-AL", "Alghero", [shape(f["geometry"]) for f in it if f["properties"]["shapeName"] == "Alghero"])],
+        "XB": [("XB-PV", "Basque Autonomous Community", of("01", "20", "48")), ("XB-NC", "Navarre", of("31")),
+               ("XB-IP", "Northern Basque Country", [shape(f["geometry"]) for f in read(folder, "ip")])]}
+
+
+def main(folder):
+    for file, parts in lands(Path(folder)).items():
+        features = []
+        for code, name, shapes in parts:
+            assert shapes, code
+            # Gaps between neighbours from different sources, and between municipalities, are closed
+            whole = unary_union([s.buffer(0).buffer(.0004) for s in shapes]).buffer(-.0004)
+            features.append({"type": "Feature", "properties": {"code": code}, "geometry": mapping(whole)})
+        with tempfile.TemporaryDirectory() as tmp:
+            source, result = Path(tmp) / "in.geojson", Path(tmp) / "out.json"
+            source.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+            subprocess.run([str(ROOT / "node_modules/.bin/mapshaper") if (ROOT / "node_modules").exists() else "mapshaper", str(source), "snap",
+                            "-simplify", "interval=150", "keep-shapes", "-clean", "-o", "format=topojson", "no-quantization", str(result)], check=True)
+            topology = json.loads(result.read_text())
+        arcs = []
+        for arc in topology["arcs"]:
+            points = [(round(x * PER), round(y * PER)) for x, y in arc]
+            arcs.append([v for i, p in enumerate(points) for v in (p if not i else (p[0] - points[i - 1][0], p[1] - points[i - 1][1]))])
+        (geometries,) = (o["geometries"] for o in topology["objects"].values())
+        of = {g["properties"]["code"]: [g["arcs"]] if g["type"] == "Polygon" else g["arcs"] for g in geometries}
+        rows = [[code, "", of[code], name] for code, name, _ in parts]
+        (OUT / f"{file}.json").write_text(json.dumps({"per": PER, "arcs": arcs, "parts": rows}, ensure_ascii=False, separators=(",", ":")))
+        print(file, len(rows), "parts", (OUT / f"{file}.json").stat().st_size, "bytes")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

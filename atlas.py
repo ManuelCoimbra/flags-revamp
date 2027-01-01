@@ -52,6 +52,11 @@ CROP = (182, 14, 386, 469)  # of the drawing: the arms with the crown and scroll
 MONTHS = "January February March April May June July August September October November December".split()
 
 
+# Lands that cross the borders of states, each shown whole as a place of its own: what of the world its map shows at first.
+# Their parts are in source/borders/XL.json and XB.json, written by lands.py. A part wears the flag of the region or state it is in
+LANDS = {"XL": [-2.300, 37.800, 9.100, 43], "XB": [-3.600, 41.800, -.600, 43.600]}
+
+
 def flag_parts(draw):
     """(kind, first colour, second colour) of a flag and its arms alone."""
     cloth = []
@@ -245,7 +250,8 @@ def flags_of_font():
 
 # Places whose flag has another code. French Guiana: the flag that its council adopted in 2010, where the emoji GF is the flag of France.
 # The claims to Antarctica: the flag of their country, or of the province or territory they belong to there; Marie Byrd Land is nobody's
-WEARS = {"GF": "FR-973", "MQ": "FR-972", "AQ-XNO": "NO", "AQ-XAU": "AU", "AQ-XNZ": "NZ", "AQ-XFR": "TF", "AQ-XCL": "CL-MA", "AQ-XAR": "AR-V"}
+WEARS = {"GF": "FR-973", "MQ": "FR-972", "AQ-XNO": "NO", "AQ-XAU": "AU", "AQ-XNZ": "NZ", "AQ-XFR": "TF", "AQ-XCL": "CL-MA", "AQ-XAR": "AR-V",
+         "XL-CT": "ES-CT", "XL-VC": "ES-VC", "XL-IB": "ES-IB", "XL-AD": "AD", "XL-CN": "ES-CT", "XL-FR": "ES-AR", "XB-PV": "ES-PV", "XB-NC": "ES-NC"}
 
 
 def names_in(lang, codes):
@@ -317,7 +323,8 @@ def main():
         for code, parent, polygons, *name in data["parts"]:
             mid = middle([unary_union(shape_of[code])] if not polygons else shape_of[code]) if code and shape_of.get(code) else [0, 0, 0]
             row = [code, parent, polygons, mid]
-            main = boxes[code][4] if code in boxes and code != "AQ" and len(boxes[code]) > 1 else 0
+            flag = WEARS.get(code, code) if code.startswith("X") else code
+            main = boxes[flag][4] if flag in boxes and code != "AQ" and len(boxes[flag]) > 1 else 0
             if main and shape_of.get(code):  # where the land has most room for something with these proportions
                 row.append(middle([unary_union(shape_of[code])] if not polygons else shape_of[code], (main[3] - main[1]) / (main[2] - main[0])))
             if code in draw:
@@ -341,15 +348,16 @@ def main():
                     row += [*capital[4:7], capital[0]]
         write(f"{country}.js", f"ATLAS.got({json.dumps(country)}, " + compact({"per": data["per"], "arcs": data["arcs"], "parts": rows, **({"sheet": "map-arms.webp" if country == "PT" else "map-overseas.webp"} if any(len(r) > 4 for r in rows) and country not in local else {})}) + ");\n")
     assert drawn == set(draw), drawn ^ set(draw)
+    tree += [[c, "", 0] for c in LANDS]
     codes = [t[0] for t in tree]
     assert len(set(codes)) == len(codes)
-    lands = {c for c, up, *_ in tree if not up}
+    lands = {c for c, up, *_ in tree if not up and c not in LANDS}
     within = {c for v in WITHIN.values() for c in v.split()}
     assert within <= lands and lands - within == {"AQ", "BV", "HM", "TF"}, (within - lands, lands - within)
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values()]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()))), "files": sorted(set(files) - {"world"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values()]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()))), "files": sorted(set(files) - {"world"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}, "lands": LANDS}
     head["inner"] = {c: len(p) for c, p in inner.items()}
     head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
     assert set(PAST) == set(more)

@@ -135,6 +135,10 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 - The letters on the scrolls are from [Belleza](https://github.com/etunni/belleza), under the SIL Open Font License
   (`source/belleza/OFL.txt`).
 
+### Catalan and Basque lands
+
+`python3 lands.py FOLDER` writes their borders, across the borders of states (see the top of `lands.py` for the files it needs).
+
 ### Facts on the cards
 
 `python3 facts.py` writes `dist/atlas/facts.js`, the capital, people and area of each country and first-level region, from
