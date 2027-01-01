@@ -59,7 +59,7 @@
     "<h3>Perfect border drawings</h3>": "<h3>Muga perfektuak</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Muga eta kosta finagoak eta zehatzagoak bandera-mapan.",
     "The project on GitHub": "Proiektua GitHuben",
-    "The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.": "Bandera-mapak 1640tik gaurera arteko graduatzaile bat du orain, Portugalentzat eta hark gobernatutako lurrentzat; munduko gainerakoa gero etorriko da."
+    "The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.": "Bandera-mapak 1640tik gaurera arteko graduatzaile bat du orain, Europarentzat eta Portugalek gobernatutako lurrentzat; munduko gainerakoa gero etorriko da."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",
@@ -204,7 +204,7 @@
     "flagOf: \"Flag of: {}.\"": "flagOf: \"Honen bandera: {}.\"",
     "past: \"Timeline\"": "past: \"Kronologia\"",
     "aria-label=\"Year\"": "aria-label=\"Urtea\"",
-    "Whose flag flew over Portugal and the lands it ruled. It did not rule all of them in all of these years.": "Zein bandera zegoen Portugalen eta hark gobernatutako lurretan. Ez zituen guztiak urte hauetan guztietan gobernatu.",
-    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Kolonia ohiek gaurko bandera bakarrik erakusten dute. Garai kolonialeko herrien banderak «Kronologia» mapan daude, eta bakoitzak gaur dagoen udalerria betetzen du; gehienek beste ikur batzuk dituzte gaur."
+    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Kolonia ohiek gaurko bandera bakarrik erakusten dute. Garai kolonialeko herrien banderak «Kronologia» mapan daude, eta bakoitzak gaur dagoen udalerria betetzen du; gehienek beste ikur batzuk dituzte gaur.",
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Aukeratutako urtean lurralde bakoitzean zein bandera zegoen, gaurko mugekin. Lurralde bat lau geratzen da harentzat banderarik marraztuta ez dagoenean."
   }
 }

@@ -59,7 +59,7 @@
     "<h3>Perfect border drawings</h3>": "<h3>Fronteres perfectes</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Fronteres i costes més fines i exactes al mapa de banderes.",
     "The project on GitHub": "El projecte a GitHub",
-    "The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.": "El mapa de banderes ja té un control lliscant des del 1640 fins avui, per a Portugal i les terres que va governar; la resta del món vindrà després."
+    "The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.": "El mapa de banderes ja té un control lliscant des del 1640 fins avui, per a Europa i les terres que va governar Portugal; la resta del món vindrà després."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderes i emojis per copiar</title>",
@@ -204,7 +204,7 @@
     "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandera de: {}.\"",
     "past: \"Timeline\"": "past: \"Cronologia\"",
     "aria-label=\"Year\"": "aria-label=\"Any\"",
-    "Whose flag flew over Portugal and the lands it ruled. It did not rule all of them in all of these years.": "Quina bandera onejava a Portugal i a les terres que va governar. No les va governar totes en tots aquests anys.",
-    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Les antigues colònies mostren només la bandera actual. Les banderes de les seves localitats a l’època colonial són al mapa «Cronologia», on cadascuna ocupa el municipi actual on es troba; la majoria té avui altres símbols."
+    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Les antigues colònies mostren només la bandera actual. Les banderes de les seves localitats a l’època colonial són al mapa «Cronologia», on cadascuna ocupa el municipi actual on es troba; la majoria té avui altres símbols.",
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Quina bandera onejava a cada terra l’any triat, amb les fronteres d’avui. Una terra queda llisa quan no hi ha cap bandera dibuixada per a ella."
   }
 }

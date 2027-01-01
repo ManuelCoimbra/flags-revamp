@@ -4662,5 +4662,70 @@
   "name": "Cape Verde (1975)",
   "drawing": "ours",
   "description": "Yellow and green with a red band, a black star, maize and a shell. Drawn from its description"
+ },
+ "XH-ESB": {
+  "name": "Cross of Burgundy",
+  "drawing": "ours",
+  "description": "The flag of the Spanish monarchy: a red ragged saltire on white"
+ },
+ "XH-ESR": {
+  "name": "Spain (1931)",
+  "drawing": "ours",
+  "description": "The flag of the Second Republic, without arms"
+ },
+ "XH-FRK": {
+  "name": "Kingdom of France",
+  "drawing": "ours",
+  "description": "Gold lilies on white"
+ },
+ "XH-GBU": {
+  "name": "Great Britain (1606)",
+  "drawing": "ours",
+  "description": "The first Union Flag, without Saint Patrick’s cross"
+ },
+ "XH-NLO": {
+  "name": "Prince’s Flag",
+  "drawing": "ours",
+  "description": "Orange, white and blue"
+ },
+ "XH-HAB": {
+  "name": "Habsburg Monarchy",
+  "drawing": "ours",
+  "description": "Black and yellow"
+ },
+ "XH-DEK": {
+  "name": "German Empire",
+  "drawing": "ours",
+  "description": "Black, white and red"
+ },
+ "XH-ITK": {
+  "name": "Kingdom of Italy",
+  "drawing": "ours",
+  "description": "Green, white and red with the shield of Savoy"
+ },
+ "XH-RUB": {
+  "name": "Russian Empire (1858)",
+  "drawing": "ours",
+  "description": "Black, yellow and white"
+ },
+ "XH-YUK": {
+  "name": "Yugoslavia (1918)",
+  "drawing": "ours",
+  "description": "Blue, white and red"
+ },
+ "XH-CHH": {
+  "name": "Helvetic Republic",
+  "drawing": "ours",
+  "description": "Green, red and yellow"
+ },
+ "XH-MTK": {
+  "name": "Order of Saint John",
+  "drawing": "ours",
+  "description": "A white cross on red"
+ },
+ "XH-BYW": {
+  "name": "Belarus (1991)",
+  "drawing": "ours",
+  "description": "White, red and white"
  }
 }

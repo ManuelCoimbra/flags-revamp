@@ -59,7 +59,7 @@
     "<h3>Perfect border drawings</h3>": "<h3>Fronteras perfectas</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Fronteras y costas más finas y exactas en el mapa de banderas.",
     "The project on GitHub": "El proyecto en GitHub",
-    "The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.": "El mapa de banderas ya tiene un control deslizante desde 1640 hasta hoy, para Portugal y las tierras que gobernó; el resto del mundo viene después."
+    "The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.": "El mapa de banderas ya tiene un control deslizante desde 1640 hasta hoy, para Europa y las tierras que gobernó Portugal; el resto del mundo viene después."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderas y emojis para copiar</title>",
@@ -204,7 +204,7 @@
     "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandera de: {}.\"",
     "past: \"Timeline\"": "past: \"Cronología\"",
     "aria-label=\"Year\"": "aria-label=\"Año\"",
-    "Whose flag flew over Portugal and the lands it ruled. It did not rule all of them in all of these years.": "Qué bandera ondeaba en Portugal y en las tierras que gobernó. No gobernó todas en todos estos años.",
-    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en el mapa «Cronología», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos."
+    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en el mapa «Cronología», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos.",
+    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Qué bandera ondeaba en cada tierra en el año elegido, con las fronteras de hoy. Una tierra queda lisa cuando no hay bandera dibujada para ella."
   }
 }
