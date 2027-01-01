@@ -23,7 +23,7 @@ for (const [code, year] of Object.entries(TREE.past)) {
 }
 // Portugal itself and Brazil have a second place too, for the timeline alone: they have no towns of colonial times to show
 for (const code of ["PT", "BR"]) {
-  const now = places.get(code), old = {code: `${code}~`, up: "", name: now.name, today: "", kids: [], land: [], plain: now.plain};
+  const now = places.get(code), old = {code: `${code}~`, up: "", name: now.name, today: "", twin: true, kids: [], land: [], plain: now.plain};
   places.set(old.code, old); now.also = old; TREE.flags[old.code] = TREE.flags.PT;
 }
 TREE.within[PAST] = ["PT~", "BR~", ...Object.keys(TREE.past).map(c => `${c}~`)];
@@ -32,7 +32,7 @@ for (const p of places.values()) if (p.up) places.get(p.up).kids.push(p);
 const inner = p => p.view || !p.code ? 0 : TREE.inner[p.code] || 0, localOf = p => p.code.slice(0, 5), count = p => p.kids.length || inner(p);
 const addParish = (code, name) => { if (!places.has(code)) { const p = {code, up: code.slice(0, 7), name, today: "", kids: [], land: [], plain: plain(name)}; places.set(code, p); places.get(p.up).kids.push(p) } };
 const order = [WORLD, "150", "002", "142", "019", "009", PAST];
-const views = Object.fromEntries(order.map(code => [code, {code, up: "", view: true, name: NAMES[code] || T.past, kids: (TREE.within[code] || [...places.keys()].filter(c => !places.get(c).up && !TREE.lands[c] && !places.get(c).now)).map(c => places.get(c))}]));
+const views = Object.fromEntries(order.map(code => [code, {code, up: "", view: true, name: NAMES[code] || T.past, kids: (TREE.within[code] || [...places.keys()].filter(c => !places.get(c).up && !TREE.lands[c] && !places.get(c).now && !places.get(c).twin)).map(c => places.get(c))}]));
 const find = code => places.get(code) || views[code];
 const isTown = p => p.code.length > 6 && p.code[2] === "-";
 const country = p => { while (p.up) p = places.get(p.up); return p };
@@ -1290,7 +1290,7 @@ function list() {
   $("clear").hidden = !$("search").value;
   if (narrow.matches && !document.body.classList.contains("listing")) { $("list").textContent = ""; return }  // a phone does not see it now
   if (words.length) {
-    const found = [...places.values()].filter(p => words.every(w => ` ${p.plain}`.includes(` ${w}`)) || p.code.toLowerCase() === words.join("-"));
+    const found = [...places.values()].filter(p => !p.twin && words.every(w => ` ${p.plain}`.includes(` ${w}`)) || p.code.toLowerCase() === words.join("-"));
     const score = p => (p.plain.startsWith(words.join(" ")) ? 0 : 2) + (p.plain.split(" ")[0] === words[0] ? 0 : 1) + path(p).length / 10;
     found.sort((a, b) => score(a) - score(b) || by(a, b));
     $("list").innerHTML = found.slice(0, 80).map(p => row(p).replace("</span>", p.up ? ` <em>${esc(path(p).slice(0, -1).reverse().map(q => q.name).join(", "))}</em></span>` : "</span>")).join("") || `<p id="none">${T.none}</p>`;
