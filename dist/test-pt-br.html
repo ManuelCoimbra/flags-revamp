@@ -57,13 +57,23 @@ const pixels = (picture, w, h) => {
   const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(picture, 0, 0, w, h);
   return x.getImageData(0, 0, w, h).data;
 };
-// The largest difference between two pictures, in blocks of pixels, so that smoother or bolder edges do not count
+// The largest difference between two pictures, in blocks of pixels. Smoother or bolder edges do not count, nor do text
+// that another browser sets a pixel or two to the side: each block is compared where it fits best nearby
 const differ = (a, b, w, h) => {
   let most = 0;
-  for (let y = 0; y + BLOCK <= h; y += BLOCK) for (let x = 0; x + BLOCK <= w; x += BLOCK) for (let k = 0; k < 3; k++) {
+  const at = (x, y, k, dx, dy) => {
     let sum = 0;
-    for (let j = 0; j < BLOCK; j++) for (let i = 0; i < BLOCK; i++) { const p = ((y + j) * w + x + i) * 4 + k; sum += a[p] - b[p] }
-    most = Math.max(most, Math.abs(sum) / BLOCK ** 2);
+    for (let j = 0; j < BLOCK; j++) for (let i = 0; i < BLOCK; i++) {
+      const p = (y + j) * w + x + i, q = Math.max(0, Math.min(h - 1, y + j + dy)) * w + Math.max(0, Math.min(w - 1, x + i + dx));
+      sum += a[p * 4 + k] - b[q * 4 + k];
+    }
+    return Math.abs(sum) / BLOCK ** 2;
+  };
+  for (let y = 0; y + BLOCK <= h; y += BLOCK) for (let x = 0; x + BLOCK <= w; x += BLOCK) {
+    let best = 255;
+    for (let dy = -2; dy <= 2 && best > LIMIT / 2; dy++) for (let dx = -2; dx <= 2 && best > LIMIT / 2; dx++)
+      best = Math.min(best, Math.max(at(x, y, 0, dx, dy), at(x, y, 1, dx, dy), at(x, y, 2, dx, dy)));
+    most = Math.max(most, best);
   }
   return Math.round(most);
 };
