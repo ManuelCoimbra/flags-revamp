@@ -17,9 +17,6 @@
 
 </div>
 
-> [!NOTE]
-> **Testing phase.** The font and its pages are still being tried on Windows, Android and Huawei devices. Some things may still change.
-
 Most fonts stop at the country flags, and Windows shows none at all. This one goes on: to Ohio, Geneva and Hokkaido, and in Portugal
 down to every town hall and, step by step, to the parishes.
 
