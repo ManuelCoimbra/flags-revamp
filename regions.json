@@ -4647,5 +4647,20 @@
   "name": "Kingdom of Portugal (1830)",
   "drawing": "ours",
   "description": "The arms under a crown on blue and white. The shield and the sphere are those of today's flag"
+ },
+ "XH-E": {
+  "name": "Empire of Brazil",
+  "drawing": "ours",
+  "description": "A gold rhombus on green with the arms of the Empire. Drawn from its description"
+ },
+ "XH-M": {
+  "name": "Mozambique (1975)",
+  "drawing": "ours",
+  "description": "Four stripes from the corner, with a cogwheel, a book, a hoe, a rifle and a star. Drawn from its description"
+ },
+ "XH-V": {
+  "name": "Cape Verde (1975)",
+  "drawing": "ours",
+  "description": "Yellow and green with a red band, a black star, maize and a shell. Drawn from its description"
  }
 }
