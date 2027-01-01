@@ -248,6 +248,8 @@ def flags_of_font():
     return json.loads(cache.read_text())
 
 
+HISTORY = ("XH-A", "XH-B", "XH-C")  # the flags of the kings of Portugal, for the timeline, see history.py
+
 # Places whose flag has another code. French Guiana: the flag that its council adopted in 2010, where the emoji GF is the flag of France.
 # The claims to Antarctica: the flag of their country, or of the province or territory they belong to there; Marie Byrd Land is nobody's
 WEARS = {"GF": "FR-973", "MQ": "FR-972", "AQ-XNO": "NO", "AQ-XAU": "AU", "AQ-XNZ": "NZ", "AQ-XFR": "TF", "AQ-XCL": "CL-MA", "AQ-XAR": "AR-V",
@@ -357,7 +359,7 @@ def main():
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values()]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()))), "files": sorted(set(files) - {"world"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}, "lands": LANDS}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values(), *HISTORY]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()) | set(HISTORY))), "files": sorted(set(files) - {"world"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}, "lands": LANDS}
     head["inner"] = {c: len(p) for c, p in inner.items()}
     head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
     assert set(PAST) == set(more)

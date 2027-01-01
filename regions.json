@@ -4632,5 +4632,20 @@
   "name": "Soule",
   "drawing": "ours",
   "description": "A banner of the arms: a gold lion on red. The lion comes from a public-domain flag"
+ },
+ "XH-A": {
+  "name": "Portugal, royal flag (1640)",
+  "drawing": "ours",
+  "description": "The arms of the kingdom under a crown on white. The shield and the sphere are those of today's flag"
+ },
+ "XH-B": {
+  "name": "United Kingdom of Portugal, Brazil and the Algarves",
+  "drawing": "ours",
+  "description": "The arms on the armillary sphere, under a crown, on white. The shield and the sphere are those of today's flag"
+ },
+ "XH-C": {
+  "name": "Kingdom of Portugal (1830)",
+  "drawing": "ours",
+  "description": "The arms under a crown on blue and white. The shield and the sphere are those of today's flag"
  }
 }

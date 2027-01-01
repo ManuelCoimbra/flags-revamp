@@ -54,12 +54,12 @@
     "<h3>Catalan and Basque lands</h3>": "<h3>Tierras catalanas y vascas</h3>",
     "The map now shows each whole. Their comarques and towns come next, and then the regions of France.": "El mapa ya muestra cada una entera. Después vienen sus comarcas y pueblos, y luego las regiones de Francia.",
     "<h3>A timeline</h3>": "<h3>Una línea del tiempo</h3>",
-    "Scroll the map from today back to 1640, with the flags of each year.": "Recorre el mapa desde hoy hasta 1640, con las banderas de cada año.",
     "<h3>Facts about each place</h3>": "<h3>Datos de cada lugar</h3>",
     "The map now shows capital, population and area. History and what makes it special come next.": "El mapa ya muestra la capital, la población y la superficie. La historia y lo que lo hace especial vienen después.",
     "<h3>Perfect border drawings</h3>": "<h3>Fronteras perfectas</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Fronteras y costas más finas y exactas en el mapa de banderas.",
-    "The project on GitHub": "El proyecto en GitHub"
+    "The project on GitHub": "El proyecto en GitHub",
+    "The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.": "El mapa de banderas ya tiene un control deslizante desde 1640 hasta hoy, para Portugal y las tierras que gobernó; el resto del mundo viene después."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderas y emojis para copiar</title>",
@@ -158,7 +158,6 @@
     "Tap a place to open its parts.": "Toca un lugar para abrir sus partes.",
     ">List</button></p>": ">Lista</button></p>",
     "Each flag is redrawn to fit its land: the cloth takes its shape, and stars and arms keep theirs. Tap the place to see the real flag. Yellow dots are places too small to see. Portugal’s islands and the Canaries are really further away.": "Cada bandera está redibujada para encajar en su territorio: el paño toma su forma, y las estrellas y los escudos conservan la suya. Toca el lugar para ver la bandera real. Los puntos amarillos son lugares demasiado pequeños para verse. Las islas de Portugal y las Canarias están en realidad más lejos.",
-    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on a map of their own, “Colonial past”, where each fills today’s municipality around it; most have other symbols now.": "Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en un mapa propio, «Pasado colonial», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos.",
     "Disputed borders mostly follow the United Nations: Crimea is in Ukraine here, and the Golan Heights in Syria. Kosovo, Palestine, Taiwan and Western Sahara have their own flags.": "Las fronteras en disputa siguen en general a las Naciones Unidas: aquí Crimea está en Ucrania y los Altos del Golán en Siria. Kosovo, Palestina, Taiwán y el Sáhara Occidental tienen sus propias banderas.",
     "<b>Borders, simplified</b>": "<b>Límites, simplificados</b>",
     "; British counties: this map made use of data provided by the ": "; condados británicos: este mapa ha usado datos proporcionados por el ",
@@ -189,7 +188,6 @@
     "colony: \"Symbols of the colony\"": "colony: \"Símbolos de la colonia\"",
     "until: \"{}, until {}\"": "until: \"{}, hasta {}\"",
     "india: \"Portuguese India\"": "india: \"India portuguesa\"",
-    "past: \"Colonial past\"": "past: \"Pasado colonial\"",
     "ruled: \"Ruled by Portugal until {}; Portugal’s flag flew here.\"": "ruled: \"Gobernado por Portugal hasta {}; aquí ondeaba la bandera portuguesa.\"",
     "before: \"See it before {}\"": "before: \"Ver antes de {}\"",
     "now: \"See it today\"": "now: \"Ver hoy\"",
@@ -203,6 +201,10 @@
     "claimed: \"Claimed by: {}.\"": "claimed: \"Reclamado por: {}.\"",
     "overlap: \"The claims of Argentina, Chile and the United Kingdom overlap; here each has a third of the area.\"": "overlap: \"Las reclamaciones de Argentina, Chile y el Reino Unido se superponen; aquí cada uno tiene un tercio de la zona.\"",
     "treaty: \"The Antarctic Treaty of 1959 leaves all claims open.\"": "treaty: \"El Tratado Antártico de 1959 deja abiertas todas las reclamaciones.\"",
-    "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandera de: {}.\""
+    "flagOf: \"Flag of: {}.\"": "flagOf: \"Bandera de: {}.\"",
+    "past: \"Timeline\"": "past: \"Cronología\"",
+    "aria-label=\"Year\"": "aria-label=\"Año\"",
+    "Whose flag flew over Portugal and the lands it ruled. It did not rule all of them in all of these years.": "Qué bandera ondeaba en Portugal y en las tierras que gobernó. No gobernó todas en todos estos años.",
+    "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "Las antiguas colonias muestran solo su bandera actual. Las banderas de sus localidades en la época colonial están en el mapa «Cronología», donde cada una ocupa el municipio actual en el que está; la mayoría tiene hoy otros símbolos."
   }
 }

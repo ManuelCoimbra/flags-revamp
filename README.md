@@ -94,7 +94,7 @@ Download the folder `dist/` to open these in a browser. All are also in Portugue
 | --- | --- |
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
-| `FlagsRevampRegions.ttf` | 793 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
+| `FlagsRevampRegions.ttf` | 796 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
 | `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 953 parishes of Portugal, out of 3,259, in a font for each part of the country |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
@@ -110,7 +110,7 @@ These are plans, without dates yet:
 - **More scripts:** writing systems that are still missing, in an extra font.
 - **The remaining flags:** more regions of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
 - **Catalan and Basque lands:** the map now shows each whole; their comarques and towns come next, and then the regions of France.
-- **A timeline:** scroll the map from today back to 1640, with the flags of each year.
+- **A timeline:** The flag map now has a slider from 1640 to today, for Portugal and the lands it ruled; the rest of the world comes next.
 - **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 
