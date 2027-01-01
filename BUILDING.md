@@ -10,6 +10,9 @@ python tests/test_text.py   # shapes text in every script and compares it with t
 python tests/test_text.py Bold   # or Italic, BoldItalic; test_emoji.py takes a file name
 ```
 
+GitHub runs the font, page and map tests on every pull request (`.github/workflows/tests.yml`). The browser tests need
+`npm install --no-save playwright && npx playwright install chromium`, and `pictures.py` is run after a change to a font.
+
 `node tests/render.js DIR && python tests/compare.py DIR` (needs Playwright, Pillow and NumPy) compares each glyph
 with its source picture. `python tests/audit.py DIR` does the same for the shapes at 1080 pixels high
 and pictures the worst place of every flag in `DIR/sheet.png`; look at that sheet after changing the conversion.

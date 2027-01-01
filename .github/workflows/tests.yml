@@ -1,0 +1,62 @@
+# Checks the fonts and pages as they are in the repository; nothing is built or published.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python tests/test_font.py
+      - run: python tests/test_styles.py
+      - run: python tests/test_emoji.py
+      - run: python tests/test_towns.py
+      - run: python tests/test_text.py
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r requirements.txt
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: python tests/test_web.py "$RUNNER_TEMP/web"
+      - run: node tests/test_pages.js "$RUNNER_TEMP/pages"
+      - run: node tests/test_picker.js "$RUNNER_TEMP/picker"
+      - run: node tests/test_pictures.js
+      - run: node tests/test_towns.js
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Every sixth of 24 parts
+        run: for part in $(seq ${{ matrix.shard }} 6 24); do node tests/test_map.js "$RUNNER_TEMP/map$part" "$part/24" || exit 1; done

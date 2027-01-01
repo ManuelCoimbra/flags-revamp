@@ -5,3 +5,8 @@ picosvg
 pyclipper
 uharfbuzz
 lxml
+numpy
+Pillow
+scipy
+imagequant
+shapely
