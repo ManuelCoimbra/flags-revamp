@@ -41,6 +41,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: python tests/test_web.py "$RUNNER_TEMP/web"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-pictures
+          path: ${{ runner.temp }}/web/*.png
+          retention-days: 7
       - run: node tests/test_pages.js "$RUNNER_TEMP/pages"
       - run: node tests/test_picker.js "$RUNNER_TEMP/picker"
       - run: node tests/test_pictures.js

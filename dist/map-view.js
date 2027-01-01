@@ -295,7 +295,7 @@ function designOf(code) {
     d.cloth = d.sloped(H / W);
     d.charges = [];
   }
-  if (code === "NL-FR") {  // and so do Friesland's stripes
+  if (code === "NL-FR" || code === "TT") {  // and so do Friesland's stripes, and Trinidad's bands
     const [W, H] = [d.W, d.H], far = 3 * W;
     d.cloth = [[d.cloth[0][0], [-far, -far, W + far, -far, W + far, H + far, -far, H + far]], ...d.cloth.slice(1).map(([colour, c]) => {
       const q = c.flatMap((v, i) => i % 2 ? [] : [[v, c[i + 1]]]), [a, b] = q.map((v, i) => [v, q[(i + 1) % q.length]]).sort(([a, b], [e, f]) => Math.hypot(f[0] - e[0], f[1] - e[1]) - Math.hypot(b[0] - a[0], b[1] - a[1]))[0];
@@ -364,7 +364,7 @@ function settle(d, g, fx, fy, u) {
   ctx.restore();
   return moves;
 }
-const TURN = {CU: 20, NZ: -75, CL: 80};  // degrees, for a flag that leans with a long land; all others stand upright
+const TURN = {CU: 20, NZ: -75};  // degrees, for a flag that leans with a long land; all others stand upright
 // The place on the land for something of this size, as near as can be to where the flag has it
 function seat(g, [x0, y0, x1, y1], [x, y], w, h, near = 1) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -400,11 +400,11 @@ const BALL = new Set(["US"]);
 // A round emblem that is made small enough to lie whole within the land: Kyrgyzstan's sun
 const WHOLE = new Set(["KG"]);
 // A flag kept in its own shape in the middle of the land, its diagonal going on to the borders: DR Congo
-const THROUGH = new Set(["CD", "NA", "GB", "GB-SCT", "NL-FR"]);  // the flag in its true shape in the middle of the land, and its fields on to the coast
+const THROUGH = new Set(["CD", "NA", "GB", "GB-SCT", "NL-FR", "TT"]);  // the flag in its true shape in the middle of the land, and its fields on to the coast
 // How wide the flag is beside the land, and how much taller than true
 const SPREAD = {GB: [1.100, 1], "GB-SCT": [1.100, 1], "NL-FR": [1.050, 1]};
 // Charges drawn larger than on the flag, to be seen on the map, and moved inland by so many of the flag's units: Namibia's sun
-const BIG = {NA: [1.650, 165, -210]};
+const BIG = {NA: [1.650, 165, -210], MZ: [.700]};
 // The hoist starts at the west coast half way up, so its triangle is in sight, and the flag keeps its shape, so both
 // arms of the Y are alike: South Africa
 const HOIST = new Set(["ZA"]);
@@ -538,7 +538,7 @@ function clothOf(d, g, fx, fy) {
 // One flag goes on over all pieces of a land, islands and exclaves too; only what is far away has one of its own
 // The Azores and Madeira: every island has a whole flag of its own, not a slice of one across the sea
 const APART = /^PT-[23]0$/;
-const FAR = {PT: 0, "PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020};
+const FAR = {PT: 0, "PT-20": 0, "PT-30": 0, US: .020, FR: .300, NL: .300, NO: .300, EC: .300, CL: .300, CO: .300, KI: .100, GB: .600, "GB-FLN": .020, BS: .050, "US-AK": .020, FJ: .050};
 function groupsOf(p, s) {
   if (s.joined) return s.joined;
   const area = g => (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]), left = [...s.groups].sort((a, b) => area(b) - area(a)), out = [], limit = FAR[p.code] ?? .650;
@@ -636,9 +636,25 @@ function wear(p, s) {
       }
     }
     if (cut && !THROUGH.has(p.code) && !HOIST.has(p.code)) { const [ex, ey] = [fx, fy]; fx = v => v < 1.500 ? Math.min(g.box[0], x0) : v > W - 1.500 ? Math.max(g.box[2], x1) : ex(v); fy = v => v < 1.500 ? Math.min(g.box[1], y0) : v > H - 1.500 ? Math.max(g.box[3], y1) : ey(v) }
+    if (p.code === "CL" && land === largest) {  // a land this thin: the blue is all its north, then the white, then the red
+      const half = (y0 + y1) / 2, blue = y0 + h * .170, y = y0 + h * .085;
+      const [lx0, , lx1] = land.box, on = []; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (let i = 0; i < 200; i++) { const x = x0 + w * (i + .5) / 200; if (g.inside(x, y)) on.push(x) }
+      ctx.restore();
+      ctx.fillStyle = "#fff"; ctx.fill(land.shape); ctx.fillStyle = d.cloth[1][0]; ctx.fillRect(lx0 - w, half, 3 * w, h); ctx.fillStyle = d.cloth[2][0]; ctx.fillRect(lx0 - w, y0 - h, 3 * w, blue - y0 + h);
+      if (on.length) { const size = (on.at(-1) - on[0]) * .900, b = d.charges[0].box, k = size / (b[2] - b[0]), [ax, ay] = g.go((on[0] + on.at(-1)) / 2, y); ctx.translate(ax, ay); ctx.scale(k * g.wide, k); ctx.fillStyle = "#fff"; ctx.translate(-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2); ctx.fill(d.charges[0].path) }
+      ctx.restore(); continue;
+    }
     ctx.fillStyle = "#fff"; ctx.fill(land.shape);  // behind a flag with notches: Ohio
     for (const [colour, path] of g.cloth ||= clothOf(d.sloped ? {...d, cloth: d.sloped(Math.max(.600, Math.min(1.500, h / w)))} : d, g, fx, fy)) { ctx.fillStyle = colour; ctx.fill(path) }
     if (loose && !g.moves && (d.jack || d.charges.length < 7) && across(land.box) > 22) g.moves = settle(d, g, fx, fy, u);
+    if (p.code === "OM" && g.moves) g.moves[0] = (() => {  // the emblem stays on the red by the hoist, as high as that has land
+      const b = d.charges[0].box, x = fx(.125 * W), wide = (b[2] - b[0]) * u, tall = (b[3] - b[1]) * u; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      let found = null;
+      for (let s = 1; !found && s > .300; s -= .100) for (let i = 0; !found && i < 60; i++) { const y = y0 + h * i / 60; if ([[-.500, 0], [.500, 0], [0, .500], [-.500, 1], [.500, 1]].every(([a, c]) => g.inside(x + a * wide * s, y + c * tall * s))) found = [x - fx((b[0] + b[2]) / 2), y + tall * s / 2 - fy((b[1] + b[3]) / 2), s, false] }
+      ctx.restore(); return found || g.moves[0];
+    })();
+    if (p.code === "TW" && g.jack) { const [px, py, jw, jh] = g.jack; ctx.fillStyle = "#000095"; ctx.fillRect(g.box[0] - w, g.box[1] - h, px + jw - g.box[0] + w, py + jh - g.box[1] + h) }  // the blue reaches the coast
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];
     // The fifty stars are spread over as much of the blue as is on land, from the stripes and the lowest stripe of the
     // canton outwards: the largest block that the coast and the border leave
