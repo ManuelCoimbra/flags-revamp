@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="dist/brand/flags-revamp-stacked.svg" width="420" alt="">
+
 # Flags Revamp
 
 **The whole world in a font.**<br>
