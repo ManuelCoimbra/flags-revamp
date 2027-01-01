@@ -180,7 +180,19 @@
   "AQ-XMB": "Marie Byrd Land",
   "AQ-XCL": "Chilean Antarctic Territory",
   "AQ-XAR": "Argentine Antarctica",
-  "AQ-XGB": "British Antarctic Territory"
+  "AQ-XGB": "British Antarctic Territory",
+  "XL": "Catalan lands",
+  "XB": "Basque lands",
+  "XL-CT": "Catalonia",
+  "XL-VC": "Valencia",
+  "XL-IB": "Balearic Islands",
+  "XL-AD": "Andorra",
+  "XL-CN": "Northern Catalonia",
+  "XL-FR": "La Franja",
+  "XL-AL": "Alghero",
+  "XB-PV": "Basque Autonomous Community",
+  "XB-NC": "Navarre",
+  "XB-IP": "Northern Basque Country"
  },
  "code in Unicode": {
   "IR-24": "IR-03",
@@ -222,7 +234,19 @@
   "AQ-XMB": "Terra de Marie Byrd",
   "AQ-XCL": "Território Chileno Antártico",
   "AQ-XAR": "Antártida Argentina",
-  "AQ-XGB": "Território Antártico Britânico"
+  "AQ-XGB": "Território Antártico Britânico",
+  "XL": "Países Catalães",
+  "XB": "País Basco histórico",
+  "XL-CT": "Catalunha",
+  "XL-VC": "Valência",
+  "XL-IB": "Ilhas Baleares",
+  "XL-AD": "Andorra",
+  "XL-CN": "Catalunha do Norte",
+  "XL-FR": "A Franja",
+  "XL-AL": "Alghero",
+  "XB-PV": "Comunidade Autónoma Basca",
+  "XB-NC": "Navarra",
+  "XB-IP": "País Basco do Norte"
  },
  "pt-BR": {
   "AQ-XNO": "Terra da Rainha Maud",
@@ -232,7 +256,19 @@
   "AQ-XMB": "Terra de Marie Byrd",
   "AQ-XCL": "Território Chileno Antártico",
   "AQ-XAR": "Antártida Argentina",
-  "AQ-XGB": "Território Antártico Britânico"
+  "AQ-XGB": "Território Antártico Britânico",
+  "XL": "Países Catalães",
+  "XB": "País Basco histórico",
+  "XL-CT": "Catalunha",
+  "XL-VC": "Valência",
+  "XL-IB": "Ilhas Baleares",
+  "XL-AD": "Andorra",
+  "XL-CN": "Catalunha do Norte",
+  "XL-FR": "A Franja",
+  "XL-AL": "Alghero",
+  "XB-PV": "Comunidade Autônoma Basca",
+  "XB-NC": "Navarra",
+  "XB-IP": "País Basco do Norte"
  },
  "es": {
   "AQ-XNO": "Tierra de la Reina Maud",
@@ -242,7 +278,19 @@
   "AQ-XMB": "Tierra de Marie Byrd",
   "AQ-XCL": "Territorio Chileno Antártico",
   "AQ-XAR": "Antártida Argentina",
-  "AQ-XGB": "Territorio Antártico Británico"
+  "AQ-XGB": "Territorio Antártico Británico",
+  "XL": "Países Catalanes",
+  "XB": "Euskal Herria",
+  "XL-CT": "Cataluña",
+  "XL-VC": "Comunidad Valenciana",
+  "XL-IB": "Islas Baleares",
+  "XL-AD": "Andorra",
+  "XL-CN": "Cataluña Norte",
+  "XL-FR": "La Franja",
+  "XL-AL": "Alguer",
+  "XB-PV": "Comunidad Autónoma Vasca",
+  "XB-NC": "Navarra",
+  "XB-IP": "País Vasco Norte"
  },
  "ca": {
   "AQ-XNO": "Terra de la Reina Maud",
@@ -252,7 +300,19 @@
   "AQ-XMB": "Terra de Marie Byrd",
   "AQ-XCL": "Territori Antàrtic Xilè",
   "AQ-XAR": "Antàrtida Argentina",
-  "AQ-XGB": "Territori Antàrtic Britànic"
+  "AQ-XGB": "Territori Antàrtic Britànic",
+  "XL": "Països Catalans",
+  "XB": "Euskal Herria",
+  "XL-CT": "Catalunya",
+  "XL-VC": "País Valencià",
+  "XL-IB": "Illes Balears",
+  "XL-AD": "Andorra",
+  "XL-CN": "Catalunya del Nord",
+  "XL-FR": "La Franja",
+  "XL-AL": "L'Alguer",
+  "XB-PV": "Comunitat Autònoma Basca",
+  "XB-NC": "Navarra",
+  "XB-IP": "País Basc del Nord"
  },
  "eu": {
   "AQ-XNO": "Maud Erreginaren Lurraldea",
@@ -262,6 +322,18 @@
   "AQ-XMB": "Marie Byrd Lurraldea",
   "AQ-XCL": "Txileko Antartikako Lurraldea",
   "AQ-XAR": "Argentinako Antartika",
-  "AQ-XGB": "Britainiar Antartikako Lurraldea"
+  "AQ-XGB": "Britainiar Antartikako Lurraldea",
+  "XL": "Herrialde Katalanak",
+  "XB": "Euskal Herria",
+  "XL-CT": "Katalunia",
+  "XL-VC": "Valentzia",
+  "XL-IB": "Balear Uharteak",
+  "XL-AD": "Andorra",
+  "XL-CN": "Ipar Katalunia",
+  "XL-FR": "La Franja",
+  "XL-AL": "Alghero",
+  "XB-PV": "Euskal Autonomia Erkidegoa",
+  "XB-NC": "Nafarroa",
+  "XB-IP": "Ipar Euskal Herria"
  }
 }
