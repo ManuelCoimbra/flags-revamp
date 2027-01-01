@@ -110,7 +110,7 @@ These are plans, without dates yet:
 - **More scripts:** writing systems that are still missing, in an extra font.
 - **The remaining flags:** more regions of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
 - **Catalan and Basque lands:** the map now shows each whole; their comarques and towns come next, and then the regions of France.
-- **A timeline:** The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.
+- **A timeline:** The flag map now has a slider from 1640 to today, with the borders of the time for Europe, and the lands Portugal ruled; the rest of the world comes next.
 - **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 

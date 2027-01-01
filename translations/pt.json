@@ -59,7 +59,7 @@
     "<h3>Perfect border drawings</h3>": "<h3>Fronteiras perfeitas</h3>",
     "Finer and more exact borders and coastlines on the flag map.": "Fronteiras e costas mais finas e exatas no mapa das bandeiras.",
     "The project on GitHub": "O projeto no GitHub",
-    "The flag map now has a slider from 1640 to today, for Europe and the lands Portugal ruled; the rest of the world comes next.": "O mapa de bandeiras já tem um cursor de 1640 até hoje, para a Europa e as terras que Portugal governou; o resto do mundo vem a seguir."
+    "The flag map now has a slider from 1640 to today, with the borders of the time for Europe, and the lands Portugal ruled; the rest of the world comes next.": "O mapa de bandeiras já tem um cursor de 1640 até hoje, com as fronteiras da época na Europa, e as terras que Portugal governou; o resto do mundo vem a seguir."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Bandeiras e emojis para copiar</title>",
@@ -205,8 +205,8 @@
     "past: \"Timeline\"": "past: \"Cronologia\"",
     "aria-label=\"Year\"": "aria-label=\"Ano\"",
     "Former colonies show only their flag of today. Their towns’ flags of colonial times are on the “Timeline” map, where each fills today’s municipality around it; most have other symbols now.": "As antigas colónias mostram só a sua bandeira atual. As bandeiras das localidades no tempo colonial estão no mapa «Cronologia», onde cada uma ocupa o município atual onde fica; a maioria tem hoje outros símbolos.",
-    "Whose flag flew over each land in the chosen year, on today’s borders. A land stays plain where no flag is drawn for it.": "Que bandeira flutuava em cada terra no ano escolhido, com as fronteiras de hoje. Uma terra fica lisa quando não há bandeira desenhada para ela.",
     "continents: \"Continents\"": "continents: \"Continentes\"",
-    "lands: \"Lands\"": "lands: \"Terras\""
+    "lands: \"Lands\"": "lands: \"Terras\"",
+    "Whose flag flew over each land in the chosen year. Europe has the borders of the time, from OpenHistoricalMap; the lands that Portugal ruled have today’s. A land stays plain where no flag is drawn for it.": "Que bandeira flutuava em cada terra no ano escolhido. A Europa tem as fronteiras da época, do OpenHistoricalMap; as terras que Portugal governou têm as de hoje. Uma terra fica lisa quando não há bandeira desenhada para ela."
   }
 }
