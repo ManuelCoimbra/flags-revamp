@@ -22,6 +22,6 @@ Where the borders of the map come from. All were simplified, and some joined or 
 | `KP.js` | geoBoundaries PRK ADM1 (2018), World Food Programme, OCHA ROAP; Rason is Natural Earth's | CC BY 3.0 IGO |
 | `LY.js` | geoBoundaries LBY ADM1, after Natural Earth | Public domain |
 | `places.js` | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
-| `XL.js`, `XB.js` | The Catalan and Basque lands: geoBoundaries ESP ADM3 (Instituto Geográfico Nacional) and ITA ADM3 (ISTAT), and the communes of geo.api.gouv.fr, joined by `lands.py`; which comarca a municipality is in: [Wikidata](https://www.wikidata.org/) | CC BY 4.0; CC BY 3.0; Licence Ouverte 2.0; CC0 |
+| `XL.js`, `XB.js` | The Catalan and Basque lands: geoBoundaries ESP ADM3 (Instituto Geográfico Nacional) and ITA ADM3 (ISTAT), and the communes of geo.api.gouv.fr, joined by `lands.py`, and the municipalities in them (`XL-*.js`, `XB-*.js`); which comarca a municipality is in: [Wikidata](https://www.wikidata.org/) | CC BY 4.0; CC BY 3.0; Licence Ouverte 2.0; CC0 |
 
 Without a line here: Natural Earth, public domain.

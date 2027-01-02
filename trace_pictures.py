@@ -3,6 +3,7 @@
 
 python3 trace_pictures.py PICTURES OUT [CODE ...]: PICTURES holds MD-OR.jpg and so on; regions.json names the page each came from.
 source/traced.json may give a flag "crop" (left, top, right, bottom, in parts of a hundred), "colours" (from the field up) and "ratio".
+"weave" is a part with fine lines: left, top, right, bottom, and the numbers of its light and dark colour.
 Only for pictures that are in the public domain, or official symbols in countries whose law keeps those out of copyright.
 Needs numpy, scipy, Pillow and potracer.
 """
@@ -77,9 +78,16 @@ def one(job):
         cost = ((pixel - under - t[:, None] * way) ** 2).sum(1) ** .5 + np.where(near, 0, 9)
         better = (cost < best) & (base[y, x] != q)
         best = np.where(better, cost, best)
-        choice = np.where(better, np.where(t > spec.get("thin", .33 if q in dark else .45), q, base[y, x]), choice)
+        choice = np.where(better, np.where(t > (spec.get("dark", spec.get("thin", .33)) if q in dark else spec.get("thin", .45)), q, base[y, x]), choice)
     n = n.copy()
     n[y, x] = choice
+    if "weave" in spec:  # a pattern of fine lines: what is darker than its surroundings is a line
+        l, t, r, b, light, line = spec["weave"]
+        box = np.s_[round(h * k * t / 100):round(h * k * b / 100), round(w * k * l / 100):round(w * k * r / 100)]
+        part, grey = n[box], a[box].sum(2).astype(np.float32)
+        yellow = (a[box][..., 0] - a[box][..., 2] > 90) & (a[box][..., 0] > a[box][..., 1])
+        seen = np.maximum(nd.uniform_filter(yellow.astype(np.float32), 9 * k), .01)
+        part[yellow] = np.where(grey < nd.uniform_filter(grey * yellow, 9 * k) / seen - 22, line, light)[yellow]
     # a rim of a third colour along an edge of two is no part of the picture
     for q in range(len(colours)):
         if q in dark:

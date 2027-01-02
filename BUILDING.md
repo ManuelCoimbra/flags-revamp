@@ -150,6 +150,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 `python3 lands.py FOLDER` writes their borders, across the borders of states (see the top of `lands.py` for the files it needs).
 In Catalonia, Valencia, the Balearic Islands, the Basque Autonomous Community and Navarre, the parts are the comarques and the like of `source/lands/comarques.txt`;
 land that belongs to no municipality, such as the Bardenas Reales, goes to the one that has most of its border.
+It also writes the municipalities, 2,534 of them, with the same lines (`source/lands/towns-*.json`), and `atlas.py` puts them in a file for each
+part (`dist/atlas/XL-CT.js`), which the map fetches when a comarca opens. Their names for the search are in `dist/atlas/parishes.js`. They have no flags yet.
 
 ### Facts on the cards
 
@@ -171,7 +173,7 @@ map fetches when a municipality opens, with the arms in `dist/arms/`; `dist/atla
 
 ### Towns of the former colonies
 
-`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 908 so far: all of
+`FlagsRevampRegions.ttf` has the regions that Flags Revamp has no room for, from `regions/` and `regions.json`. It has 910 so far: all of
 Japan, Sweden, Australia and the Netherlands (with Friesland in the main font), most of Ethiopia, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia, Lithuania and Liberia, nine of the ten states of South Sudan, the British Antarctic Territory, nearly all of Thailand, Ecuador and Panama, all provinces of Argentina, and parts of Myanmar, Mongolia, Malta, Latvia, Moldova, Hungary (with its cities), El Salvador, Costa Rica, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay, Uruguay, Italy, France, French Guiana, Pakistan and the counties of Great Britain. Nineteen counties are traced from the official pictures of the UK Flag Registry, which are free to reuse, with `trace_flags.py`. Where no picture is free for all, `draw_regions.py` (with `draw_sweden.py`, `draw_russia.py`, `draw_africa.py`, `draw_counties.py` and `draw_lands.py`) draws the flag after the law that describes it. `trace_pictures.py`, with `source/traced.json`, traces official pictures of flags that have no copyright: the laws of Moldova and Romania leave the symbols of the state and of its parts out. `python3 build_towns.py regions` makes only this font, and `python3 list_regions.py` the list of its flags for the home page.
 
 `FlagsRevampOverseasTowns.ttf` has 144 cities, towns and villages that were given arms while Portugal ruled them: 53 in
@@ -239,7 +241,7 @@ the finer map of the world (`python3 borders.py FOLDER world-fine`), which the m
   drawn. Before about 1100 there were no flags in today's sense.
 - `history.py` draws the old flags into `regions/XH-*.svg`. Those with `map_only` in `regions.json` are in the font of the page alone.
 - Of the pictures of Peru, two are changed in form alone: in `PE-MOQ.svg` the transforms are written into the paths (as it was, the lines took minutes to convert), in `PE-LOR.svg` the three fades are twelve steps of plain colour each, since the gradients of this font are only for our own gold and silver.
-- Of the pictures of Africa, four are changed: `NG-DE.svg` has its seal traced from the bitmap inside the file, `KE-19.svg` its letters as
+- `NG-AB.svg` and `NG-KN.svg` are traced by `trace_pictures.py` from the free bitmaps. Of the other pictures of Africa, four are changed: `NG-DE.svg` has its seal traced from the bitmap inside the file, `KE-19.svg` its letters as
   shapes (Liberation Serif), `EG-KFS.svg` no `<symbol>`, and `CV-SM.svg` a fourth green link in the chain, as its emblem has.
 - `GAPS`, `BACK` and `MORE` in the two files fill years and states that are missing there.
 - Lands of Portugal overseas come from their own files, with their towns, in the years of `ARMS`.

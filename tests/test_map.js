@@ -54,7 +54,10 @@ const flag = code => code.length === 2 ? [...code].map(c => String.fromCodePoint
   // Of the parishes of Portugal one in four, in turn; their names come with a file of their own
   const parishes = await page.evaluate(async () => { await new Promise(done => { const s = document.createElement('script'); s.src = 'atlas/parishes.js'; s.onload = done; document.head.append(s) }); return [...MAPS.places.keys()].filter(c => /^PT-\d{4}\w\w$/.test(c)) });
   assert.equal(parishes.length, 3259); for (const c of Object.keys(read('parishes.json'))) assert(parishes.includes(c), c);
-  const codes = [...all.map(p => p[0]), ...parishes.filter((c, i) => i % 4 === 1)].filter((c, i) => i % parts === part - 1), pages = parts > 1 ? 2 : 4;
+  // And of the municipalities of the Catalan and Basque lands
+  const near = await page.evaluate(() => [...MAPS.places.keys()].filter(c => /^X[LB]\.\d{5}$/.test(c)));
+  assert.equal(near.length, 2534);
+  const codes = [...all.map(p => p[0]), ...[...parishes, ...near].filter((c, i) => i % 4 === 1)].filter((c, i) => i % parts === part - 1), pages = parts > 1 ? 2 : 4;
   const every = Promise.all(Array.from({ length: pages }, (_, n) => share(codes.filter((c, i) => i % pages === n)))).then(wrong => wrong.flat(), error => [String(error)]);  // goes on during the other checks
   const done = async what => {
     assert.deepEqual(await every, []);
