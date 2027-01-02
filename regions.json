@@ -5262,5 +5262,17 @@
   "commons": "Flag of São Miguel, Cabo Verde",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Miguel,_Cabo_Verde.svg"
+ },
+ "NG-AB": {
+  "name": "Abia",
+  "commons": "Flag of Abia (new)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Abia_(new).png"
+ },
+ "NG-KN": {
+  "name": "Kano",
+  "commons": "Kano State flag official",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kano_State_flag_official.png"
  }
 }

@@ -1,4 +1,6 @@
 {
+ "NG-AB": {"colours": "ad1217 f9bf01 101a24 ffcb8c c9b27c f3e6cd 8a5529 a91f2f fabd42 2a7d3c 245a2e 8bb4cc d8541f"},
+ "NG-KN": {"colours": "ffffff 008751 111111 16a03c c01f24 a5330f 5f1c08 f2b91c b9780c ffec1a a6dd3c 5a5a5a", "dark": 0.2, "weave": [47.2, 50, 53.2, 63, 7, 8]},
  "MD-BS": {"crop": [0.8, 0, 100, 99.6], "colours": "cc0d2e fecb00 008266 ffffff 6a4a12"},
  "MD-CS": {"colours": "e6332c 111111 ffffff ef7e2d", "thin": 0.6},
  "MD-DO": {"crop": [16.8, 23.2, 87.6, 54.9], "colours": "ffffff fe4c36 64b148 f5af12 6a4a12"},
