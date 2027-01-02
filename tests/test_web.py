@@ -2,7 +2,8 @@
 
     python3 tests/test_web.py OUT_DIR
 """
-import json, subprocess, sys
+import json, re, subprocess, sys
+from html import unescape
 from pathlib import Path
 
 import numpy as np
@@ -44,7 +45,8 @@ pages = {n: {"html": h, "compare": True} for n, h in pages.items()}
 
 slices = web.picture_slices()
 file_of = lambda c: next(n for n, chars in slices.items() if ord(c) in chars)
-# What a page fetches: the files it needs, and few others. (Browsers measure lines with the space of the Latin file.)
+# What a page fetches: the files it needs, and few others. Browsers nearly always fetch the Latin file too, to measure lines with its
+# space; where no sign of the text is in it, they may do without it.
 expected = {
     "Hello, world 123 #*": ["latin-regular"],
     "São Tomé €5 © 2026": ["latin-regular"],
@@ -72,6 +74,8 @@ for i, html in enumerate(expected):
 subprocess.run(["node", ROOT / "tests/test_web.js", OUT], check=True)
 got = json.loads((OUT / "got.json").read_text())
 
+ranges = re.search(r"latin-regular\.woff2[^}]*unicode-range: ([^;]+);", (web.OUT / "flags-revamp.css").read_text())[1].split(", ")
+LATIN = {c for a, _, b in (x[2:].partition("-") for x in ranges) for c in range(int(a, 16), int(b or a, 16) + 1)}
 failed = 0
 for name, page in pages.items():
     if page["compare"]:
@@ -84,8 +88,10 @@ for name, page in pages.items():
 for i, (html, files) in enumerate(expected.items()):
     found = sorted(f.removesuffix(".woff2") for f, _ in got[f"fetch-{i}"])
     size = sum(n for _, n in got[f"fetch-{i}"]) // 1024
-    print("ok " if found == files else "BAD", f"{size} KB", found, "" if found == files else f"expected {files}")
-    failed += found != files
+    latin = any(c in LATIN for c in map(ord, unescape(re.sub("<[^>]+>", "", html))))
+    good = found == files or not latin and set(found) <= set(files) and all(f.startswith("latin-") for f in set(files) - set(found))
+    print("ok " if good else "BAD", f"{size} KB", found, "" if found == files else f"expected {files}")
+    failed += not good
 total = sum(f.stat().st_size for f in web.OUT.iterdir())
 print(f"{len(list(web.OUT.iterdir()))} files, {total // 1024} KB")
 sys.exit(bool(failed))

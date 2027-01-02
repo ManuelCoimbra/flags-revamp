@@ -160,7 +160,7 @@ since July 2024.) For software without colour fonts there is Google's Noto Emoji
 The pictures in `flags/` come from Wikimedia Commons, directly or through the public-domain packages
 [svg-country-flags](https://github.com/hjnilsson/country-flags) and
 [region-flags](https://github.com/google/region-flags), or for Brazil, Spain, Italy and the Azores through the npm package
-[hata](https://www.npmjs.com/package/hata), which records where each picture is from. Asturias comes from the
+[hata](https://www.npmjs.com/package/@johnmorrisdotca/hata), which records where each picture is from. Asturias comes from the
 [Open Clip Art Library](https://openclipart.org), and `draw_flags.py` draws eight others. `flags.json` gives the source, Commons file and licence of
 each: public domain or CC0, except Mississippi ("copyrighted free use"). Some flags may have legal limits on their
 use that are separate from copyright.
