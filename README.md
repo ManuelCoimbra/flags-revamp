@@ -108,6 +108,17 @@ These are plans, without dates yet:
 - **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 
+New ideas:
+
+- **An app from the website:** install it on a phone or computer, and use it without the internet.
+- **Find a flag by its look:** choose colours, stripes, a cross or stars, and see the flags that have them.
+- **A timeline that plays:** watch the borders and flags change by themselves, year after year.
+- **More games:** a challenge each day, guess the year, and flags of the past.
+- **Flags that look alike:** two flags side by side, such as Chad and Romania, and how to tell them apart.
+- **Cities of the world:** flags of capitals and large cities, wherever there is a free picture.
+
+Done lately: the timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 16 regions of Peru.
+
 ## Good to know
 
 - Older programs show about half of the skin tones in yellow: those of couples and of many people with a job or a sport.

@@ -93,7 +93,22 @@
     "More regions of the world, and more of Portugal’s parishes.": "Munduko eskualde gehiago eta Portugalgo freguesia gehiago.",
     "<h3>For code</h3>": "<h3>Programatzeko</h3>",
     "Every letter is equally wide, and flags and emojis take two letters. There is also a real": "Letra guztiek zabalera bera dute, eta banderek eta emojiek bi letra hartzen dituzte. Bada benetako",
-    ">bold</a> for it.": ">lodia</a> ere."
+    ">bold</a> for it.": ">lodia</a> ere.",
+    "<h4 class=\"later\">New ideas</h4>": "<h4 class=\"later\">Ideia berriak</h4>",
+    "<h3>An app from the website</h3>": "<h3>Webgunea aplikazio gisa</h3>",
+    "Install it on a phone or computer, and use it without the internet.": "Telefonoan edo ordenagailuan instalatu, eta internetik gabe erabili.",
+    "<h3>Find a flag by its look</h3>": "<h3>Bandera bat itxuraren arabera aurkitu</h3>",
+    "Choose colours, stripes, a cross or stars, and see the flags that have them.": "Koloreak, marrak, gurutze bat edo izarrak aukeratu, eta dituzten banderak ikusi.",
+    "<h3>A timeline that plays</h3>": "<h3>Bere kabuz aurrera egiten duen kronologia</h3>",
+    "Watch the borders and flags change by themselves, year after year.": "Mugak eta banderak urtez urte beren kabuz nola aldatzen diren ikusi.",
+    "<h3>More games</h3>": "<h3>Joko gehiago</h3>",
+    "A challenge each day, guess the year, and flags of the past.": "Egunero erronka bat, urtea asmatu eta iraganeko banderak.",
+    "<h3>Flags that look alike</h3>": "<h3>Elkarren antzeko banderak</h3>",
+    "Two flags side by side, such as Chad and Romania, and how to tell them apart.": "Bi bandera elkarren ondoan, hala nola Txadekoa eta Errumaniakoa, eta nola bereizi.",
+    "<h3>Cities of the world</h3>": "<h3>Munduko hiriak</h3>",
+    "Flags of capitals and large cities, wherever there is a free picture.": "Hiriburuen eta hiri handien banderak, irudi librea dagoen tokietan.",
+    "<h4 class=\"later\">Done lately</h4>": "<h4 class=\"later\">Duela gutxi egina</h4>",
+    "The timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 16 regions of Peru.": "Munduaren kronologia, banderekin eta mapekin jolasteko jokoak, koderako letra-tipo bat, 130 idazkera-sistema baino gehiago eta Peruko 16 eskualde."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",

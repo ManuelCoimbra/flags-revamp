@@ -93,7 +93,22 @@
     "More regions of the world, and more of Portugal’s parishes.": "Més regions del món i més freguesies de Portugal.",
     "<h3>For code</h3>": "<h3>Per programar</h3>",
     "Every letter is equally wide, and flags and emojis take two letters. There is also a real": "Totes les lletres tenen la mateixa amplada, i les banderes i els emojis n’ocupen dues. També hi ha una",
-    ">bold</a> for it.": ">negreta</a> autèntica."
+    ">bold</a> for it.": ">negreta</a> autèntica.",
+    "<h4 class=\"later\">New ideas</h4>": "<h4 class=\"later\">Idees noves</h4>",
+    "<h3>An app from the website</h3>": "<h3>Una aplicació a partir del web</h3>",
+    "Install it on a phone or computer, and use it without the internet.": "Instal·lar-la al mòbil o a l’ordinador i fer-la servir sense internet.",
+    "<h3>Find a flag by its look</h3>": "<h3>Trobar una bandera per l’aspecte</h3>",
+    "Choose colours, stripes, a cross or stars, and see the flags that have them.": "Triar colors, franges, una creu o estrelles i veure les banderes que en tenen.",
+    "<h3>A timeline that plays</h3>": "<h3>Una cronologia que avança sola</h3>",
+    "Watch the borders and flags change by themselves, year after year.": "Veure com les fronteres i les banderes canvien soles, any rere any.",
+    "<h3>More games</h3>": "<h3>Més jocs</h3>",
+    "A challenge each day, guess the year, and flags of the past.": "Un repte cada dia, endevinar l’any i banderes del passat.",
+    "<h3>Flags that look alike</h3>": "<h3>Banderes semblants</h3>",
+    "Two flags side by side, such as Chad and Romania, and how to tell them apart.": "Dues banderes de costat, com les del Txad i Romania, i com distingir-les.",
+    "<h3>Cities of the world</h3>": "<h3>Ciutats del món</h3>",
+    "Flags of capitals and large cities, wherever there is a free picture.": "Banderes de capitals i grans ciutats, on hi hagi una imatge lliure.",
+    "<h4 class=\"later\">Done lately</h4>": "<h4 class=\"later\">Fet fa poc</h4>",
+    "The timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 16 regions of Peru.": "La cronologia del món, jocs amb banderes i mapes, una lletra per a codi, més de 130 sistemes d’escriptura més i 16 regions del Perú."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderes i emojis per copiar</title>",
