@@ -18,7 +18,7 @@
 <button class="bar" id="all" aria-pressed="false" hidden>Mostrar tudo</button>
 <div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globo</button><button data-z="flat" aria-pressed="false">Plano</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="all" aria-label="Mostrar o mapa inteiro">⤢</button></div>
-<div class="bar" id="era" hidden><output id="year" for="when">1960</output><input id="when" type="range" min="1640" max="2027" value="1960" aria-label="Ano"><p>Que bandeira flutuava em cada terra no ano escolhido. A Europa tem as fronteiras da época, do OpenHistoricalMap; as terras que Portugal governou têm as de hoje. Uma terra fica lisa quando não há bandeira desenhada para ela.</p></div>
+<div class="bar" id="era" hidden><output id="year" for="when">1960</output><input id="when" type="range" min="0" max="2027" value="1960" aria-label="Ano"><p>Que bandeira flutuava em cada terra no ano escolhido, com as fronteiras da época, do OpenHistoricalMap. Uma terra fica lisa quando não há bandeira desenhada para ela.</p></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
 <p id="hint"><span id="say">Toque num lugar para abrir as suas partes.</span><button id="open" aria-expanded="false">Lista</button></p>
@@ -48,6 +48,8 @@ const T = {districts: "Distritos", autonomous: "Regiões Autónomas", district: 
   until: "{}, até {}",
   india: "Índia Portuguesa",
   past: "Cronologia",
+  bc: "{} a. C.",
+  both: "As bandeiras britânica e egípcia eram aqui hasteadas juntas; a terra não tinha bandeira própria.",
   continents: "Continentes",
   lands: "Terras",
   ruled: "Governado por Portugal até {}; aqui hasteava-se a bandeira portuguesa.",

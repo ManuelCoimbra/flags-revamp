@@ -17,7 +17,7 @@
 <button class="bar" id="all" aria-pressed="false" hidden>Show all</button>
 <div class="bar" id="form"><button data-z="globe" aria-pressed="false">Globe</button><button data-z="flat" aria-pressed="false">Flat</button></div>
 <div class="bar" id="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="all" aria-label="Show the whole map">⤢</button></div>
-<div class="bar" id="era" hidden><output id="year" for="when">1960</output><input id="when" type="range" min="1640" max="2027" value="1960" aria-label="Year"><p>Whose flag flew over each land in the chosen year. Europe has the borders of the time, from OpenHistoricalMap; the lands that Portugal ruled have today’s. A land stays plain where no flag is drawn for it.</p></div>
+<div class="bar" id="era" hidden><output id="year" for="when">1960</output><input id="when" type="range" min="0" max="2027" value="1960" aria-label="Year"><p>Whose flag flew over each land in the chosen year, with the borders of the time, from OpenHistoricalMap. A land stays plain where no flag is drawn for it.</p></div>
 <div id="tip" hidden></div></div>
 <aside><section id="town" aria-live="polite" hidden></section>
 <p id="hint"><span id="say">Tap a place to open its parts.</span><button id="open" aria-expanded="false">List</button></p>
@@ -47,6 +47,8 @@ const T = {districts: "Districts", autonomous: "Autonomous regions", district: "
   until: "{}, until {}",
   india: "Portuguese India",
   past: "Timeline",
+  bc: "{} BC",
+  both: "The British and the Egyptian flag flew here together; the land had none of its own.",
   continents: "Continents",
   lands: "Lands",
   ruled: "Ruled by Portugal until {}; Portugal’s flag flew here.",

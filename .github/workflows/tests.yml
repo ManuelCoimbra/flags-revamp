@@ -26,6 +26,8 @@ jobs:
       - run: python tests/test_emoji.py
       - run: python tests/test_towns.py
       - run: python tests/test_text.py
+      - run: python tests/test_mono.py
+      - run: python tests/test_scripts.py
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -51,6 +53,7 @@ jobs:
       - run: node tests/test_picker.js "$RUNNER_TEMP/picker"
       - run: node tests/test_pictures.js
       - run: node tests/test_towns.js
+      - run: node tests/test_timeline.js "$RUNNER_TEMP/timeline"
       - run: node tests/test_play.js "$RUNNER_TEMP/play"
   speed:
     runs-on: ubuntu-latest

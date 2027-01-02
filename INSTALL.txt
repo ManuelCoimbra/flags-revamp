@@ -22,6 +22,8 @@ Phones mostly keep to their own fonts, so you can't switch the whole phone to th
 
 
 GOOD TO KNOW
+- There is also a font for code, Flags Revamp Mono, and one for 130 more writing systems, Flags Revamp Scripts.
+  Both are on the website, under "Download".
 - Others see these flags and emojis only if they have the font too.
 - Some programs draw emojis with the system's font, whatever font you choose.
 - Older programs show some skin tones in yellow.

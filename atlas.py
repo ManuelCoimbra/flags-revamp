@@ -9,6 +9,7 @@ pictures, and shapely. --no-sheets leaves those out.
 import hashlib
 import json
 import math
+import multiprocessing
 import re
 import subprocess
 import sys
@@ -17,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from shapely import affinity
-from shapely.geometry import Polygon
+from shapely.geometry import Point, Polygon
 from shapely.ops import polylabel, unary_union
 
 import draw_towns
@@ -244,12 +245,16 @@ def flags_of_font():
         cache.parent.mkdir(exist_ok=True)
         for old in cache.parent.glob("fit-*.json"):
             old.unlink()
-        cache.write_text(json.dumps(flag_fit.flags([(r[0], r[3]) for r in ROWS if r[2] in ("Countries", "Regions") and r[3]]) | flag_fit.flags([(sequence(c), c) for c in REGIONS], ROOT / "dist/FlagsRevampRegions.ttf")))
+        regions, alone = ROOT / "dist/FlagsRevampRegions.ttf", [c for c in REGIONS if REGIONS[c].get("map_only")]  # those are in the font of the page alone
+        jobs = [([(r[0], r[3]) for r in ROWS if r[2] in ("Countries", "Regions") and r[3]], flag_fit.FONT)]
+        jobs += [([(sequence(c), c) for c in REGIONS if c not in alone][i::4], regions) for i in range(4)] + [([(sequence(c), c)], ROOT / f"dist/towns/{c[:2]}.woff2") for c in alone]
+        with multiprocessing.Pool(4) as pool:
+            found = {c: box for part in pool.starmap(flag_fit.flags, jobs, 1) for c, box in part.items()}
+        cache.write_text(json.dumps({c: found[c] for rows, _ in jobs[:1] for _, c in rows} | {c: found[c] for c in REGIONS}))
     return json.loads(cache.read_text())
 
 
-HISTORY = ("XH-A", "XH-B", "XH-C", "XH-E", "XH-M", "XH-V", "XH-ESB", "XH-ESR", "XH-FRK", "XH-GBU", "XH-NLO", "XH-HAB", "XH-DEK", "XH-ITK", "XH-RUB", "XH-YUK", "XH-CHH",
-           "XH-MTK", "XH-BYW", "UN", "SU", "YU")  # the other flags of the timeline, see history.py
+HISTORY = (*sorted(p.stem for p in (ROOT / "regions").glob("XH-*.svg")), "UN", "SU", "YU")  # the other flags of the timeline, see history.py
 
 # Places whose flag has another code. French Guiana: the flag that its council adopted in 2010, where the emoji GF is the flag of France.
 # The claims to Antarctica: the flag of their country, or of the province or territory they belong to there; Marie Byrd Land is nobody's
@@ -305,9 +310,10 @@ def main():
     draw |= {f"PT-{c}": d for c, d in parishes.everything().items()}
     files |= local
     pages, tree, drawn, inner = {"PT": [], "": []}, [], set(), {}
-    for country in sorted(files, key=lambda c: (c != "world", c)):
+    middles = {}
+    for country in sorted(files, key=lambda c: (not c.startswith("world"), c)):
         data, base = files[country], country[:2]
-        whole = "" if country == "world" else f"{base}~" if country.endswith("-past") else country  # what the parts are parts of
+        whole = "" if base == "wo" else f"{base}~" if country.endswith("-past") else country  # what the parts are parts of
         ring = lines_of(data)
         shape_of = {}
         rows = []
@@ -325,6 +331,10 @@ def main():
                 shape_of.setdefault(up, []).extend(solid) if up else None
         for code, parent, polygons, *name in data["parts"]:
             mid = middle([unary_union(shape_of[code])] if not polygons else shape_of[code]) if code and shape_of.get(code) else [0, 0, 0]
+            if country == "world":
+                middles[code] = mid
+            elif country == "world-fine" and code in middles and any(s.covers(Point(middles[code][:2])) for s in shape_of.get(code) or []):
+                mid = middles[code]  # so names and flags stay where they are when this file comes
             row = [code, parent, polygons, mid]
             flag = WEARS.get(code, code) if code.startswith("X") else code
             main = boxes[flag][4] if flag in boxes and code != "AQ" and len(boxes[flag]) > 1 else 0
@@ -337,7 +347,7 @@ def main():
                 pile.append(picture(code[3:] if base == "PT" else code, art, (75, -115, 600, 729) if base == "MO" else CROP, 2 if country in local else 1))
                 drawn.add(code)
             rows.append(row + name if country in local else row)
-            if code:
+            if code and country != "world-fine":  # the same lands once more, for a closer look
                 known = towns.get(code)
                 if country in local:
                     inner.setdefault(parent, []).append([code[7:], name[0]])
@@ -349,7 +359,7 @@ def main():
                     name = next(p[3] for p in data["parts"] if p[0] == row[0])
                     capital, = [r for r in rows if r[1] == row[0] and towns[r[0]]["name"] == name]
                     row += [*capital[4:7], capital[0]]
-        write(f"{country}.js", f"ATLAS.got({json.dumps(country)}, " + compact({"per": data["per"], "arcs": data["arcs"], "parts": rows, **({"sheet": "map-arms.webp" if country == "PT" else "map-overseas.webp"} if any(len(r) > 4 for r in rows) and country not in local else {})}) + ");\n")
+        write(f"{country}.js", f"ATLAS.got({json.dumps(country.removesuffix('-fine'))}, " + compact({"per": data["per"], "arcs": data["arcs"], "parts": rows, **({"sheet": "map-arms.webp" if country == "PT" else "map-overseas.webp"} if any(len(r) > 4 for r in rows) and country not in local else {})}) + ");\n")
     assert drawn == set(draw), drawn ^ set(draw)
     tree += [[c, "", 0] for c in LANDS]
     codes = [t[0] for t in tree]
@@ -360,7 +370,7 @@ def main():
     more = {c: [k for k, t in towns.items() if t["kind"] == "territory" and k[:2] == c] for c in {k[:2] for k, t in towns.items() if t["kind"] == "territory"}}
     shown = {c for c in codes if c in boxes}
     print("flags without a place on the map:", *sorted(set(boxes) - shown))
-    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values(), *HISTORY]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()) | set(HISTORY))), "files": sorted(set(files) - {"world"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}, "lands": LANDS}
+    head = {"tree": tree, "flags": {c: boxes[c] for c in dict.fromkeys([*codes, *WEARS.values(), *HISTORY]) if c in boxes}, "apart": sorted(set(REGIONS) & (shown | set(WEARS.values()) | set(HISTORY))), "files": sorted(set(files) - {"world", "world-fine"} - set(local)), "wears": WEARS, "past": PAST, "more": dict(sorted(more.items())), "cell": CELL, "columns": COLUMNS, "views": VIEWS, "within": {k: v.split() for k, v in WITHIN.items()}, "lands": LANDS}
     head["inner"] = {c: len(p) for c, p in inner.items()}
     head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
     assert set(PAST) == set(more)

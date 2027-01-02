@@ -4727,5 +4727,344 @@
   "name": "Belarus (1991)",
   "drawing": "ours",
   "description": "White, red and white"
+ },
+ "XH-DEN": {
+  "name": "German Reich (1935)",
+  "drawing": "ours",
+  "description": "Red with a white disc and a black hooked cross: the flag of Nazi Germany, shown in the timeline for its own years",
+  "map_only": true
+ },
+ "XH-DDR": {
+  "name": "East Germany (1959)",
+  "drawing": "ours",
+  "description": "Black, red and gold with a hammer and compasses in a ring of rye"
+ },
+ "XH-ZAU": {
+  "name": "South Africa (1928)",
+  "drawing": "ours",
+  "description": "Orange, white and blue with three small flags"
+ },
+ "XH-OFS": {
+  "name": "Orange Free State",
+  "drawing": "ours",
+  "description": "White and orange stripes with the flag of the Netherlands"
+ },
+ "XH-ZAR": {
+  "name": "South African Republic (Transvaal)",
+  "drawing": "ours",
+  "description": "Red, white and blue with a green band"
+ },
+ "XH-CNR": {
+  "name": "Republic of China (1912)",
+  "drawing": "ours",
+  "description": "Five stripes: red, yellow, blue, white and black"
+ },
+ "XH-MCK": {
+  "name": "Manchukuo",
+  "drawing": "ours",
+  "description": "Yellow with four stripes in the corner"
+ },
+ "XH-EGK": {
+  "name": "Kingdom of Egypt",
+  "drawing": "ours",
+  "description": "Green with a white crescent and three stars"
+ },
+ "XH-UAR": {
+  "name": "United Arab Republic",
+  "drawing": "ours",
+  "description": "Red, white and black with two green stars; later the flag of Syria until 2024"
+ },
+ "XH-YEN": {
+  "name": "North Yemen",
+  "drawing": "ours",
+  "description": "Red, white and black with a green star"
+ },
+ "XH-YES": {
+  "name": "South Yemen",
+  "drawing": "ours",
+  "description": "Red, white and black with a red star on a blue triangle"
+ },
+ "XH-IQK": {
+  "name": "Kingdom of Iraq",
+  "drawing": "ours",
+  "description": "Black, white and green with two stars on a red trapezium"
+ },
+ "XH-IQT": {
+  "name": "Iraq (1963)",
+  "drawing": "ours",
+  "description": "Red, white and black with three green stars"
+ },
+ "XH-LYG": {
+  "name": "Libya (1977)",
+  "drawing": "ours",
+  "description": "Plain green"
+ },
+ "XH-RWB": {
+  "name": "Libya (1969)",
+  "drawing": "ours",
+  "description": "Red, white and black"
+ },
+ "XH-ETP": {
+  "name": "Ethiopia (1897)",
+  "drawing": "ours",
+  "description": "Green, yellow and red"
+ },
+ "XH-SDO": {
+  "name": "Sudan (1956)",
+  "drawing": "ours",
+  "description": "Blue, yellow and green"
+ },
+ "XH-CGF": {
+  "name": "Congo Free State",
+  "drawing": "ours",
+  "description": "Blue with a gold star"
+ },
+ "XH-CGL": {
+  "name": "Congo-Léopoldville (1960)",
+  "drawing": "ours",
+  "description": "Blue with a large and six small gold stars"
+ },
+ "XH-CMF": {
+  "name": "Cameroon (1961)",
+  "drawing": "ours",
+  "description": "Green, red and yellow with two stars"
+ },
+ "XH-BJP": {
+  "name": "Benin (1975)",
+  "drawing": "ours",
+  "description": "Green with a red star"
+ },
+ "XH-BFU": {
+  "name": "Upper Volta",
+  "drawing": "ours",
+  "description": "Black, white and red"
+ },
+ "XH-MMB": {
+  "name": "Burma (1948)",
+  "drawing": "ours",
+  "description": "Red with a large and five small stars on blue"
+ },
+ "XH-MRO": {
+  "name": "Mauritania (1959)",
+  "drawing": "ours",
+  "description": "Green with a gold crescent and star"
+ },
+ "XH-VEN": {
+  "name": "Venezuela (1930)",
+  "drawing": "ours",
+  "description": "Yellow, blue and red with seven stars"
+ },
+ "XH-VNS": {
+  "name": "South Vietnam",
+  "drawing": "ours",
+  "description": "Yellow with three red stripes"
+ },
+ "XH-RED": {
+  "name": "Sultanate of Zanzibar",
+  "drawing": "ours",
+  "description": "Plain red, as in Muscat and in Morocco until 1915"
+ },
+ "XH-U13": {
+  "name": "United States (13 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 13 stars"
+ },
+ "XH-U15": {
+  "name": "United States (15 stars)",
+  "drawing": "ours",
+  "description": "15 stripes and 15 stars"
+ },
+ "XH-U20": {
+  "name": "United States (20 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 20 stars"
+ },
+ "XH-U24": {
+  "name": "United States (24 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 24 stars"
+ },
+ "XH-U26": {
+  "name": "United States (26 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 26 stars"
+ },
+ "XH-U30": {
+  "name": "United States (30 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 30 stars"
+ },
+ "XH-U31": {
+  "name": "United States (31 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 31 stars"
+ },
+ "XH-U33": {
+  "name": "United States (33 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 33 stars"
+ },
+ "XH-U34": {
+  "name": "United States (34 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 34 stars"
+ },
+ "XH-U36": {
+  "name": "United States (36 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 36 stars"
+ },
+ "XH-U37": {
+  "name": "United States (37 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 37 stars"
+ },
+ "XH-U38": {
+  "name": "United States (38 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 38 stars"
+ },
+ "XH-U44": {
+  "name": "United States (44 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 44 stars"
+ },
+ "XH-U45": {
+  "name": "United States (45 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 45 stars"
+ },
+ "XH-U46": {
+  "name": "United States (46 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 46 stars"
+ },
+ "XH-U48": {
+  "name": "United States (48 stars)",
+  "drawing": "ours",
+  "description": "13 stripes and 48 stars"
+ },
+ "XH-GHN": {
+  "name": "Ghana (1964)",
+  "drawing": "ours",
+  "description": "White, gold and green with a black star"
+ },
+ "XH-CMN": {
+  "name": "Cameroon (1957)",
+  "drawing": "ours",
+  "description": "Green, red and yellow upright"
+ },
+ "XH-CYR": {
+  "name": "Emirate of Cyrenaica",
+  "drawing": "ours",
+  "description": "Black with a white crescent and star"
+ },
+ "XH-TGK": {
+  "name": "Tanganyika",
+  "drawing": "ours",
+  "description": "Green with a black stripe edged in gold"
+ },
+ "XH-EGS": {
+  "name": "Sultanate of Egypt",
+  "drawing": "ours",
+  "description": "Red with three white crescents, each with a star"
+ },
+ "XH-HEJ": {
+  "name": "Kingdom of Hejaz",
+  "drawing": "ours",
+  "description": "Black, green and white with a red triangle"
+ },
+ "XH-SYF": {
+  "name": "Syrian Federation",
+  "drawing": "ours",
+  "description": "Green, white and green"
+ },
+ "XH-CGK": {
+  "name": "Congo-Kinshasa (1966)",
+  "drawing": "ours",
+  "description": "Blue with a red band edged in yellow from corner to corner, and a yellow star"
+ },
+ "XH-PTX": {
+  "name": "Portugal (1143)",
+  "drawing": "ours",
+  "description": "White with a blue cross: the shield of the first king"
+ },
+ "XH-PTV": {
+  "name": "Portugal (1185)",
+  "drawing": "ours",
+  "description": "White with five blue shields, each with white roundels, the two at the sides lying"
+ },
+ "XH-PTW": {
+  "name": "Portugal (1248)",
+  "drawing": "ours",
+  "description": "The five blue shields on white, in a red border with gold castles"
+ },
+ "XH-CAS": {
+  "name": "Kingdom of Castile",
+  "drawing": "ours",
+  "description": "Red with a gold castle"
+ },
+ "XH-FRS": {
+  "name": "Kingdom of France (1211)",
+  "drawing": "ours",
+  "description": "Blue strewn with gold lilies"
+ },
+ "XH-FRL": {
+  "name": "Kingdom of France (1376)",
+  "drawing": "ours",
+  "description": "Blue with three gold lilies"
+ },
+ "XH-KAL": {
+  "name": "Kalmar Union",
+  "drawing": "ours",
+  "description": "Yellow with a red cross"
+ },
+ "XH-TEU": {
+  "name": "State of the Teutonic Order",
+  "drawing": "ours",
+  "description": "White with a black cross"
+ },
+ "XH-JER": {
+  "name": "Kingdom of Jerusalem",
+  "drawing": "ours",
+  "description": "White with a gold cross potent between four small crosses"
+ },
+ "XH-BYZ": {
+  "name": "Eastern Roman Empire",
+  "drawing": "ours",
+  "description": "Red with a gold cross between four gold letters, seen as B or as fire-steels"
+ },
+ "XH-HUA": {
+  "name": "Kingdom of Hungary (1202)",
+  "drawing": "ours",
+  "description": "Eight stripes, red and white: the House of Árpád"
+ },
+ "XH-ABB": {
+  "name": "Abbasid Caliphate",
+  "drawing": "ours",
+  "description": "All black"
+ },
+ "XH-EGI": {
+  "name": "Khedivate of Egypt",
+  "drawing": "ours",
+  "description": "Red with a white crescent and three white stars"
+ },
+ "XH-SDA": {
+  "name": "Anglo-Egyptian Sudan (1899)",
+  "drawing": "ours",
+  "description": "The British and the Egyptian flag side by side: the two flew together, and the land had none of its own",
+  "map_only": true
+ },
+ "XH-SDB": {
+  "name": "Anglo-Egyptian Sudan (1914)",
+  "drawing": "ours",
+  "description": "The British and the Egyptian flag side by side: the two flew together, and the land had none of its own",
+  "map_only": true
+ },
+ "XH-SDC": {
+  "name": "Anglo-Egyptian Sudan (1923)",
+  "drawing": "ours",
+  "description": "The British and the Egyptian flag side by side: the two flew together, and the land had none of its own",
+  "map_only": true
  }
 }

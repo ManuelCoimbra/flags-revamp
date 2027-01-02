@@ -5,7 +5,7 @@
 # Flags Revamp
 
 **Every flag. Typed like a letter.**<br>
-2,693 flags, every emoji in every skin tone, and text in more than 25 scripts, in one free font.
+2,756 flags, every emoji in every skin tone, and text in more than 25 scripts, in one free font.
 
 ### [Open the website](https://manuelcoimbra.github.io/flags-revamp/) · [Download the font](dist/FlagsRevamp.ttf)
 
@@ -40,7 +40,7 @@ Everything is in English, Portuguese, Brazilian Portuguese, Spanish, Catalan and
 | 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
 | ⛪ **Parishes** | The first 953 of Portugal's 3,259 parishes, drawn by us in the same way |
 | 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
-| ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included |
+| ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic, a font for code, and one for 130 more writing systems. Chinese, Japanese and Korean are not included |
 
 <details><summary><b>Which regions?</b></summary>
 
@@ -88,7 +88,7 @@ Browsers fetch only the files that a page uses:
 
 - **Globe or flat**, as you like. Almost every country is divided into its regions of today.
 - **Flags that look right:** upright, with their real proportions, one flag over a land and its islands.
-- **Back to 1640:** a timeline with the borders of the time for Europe, and the lands Portugal ruled.
+- **Back to 3000 BC:** a timeline of the whole world, with the borders of each time. Flags start in the Middle Ages, where they are known.
 - **Facts:** the capital, population and area of each place.
 - **Save flags as pictures:** SVG, PNG, JPEG or WebP, up to 4,096 pixels wide.
 - **Made to run on older phones**, too.
@@ -102,11 +102,9 @@ stays covered until you answer. Your best results are kept on your device and se
 
 These are plans, without dates yet:
 
-- **A font for coding**, which is next: every letter equally wide, with the flags and emojis built in.
 - **The remaining flags:** the regions of Peru first, then more of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
-- **A timeline:** the flag map has a slider from 1640 to today, with the borders of the time for Europe, and the lands Portugal ruled; the rest of the world comes next.
+- **Older flags:** the timeline leaves some lands plain, such as old China, Persia and Siam; their flags come next.
 - **Catalan and Basque lands:** the map now shows each whole; their comarques and towns come next, and then the regions of France.
-- **More scripts:** writing systems that are still missing, in an extra font.
 - **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 
@@ -128,7 +126,9 @@ These are plans, without dates yet:
 | --- | --- |
 | `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
 | `web/` | Websites |
-| `FlagsRevampRegions.ttf` | 812 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
+| `FlagsRevampMono.ttf`, `-Bold` | Code: every letter is equally wide, and flags and emojis take two letters |
+| `FlagsRevampScripts.ttf`, `.woff2` | More than 130 more writing systems, from Adlam to Yi, next to the main font |
+| `FlagsRevampRegions.ttf` | 875 more flags, 82 of them of states of the past: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
 | `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 953 parishes of Portugal, out of 3,259, in a font for each part of the country |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
@@ -146,7 +146,7 @@ The fonts are under the [SIL Open Font License 1.1](OFL.txt). "BabelStone" is a 
 fonts must not use it as their name; that is why this one is called Flags Revamp. It is not made or endorsed by
 Andrew West.
 
-The text is from the Noto fonts in `source/noto/`, Copyright 2022 The Noto Project Authors
+The text is from the Noto fonts in `source/noto/`, `source/noto-mono/` and `source/noto-more/`, Copyright 2022 The Noto Project Authors
 (<https://github.com/notofonts>), under the same licence. Noto is a trademark of Google LLC.
 
 The Levantine flag is a design by u/AhmedMaherI, used with their permission under the same licence.

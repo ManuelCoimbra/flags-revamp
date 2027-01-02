@@ -227,10 +227,21 @@ Angola, 13 in Cabo Verde, 9 in Guinea-Bissau, 3 in India, 2 in Macau, 61 in Moza
 
 ## The timeline of the map
 
-The lands that Portugal ruled, with today's borders, are in `TIMELINE` in `dist/map-view.js`: which flag each wears in each year.
-`history.py` draws the old flags into `regions/XH-*.svg`.
+The states of the world have the borders of their time, in two files: `dist/atlas/history.js` from 1640 on, and
+`history-old.js` from 3000 BC until then, which a page fetches only when such a year is chosen. `python3 history_borders.py FOLDER`
+writes both from [OpenHistoricalMap](https://www.openhistoricalmap.org/), whose data is in the public domain (CC0), keeping what it
+downloads in `FOLDER`; it needs `mapshaper` (`npm install -g mapshaper`). The coasts are those of `source/borders/world-fine.json`,
+the finer map of the world (`python3 borders.py FOLDER world-fine`), which the map also fetches when it is brought closer.
 
-The states of Europe have the borders of their time, in `dist/atlas/history.js`. `python3 history_borders.py FOLDER` writes it
-from [OpenHistoricalMap](https://www.openhistoricalmap.org/), whose data is in the public domain (CC0), keeping what it downloads
-in `FOLDER`; it needs `mapshaper` (`npm install -g mapshaper`). Which flag each state flew, and from which year, is in `FLAGS` in
-that file. A state is plain, with its name, where no flag of its is drawn; `GAPS` fills years that are missing there.
+- Which flag each state flew, and from which year, is in `history_flags.py`. A state is plain, with its name, where no flag of its is
+  drawn. Before about 1100 there were no flags in today's sense.
+- `history.py` draws the old flags into `regions/XH-*.svg`. Those with `map_only` in `regions.json` are in the font of the page alone.
+- `GAPS`, `BACK` and `MORE` in the two files fill years and states that are missing there.
+- Lands of Portugal overseas come from their own files, with their towns, in the years of `ARMS`.
+
+## The fonts for code and for more scripts
+
+`build.py` writes `dist/FlagsRevampMono.ttf` and its bold: `mono_font.py` sets each sign into a cell of one width, and flags and
+emojis into two. `python3 more_fonts.py` writes `dist/FlagsRevampScripts.ttf`, the writing systems that the main font has no room
+for. SignWriting, Duployan shorthand and Chinese, Japanese and Korean signs are in none of them.
+`tests/test_mono.py` and `tests/test_scripts.py` check them.

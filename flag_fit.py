@@ -5,6 +5,7 @@ proportions, as a banner does. The charges are all the others: stars, arms, seal
 proportions, and the largest moves to where the land has most room. Only the outline of a charge is written here; the
 map cuts its picture out of the flag in the font.
 """
+import io
 import math
 from pathlib import Path
 
@@ -47,8 +48,10 @@ def flat(value):
 
 def flags(rows, path=FONT):
     """{code: [box in thousandths of the letters' size, cloth, charges, main]} for (text, code) of flags."""
-    font = TTFont(path)
-    shaper, order, glyphs, em = hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), font.getGlyphOrder(), font.getGlyphSet(), font["head"].unitsPerEm
+    font, plain = TTFont(path), io.BytesIO()
+    font.flavor = None  # HarfBuzz reads no woff2
+    font.save(plain) if str(path).endswith(".woff2") else plain.write(Path(path).read_bytes())
+    shaper, order, glyphs, em = hb.Font(hb.Face(hb.Blob(plain.getvalue()))), font.getGlyphOrder(), font.getGlyphSet(), font["head"].unitsPerEm
     table, palette = font["COLR"].table, font["CPAL"].palettes[0]
     layers = {r.BaseGlyph: table.LayerRecordArray.LayerRecord[r.FirstLayerIndex:r.FirstLayerIndex + r.NumLayers] for r in table.BaseGlyphRecordArray.BaseGlyphRecord}
     out = {}
