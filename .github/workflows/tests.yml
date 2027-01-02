@@ -51,6 +51,17 @@ jobs:
       - run: node tests/test_picker.js "$RUNNER_TEMP/picker"
       - run: node tests/test_pictures.js
       - run: node tests/test_towns.js
+      - run: node tests/test_play.js "$RUNNER_TEMP/play"
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tests/test_speed.js
   map:
     runs-on: ubuntu-latest
     timeout-minutes: 45

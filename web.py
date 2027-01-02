@@ -15,8 +15,10 @@ import shutil
 import tempfile
 from pathlib import Path
 
+import uharfbuzz
 from fontTools import subset
 from fontTools import unicodedata as ud
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 import emoji
@@ -136,6 +138,41 @@ def cut(source, characters, out):
     font.save(out)
 
 
+# What the pages in dist/ show before anything is asked for: the languages in the menu, the lines to try on the front page, and the signs of the games.
+# In a font of their own, they do not fetch whole files of flags and emojis.
+SITE = ("🇺🇸 🇵🇹 🇧🇷 🇪🇸 🏴󠁥󠁳󠁣󠁴󠁿 🏴󠁥󠁳󠁰󠁶󠁿 👋🏽 🇸🇹 🏴󠁵󠁳󠁯󠁨󠁿 🔥 🇰🇮 🇧🇹 🇸🇨 🇲🇰 🇵🇬 🇧🇧 📅 🔎 🏛️ 🗺️ 👥 🏴󠁵󠁳󠁣󠁡󠁿").split()
+
+
+def site(source, out):
+    """A font with only SITE. Other flags of the same letters are not in it, so text that can change must not use it."""
+    font, face = TTFont(source), uharfbuzz.Face(uharfbuzz.Blob.from_file_path(str(source)))
+    names, cmap, rules, whole = font.getGlyphOrder(), font.getBestCmap(), [], set()
+    for text in SITE:
+        buffer = uharfbuzz.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        uharfbuzz.shape(uharfbuzz.Font(face), buffer)
+        glyphs = [names[g.codepoint] for g in buffer.glyph_infos]
+        drawn = [g for g in glyphs if g not in {cmap.get(emoji.VS16)} and font["hmtx"][g][0]]
+        assert len(drawn) == 1, (text, glyphs)
+        whole.add(drawn[0])
+        parts = [cmap[ord(c)] for c in text]
+        if len(parts) > 1:
+            rules.append(f"sub {' '.join(parts)} by {drawn[0]};")
+    for table in ("SVG ", "GSUB", "GPOS", "GDEF"):
+        if table in font:
+            del font[table]
+    options = subset.Options(layout_features=[], hinting=False, notdef_outline=True, glyph_names=True, recalc_bounds=False)
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes={ord(c) for text in SITE for c in text}, glyphs=whole)
+    subsetter.subset(font)
+    addOpenTypeFeaturesFromString(font, "feature ccmp {\n" + "\n".join(rules) + "\n} ccmp;")
+    font["post"].formatType = 3
+    font.recalcTimestamp = False
+    font.flavor = "woff2"
+    font.save(out)
+
+
 def unicode_range(characters):
     parts, todo = [], sorted(characters)
     while todo:
@@ -148,6 +185,7 @@ def unicode_range(characters):
 
 
 def main():
+    site(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/site.woff2")
     font_file = lambda style: ROOT / f"dist/FlagsRevamp{'' if style == 'Regular' else '-' + style}.ttf"
     characters = set(TTFont(font_file("Regular"), lazy=True).getBestCmap())
     pictures = picture_slices()

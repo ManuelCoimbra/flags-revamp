@@ -27,13 +27,6 @@
   "licence": "Public domain",
   "redrawn": true
  },
- "ES": {
-  "name": "Spain",
-  "source": "region-flags 1.1.0",
-  "commons": "File:Flag of Spain.svg",
-  "licence": "Public domain",
-  "redrawn": true
- },
  "GI": {
   "name": "Gibraltar",
   "source": "region-flags 1.1.0",
@@ -45,13 +38,6 @@
   "name": "Croatia",
   "source": "region-flags 1.1.0",
   "commons": "File:Flag of Croatia.svg",
-  "licence": "Public domain",
-  "redrawn": true
- },
- "IM": {
-  "name": "Isle of Man",
-  "source": "region-flags 1.1.0",
-  "commons": "File:Flag of the Isle of Man.svg",
   "licence": "Public domain",
   "redrawn": true
  },
@@ -80,13 +66,6 @@
   "name": "Sri Lanka",
   "source": "region-flags 1.1.0",
   "commons": "File:Flag of Sri Lanka.svg",
-  "licence": "Public domain",
-  "redrawn": true
- },
- "MD": {
-  "name": "Moldova",
-  "source": "region-flags 1.1.0",
-  "commons": "File:Flag of Moldova.svg",
   "licence": "Public domain",
   "redrawn": true
  },
@@ -131,13 +110,6 @@
   "licence": "Public domain",
   "redrawn": true
  },
- "SM": {
-  "name": "San Marino",
-  "source": "region-flags 1.1.0",
-  "commons": "File:Flag of San Marino.svg",
-  "licence": "Public domain",
-  "redrawn": true
- },
  "SX": {
   "name": "Sint Maarten",
   "source": "region-flags 1.1.0",
@@ -163,13 +135,6 @@
   "name": "Northern Ireland",
   "source": "region-flags 1.1.0",
   "commons": "File:Flag of Northern Ireland.svg",
-  "licence": "Public domain",
-  "redrawn": true
- },
- "GB-WLS": {
-  "name": "Wales",
-  "source": "region-flags 1.1.0",
-  "commons": "File:Flag of Wales.svg",
   "licence": "Public domain",
   "redrawn": true
  },

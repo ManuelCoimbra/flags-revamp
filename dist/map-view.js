@@ -74,7 +74,6 @@ globalThis.ATLAS = {got(name, data) {
     const p = places.get(code), around = places.get(up || name.replace("-past", "~"));
     if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null}; if (name === "world" && p.also) p.also.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") around.land.push(part) }
   }
-  if (data.sheet) armsOn(data.sheet);
   files.set(name, file);
 }, history(data) {
   const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
@@ -246,6 +245,7 @@ const across = b => Math.hypot(b[2] - b[0], b[3] - b[1]) * at.k;
 // Everything at once: a place opens as soon as its parts have room
 function unfold(p, out) {
   if (inner(p) && (open.code === "PT" || open.view)) return void out.shown.push(p);  // parishes only from a district on
+  if (open.view && p.up === "PT") return void out.shown.push(p);  // beside the regions of other countries, Portugal shows its districts; its municipalities are on its own map
   const box = ready(p) && whole(p).box, rooms = p.kids.map(q => (q.part?.mid[2] || 0) * at.k).sort((a, b) => a - b);
   if (box && visible(box) && (!open.view || rooms[rooms.length >> 1] > .300)) { if (p.part?.polygons.length || !p.part) out.under.push(p); p.kids.forEach(q => unfold(q, out)); out.over.push(p) } else out.shown.push(p);
 }
@@ -287,15 +287,18 @@ function picture(code, high) {
   const [x0, y0, x1, y1] = TREE.flags[code][0], size = step / (y1 - y0) * 1000, c = document.createElement("canvas"), x = c.getContext("2d");
   c.height = step; c.width = Math.round((x1 - x0) * size / 1000);
   x.fillStyle = code === "NP" ? "#dc143c" : "#fff"; x.fillRect(0, 0, c.width, c.height);
+  const ready = apart.has(code) ? loaded.has(worn(code).slice(0, 2)) : sequence(code).startsWith("\u{1f3f4}") ? regionsReady || void wantRegions() : fontsReady;
+  if (!ready && !apart.has(code)) return c;  // white until its font is here
   x.font = `${size}px ${apart.has(code) ? font(code) : '"Flags Revamp"'}`; x.fillStyle = "#000"; x.fillText(sequence(code), -x0 * size / 1000, y1 * size / 1000);
-  if (apart.has(code) ? loaded.has(worn(code).slice(0, 2)) : fontsReady) {
+  if (ready) {
     pictures.set(key, c); held += c.width * c.height;
     for (const [k, old] of pictures) { if (held <= ROOM || old === c) break; held -= old.width * old.height; pictures.delete(k); old.width = 0 }
   }
   return c;
 }
-let fontsReady = false;
-const wantFonts = async () => { await Promise.all([document.fonts.load('20px "Flags Revamp"', "\u{1f1f5}\u{1f1f9}"), document.fonts.load('20px "Flags Revamp"', tag("esct"))]).catch(() => {}); fontsReady = true; pictures.clear(); held = 0; redraw() };
+let fontsReady = false, regionsReady = false, regionsAsked = null;
+const wantRegions = () => regionsAsked ||= document.fonts.load('20px "Flags Revamp"', tag("esct")).catch(() => {}).then(() => { regionsReady = true; redraw() });  // 1.3 MB, so only when the first is drawn
+const wantFonts = async () => { await document.fonts.load('20px "Flags Revamp"', "\u{1f1f5}\u{1f1f9}").catch(() => {}); fontsReady = true; pictures.clear(); held = 0; redraw() };
 
 // A flag is not stretched to its land: its cloth is woven anew in other proportions, and what is on it keeps its own (see flag_fit.py)
 const ONE = {"AU-VIC": 1, "US-GA": 0, "US-NC": 0};  // from this charge on they stay together: the crown over the stars, a ring of stars
@@ -797,6 +800,7 @@ function tick() {
   asked = false;
   if (!sight || !width) return;
   if (globe()) return turnBall();
+  ball.drew = null;
   const moving = performance.now() - stirred < 140, last = job?.sheet || sheet, f = last ? at.k / last.at.k : 1;
   const far = !last || f > 1.900 || f < .600 || Math.abs(at.x - (width / 2 - (width / 2 - last.at.x) * f)) > last.spare[0] || Math.abs(at.y - (height / 2 - (height / 2 - last.at.y) * f)) > last.spare[1];
   const changed = last && (last.at.k !== at.k || last.at.x !== at.x || last.at.y !== at.y);
@@ -1065,7 +1069,7 @@ function paintBall(ms) {
   const until = performance.now() + ms;
   let end = false;
   onSkin(k => { ctx.setTransform(k, 0, 0, k, at.x, at.y); ctx.lineJoin = "round"; ctx.imageSmoothingQuality = "high"; while (!end && performance.now() < until) end = ball.job.next().done });
-  if (end || performance.now() - ball.shown > (ball.whole ? 1e9 : 400)) {
+  if (end || performance.now() - ball.shown > (ball.whole ? 1e9 : 700)) {
     const {gl} = ball; gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ball.skin.canvas); gl.generateMipmap(gl.TEXTURE_2D); ball.shown = performance.now();
   }
@@ -1117,6 +1121,10 @@ function turnBall() {
   if (c.width !== canvas.width || c.height !== canvas.height) { c.width = canvas.width; c.height = canvas.height }
   if (!fingers.size && Math.hypot(...ball.spin) > .020) { ball.lon += ball.spin[0]; ball.lat = Math.max(-85, Math.min(85, ball.lat + ball.spin[1])); ball.spin = ball.spin.map(v => v * .940); stirred = now } else if (!fingers.size) ball.spin = [0, 0];
   const more = paintBall(now - stirred < 140 ? 5 : 22), [cx, cy, r] = ballFrame(), sea = SEA[dim ? "night" : "day"];
+  // While the flags are painted out of sight the picture stays as it is: a weak graphics chip takes longer over the globe than the flags do
+  const same = [ball.lon, ball.lat, ball.size, c.width, c.height, dim, over?.code, chosen?.code, ball.shown, ball.near, open.code].join();
+  if (more && same === ball.drew) return show();
+  ball.drew = same;
   gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform3f(ball.at.at, cx * ratio, c.height - cy * ratio, r * ratio); gl.uniform2f(ball.at.turn, ball.lon * RAD, ball.lat * RAD); gl.uniform3f(ball.at.sea, ...sea[0]); gl.uniform3f(ball.at.sky, ...(dim ? [.35, .5, .6] : [1, 1, 1]));
   gl.uniform4f(ball.at.box, ...(ball.near ? ball.near.map(v => v * RAD) : [0, 0, 0, 0]));
@@ -1467,7 +1475,7 @@ new MutationObserver(redraw).observe(document.documentElement, {attributeFilter:
 new ResizeObserver(resize).observe($("map"));
 const there = () => { const h = decodeURIComponent(location.hash.slice(1)); return h.toLowerCase() === "europe" ? views[150] : find(h) || find(h.toUpperCase()) || places.get(`PT-${h}`) || null };
 const start = async () => { if (/^#(PT-)?\d{4}\w\w$/i.test(location.hash)) await load("parishes").catch(() => {}); const p = there(); if (p && !p.view) { await enter(count(p) ? p : p.up ? places.get(p.up) : views[WORLD], count(p) ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
-globalThis.MAPS = {places, views, choose, roll: rollTo, spot: p => { if (globe()) return facing(onWorld(p).mid); const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, check: (code, steps = 26) => { const p = places.get(code), out = []; for (const g of whole(p).groups) if (g.laid?.placed) for (const [n, x, y, w, h] of g.laid.placed) { let on = 0; for (let i = 0; i < steps; i++) for (let j = 0; j < steps; j++) on += g.laid.inside(x + (i / (steps - 1) - .500) * w, y + (j / (steps - 1) - .500) * h); out.push([n, Math.round(100 * on / steps ** 2), Math.round(1000 * w * h / ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]))) / 1000]) } return out }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked && !job && !ball.job, globe: globe() && [ball.lon, ball.lat, ball.size]}), hit};  // for the tests
+globalThis.MAPS = {places, views, choose, roll: rollTo, spot: p => { if (globe()) return facing(onWorld(p).mid); const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, check: (code, steps = 26) => { const p = places.get(code), out = []; for (const g of whole(p).groups) if (g.laid?.placed) for (const [n, x, y, w, h] of g.laid.placed) { let on = 0; for (let i = 0; i < steps; i++) for (let j = 0; j < steps; j++) on += g.laid.inside(x + (i / (steps - 1) - .500) * w, y + (j / (steps - 1) - .500) * h); out.push([n, Math.round(100 * on / steps ** 2), Math.round(1000 * w * h / ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]))) / 1000]) } return out }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked && !job && !(globe() && ball.job), globe: globe() && [ball.lon, ball.lat, ball.size]}), hit};  // for the tests
 addEventListener("hashchange", start);
 start(); wantFonts();
 }

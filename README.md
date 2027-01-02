@@ -1,52 +1,57 @@
 <div align="center">
 
-<img src="dist/brand/flags-revamp-stacked.svg" width="420" alt="">
+<img src="dist/brand/flags-revamp-stacked.svg" width="380" alt="">
 
 # Flags Revamp
 
-**The whole world in a font.**<br>
-2,693 flags · every emoji in every skin tone · text in more than 25 scripts
+**Every flag. Typed like a letter.**<br>
+2,693 flags, every emoji in every skin tone, and text in more than 25 scripts, in one free font.
 
-### 🌐 [Open the website](https://manuelcoimbra.github.io/flags-revamp/)
+### [Open the website](https://manuelcoimbra.github.io/flags-revamp/) · [Download the font](dist/FlagsRevamp.ttf)
 
-<a href="https://manuelcoimbra.github.io/flags-revamp/dist/map.html"><img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag"></a>
-
-[Website](https://manuelcoimbra.github.io/flags-revamp/) · [Find and copy](https://manuelcoimbra.github.io/flags-revamp/dist/picker.html) · [Flag map](https://manuelcoimbra.github.io/flags-revamp/dist/map.html) · [Test your device](https://manuelcoimbra.github.io/flags-revamp/dist/test.html)
-
-[Install](#install) · [On a website](#use-it-on-a-website) · [The flag map](#the-flag-map) · [What is in it](#what-is-in-it) · [How it is made](BUILDING.md)
+<a href="https://manuelcoimbra.github.io/flags-revamp/"><img src="images/website.webp" width="860" alt="The website: a yellow front page where you can type flags, next to the flag map and a flag game on two phones"></a>
 
 </div>
 
-Most fonts stop at the country flags, and Windows shows none at all. This one goes on: to Ohio, Geneva and Hokkaido, and in Portugal
-down to every town hall and, step by step, to the parishes.
+Most fonts stop at the country flags, and Windows shows none at all. This one goes on: to Ohio, Geneva and Hokkaido, and in
+Portugal down to every town hall and, step by step, to the parishes.
 
-![Flags, emojis and text set in Flags Revamp](images/preview.png)
-
-## What is in it
+## On the website
 
 | | |
 | --- | --- |
-| 🌍 **Countries** | Every country and territory, and flags such as the rainbow and pirate flags |
-| 🗺️ **Regions** | All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, the 21 counties of Sweden, all provinces of Argentina, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia and Lithuania, nearly all of Thailand, Ecuador and Panama, many regions of Myanmar, Mongolia, Malta, Latvia, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay and Uruguay, and more in Ethiopia, the United Kingdom (32 historic counties), France, Pakistan and elsewhere |
+| [**Flag map**](https://manuelcoimbra.github.io/flags-revamp/dist/map.html) | A globe on which every country wears its flag. Tap one to open its regions, then its towns |
+| [**Games**](https://manuelcoimbra.github.io/flags-revamp/dist/play.html) | Name the flag, find it, know a country by its shape, its capital or its place on the map. Ten new questions every day, the same for everyone |
+| [**Find and copy**](https://manuelcoimbra.github.io/flags-revamp/dist/picker.html) | Search every flag and emoji, copy it, or save a flag as a picture |
+| [**Test your device**](https://manuelcoimbra.github.io/flags-revamp/dist/test.html) | Checks how the font looks on your phone or computer |
+
+Everything is in English, Portuguese, Brazilian Portuguese, Spanish, Catalan and Basque. To use it without the internet, download the folder `dist/`.
+
+<div align="center"><a href="https://manuelcoimbra.github.io/flags-revamp/dist/map.html"><img src="images/globe.webp" width="420" alt="A turning globe on which every country wears its flag"></a></div>
+
+## What is in the font
+
+![Flags, emojis and text set in Flags Revamp](images/preview.png)
+
+| | |
+| --- | --- |
+| 🌍 **Countries** | 263 countries and territories, some of them former ones, and flags such as the rainbow and pirate flags |
+| 🗺️ **Regions** | 1,009 states, provinces and regions of 88 countries |
 | 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
-| ⛪ **Parishes** | The first 953 of Portugal's 3,259 parishes, drawn by us in the same way. The districts of Setúbal, Lisbon, Porto, Braga, Aveiro, Leiria and Santarém are done, as far as their arms are known |
+| ⛪ **Parishes** | The first 953 of Portugal's 3,259 parishes, drawn by us in the same way |
 | 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
 | ✍️ **Text** | Noto Sans in Regular, Bold, Italic and Bold Italic. Chinese, Japanese and Korean are not included |
 
+<details><summary><b>Which regions?</b></summary>
+
+All states of the US, Brazil, Germany, Austria and Australia, all of Canada, Switzerland, Spain, Italy and the Netherlands, the 47 prefectures of Japan, the 21 counties of Sweden, all provinces of Argentina, all of Ukraine, Colombia, South Korea, Bolivia, Belarus, Russia, Malaysia and Lithuania, nearly all of Thailand, Ecuador and Panama, many regions of Myanmar, Mongolia, Malta, Latvia, Albania, Finland, Norway, Denmark, Chile, Mexico, Venezuela, Paraguay and Uruguay, and more in Ethiopia, the United Kingdom (32 historic counties), France, Pakistan and elsewhere.
+
+Of the parishes, the districts of Setúbal, Lisbon, Porto, Braga, Aveiro, Leiria and Santarém are done, as far as their arms are known.
+
+</details>
+
 It began as [BabelStone Flags](https://www.babelstone.co.uk/Fonts/Flags.html) 4.13 by Andrew West, with the 226 flags that were
-missing there and 27 of its flags drawn anew in full detail.
-
-## The flag map
-
-Open `dist/map.html` and turn the world with a finger. Every country wears its flag, and a tap opens its states, then its towns, and in Portugal its parishes.
-
-![Europe, the United States, Brazil, Australia, Japan and the district of Lisbon, each place filled with its flag](images/maps.webp)
-
-- **Globe or flat**, as you like. Almost every country is divided into its regions of today.
-- **Flags that look right:** upright, with their real proportions, one flag over a land and its islands.
-- **Save flags as pictures:** SVG, PNG, JPEG or WebP, up to 4,096 pixels wide.
-- **Then and now stay apart:** the colonial past has a map of its own.
-- **In six languages**, and made to run on older phones too.
+missing there and 28 of its flags drawn anew in full detail.
 
 ## Install
 
@@ -77,40 +82,31 @@ Browsers fetch only the files that a page uses:
 | or country flags | 840 KB |
 | or emojis joined from several characters, such as 👩‍🚀 | 2.4 MB |
 
-## Pages
+## The flag map
 
-Download the folder `dist/` to open these in a browser. All are also in Portuguese, Brazilian Portuguese, Spanish, Catalan and Basque.
+![The whole world, each region filled with its flag](images/maps.webp)
 
-| Page | What it does |
-| --- | --- |
-| `index.html` | The website, where you can type with the font |
-| `map.html` | The flag map |
-| `picker.html` | Find a flag or an emoji, copy it, or save a flag as a picture |
-| `test.html` | Checks how the font looks on your device |
+- **Globe or flat**, as you like. Almost every country is divided into its regions of today.
+- **Flags that look right:** upright, with their real proportions, one flag over a land and its islands.
+- **Back to 1640:** a timeline with the borders of the time for Europe, and the lands Portugal ruled.
+- **Facts:** the capital, population and area of each place.
+- **Save flags as pictures:** SVG, PNG, JPEG or WebP, up to 4,096 pixels wide.
+- **Made to run on older phones**, too.
 
-## Files in `dist/`
+## The games
 
-| File | For |
-| --- | --- |
-| `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
-| `web/` | Websites |
-| `FlagsRevampRegions.ttf` | 812 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
-| `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 953 parishes of Portugal, out of 3,259, in a font for each part of the country |
-| `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
-| `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
-| `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
-| `*.woff2`, `*.woff` | Websites that want one file for each style |
-| `OFL.txt`, `LICENSES.txt` | The licences of the fonts and of the picker's names |
+Seven games and a daily challenge, for the whole world or one continent. Where a flag has its own name written on it, the name
+stays covered until you answer. Your best results are kept on your device and sent nowhere.
 
 ## What comes next
 
 These are plans, without dates yet:
 
-- **A font for coding:** every letter equally wide, with the flags and emojis built in.
-- **More scripts:** writing systems that are still missing, in an extra font.
-- **The remaining flags:** more regions of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
+- **A font for coding**, which is next: every letter equally wide, with the flags and emojis built in.
+- **The remaining flags:** the regions of Peru first, then more of the world, more historic counties of the United Kingdom, and more of Portugal's parishes.
+- **A timeline:** the flag map has a slider from 1640 to today, with the borders of the time for Europe, and the lands Portugal ruled; the rest of the world comes next.
 - **Catalan and Basque lands:** the map now shows each whole; their comarques and towns come next, and then the regions of France.
-- **A timeline:** The flag map now has a slider from 1640 to today, with the borders of the time for Europe, and the lands Portugal ruled; the rest of the world comes next.
+- **More scripts:** writing systems that are still missing, in an extra font.
 - **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 
@@ -126,7 +122,23 @@ These are plans, without dates yet:
 - Some territories share a flag: HM shows Australia's, EA Spain's, and DG that of the British Indian Ocean Territory. NC shows
   the Kanak flag; New Caledonia also flies the flag of France.
 
-[BUILDING.md](BUILDING.md) explains how the fonts are made, how to add a flag, and what the limits are.
+<details><summary><b>Files in <code>dist/</code></b></summary>
+
+| File | For |
+| --- | --- |
+| `FlagsRevamp.ttf`, `-Bold`, `-Italic`, `-BoldItalic` | Computers |
+| `web/` | Websites |
+| `FlagsRevampRegions.ttf` | 812 more regions: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
+| `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 953 parishes of Portugal, out of 3,259, in a font for each part of the country |
+| `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
+| `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
+| `FlagsRevampPUA.*` | Flags as single Private Use Area characters, listed in `PUA_Mappings.txt`, for software without ligatures |
+| `*.woff2`, `*.woff` | Websites that want one file for each style |
+| `OFL.txt`, `LICENSES.txt` | The licences of the fonts and of the picker's names |
+
+</details>
+
+[BUILDING.md](BUILDING.md) explains how the fonts and the website are made, how to add a flag, and what the limits are.
 
 ## Licence
 

@@ -39,14 +39,24 @@ emoji's shapes in other colours. COLR version 0 has room for 65,535 layers. It h
 some other people; `colr.py` puts the others in COLR version 1, with the yellow emoji in version 0.
 
 To add a flag, put `CODE.svg` in `flags/` and an entry in `flags.json`. With `"redrawn": true` it replaces a flag of the
-original font. `GB-WLS.svg` was widened to 5:3, and the tree of `NF.svg` was repaired by hand: the Commons file has a green block among the branches.
+original font. The tree of `NF.svg` was repaired by hand: the Commons file has a green block among the branches.
 `draw_flags.py` draws eight flags after their official descriptions, with parts of public-domain ones; change them there.
 
-`index.html`, `picker.html` and `test.html` in `dist/` are written by hand. `picker.py` writes the names of the flags and emojis,
+`index.html`, `map.html`, `play.html`, `picker.html` and `test.html` in `dist/` are written by hand, and share the colours, the bar and the buttons of
+`site.css`. `translate.py` writes the menu and the list of languages into each of them. `picker.py` writes the names of the flags and emojis,
 from [emojibase](https://emojibase.dev) (MIT) and [Unicode CLDR](https://cldr.unicode.org) (Unicode License), and `test_page.py`
 the pictures of how the samples should look. `translate.py` makes the pages in Portuguese (of
 Portugal and of Brazil), Spanish, Catalan and Basque from the English ones and `translations/`, and stops at any text that has changed.
-`node tests/test_pages.js DIR` opens the website, the picker and the test page in every language.
+`node tests/test_pages.js DIR` opens the website, the picker, the test page and the games in every language.
+
+`play.py` writes `dist/play.js`, what the games of `play.html` ask about: countries, capitals, populations and regions, from `dist/atlas/facts.js` and the
+names of the map. Run it after those change. Its `COVER` says where a flag has its own name written on it, so that the games can hide it;
+a new flag with a name needs a line there. `node tests/test_play.js DIR` plays every game and pictures the covered flags.
+
+`node tests/test_speed.js` opens every page as an older phone on 4G does, turns the globe, opens Portugal and plays, and stops when a page
+fetches more or takes longer than its budget at the top of the file. Run it with nothing else going on. Two things keep the pages light:
+`site.woff2`, a small font that `web.py` cuts for the language menu, the front page and the signs of the games (the flags it holds are in `SITE`),
+and `content-visibility`, which leaves the fonts of what is far below until the page is scrolled there.
 
 `python build.py --pictures FILE` writes a font with the flags and emojis but no text (14 MB), for programs that add it to
 their own fonts. Its outlines have fewer points (`slim.py`), which shows only above some 200 pixels. It is made from
@@ -68,8 +78,8 @@ their own fonts. Its outlines have fewer points (`slim.py`), which shows only ab
   [u/AhmedMaherI](https://www.reddit.com/r/vexillology/comments/7ovg5o/a_united_levant_flag/) designed it and allowed its use here under
   the Open Font License (26 December 2026); the drawing here is a redrawing
 
-The original sequences are unchanged, and so are its flags, but for the 27 marked `redrawn` in `flags.json`. Those had lost their
-outlines or small parts (Moldova, Serbia, Spain, Wales, California and others), had rough shapes (Malaysia, Brazil, Malta) or
+The original sequences are unchanged, and so are its flags, but for the 28 marked `redrawn` in `flags.json`. Those had lost their
+outlines or small parts (Serbia, California and others), had rough shapes (Malaysia, Brazil, Malta) or
 wrong colours (the rays of Arizona were blue). Argentina, Arizona and Northern Ireland also got the proportions of their sources. Its ASCII letters gave way to Noto Sans, and its hearts, circles, squares,
 rainbow, kangaroo and skull to Google's when they are used by themselves.
 

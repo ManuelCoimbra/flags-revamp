@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<!-- Written by translate.py --><head><meta charset="utf-8">
+<title>Jogos de bandeiras e geografia</title>
+<link rel="icon" type="image/svg+xml" href="brand/flags-revamp-favicon.svg">
+<meta name="claude:search" content="Flag guessing game and geography quiz. Name the flag, find the flag, guess the country from its shape or its capital, tap it on the map, compare populations, and place the flags of states and regions. Ten questions a game, with a daily challenge. Yellow header with game cards below.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="site.css">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Flags Revamp",system-ui,sans-serif;overflow-x:clip;--good:#1d7a39;--land:#d9d0b4;--sea:#dbe7ee;--tape:#8a8678;min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:100%;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{--land:#5a5240;--sea:#1c2a33}}:root[data-theme=dark] body{--land:#5a5240;--sea:#1c2a33}
+button{font:inherit;cursor:pointer}i{font-style:normal;white-space:nowrap}i.wait{visibility:hidden}
+i s{position:absolute;box-sizing:border-box;background:var(--tape);border-radius:.03em;transition:opacity .4s}.told i s{opacity:0}@media(prefers-reduced-motion:reduce){i s{transition:none}}
+header{background:var(--sun);color:#17150f;padding-block:clamp(28px,5vw,60px)}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px}h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0}p{margin:0}
+header p{font-size:19px;max-width:46ch}
+.where{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;align-items:center}
+.where button{min-height:44px;padding:0 16px;font-size:15px;border:0;border-radius:99px;background:#fff4c9;color:#17150f}.where [aria-pressed=true]{background:#17150f;color:#fff}
+.where label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;margin-left:8px}input{width:20px;height:20px;accent-color:#17150f;color-scheme:light}
+main{padding-block:clamp(20px,3vw,36px) 72px}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.game{text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.game i{font-family:"Flags Revamp Site","Flags Revamp";font-size:44px;line-height:1.15;height:54px;display:block;margin-bottom:4px}.game b{font-size:20px;line-height:1.25}.game span{font-size:15px;color:var(--soft)}.game small{margin-top:auto;padding-top:10px;font-size:14px;color:var(--soft)}
+.game svg{height:50px;width:auto;align-self:start;margin-bottom:8px;fill:var(--ink)}
+.game[data-g=daily]{background:#17150f;border-color:#17150f;color:#fff}.game[data-g=daily] :is(span,small){color:#d6ceb8}
+#play{max-width:760px;margin-inline:auto}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+#dots{flex:1;display:flex;gap:4px}#dots span{flex:1;height:10px;border-radius:99px;background:var(--line)}#dots .yes{background:var(--good)}#dots .no{background:var(--red)}#dots .now{box-shadow:0 0 0 2px var(--ink)}
+#score{font-weight:700;font-variant-numeric:tabular-nums}#leave{width:44px;height:44px;border:0;border-radius:99px;background:var(--line);color:inherit;font-size:22px;line-height:1}
+#ask{text-align:center;margin-bottom:18px}#ask h2:focus{outline:none}
+#ask .about{font-size:24px;font-weight:700;margin-top:8px}#ask .about i{font-size:34px;line-height:1;vertical-align:-.12em;margin-right:8px;font-weight:400}
+#ask .big{display:block;width:fit-content;margin-inline:auto;position:relative;font-size:min(210px,40vw);line-height:1.1;margin-top:6px}.big,.about i,#answers i,#missed i{filter:drop-shadow(0 0 1px #0009)}
+#ask .shape{display:block;width:100%;height:min(300px,38vh);margin-top:14px;fill:var(--ink)}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#answers button{min-height:64px;padding:10px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:inherit;font-weight:700;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+#answers i{display:block;width:fit-content;margin-inline:auto;position:relative;font-size:min(104px,17vw);line-height:1.1;font-weight:400}#answers small{display:block;font-weight:400;font-size:15px}
+#answers .yes,#answers .yes small{background:var(--good);border-color:var(--good);color:#fff}#answers .no,#answers .no small{background:var(--red);border-color:var(--red);color:#fff}#answers [aria-disabled]{cursor:default}#answers [aria-disabled]:not(.yes,.no){opacity:.6}
+#map{display:block;width:100%;height:auto;max-height:62vh;background:var(--sea);border-radius:16px;touch-action:manipulation}
+#map path{fill:var(--land);stroke:var(--sea);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;outline:none}#map path:focus-visible{fill:var(--sun)}#map:not(.open) path{cursor:default}#map .yes{fill:var(--good)!important}#map .no{fill:var(--red)!important}
+#after{display:flex;align-items:center;gap:14px;min-height:60px;margin-top:14px}#after p{flex:1;font-weight:700}#after p small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+#next{background:var(--ink);color:var(--paper)}
+#end{max-width:760px;margin-inline:auto;text-align:center}#end .sum{font-size:clamp(64px,14vw,110px);font-weight:700;letter-spacing:-.04em;line-height:1.1}#end .squares{font-size:26px;letter-spacing:2px;line-height:1.5}
+#end .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 30px}.pill.line{background:transparent;color:inherit;border-color:currentColor}
+#missed{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#missed li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:15px;line-height:1.3}#missed i{display:block;font-size:58px;line-height:1.15}#missed small{display:block;color:var(--soft);font-size:14px}
+footer{background:#17150f;color:#bdb49c;font-size:14px;padding-block:28px}footer p{max-width:80ch}
+@media(hover:hover){.where button:hover:not([aria-pressed=true]){background:#fff}.game:hover{border-color:var(--ink)}.game[data-g=daily]:hover{border-color:var(--sun)}#answers button:hover:not([aria-disabled]){border-color:var(--ink)}#map.open path:hover{fill:var(--sun)}}
+@media(max-width:480px){.where label{margin-left:0}#ask .about{font-size:21px}#answers button{min-height:60px;font-size:16px}.playing footer{display:none}}
+</style></head><body>
+<div class="site"><div class="in"><!-- menu --><a class="logo" href="pt.html#top" aria-label="Flags Revamp"><img src="brand/flags-revamp-badge.svg" width="826" height="332" alt=""></a><nav><a href="pt.html#flags">Bandeiras</a><a href="map-pt.html">Mapa</a><a href="play-pt.html" aria-current=page>Jogar</a><a href="picker-pt.html">Procurar e copiar</a><a href="pt.html#next">Planos</a><a href="test-pt.html">Testar o dispositivo</a></nav><!-- /menu --><!-- languages --><details class="languages"><summary><span aria-hidden="true">🇵🇹</span><span>Português</span></summary><div><a href="play.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="play-pt.html" hreflang="pt" lang="pt" aria-current=page><span aria-hidden="true">🇵🇹</span> Português</a><a href="play-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="play-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="play-ca.html" hreflang="ca" lang="ca"><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="play-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><a class="pill" href="pt.html#get">Transferir</a><!-- /languages --></div></div>
+<header id="start"><div class="in"><h1>Conhece bem o mundo?</h1><p>Dez perguntas por jogo. Escolha uma parte do mundo e depois um jogo.</p>
+<div class="where" id="where" role="group" aria-label="Parte do mundo"></div></div></header>
+<main class="in"><div id="games"></div>
+<section id="play" hidden><div class="top"><div id="dots" role="img"></div><span id="score"></span><button id="leave" aria-label="Terminar o jogo">×</button></div>
+<div id="ask"></div><div id="answers"></div><div id="after"><p id="told" role="status"></p><button id="next" class="pill" hidden>Seguinte</button></div></section>
+<section id="end" hidden></section></main>
+<footer><div class="in"><p>Fronteiras: Natural Earth e outros, como no mapa das bandeiras. Capitais e população: Wikidata. Os lugares disputados aparecem como no mapa, e os jogos não tomam partido.</p></div></footer>
+<script src="atlas/names-pt.js"></script>
+<script src="play.js"></script>
+<script>
+const T = {
+  daily: ["As dez de hoje", "Uma mistura de todos os jogos, igual para toda a gente. Há uma nova todos os dias."],
+  flag: ["Que bandeira é?", "Veja a bandeira, escolha o país.", "De quem é esta bandeira?"],
+  find: ["Encontrar a bandeira", "Veja o nome, escolha a bandeira.", "Encontre a bandeira"],
+  shape: ["Formas", "Reconheça um país pelo contorno.", "Que país tem esta forma?"],
+  capital: ["Capitais", "Todos os países têm uma. Quase todos.", "Qual é a capital?"],
+  map: ["No mapa", "Toque no país, no lugar onde fica.", "Toque no mapa"],
+  people: ["Mais gente", "Dois países: qual tem mais habitantes?", "Onde vive mais gente?"],
+  region: ["Estados e regiões", "De que país é o estado, província ou região?", "De que país é esta bandeira?"],
+  territories: "Com territórios",
+  best: "Melhor: {} de {}",
+  done: "Hoje: {} de {}",
+  right: "Certo!",
+  wrong: "Não, é: {}.",
+  that: "Tocou em: {}.",
+  again: "Jogar outra vez",
+  others: "Outros jogos",
+  share: "Copiar o meu resultado",
+  copied: "Copiado",
+  missed: "As que deve recordar",
+  praise: ["Todos começamos por algum lado.", "Nada mau.", "Muito bem!", "Perfeito!"],
+  few: "Há poucos lugares aqui para este jogo. Escolha uma parte maior do mundo.",
+  offline: "Não foi possível carregar as fronteiras. Verifique a ligação."};
+</script>
+<script src="play-view.js"></script>
+<script>
+addEventListener("click", e => { const d = document.querySelector(".languages"); if (!d.contains(e.target)) d.open = false });
+addEventListener("keydown", e => { const d = document.querySelector(".languages"); if (e.key === "Escape" && d.open) { d.open = false; d.firstChild.focus() } });
+</script>
+</body></html>

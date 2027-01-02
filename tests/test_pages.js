@@ -1,4 +1,4 @@
-// node tests/test_pages.js DIR [LANGUAGE...]: opens the website, the test page and the picker in each language, or in some, and pictures them in DIR.
+// node tests/test_pages.js DIR [LANGUAGE...]: opens the website, the test page, the picker and the games in each language, or in some, and pictures them in DIR.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const assert = require('assert'), dist = path.join(__dirname, '../dist'), out = process.argv[2];
 // What the picker finds first in each language, and the names of two countries among its regions
@@ -15,7 +15,7 @@ const texts = lang => lang === 'en' ? null : JSON.parse(fs.readFileSync(path.joi
 const address = (page, lang) => lang === 'en' ? `${page}.html` : page === 'index' ? `${lang.toLowerCase()}.html` : `${page}-${lang.toLowerCase()}.html`;
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
   const server = http.createServer((q, r) => {
     const f = path.join(dist, path.normalize(decodeURI(q.url.split('?')[0])));
     if (!fs.existsSync(f)) return r.writeHead(404).end();
@@ -29,7 +29,7 @@ const address = (page, lang) => lang === 'en' ? `${page}.html` : page === 'index
   const bare = await chromium.launch({ env: { ...process.env, FONTCONFIG_FILE: `${fonts}/none.conf` } });
   const browser = await chromium.launch({ env: { ...process.env, FONTCONFIG_FILE: `${fonts}/fonts.conf` } }), base = `http://localhost:${server.address().port}/`;
   await Promise.all([[390, 'light', 'phone'], [1280, 'dark', 'wide']].map(async ([width, colorScheme, name]) => {
-    const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme }), errors = [];
+    const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme, permissions: ['clipboard-read', 'clipboard-write'] }), errors = [];
     page.on('pageerror', e => errors.push(e.message)); page.on('response', r => r.status() > 399 && !r.url().endsWith('.ico') && errors.push(r.url()));
     for (const lang of LANGUAGES) {
     const local = texts(lang), dark = local ? JSON.parse(Object.values(local.site).find(t => t.startsWith('[')))[5] : 'Dark', end = lang === 'en' ? '' : `-${lang}`;
@@ -45,6 +45,20 @@ const address = (page, lang) => lang === 'en' ? `${page}.html` : page === 'index
     await page.keyboard.press('Escape'); assert(!await list.first().isVisible());
     for (const link of await page.locator('a').evaluateAll(l => l.map(a => a.getAttribute('href'))))
       if (!link.startsWith('#') && link !== 'https://github.com/ManuelCoimbra/flags-revamp') assert(fs.existsSync(path.join(dist, link)), link);
+    // Flags: a few at first, then all; the search finds them in this language; a tap copies, and offers a picture
+    assert.equal(await page.locator('.tile').count(), 24); await page.click('#more'); assert.equal(await page.locator('.tile').count(), 263); await page.click('#more');
+    await page.click('#tabs [data-t=regions]'); assert.equal(await page.locator('.tile').count(), 24);
+    await page.waitForFunction(() => !document.querySelector('.tile .wait') || (document.querySelector('#grid').scrollIntoView(), false));
+    await page.fill('#search', 'sao paulo'); assert.equal(await page.locator('.tile').first().getAttribute('title'), 'São Paulo');
+    await page.fill('#search', 'qqqq'); assert(await page.locator('#none').isVisible());
+    await page.fill('#search', local ? 'alem' : 'germany'); await page.click('.tile');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '\u{1f1e9}\u{1f1ea}');
+    await page.waitForSelector('#said .picture button'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await page.screenshot({ path: `${out}/copied-${name}${end}.png` });
+    await page.keyboard.press('Escape'); assert(!await page.locator('#said').isVisible()); await page.click('#tabs [data-t=countries]');
+    // No two links of the menu touch
+    const menu = await page.locator('.site nav a').evaluateAll(l => l.map(a => a.getBoundingClientRect()).map(r => [r.left, r.right, r.top]));
+    assert(menu.every((m, i) => !i || m[2] > menu[i - 1][2] || m[0] >= menu[i - 1][1] + 8), 'menu');
     await page.click('#styles button >> nth=3');
     assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('type')).fontStyle), 'italic');
     await page.click('#styles button'); await page.click(`#tones [title=${dark}]`);
@@ -53,7 +67,7 @@ const address = (page, lang) => lang === 'en' ? `${page}.html` : page === 'index
     for (let y = 0; y < await page.evaluate(() => document.body.scrollHeight); y += 700) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(120); }
     await page.evaluate(() => document.fonts.ready); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    await page.addStyleTag({ content: '.wall span{content-visibility:visible!important}' }); await page.waitForTimeout(1500);
+    await page.addStyleTag({ content: '.tile{content-visibility:visible!important}' }); await page.waitForTimeout(1500);
     await page.screenshot({ path: `${out}/site-${name}${end}.png`, fullPage: true });
     await page.goto(base + address('test', lang)); await page.waitForSelector('html[data-done]', { timeout: 60000 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
@@ -73,6 +87,10 @@ const address = (page, lang) => lang === 'en' ? `${page}.html` : page === 'index
     assert(homes.every(h => found.includes(h)) && (lang === 'en' || !found.includes('Brazil')), found.join());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await page.screenshot({ path: `${out}/picker-${name}${end}.png` });
+    await page.goto(base + address('play', lang)); assert.equal(await page.locator('.game').count(), 8);
+    await page.click('[data-g=flag]'); await page.waitForSelector('#answers button'); assert.equal(await page.locator('#answers button').count(), 4);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await page.screenshot({ path: `${out}/play-${name}${end}.png` });
     }
     // Without the font, it says so
     if (name === 'phone' && LANGUAGES.includes('en')) {
