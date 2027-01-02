@@ -35,7 +35,7 @@ In the former colonies of Portugal, a town fills the municipality, or the like, 
 | `KP.json` | geoBoundaries PRK ADM1 (2018), World Food Programme, OCHA ROAP; Rason is Natural Earth's | CC BY 3.0 IGO |
 | `LY.json` | geoBoundaries LBY ADM1, after Natural Earth | Public domain |
 | `places.json` | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
-| `XL.json`, `XB.json` | The Catalan and Basque lands: geoBoundaries ESP ADM3 (Instituto Geográfico Nacional) and ITA ADM3 (ISTAT), and the communes of geo.api.gouv.fr, joined by `lands.py`; which comarca a municipality is in: [Wikidata](https://www.wikidata.org/) | CC BY 4.0; CC BY 3.0; Licence Ouverte 2.0; CC0 |
+| `XL.json`, `XB.json` | The Catalan and Basque lands: geoBoundaries ESP ADM3 (Instituto Geográfico Nacional) and ITA ADM3 (ISTAT), and the communes of geo.api.gouv.fr, joined by `lands.py`, and the municipalities in them (`XL-*.js`, `XB-*.js`); which comarca a municipality is in: [Wikidata](https://www.wikidata.org/) | CC BY 4.0; CC BY 3.0; Licence Ouverte 2.0; CC0 |
 
 `codes.json` says which code each of geoBoundaries' names has, and `names.json` has names that Unicode does not have yet. All of these are cut
 at Natural Earth's coast, so that they fit the map of the world.

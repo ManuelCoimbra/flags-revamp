@@ -235,6 +235,20 @@ def parish_files():
     return files
 
 
+def land_files():
+    """{part of the Catalan or Basque lands: its municipalities}, each a file that the map fetches when one of its comarques opens, or the part itself."""
+    files = {}
+    for land in LANDS:
+        data = json.loads((ROOT / f"source/lands/towns-{land}.json").read_text("utf-8"))
+        for code, up, polygons, name, part in data["parts"]:
+            file = files.setdefault(part, {"per": data["per"], "arcs": [], "parts": [], "number": {}})
+            mine = lambda i: file["number"].setdefault(i, len(file["number"]))
+            file["parts"].append([code, up, [[[mine(i) if i >= 0 else ~mine(~i) for i in ring] for ring in p] for p in polygons], name])
+        for part in {row[4] for row in data["parts"]}:
+            files[part]["arcs"] = [data["arcs"][i] for i in files[part].pop("number")]
+    return files
+
+
 # ---------------------------------------------------------------- names
 
 def flags_of_font():
@@ -305,7 +319,7 @@ def main():
     files = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "source/borders").glob("*.json")) if p.stem not in ("places", "codes", "names")} | {"PT": portuguese()}
     for c in PAST:  # today's provinces are not those of colonial times: the towns are parts of the colony itself
         files[f"{c}-past"]["parts"] = [[code if code in towns else "", "", polygons, *(name if code in towns else [])] for code, _, polygons, *name in files[f"{c}-past"]["parts"] if polygons]
-    local = parish_files()
+    local = parish_files() | (nearby := land_files())
     towns |= json.loads((ROOT / "parishes.json").read_text())
     draw |= {f"PT-{c}": d for c, d in parishes.everything().items()}
     files |= local
@@ -350,7 +364,7 @@ def main():
             if code and country != "world-fine":  # the same lands once more, for a closer look
                 known = towns.get(code)
                 if country in local:
-                    inner.setdefault(parent, []).append([code[7:], name[0]])
+                    inner.setdefault(parent, []).append([code if country in nearby else code[7:], name[0]])
                     continue
                 tree.append([code, parent or whole, known["name"] if known else name[0] if name else 0, *([known["today"]] if known and known.get("today", known["name"]) != known["name"] else [])])
         if country == "PT":  # districts have no flags: they wear the one of their capital, which has the same name
@@ -375,7 +389,7 @@ def main():
     head["views"] = {**VIEWS, "past": [-30, -32, 132, 32]}
     assert set(PAST) == set(more)
     write("tree.js", "// Written by atlas.py. Every place on the map: code, what it is part of, name, name today. Then the box of each flag in the font.\nconst TREE = " + compact(head) + ";\n")
-    write("parishes.js", "// Written by atlas.py. The names of the parishes of Portugal, from CAOP 2025 (Direção-Geral do Território, CC BY 4.0): by municipality.\nATLAS.parishes(" + compact(inner) + ");\n")
+    write("parishes.js", "// Written by atlas.py. The names of the parishes of Portugal, from CAOP 2025 (Direção-Geral do Território, CC BY 4.0): by municipality.\nATLAS.parishes(" + compact({c: p for c, p in inner.items() if c[:2] == "PT"}) + ");\n// The municipalities of the Catalan and Basque lands, from their own registers: see borders.txt.\nATLAS.parishes(" + compact({c: p for c, p in inner.items() if c[:2] != "PT"}) + ");\n")
     for lang in ("en", "pt", "pt-BR", *picker.TRANSLATED):
         names = names_in(lang, codes)
         lost = [c for c, _, name, *_ in tree if not name and c not in names]

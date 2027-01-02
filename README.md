@@ -104,7 +104,7 @@ These are plans, without dates yet:
 
 - **The remaining flags:** the regions of every country, starting with Africa, more historic counties of the United Kingdom, and more of Portugal's parishes.
 - **Older flags:** the timeline leaves some lands plain, such as old China, Persia and Siam; their flags come next.
-- **Catalan and Basque lands:** the map now shows each whole, with its comarques; their towns come next, and then the regions of France.
+- **Catalan and Basque lands:** the map now shows each whole, with its comarques and all 2,534 towns; next come the regions of France, and the flags of the towns where free pictures exist.
 - **Facts about each place:** the map now shows capital, population and area; history and what makes it special come next.
 - **Perfect border drawings:** finer and more exact borders and coastlines on the flag map.
 

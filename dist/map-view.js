@@ -27,9 +27,10 @@ for (const [code, year] of Object.entries(TREE.past)) {
 const COLONIAL = {};
 TREE.within[PAST] = Object.keys(TREE.past).map(c => `${c}~`);
 for (const p of places.values()) if (p.up) places.get(p.up).kids.push(p);
-// The parishes of Portugal, 3,259 of them, come later: their names for a search, their borders by district when a municipality opens
-const inner = p => p.view || !p.code ? 0 : TREE.inner[p.code] || 0, localOf = p => p.code.slice(0, 5), count = p => p.kids.length || inner(p);
-const addParish = (code, name) => { if (!places.has(code)) { const p = {code, up: code.slice(0, 7), name, today: "", kids: [], land: [], plain: plain(name)}; places.set(code, p); places.get(p.up).kids.push(p) } };
+// The parishes of Portugal, 3,259 of them, come later: their names for a search, their borders by district when a municipality opens.
+// So do the municipalities of the Catalan and Basque lands, "XL.08019", when their comarca opens
+const inner = p => p.view || !p.code ? 0 : TREE.inner[p.code] || 0, localOf = p => !TREE.lands[p.code.slice(0, 2)] ? p.code.slice(0, 5) : p.code[2] === "-" ? p.code : p.up, count = p => p.kids.length || inner(p);
+const addParish = (code, name, up = code.slice(0, 7)) => { if (!places.has(code)) { const p = {code, up, name, today: "", kids: [], land: [], plain: plain(name)}; places.set(code, p); places.get(p.up).kids.push(p) } };
 const order = [WORLD, "150", "002", "142", "019", "009", PAST];
 const views = Object.fromEntries(order.map(code => [code, {code, up: "", view: true, name: NAMES[code] || T.past, kids: (TREE.within[code] || [...places.keys()].filter(c => !places.get(c).up && !TREE.lands[c] && !places.get(c).now && !places.get(c).twin)).map(c => places.get(c))}]));
 const find = code => places.get(code) || views[code];
@@ -50,7 +51,7 @@ const armsOn = name => { if (!sheets[name]) { const image = sheets[name] = new I
 globalThis.ATLAS = {got(name, data) {
   const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
   const file = {name, lines, land: [], sheet: data.sheet};
-  if (/^PT-/.test(name)) for (const row of data.parts) addParish(row[0], row.pop());
+  if (/^(PT|XL|XB)-/.test(name)) for (const row of data.parts) addParish(row[0], row.pop(), row[1]);
   for (const [code, up, polygons, mid, cloth, cell, source, capital] of data.parts) {
     const part = {file, polygons, mid, fit: cell === undefined ? cloth : null, cloth: cell === undefined ? null : cloth, cell, source, capital};
     const p = places.get(code), around = places.get(up || name.replace("-past", "~"));
@@ -67,7 +68,7 @@ globalThis.ATLAS = {got(name, data) {
   }
   Object.assign(COLONIAL, data.arms);
   files.set(data.name, file);
-}, facts(all) { facts = all; files.set("facts", {}) }, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(up + end, name); files.set("parishes", {}) }};
+}, facts(all) { facts = all; files.set("facts", {}) }, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(end[2] === "." ? end : up + end, name, up); files.set("parishes", {}) }};
 const load = name => {
   if (files.has(name)) return Promise.resolve();
   if (!waiting.has(name)) waiting.set(name, new Promise((done, failed) => {
@@ -227,7 +228,7 @@ const visible = b => b && b[2] * at.k + at.x > -spare[0] && b[0] * at.k + at.x <
 const across = b => Math.hypot(b[2] - b[0], b[3] - b[1]) * at.k;
 // Everything at once: a place opens as soon as its parts have room
 function unfold(p, out) {
-  if (inner(p) && (open.code === "PT" || open.view)) return void out.shown.push(p);  // parishes only from a district on
+  if (inner(p) && (open.code === "PT" || TREE.lands[open.code] || open.view)) return void out.shown.push(p);  // parishes only from a district on
   if (open.view && p.up === "PT") return void out.shown.push(p);  // beside the regions of other countries, Portugal shows its districts; its municipalities are on its own map
   const box = ready(p) && whole(p).box, rooms = p.kids.map(q => (q.part?.mid[2] || 0) * at.k).sort((a, b) => a - b);
   if (box && visible(box) && (!open.view || rooms[rooms.length >> 1] > .300)) { if (p.part?.polygons.length || !p.part) out.under.push(p); p.kids.forEach(q => unfold(q, out)); out.over.push(p) } else out.shown.push(p);
@@ -1243,7 +1244,7 @@ async function unveil() {  // the files of what shows its parts and is large eno
   if (!all) return;
   const room = p => { const s = whole(p); return s.box && visible(s.box) ? across(s.box) : 0 };
   const need = (open.view ? open.kids.filter(p => parted(p) || patchy(p)).map(p => [p, room(p)]).filter(([, a]) => a > 9).sort((a, b) => b[1] - a[1]).map(([p]) => p) : [country(open)]).filter(hasFile).map(fileOf).filter(c => !files.has(c) && !waiting.has(c));
-  if (/^PT[-.]/.test(open.code)) for (const c of new Set(open.kids.filter(inner).map(localOf))) if (!files.has(c) && !waiting.has(c)) need.push(c);
+  if (/^(PT|XL|XB)[-.]/.test(open.code)) for (const c of new Set(open.kids.filter(inner).map(localOf))) if (!files.has(c) && !waiting.has(c)) need.push(c);
   const some = need.length;
   await Promise.all(Array.from({length: Math.max(0, 4 - fetching)}, async () => { fetching++; for (let c; all && (c = need.shift());) { await load(c).catch(() => {}); if (!globe()) redraw() } if (!--fetching && globe() && some) redraw() }));  // the globe is painted once, at the end
 }
@@ -1468,7 +1469,7 @@ dark.onchange = redraw; narrow.onchange = list;
 new MutationObserver(redraw).observe(document.documentElement, {attributeFilter: ["data-theme"]});
 new ResizeObserver(resize).observe($("map"));
 const there = () => { const h = decodeURIComponent(location.hash.slice(1)); return h.toLowerCase() === "europe" ? views[150] : find(h) || find(h.toUpperCase()) || places.get(`PT-${h}`) || null };
-const start = async () => { if (/^#(PT-)?\d{4}\w\w$/i.test(location.hash)) await load("parishes").catch(() => {}); const p = there(); if (p && !p.view) { await enter(count(p) ? p : p.up ? places.get(p.up) : views[WORLD], count(p) ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
+const start = async () => { if (/^#((PT-)?\d{4}\w\w|X[LB]\.\d{5})$/i.test(location.hash)) await load("parishes").catch(() => {}); const p = there(); if (p && !p.view) { await enter(count(p) ? p : p.up ? places.get(p.up) : views[WORLD], count(p) ? null : () => { at = {k: home.k, x: home.x, y: home.y} }); await choose(p) } else await enter(p || views[WORLD]) };
 globalThis.MAPS = {places, views, choose, roll: rollTo, spot: p => { if (globe()) return facing(onWorld(p).mid); const m = whole(p).mid; return [m[0] * at.k + at.x, m[1] * at.k + at.y] }, check: (code, steps = 26) => { const p = places.get(code), out = []; for (const g of whole(p).groups) if (g.laid?.placed) for (const [n, x, y, w, h] of g.laid.placed) { let on = 0; for (let i = 0; i < steps; i++) for (let j = 0; j < steps; j++) on += g.laid.inside(x + (i / (steps - 1) - .500) * w, y + (j / (steps - 1) - .500) * h); out.push([n, Math.round(100 * on / steps ** 2), Math.round(1000 * w * h / ((g.box[2] - g.box[0]) * (g.box[3] - g.box[1]))) / 1000]) } return out }, state: () => ({open: open.code, chosen: chosen?.code, all, shown: drawn.map(([p]) => p.code), at, still: !asked && !job && !(globe() && ball.job), globe: globe() && [ball.lon, ball.lat, ball.size]}), hit};  // for the tests
 addEventListener("hashchange", start);
 start(); wantFonts();
