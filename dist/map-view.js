@@ -19,31 +19,13 @@ for (const [code, up, name, today = ""] of TREE.tree) {
 const PAST = "past";
 for (const [code, year] of Object.entries(TREE.past)) {
   const now = places.get(code), name = T.until.replace("{}", code === "IN" ? T.india : now.name).replace("{}", year), old = {code: `${code}~`, up: "", name, today: "", kids: [], land: [], plain: plain(name), now, year, scattered: code === "IN"};
-  places.set(old.code, old); now.old = old; TREE.flags[old.code] = TREE.flags.PT;  // the flag that flew there
+  places.set(old.code, old); now.old = old; TREE.flags[old.code] = TREE.flags.PT; TREE.wears[old.code] = "PT";  // the flag that flew there
 }
-// The timeline: whose flag flew where in each year since 1640. The lands that Portugal ruled have today's borders; the states of Europe
-// have theirs of the time, from atlas/history.js (see history_borders.py). A state is plain where no flag of its is known or drawn
-const ROYAL = y => y < 1816 ? "XH-A" : y < 1826 ? "XH-B" : y < 1830 ? "XH-A" : y < 1911 ? "XH-C" : "PT";
-const until = (end, then) => y => y <= end ? ROYAL(y) : then(y);
-const TIMELINE = {
-  "BR~": until(1821, y => y < 1889 ? "XH-E" : "BR"),
-  "AO~": until(1974, () => "AO"),
-  "CV~": until(1974, y => y < 1992 ? "XH-V" : "CV"),
-  "GW~": until(1973, () => "GW"),
-  "MZ~": until(1974, y => y < 1983 ? "XH-M" : "MZ"),
-  "ST~": until(1974, () => "ST"),
-  "TL~": until(1975, y => y < 1999 ? "ID" : y < 2002 ? "UN" : "TL"),
-  "IN~": until(1961, () => "IN"),
-  "MO~": until(1999, () => "MO"),
-};
-// Every other land of the timeline has a second place too: it has no towns of colonial times to show
-for (const key of Object.keys(TIMELINE)) {
-  const now = places.get(key.slice(0, -1));
-  if (!now || now.old) continue;
-  const old = {code: key, up: "", name: now.name, today: "", twin: true, kids: [], land: [], plain: now.plain};
-  places.set(key, old); now.also = old; TREE.flags[key] = TREE.flags.PT;
-}
-TREE.within[PAST] = [...new Set([...Object.keys(TREE.past).map(c => `${c}~`), ...Object.keys(TIMELINE)])].filter(key => places.has(key));
+// The timeline: whose flag flew where in each year since 3000 BC. The states have their borders of the time, from atlas/history.js and, before
+// 1640, history-old.js (see history_borders.py). A state is plain where no flag of its is known or drawn. The lands of Portugal overseas are shown with their towns in
+// the years when those had arms, from about 1935 on: before, their lands are states like the others
+const COLONIAL = {};
+TREE.within[PAST] = Object.keys(TREE.past).map(c => `${c}~`);
 for (const p of places.values()) if (p.up) places.get(p.up).kids.push(p);
 // The parishes of Portugal, 3,259 of them, come later: their names for a search, their borders by district when a municipality opens
 const inner = p => p.view || !p.code ? 0 : TREE.inner[p.code] || 0, localOf = p => p.code.slice(0, 5), count = p => p.kids.length || inner(p);
@@ -72,18 +54,19 @@ globalThis.ATLAS = {got(name, data) {
   for (const [code, up, polygons, mid, cloth, cell, source, capital] of data.parts) {
     const part = {file, polygons, mid, fit: cell === undefined ? cloth : null, cloth: cell === undefined ? null : cloth, cell, source, capital};
     const p = places.get(code), around = places.get(up || name.replace("-past", "~"));
-    if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null}; if (name === "world" && p.also) p.also.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") around.land.push(part) }
+    if (code) { p[name === "world" ? "world" : "part"] = part; if (name === "world" && p.old) p.old.world = {...part, fit: null} } else { file.land.push(part); if (name !== "world") around.land.push(part) }
   }
   files.set(name, file);
 }, history(data) {
   const lines = data.arcs.map(a => { let x = 0, y = 0; const out = []; for (let i = 0; i < a.length; i += 2) out.push([(x += a[i]) / data.per, (y += a[i + 1]) / data.per]); return out });
-  const file = {name: "history", lines, land: []}, language = Math.max(0, ["en", "pt", "pt-BR", "es", "ca", "eu"].indexOf(lang));
-  data.states.forEach(([first, last, names, spans, like, polygons, mid], i) => {
-    const code = `H${i}~`, name = names[language];
+  const file = {name: data.name, lines, land: []}, language = Math.max(0, ["en", "pt", "pt-BR", "es", "ca", "eu"].indexOf(lang));
+  for (const [first, last, names, spans, like, polygons, mid] of data.states) {
+    const code = `H${states.length}~`, name = names[language] ?? names[0];
     states.push({code, up: "", name, today: "", twin: true, state: {first, last, spans}, like: like || code, kids: [], land: [], plain: plain(`${name} ${names[0]}`), world: {file, polygons, mid, fit: null}});
     places.set(code, states.at(-1)); TREE.within[PAST].push(code);
-  });
-  files.set("history", file);
+  }
+  Object.assign(COLONIAL, data.arms);
+  files.set(data.name, file);
 }, facts(all) { facts = all; files.set("facts", {}) }, parishes(all) { for (const [up, list] of Object.entries(all)) for (const [end, name] of list) addParish(up + end, name); files.set("parishes", {}) }};
 const load = name => {
   if (files.has(name)) return Promise.resolve();
@@ -133,7 +116,7 @@ const edgeOf = ([w, s, e, n], project) => boxOf(Array.from({length: 13}, (_, i) 
 
 function look(p) {
   const land = p.view ? null : fileOf(p), set = INSETS[land];
-  if (p.code === WORLD) return {key: WORLD, project: equalEarth, insets: []};
+  if (p.code === WORLD || p.code === PAST) return {key: p.code, project: equalEarth, insets: []};
   if (p.code === ICE || p.up === ICE) return {key: ICE, project: POLE, insets: []};
   if (p.view) { const [w, s, e, n] = TREE.views[p.code]; return {key: p.code, project: lambert((w + e) / 2, (s + n) / 2), insets: []} }
   if (TREE.lands[land]) { const [w, s, e, n] = TREE.lands[land]; return {key: land, project: lambert((w + e) / 2, (s + n) / 2), insets: []} }
@@ -262,7 +245,7 @@ function scene() {
   const out = {under: [], shown: [], over: [], muted: []};
   if (open.view) {
     const inside = new Set(open.kids);
-    out.muted = open.code === WORLD ? [] : views[WORLD].kids.filter(p => !inside.has(p) && !inside.has(p.also) && !(p.old && inside.has(p.old) && !p.old.scattered));
+    out.muted = open.code === WORLD ? [] : views[WORLD].kids.filter(p => !inside.has(p) && !(p.old && inside.has(p.old) && !p.old.scattered));
     for (const p of open.kids) all && parted(p) ? unfold(p, out) : all && patchy(p) ? patch(p, out) : out.shown.push(p);
   } else {
     out.muted = views[WORLD].kids.filter(p => p !== country(open) && p !== country(open).now);
@@ -413,7 +396,7 @@ function seat(g, [x0, y0, x1, y1], [x, y], w, h, near = 1) {
 }
 // In the view of a part of the world, a country that goes on far beyond it wears its flag on the part that can be seen: Russia in Europe
 function cutOf(g) {
-  if (!open.view || open.code === WORLD || !home) return null;
+  if (!open.view || open.code === WORLD || open.code === PAST || !home) return null;
   if (g.cut?.home !== home) {
     const f = [-home.x / home.k, (top() - home.y) / home.k, (width - home.x) / home.k, (height - home.y) / home.k], b = g.box, wide = f[2] - f[0], high = f[3] - f[1];
     const out = Math.max((f[0] - b[0]) / wide, (f[1] - b[1]) / high, (b[2] - f[2]) / wide, (b[3] - f[3]) / high);
@@ -434,7 +417,7 @@ const BENT = new Set(["RU", "AQ"]);
 // On the globe alone: the flag runs with the parallels, as the long northern border of the United States does
 const BALL = new Set(["US"]);
 // A round emblem that is made small enough to lie whole within the land: Kyrgyzstan's sun
-const WHOLE = new Set(["KG"]);
+const WHOLE = new Set(["KG", "XH-A", "XH-B", "XH-C", "XH-E"]);
 // A flag kept in its own shape in the middle of the land, its diagonal going on to the borders: DR Congo
 const THROUGH = new Set(["CD", "NA", "GB", "GB-SCT", "NL-FR", "TT"]);  // the flag in its true shape in the middle of the land, and its fields on to the coast
 // How wide the flag is beside the land, and how much taller than true
@@ -697,7 +680,7 @@ function wear(p, s) {
     if (rigid && g.moves) rigid = [rigid[0], rigid[1], rigid[2] + g.moves[0][0], rigid[3] + g.moves[0][1]];
     // The fifty stars are spread over as much of the blue as is on land, from the stripes and the lowest stripe of the
     // canton outwards: the largest block that the coast and the border leave
-    const stars = code === "US" && land === largest && (g.canton ||= (() => {
+    const stars = /^US$|^XH-U\d/.test(code) && land === largest && (g.canton ||= (() => {
       const right = fx(.400 * W), bottom = fy(.538 * H), left = fx(0), top = fy(0);
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       const dry = (l, t) => { let n = 0; for (let i = 0; i <= 14; i++) for (let j = 0; j <= 10; j++) n += g.inside(l + (right - l) * (.060 + .880 * i / 14), t + (bottom - t) * (.070 + .860 * j / 10)); return n / 165 };
@@ -775,6 +758,11 @@ function tint(p) {  // neighbours get different colours
 let marks = [], drawn = [], sheet = null, job = null, stale = false, asked = false, stirred = 0;
 const night = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : dark.matches, INK = "#1d1a12";
 const show = () => { if (!asked) { asked = true; requestAnimationFrame(tick) } };
+// The world's borders once more, finer: fetched when the map is brought closer, and for the timeline
+const closer = () => {
+  if (waiting.has("world-fine") || !files.has("world")) return;
+  load("world-fine").then(() => { if (sight) sight.made = new Map(); if (ball.sight) ball.sight.made = new Map(); stale = true; sharpen(); show() }, () => {});
+};
 const redraw = () => { stale = true; ball.stale = true; show() };
 const blank = () => { const c = document.createElement("canvas"); return {canvas: c, ctx: c.getContext("2d", {willReadFrequently: true})} };  // painted at once, not saved up for later: so its time can be shared out
 const spares = [blank(), blank()];
@@ -920,12 +908,15 @@ function unified(lands) {
 }
 function* paint({under, borders, around, lands, small, arms, few, least, r}) {
   const dim = night(), {x, y, k} = at, sea = dim ? "#1c2a33" : "#dbe7ee", land = dim ? "#39424a" : "#f4f0e4", coast = dim ? "#5f7683" : "#93aab6", line = (path, w, c = INK) => { ctx.strokeStyle = c; ctx.lineWidth = w / k; ctx.stroke(path) };
-  if (sight.key === WORLD) {  // the edge of the world
+  if (sight.key === WORLD || sight.key === PAST) {  // the edge of the world
     const rim = sight.rim ||= (() => { const p = new Path2D(), q = []; for (let a = -90; a <= 90; a += 2) q.push(equalEarth([180, a])); for (let a = 90; a >= -90; a -= 2) q.push(equalEarth([-180, a])); q.forEach((c, i) => i ? p.lineTo(...c) : p.moveTo(...c)); p.closePath(); return p })();
     ctx.fillStyle = dim ? "#22343f" : "#cddfe9"; ctx.fill(rim);
   }
   // what is around, then what lies below the open parts
-  for (const [, s] of around) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); yield }
+  if (open.code === PAST) {  // the coasts alone: the borders inside are those of today
+    for (const [, s] of around) { line(s.outline, 1.800, coast); yield }
+    for (const [, s] of around) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, 1, land); yield }
+  } else for (const [, s] of around) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast); yield }
   for (const p of under) for (const part of p.up || (sight.project.flat && p.code === ICE) ? [] : [...p.world ? [p.world] : [], ...(files.get(fileOf(p))?.land || [])]) { if (sight.insets.length && part === p.world) continue; const s = shapeOf(part); if (s.box) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .5, coast) } yield }
   for (const i of sight.insets) { ctx.fillStyle = sea; ctx.strokeStyle = coast; ctx.lineWidth = 1 / k; ctx.beginPath(); ctx.roundRect(i.frame[0], i.frame[1], i.frame[2] - i.frame[0], i.frame[3] - i.frame[1], 5); ctx.fill(); ctx.stroke() }
   if (sight.insets.length) for (const [p, s] of around) if (fileOf(p) === sight.key) { ctx.fillStyle = land; ctx.fill(s.path); line(s.outline, .7, coast) }
@@ -1017,6 +1008,7 @@ const sharpen = () => { ball.near = ball.fine = ball.seen = null };
 function paintFine(ms) {
   const [, , r] = ballFrame();
   if (r * ratio < ball.wide / (372 * RAD) * 1.300) { sharpen(); return false }
+  closer();
   const key = `${ball.lon.toFixed(2)} ${ball.lat.toFixed(2)} ${ball.size.toFixed(3)} ${width} ${height}`;
   if (ball.seen === key) return false;
   // What is being painted is finished even if the globe has moved on, unless the view has left it
@@ -1168,7 +1160,7 @@ function fly(to) {
   flight = requestAnimationFrame(step);
 }
 const mainBox = p => {  // what fills the map when a place is open
-  if (p.code === WORLD) return edgeOf([-180, -58, 180, 84], equalEarth);
+  if (p.code === WORLD || p.code === PAST) return edgeOf([-180, -58, 180, 84], equalEarth);
   if (p.view) return edgeOf(TREE.views[p.code], sight.project);
   const s = whole(p);
   if (p.scattered || TREE.lands[p.code]) return s.box;  // Alghero is far from the rest
@@ -1191,16 +1183,14 @@ function resize() {
 
 const since = spans => y => spans.reduce((flag, [from, then]) => y >= from ? then : flag, null);
 let year = 1960;
-const gone = p => open.code === PAST && p.now && year > TREE.past[p.now.code];  // its towns are of an earlier time than the one shown
+// The years that the slider stops at: far apart where little is known, each one from 1500 on. There was no year 0
+const YEARS = [[-3000, -1000, 50], [-1000, 1000, 10], [1000, 1500, 5], [1500, new Date().getFullYear() + 1, 1]].flatMap(([from, to, step]) => Array.from({length: (to - from) / step}, (_, i) => from + i * step || 1));
+const dated = y => y < 0 ? T.bc.replace("{}", -y) : `${y}`;
 function era(to) {
-  year = to; $("year").textContent = year; $("when").value = year;
-  for (const [code, of] of Object.entries(TIMELINE)) {
-    const p = places.get(code), flag = of(year);
-    delete TREE.wears[code]; delete TREE.flags[code]; apart.delete(code);
-    if (flag) { TREE.wears[code] = flag; TREE.flags[code] = TREE.flags[flag]; if (apart.has(flag)) apart.add(code) }
-    if (p.now) p.name = year > TREE.past[p.now.code] ? p.now.name : T.until.replace("{}", code === "IN~" ? T.india : p.now.name).replace("{}", TREE.past[p.now.code]);
-    designs.delete(code); tones.delete(code);
-  }
+  year = to; $("year").textContent = dated(year);
+  const stop = YEARS.findIndex(y => y >= year); $("when").value = stop < 0 ? YEARS.length - 1 : stop; $("when").setAttribute("aria-valuetext", dated(year));
+  if (year < 1640 && !files.has("history-old")) { if (!waiting.has("history-old")) load("history-old").then(() => era(year), () => { $("say").textContent = T.offline }); return }
+  const ruled = Object.entries(COLONIAL).filter(([, spans]) => spans.some(([a, b]) => year >= a && year <= b)).map(([c]) => places.get(`${c}~`));
   // Of the states, those of this year, the largest first, so that one inside another is on top of it
   for (const p of states) {
     const there = year >= p.state.first && year <= p.state.last, flag = there && since(p.state.spans)(year);
@@ -1208,23 +1198,25 @@ function era(to) {
     if (flag) { TREE.wears[p.code] = flag; TREE.flags[p.code] = TREE.flags[flag]; if (apart.has(flag)) apart.add(p.code) }
     p.gone = !there;
   }
-  views[PAST].kids = [...new Set([...Object.keys(TREE.past).map(c => `${c}~`), ...Object.keys(TIMELINE)])].map(key => places.get(key)).filter(Boolean).concat(states.filter(p => !p.gone));
+  views[PAST].kids = [...ruled, ...states.filter(p => !p.gone)];
   for (const c of pictures.values()) c.width = 0;
   pictures.clear(); held = 0;
-  if (sight) sight.made = new Map();
-  if (ball.sight) ball.sight.made = new Map();
+  // the shapes are made anew, with the flags of the year; the lines on the map stay where they are
+  const lines = made => new Map([...made || []].filter(([key]) => typeof key === "string" && !key.startsWith("whole ")));
+  if (sight) sight.made = lines(sight.made);
+  if (ball.sight) ball.sight.made = lines(ball.sight.made);
   if (open.code !== PAST) return;
   if (chosen?.gone) chosen = null;
   list(); card(chosen); mark(); redraw();
 }
-$("when").max = new Date().getFullYear();
-$("when").oninput = e => era(Number(e.target.value));
+$("when").min = 0; $("when").max = YEARS.length - 1;
+$("when").oninput = e => era(YEARS[e.target.value]);
 
 // ---- Opening a place
 let turn = 0;
 async function enter(p, then) {
   const mine = ++turn, land = p.view ? null : country(p);
-  try { await load("world"); if (p.code === PAST) { await load("IN-past"); await load("history") } if (land && hasFile(land)) await load(fileOf(land)); if (inner(p)) await load(localOf(p)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
+  try { await load("world"); if (p.code === PAST) { await load("world-fine"); await load("IN-past"); await load("history") } if (land && hasFile(land)) await load(fileOf(land)); if (inner(p)) await load(localOf(p)) } catch { if (mine === turn) $("say").textContent = T.offline; return false }
   if (mine !== turn) return false;
   const next = look(p), anchor = p.view ? null : land, was = sight && anchor && whole(anchor).box, old = at;
   if (p.view) from = p.code; else if (land.now || land.state) from = PAST; else if (from !== WORLD && !TREE.within[from].includes(land.code)) from = WORLD;
@@ -1255,7 +1247,7 @@ async function unveil() {  // the files of what shows its parts and is large eno
   const some = need.length;
   await Promise.all(Array.from({length: Math.max(0, 4 - fetching)}, async () => { fetching++; for (let c; all && (c = need.shift());) { await load(c).catch(() => {}); if (!globe()) redraw() } if (!--fetching && globe() && some) redraw() }));  // the globe is painted once, at the end
 }
-const settled = () => { if (all && !fetching) unveil() };
+const settled = () => { if (!globe() && home && (!open.view || at.k > home.k * 2)) setTimeout(closer, LITTLE ? 3000 : 1000); if (all && !fetching) unveil() };
 let menus = {};
 const fold = () => { $("menu").hidden = true; for (const b of $("views").querySelectorAll("[data-menu]")) b.setAttribute("aria-expanded", false) };
 function drop(b) {
@@ -1310,11 +1302,13 @@ function card(p) {
   $("town").hidden = !p; $("say").hidden = !!p;
   if (!p) return;
   const town = isTown(p), capital = p.part?.capital, bearer = capital || (p.state && TREE.wears[p.code]) || worn(p.code), flag = town && !!p.part?.cloth || capital || flagged(p), old = town && !inPortugal(p), up = path(p).slice(0, -1).reverse().map(district).join(", "), parts = count(p);
-  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town && flag ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : p.up === ICE ? claim(p) : flag || TREE.lands[p.code] ? "" : T.flagless;
+  const note = capital ? T.capital.replace("{}", places.get(capital).name) : town && flag ? (old ? T.historical + " " : "") + cite(p) : p.now ? T.ruled.replace("{}", p.year) : p.up === ICE ? claim(p) : /^XH-SD[ABC]$/.test(bearer) ? T.both : flag || TREE.lands[p.code] ? "" : T.flagless;
+  // a few flags are here for their years in history alone, or stand for two that flew together, and are not given out
+  const kept = /^XH-(DEN|SD[ABC])$/.test(bearer);
   const more = (p.now && TREE.more[p.now.code] || []).map(c => `<figure><i style='font-family:${font(c)}' aria-hidden="true">${tag(c.replace("-", ""))}</i><figcaption>${esc(T[c.slice(3)])}</figcaption><button data-copy="${c}">${T.copy}</button> <button data-save="${c}">${esc(PICTURE.SAVE)}</button></figure>`).join("");
   $("town").innerHTML = (flag ? `<i id="flag"${town || capital || apart.has(bearer) ? ` style='font-family:${font(bearer)}'` : ""} aria-hidden="true">${sequence(bearer)}</i>` : "") +
     `<h2>${esc(p.up ? district(p) : p.name)}</h2><div>${p.today || up ? `<p>${esc(p.today ? T.today.replace("{}", p.today) : "")}${p.today && up ? "<br>" : ""}${esc(up)}</p>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div>` +
-    `<div class="do">${flag ? `<button data-copy="${bearer}">${T.copy}</button>` : ""}${flag ? `<button data-save="${bearer.replace("~", "")}" class="plain">${esc(PICTURE.SAVE)}</button>` : ""}${parts && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", parts))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
+    `<div class="do">${flag && !kept ? `<button data-copy="${bearer}">${T.copy}</button>` : ""}${flag && !kept ? `<button data-save="${bearer.replace("~", "")}" class="plain">${esc(PICTURE.SAVE)}</button>` : ""}${parts && open !== p ? `<button data-open="${p.code}" class="plain">${esc(T.open.replace("{}", parts))}</button>` : ""}${p.old ? `<button data-open="${p.old.code}" class="plain">${esc(T.before.replace("{}", p.old.year))}</button>` : p.now ? `<button data-open="${p.now.code}" class="plain">${esc(T.now)}</button>` : ""}</div><small id="note" role="status"></small>` +
     (more ? `<details class="more"><summary>${esc(T.colony)}</summary><div>${more}</div></details>` : "") + `<button id="close" aria-label="${T.close}">×</button>`;
   $("town").classList.toggle("bare", !flag);
   document.body.classList.remove("listing"); $("open").setAttribute("aria-expanded", false); $("open").textContent = T.list;
@@ -1334,7 +1328,7 @@ const address = () => { try { history.replaceState(null, "", (chosen || open).co
 async function choose(p, move = true) {
   chosen = p;
   if (p) {
-    const target = !gone(p) && (count(p) || TREE.lands[p.code]) ? p : p.up ? places.get(p.up) : open.view && open.kids.includes(p) ? open : open.view ? views[WORLD] : p;
+    const target = (count(p) || TREE.lands[p.code]) ? p : p.up ? places.get(p.up) : open.view && open.kids.includes(p) ? open : open.view ? views[WORLD] : p;
     if (!files.has(p.up ? fileOf(p) : "world") || (target !== open && !(all && within(p, open)))) {
       const stay = target.up && !target.view && p !== target;
       if (!await enter(target, p !== target ? () => {} : null)) return;

@@ -1,7 +1,7 @@
 Borders and positions for the map, `dist/map.html`, in degrees. Changed: simplified, and joined or cut as `borders.py` says.
 Portugal is apart, in `source/caop/`.
 
-`world.json` and the countries not in this table are from [Natural Earth](https://www.naturalearthdata.com/), 1:10,000,000, in the public
+`world.json`, its finer copy `world-fine.json` and the countries not in this table are from [Natural Earth](https://www.naturalearthdata.com/), 1:10,000,000, in the public
 domain; so are the provinces of Angola and Mozambique. In `GB.json`, only the nations are; its counties are the historic ones. This project
 made use of data provided by the [Historic County Borders Project](https://county-borders.co.uk) (definition A), which is free to use
 and asks for that sentence.

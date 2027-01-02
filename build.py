@@ -27,6 +27,7 @@ from picosvg.svg_transform import Affine2D
 
 import colr
 import emoji
+import mono_font
 import painting
 import shapes
 import text_font
@@ -369,9 +370,9 @@ def lookup_glyphs(font):
 
 
 class Builder:
-    def __init__(self, source, style):
-        self.font, self.style = TTFont(source), style
-        if style != "Regular":  # for a few old programs; it would double each of these files
+    def __init__(self, source, style, mono=False):
+        self.font, self.style, self.mono = TTFont(source), style, mono
+        if mono or style != "Regular":  # for a few old programs; it would double each of these files
             del self.font["SVG "]
         self.order = self.font.getGlyphOrder()
         self.colr, self.palettes = self.font["COLR"].ColorLayers, self.font["CPAL"].palettes
@@ -467,7 +468,7 @@ class Builder:
         # The original keeps its symbols; text, joiners and variation selectors come from Noto.
         old, new = font.getBestCmap(), text.getBestCmap()
         chars = {cp: g for cp, g in new.items()
-                 if cp not in old or self.from_noto(cp)}
+                 if cp not in old or self.mono or self.from_noto(cp)}
         merged = {**old, **chars}
         table = font["cmap"]
         table.tables = []
@@ -491,7 +492,7 @@ class Builder:
             self.attach(font["GSUB"].table, flag_lookups)
 
         # Noto Sans's line spacing; the original's cuts off accents on capitals.
-        main = TTFont(text_font.sources(self.style)[0])
+        main = TTFont(mono_font.main(self.style) if self.mono else text_font.sources(self.style)[0])
         scale = font["head"].unitsPerEm / main["head"].unitsPerEm
         up, down = round(main["hhea"].ascent * scale), round(main["hhea"].descent * scale)
         hhea, os2 = font["hhea"], font["OS/2"]
@@ -660,10 +661,56 @@ class Builder:
             if lang.ReqFeatureIndex != 0xFFFF:
                 lang.ReqFeatureIndex = position[lang.ReqFeatureIndex]
 
+    def into_cells(self):
+        """Make every flag and emoji two cells wide, and the letters that flags are made of one."""
+        font, glyf, cmap = self.font, self.font["glyf"], self.font.getBestCmap()
+        letters = {cmap[c] for c in range(0x1F1E6, 0x1F200)}
+        layers = lambda name: {l.name for l in self.colr[name]}
+        done = {}  # the layers of flags and emojis of the same width can be shared
+        for name in self.colr:
+            old = font["hmtx"][name][0]
+            new = mono_font.CELL if name in letters else mono_font.WIDE
+            k = min(1, new / old)
+            box = mono_font.MIDDLE - k * (emoji.BOTTOM + emoji.SIZE / 2 if old == emoji.ADVANCE and name.startswith("emoji.") else (TOP + BOTTOM) / 2)
+            for part in {name, *layers(name)}:
+                if part in done:
+                    assert done[part] == (old, new) or part not in self.colr, (name, part)
+                    continue
+                done[part] = old, new
+                glyph = glyf.glyphs[part]
+                glyph.expand(glyf)
+                if glyph.numberOfContours > 0:
+                    glyph.coordinates.scale((k, k))
+                    glyph.coordinates.translate(((new - k * old) / 2, box))
+                    glyph.coordinates.toInt()
+                    glyph.recalcBounds(glyf)
+        for name, (old, new) in done.items():
+            glyf.glyphs[name].recalcBounds(glyf)
+            font["hmtx"][name] = (new, getattr(glyf.glyphs[name], "xMin", 0))
+        # The rest of the original's signs, and what it drew without colour
+        for name in {*cmap.values(), ".notdef", *(n for n, (width, _) in font["hmtx"].metrics.items() if width == 2048)} - done.keys():
+            if font["hmtx"][name][0] not in (0, mono_font.CELL):
+                old, glyph = font["hmtx"][name][0], glyf.glyphs[name]
+                glyph.expand(glyf)
+                new = mono_font.WIDE if name == "emoji.keycap" else mono_font.CELL
+                k = min(1, new / old)
+                if glyph.numberOfContours > 0:
+                    glyph.coordinates.scale((k, k))
+                    glyph.coordinates.translate(((new - k * old) / 2, mono_font.MIDDLE * (1 - k)))
+                    glyph.coordinates.toInt()
+                    glyph.recalcBounds(glyf)
+                font["hmtx"][name] = (new, getattr(glyph, "xMin", 0))
+        font["post"].isFixedPitch = 1
+        font["OS/2"].panose.bProportion = 9  # programs list the fonts for code by these two
+        font["OS/2"].panose.bFamilyType = 2
+        font["OS/2"].xAvgCharWidth = mono_font.CELL  # the Windows console makes its cells this wide
+
     def finish(self, family, out, text, emojis):
         self.add_text(text)
         if emojis:
             self.add_emojis(emojis)
+        if self.mono:
+            self.into_cells()
         font, order = self.font, self.order
         font.setGlyphOrder(order)
         font["glyf"].glyphOrder = order
@@ -671,7 +718,8 @@ class Builder:
         font["CPAL"].numPaletteEntries = len(self.palettes[0])
         assert len(order) < 0xFFFF and len(self.palettes[0]) < 0xFFFF, (len(order), len(self.palettes[0]))
         if self.toned:
-            colr.add(font, self.toned, (emoji.LEFT, emoji.BOTTOM, emoji.LEFT + emoji.SIZE, emoji.BOTTOM + emoji.SIZE))
+            box = (0, mono_font.DOWN, mono_font.WIDE, mono_font.UP) if self.mono else (emoji.LEFT, emoji.BOTTOM, emoji.LEFT + emoji.SIZE, emoji.BOTTOM + emoji.SIZE)
+            colr.add(font, self.toned, box)
         if self.has_svg:
             for doc in font["SVG "].docList:
                 doc.data = doc.data.lstrip("\ufeff")  # Pango and Cairo show nothing of a line that has one
@@ -711,6 +759,8 @@ class Builder:
         out.parent.mkdir(exist_ok=True)
         font.save(out)
         font.close()
+        if self.mono:  # main makes it smaller; and programs for code do not read web formats
+            return
         for flavor in ("woff2", "woff") if self.style == "Regular" else ("woff2",):
             web = TTFont(out)
             web.flavor = flavor
@@ -719,8 +769,8 @@ class Builder:
             web.save(out.with_suffix("." + flavor))
 
 
-def build(source, family, out, flags, art, extra, mapped, emojis, style):
-    b = Builder(source, style)
+def build(source, family, out, flags, art, extra, mapped, emojis, style, mono=False):
+    b = Builder(source, style, mono)
     font = b.font
     cmap = font.getBestCmap()
     ligs = None
@@ -741,9 +791,10 @@ def build(source, family, out, flags, art, extra, mapped, emojis, style):
         for seq, g in ligs.items():
             if len(seq) == 2 and seq[0] in rev:
                 two[rev[seq[0]] + rev[seq[1]]] = g
-    text = text_font.text_font(ROOT / ".cache", style)
+    words = mono_font.text if mono else text_font.text_font
+    text = words(ROOT / ".cache", style)
     if not mapped:
-        b.reuse_replaced(text_font.text_font(ROOT / ".cache", style).getBestCmap())
+        b.reuse_replaced(words(ROOT / ".cache", style).getBestCmap())
     fallback = Fallback(font, two, {str(i): existing(f"AT-{i}") for i in range(1, 10)})
     have = set() if mapped else {seq for seq in ligs}
     made = {}
@@ -869,6 +920,8 @@ def main():
     jobs = [(ROOT / "source/BabelStoneFlags.ttf", FAMILY,
              ROOT / f"dist/FlagsRevamp{'' if style == 'Regular' else '-' + style}.ttf",
              flags, art, extra, False, drawings, style) for style in STYLES]
+    jobs += [(ROOT / "source/BabelStoneFlags.ttf", FAMILY + " Mono", ROOT / f"dist/FlagsRevampMono{'' if style == 'Regular' else '-' + style}.ttf",
+              flags, art, extra, False, drawings, style, True) for style in ("Regular", "Bold")]
     solo = {c: f for c, f in flags.items() if not f.get("same_glyph")}
     jobs.append((ROOT / "source/BabelStoneFlagsPUA.ttf", FAMILY + " PUA", ROOT / "dist/FlagsRevampPUA.ttf",
                  solo, art, extra, True, None, "Regular"))
@@ -876,6 +929,10 @@ def main():
         pool.starmap(text_font.make, [(cache, style) for style in STYLES], chunksize=1)
     with multiprocessing.Pool(min(len(jobs), os.cpu_count())) as pool:
         pool.starmap(build, jobs, chunksize=1)
+    for path in sorted((ROOT / "dist").glob("FlagsRevampMono*.ttf")):
+        font = TTFont(path)
+        slim_font(font, lambda glyph: 8)  # not visible at the sizes of code
+        font.save(path)
     without_text(ROOT / "dist/FlagsRevamp.ttf", ROOT / "dist/FlagsRevampOnly.ttf", "Only")
     (ROOT / "dist/PUA_Mappings.txt").write_text(
         (ROOT / "source/Flag_PUA_Mappings.txt").read_text("utf-8-sig").rstrip("\n") + "\n\n# Added by Flags Revamp\n"

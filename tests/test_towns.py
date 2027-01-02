@@ -33,6 +33,9 @@ def check(name, listed, folder, kinds, strangers, lengths, simple=False, only=la
 
     for code, town in towns.items():
         glyph = code.replace("-", "")
+        if isinstance(town, dict) and town.get("map_only"):
+            assert glyph not in order, f"{code} is for the map alone"
+            continue
         assert shape(sequence(code)) == [glyph], (code, shape(sequence(code)))
         assert shape(sequence(code) * 2) == [glyph, glyph], code
         assert len(flat[glyph]) > (0 if simple else 20), code

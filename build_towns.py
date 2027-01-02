@@ -297,7 +297,8 @@ def main():
         for family, names, folder, n in FONTS:
             if sys.argv[1:] and folder not in sys.argv[1:]:
                 continue
-            codes = sorted(json.loads((ROOT / names).read_text()), key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
+            listed = json.loads((ROOT / names).read_text())
+            codes = sorted(listed, key=lambda c: (-len(c), c))  # the longest first: a parish starts like its municipality
             art = dict(zip(codes, pool.map(cached, [ROOT / folder / f"{code}.svg" for code in codes], chunksize=1)))
             if folder == "regions":  # pictures of others; the towns are our own drawings
                 art = dict(zip(art, pool.map(thinner, art.values(), chunksize=1)))
@@ -311,6 +312,8 @@ def main():
             parts = pool.map_async(part, [(FAMILY if names != "regions.json" else family, d, {c: a for c, a in whole.items() if c[:n] == d}) for d in sorted(starts)], chunksize=1)
             wholes = {}
             for code in codes:
+                if isinstance(listed, dict) and isinstance(listed[code], dict) and listed[code].get("map_only"):
+                    continue
                 wholes.setdefault(parish_family(code) if folder == "parishes" else family, {})[code] = art[code]
             for name, (size, bytes_) in zip(wholes, pool.starmap(save, [(name, some) for name, some in wholes.items()], chunksize=1)):
                 print(name.replace(" ", "") + ".ttf", len(wholes[name]), "flags,", bytes_, "bytes,", size)

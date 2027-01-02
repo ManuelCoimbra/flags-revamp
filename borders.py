@@ -248,7 +248,7 @@ def antarctica(folder):
 
 def shapes(folder, code, places):
     iso = lambda p: p["iso_3166_2"]
-    if code == "world":
+    if code in ("world", "world-fine"):
         return world(folder)
     if code == "AQ":
         return antarctica(folder)
@@ -282,7 +282,7 @@ def write(folder, code, found, places):
     west, south, east, north = unary_union([max(getattr(f[2], "geoms", [f[2]]), key=lambda p: p.area) for f in solid]).bounds
     across = max((east - west) * math.cos(math.radians((south + north) / 2)), north - south) * KM  # km
     # about a pixel when the country fills a large screen and is brought closer twice
-    interval, per = (4000, 500) if code == "world" else (max(60, across * 1000 / 3200), 10 ** min(5, max(3, round(math.log10(400000 / across)))))
+    interval, per = (4000, 500) if code == "world" else (FINE, 1000) if code == "world-fine" else (max(60, across * 1000 / 3200), 10 ** min(5, max(3, round(math.log10(400000 / across)))))
     with tempfile.TemporaryDirectory() as tmp:
         source, made = Path(tmp) / "in.json", Path(tmp) / "out.json"
         source.write_text(json.dumps({"type": "FeatureCollection", "features": [
@@ -302,7 +302,8 @@ def write(folder, code, found, places):
     print(f"{code}: {len(found)} parts, {sum(map(len, arcs)) // 2} points, {path.stat().st_size} bytes")
 
 
-ALL = ["world", "AQ", "AT", "BE", "BQ", "BR", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IQ", "IT", "NL", "US", *NATURAL, *GEO, *(f"{c}-past" for c in sorted(PAST))]
+FINE = 1200  # metres, for the map of the world when it is brought closer, and for the timeline
+ALL = ["world", "world-fine", "AQ", "AT", "BE", "BQ", "BR", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IQ", "IT", "NL", "US", *NATURAL, *GEO, *(f"{c}-past" for c in sorted(PAST))]
 
 
 def main(folder, codes):
