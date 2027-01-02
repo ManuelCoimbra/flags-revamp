@@ -148,6 +148,8 @@ node tests/test_map.js DIR       # or, some at a time: node tests/test_map.js DI
 ### Catalan and Basque lands
 
 `python3 lands.py FOLDER` writes their borders, across the borders of states (see the top of `lands.py` for the files it needs).
+In Catalonia, Valencia, the Balearic Islands, the Basque Autonomous Community and Navarre, the parts are the comarques and the like of `source/lands/comarques.txt`;
+land that belongs to no municipality, such as the Bardenas Reales, goes to the one that has most of its border.
 
 ### Facts on the cards
 
