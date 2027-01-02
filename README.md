@@ -5,7 +5,7 @@
 # Flags Revamp
 
 **Every flag. Typed like a letter.**<br>
-2,772 flags, every emoji in every skin tone, and text in more than 25 scripts, in one free font.
+2,789 flags, every emoji in every skin tone, and text in more than 25 scripts, in one free font.
 
 ### [Open the website](https://manuelcoimbra.github.io/flags-revamp/) · [Download the font](dist/FlagsRevamp.ttf)
 
@@ -36,7 +36,7 @@ Everything is in English, Portuguese, Brazilian Portuguese, Spanish, Catalan and
 | | |
 | --- | --- |
 | 🌍 **Countries** | 263 countries and territories, some of them former ones, and flags such as the rainbow and pirate flags |
-| 🗺️ **Regions** | 1,025 states, provinces and regions of 89 countries |
+| 🗺️ **Regions** | 1,042 states, provinces and regions of 90 countries |
 | 🏰 **Towns** | All 308 municipalities of Portugal and 144 towns of its former colonies, their arms drawn by us after the law that describes them |
 | ⛪ **Parishes** | The first 953 of Portugal's 3,259 parishes, drawn by us in the same way |
 | 😀 **Emojis** | All 1,665, glossy, after Google's Noto 3D, and 2,040 more for the five skin tones |
@@ -117,7 +117,7 @@ New ideas:
 - **Flags that look alike:** two flags side by side, such as Chad and Romania, and how to tell them apart.
 - **Cities of the world:** flags of capitals and large cities, wherever there is a free picture.
 
-Done lately: the timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 16 regions of Peru.
+Done lately: the timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 33 regions of Africa and Peru.
 
 ## Good to know
 
@@ -139,7 +139,7 @@ Done lately: the timeline of the world, games with flags and maps, a font for co
 | `web/` | Websites |
 | `FlagsRevampMono.ttf`, `-Bold` | Code: every letter is equally wide, and flags and emojis take two letters |
 | `FlagsRevampScripts.ttf`, `.woff2` | More than 130 more writing systems, from Adlam to Yi, next to the main font |
-| `FlagsRevampRegions.ttf` | 891 more flags, 82 of them of states of the past: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
+| `FlagsRevampRegions.ttf` | 908 more flags, 82 of them of states of the past: Japan, Sweden, Ukraine, Russia, Thailand, Argentina, Colombia, South Korea, Mexico, Australia, the Netherlands, Ethiopia, Liberia, South Sudan and others. The main font has no room left |
 | `FlagsRevampParishesMinho.ttf`, `…Porto`, `…Viseu`, `…Centre`, `…South` | The first 953 parishes of Portugal, out of 3,259, in a font for each part of the country |
 | `FlagsRevampTowns.ttf`, `FlagsRevampOverseasTowns.ttf` | Portugal's municipalities, and the towns and territories of its former colonies |
 | `FlagsRevampOnly.ttf` | Flags without text or emojis, to add to a program's own fonts |
