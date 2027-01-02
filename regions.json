@@ -5066,5 +5066,99 @@
   "drawing": "ours",
   "description": "The British and the Egyptian flag side by side: the two flew together, and the land had none of its own",
   "map_only": true
+ },
+ "PE-ANC": {
+  "name": "Áncash",
+  "commons": "Bandera Ancash",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Ancash.svg"
+ },
+ "PE-CAJ": {
+  "name": "Cajamarca",
+  "commons": "Bandera de Cajamarca",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_Cajamarca.svg"
+ },
+ "PE-CAL": {
+  "name": "Callao",
+  "commons": "Bandera del Callao",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_del_Callao.svg"
+ },
+ "PE-HUC": {
+  "name": "Huánuco",
+  "commons": "Flag of Huánuco",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hu%C3%A1nuco.svg",
+  "description": "The flag of the city, which the region uses"
+ },
+ "PE-ICA": {
+  "name": "Ica",
+  "commons": "Bandera Región Ica",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Regi%C3%B3n_Ica.svg"
+ },
+ "PE-JUN": {
+  "name": "Junín",
+  "drawing": "ours",
+  "description": "A snowy mountain with a green one before it, on blue, under nine suns"
+ },
+ "PE-LAM": {
+  "name": "Lambayeque",
+  "commons": "Flag of Lambayeque Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Lambayeque_Department.svg"
+ },
+ "PE-LIM": {
+  "name": "Lima",
+  "commons": "Lima region flag",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lima_region_flag.svg"
+ },
+ "PE-LOR": {
+  "name": "Loreto",
+  "commons": "Bandera Región Loreto",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Regi%C3%B3n_Loreto.svg"
+ },
+ "PE-MDD": {
+  "name": "Madre de Dios",
+  "commons": "Flag of Madre de Dios Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Madre_de_Dios_Department.svg"
+ },
+ "PE-MOQ": {
+  "name": "Moquegua",
+  "commons": "Flag of Moquegua",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Moquegua.svg",
+  "description": "The flag of the city, which the region uses"
+ },
+ "PE-PAS": {
+  "name": "Pasco",
+  "commons": "Flag of Pasco Department",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Pasco_Department.svg"
+ },
+ "PE-PIU": {
+  "name": "Piura",
+  "drawing": "ours",
+  "description": "White, red and white, with eight gold stars on green at the hoist"
+ },
+ "PE-PUN": {
+  "name": "Puno",
+  "drawing": "ours",
+  "description": "Ordinance 003 of 2012: the stepped cross of the Andes with a sun, on blue"
+ },
+ "PE-SAM": {
+  "name": "San Martín",
+  "commons": "Bandera Región San Martín",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandera_Regi%C3%B3n_San_Mart%C3%ADn.svg"
+ },
+ "PE-TUM": {
+  "name": "Tumbes",
+  "drawing": "ours",
+  "description": "The flag of the city: a green ray between gold lines from a gold quarter with the name, on blue"
  }
 }
