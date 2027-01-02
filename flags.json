@@ -113,8 +113,7 @@
  },
  "PT": {
   "name": "Portugal",
-  "source": "region-flags 1.1.0",
-  "commons": "File:Flag of Portugal.svg",
+  "source": "Our own drawing, simplified for small sizes",
   "licence": "Public domain",
   "redrawn": true
  },
