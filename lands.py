@@ -6,6 +6,7 @@ es3.geojson, it3.geojson: geoBoundaries ESP and ITA ADM3. ip.geojson, po.geojson
 d'agglomération du Pays Basque (200067106) and of the department 66, from geo.api.gouv.fr. source/lands/iparralde.txt has the communes of the three provinces in France,
 as the French Wikipedia lists them. source/lands/franja.txt
 has the municipalities of Aragon where Catalan is spoken, by province, as the Catalan Wikipedia lists them.
+source/lands/comarques.txt has the comarques, comarcas and merindades with their municipalities (part: code: name: codes of the INE), from Wikidata.
 """
 import difflib
 import json
@@ -92,10 +93,33 @@ def lands(folder):
                ("XB-LA", "Labourd", north["XB-LA"]), ("XB-NB", "Lower Navarre", north["XB-NB"]), ("XB-ZU", "Soule", north["XB-ZU"])]}
 
 
+def comarques(folder):
+    """{part: [(code, name, shapes)]}, each municipality in one of them."""
+    of, towns = {}, {f["properties"]["source_shapeID"]: shape(f["geometry"]) for f in read(folder, "es3")}
+    for line in (ROOT / "source/lands/comarques.txt").read_text("utf-8").split("\n"):
+        if line:
+            part, code, name, here = line.split(":")
+            of.setdefault(part, []).append((code, name, [towns.pop(t) for t in here.split()]))
+    every = [(code, unary_union([s.buffer(0) for s in shapes]), shapes) for rows in of.values() for code, _, shapes in rows]
+    about = unary_union([whole for _, whole, _ in every]).buffer(.1)
+    spain = unary_union([s.buffer(.0002) for s in [*towns.values(), *(s for *_, shapes in every for s in shapes)] if s.intersects(about)])
+    for hole in [Polygon(ring) for part in getattr(spain, "geoms", [spain]) for ring in part.interiors]:
+        # Land of no municipality, such as the Bardenas Reales and the sierras of Urbasa and Andía: with the comarca that has most of its border
+        long, code, shapes = max(((hole.exterior.intersection(whole.buffer(.0006)).length, code, shapes) for code, whole, shapes in every if whole.distance(hole) < .001),
+                                 key=lambda t: t[:2], default=(0, "", []))
+        if hole.area > 5e-5 and long > hole.length * .4:
+            print("no municipality:", round(hole.area * 9100, 1), "km²,", code)
+            shapes.append(hole.buffer(.0003))
+    return of
+
+
 def main(folder):
+    inner = comarques(Path(folder))
     for file, parts in lands(Path(folder)).items():
         features = []
-        for code, name, shapes in parts:
+        for part, _, shapes in parts:  # what a part with comarques has must be what they have together
+            assert part not in inner or unary_union([s for *_, shapes in inner[part] for s in shapes]).buffer(.001).covers(unary_union(shapes)), part
+        for code, name, shapes in [leaf for p in parts for leaf in inner.get(p[0], [p])]:
             assert shapes, code
             # Gaps between neighbours from different sources, and between municipalities, are closed
             whole = unary_union([s.buffer(0).buffer(.0004) for s in shapes]).buffer(-.0004)
@@ -112,7 +136,8 @@ def main(folder):
             arcs.append([v for i, p in enumerate(points) for v in (p if not i else (p[0] - points[i - 1][0], p[1] - points[i - 1][1]))])
         (geometries,) = (o["geometries"] for o in topology["objects"].values())
         of = {g["properties"]["code"]: [g["arcs"]] if g["type"] == "Polygon" else g["arcs"] for g in geometries}
-        rows = [[code, "", of[code], name] for code, name, _ in parts]
+        rows = [row for code, name, _ in parts for row in
+                ([[code, "", [], name], *([c, code, of[c], n] for c, n, _ in inner[code])] if code in inner else [[code, "", of[code], name]])]
         (OUT / f"{file}.json").write_text(json.dumps({"per": PER, "arcs": arcs, "parts": rows}, ensure_ascii=False, separators=(",", ":")))
         print(file, len(rows), "parts", (OUT / f"{file}.json").stat().st_size, "bytes")
 

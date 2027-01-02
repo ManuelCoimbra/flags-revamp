@@ -194,7 +194,11 @@
   "XB-NC": "Navarre",
   "XB-LA": "Labourd",
   "XB-NB": "Lower Navarre",
-  "XB-ZU": "Soule"
+  "XB-ZU": "Soule",
+  "XL.IBEIV": "Ibiza",
+  "XL.IBMEN": "Menorca",
+  "XL.VCVLC": "Valencia",
+  "XB.PVBIL": "Greater Bilbao"
  },
  "code in Unicode": {
   "IR-24": "IR-03",
@@ -250,7 +254,11 @@
   "XB-NC": "Navarra",
   "XB-LA": "Labourd",
   "XB-NB": "Baixa Navarra",
-  "XB-ZU": "Soule"
+  "XB-ZU": "Soule",
+  "XL.IBMEN": "Minorca",
+  "XL.IBEIV": "Ibiza",
+  "XL.VCVLC": "Valência",
+  "XB.PVBIL": "Grande Bilbau"
  },
  "pt-BR": {
   "AQ-XNO": "Terra da Rainha Maud",
@@ -274,7 +282,11 @@
   "XB-NC": "Navarra",
   "XB-LA": "Labourd",
   "XB-NB": "Baixa Navarra",
-  "XB-ZU": "Soule"
+  "XB-ZU": "Soule",
+  "XL.IBMEN": "Menorca",
+  "XL.IBEIV": "Ibiza",
+  "XL.VCVLC": "Valência",
+  "XB.PVBIL": "Grande Bilbao"
  },
  "es": {
   "AQ-XNO": "Tierra de la Reina Maud",
@@ -298,7 +310,41 @@
   "XB-NC": "Navarra",
   "XB-LA": "Labort",
   "XB-NB": "Baja Navarra",
-  "XB-ZU": "Sola"
+  "XB-ZU": "Sola",
+  "XB.NCEST": "Estella",
+  "XB.PVAIA": "Ayala",
+  "XB.PVGOB": "Gorbeialdea",
+  "XB.PVLAU": "Llanada Alavesa",
+  "XB.PVERR": "Rioja Alavesa",
+  "XB.PVMEN": "Montaña Alavesa",
+  "XB.PVBIL": "Gran Bilbao",
+  "XB.PVDUR": "Duranguesado",
+  "XB.PVENK": "Las Encartaciones",
+  "XB.PVARN": "Arratia-Nervión",
+  "XB.PVBID": "Bajo Bidasoa",
+  "XB.PVDGO": "Alto Deba",
+  "XB.PVDBA": "Bajo Deba",
+  "XB.PVUKO": "Urola Costa",
+  "XL.VCVLC": "Valencia",
+  "XL.VCAPA": "Alto Palancia",
+  "XL.VCAMI": "Alto Mijares",
+  "XL.VCBSE": "Vega Baja del Segura",
+  "XL.VCAVI": "Alto Vinalopó",
+  "XL.VCBVI": "Bajo Vinalopó",
+  "XL.VCVMI": "Vinalopó Medio",
+  "XL.VCAMA": "Alto Maestrazgo",
+  "XL.VCBMA": "Bajo Maestrazgo",
+  "XL.VCFOI": "Hoya de Buñol",
+  "XL.VCRAD": "Rincón de Ademuz",
+  "XL.VCSER": "Los Serranos",
+  "XL.VCVAY": "Valle de Cofrentes-Ayora",
+  "XL.VCPUT": "Utiel-Requena",
+  "XL.VCCAN": "Canal de Navarrés",
+  "XL.IBMEN": "Menorca",
+  "XL.IBEIV": "Ibiza",
+  "XL.VCCTU": "Campo de Turia",
+  "XL.VCCMO": "Campo de Murviedro",
+  "XL.VCALM": "Campo de Alicante"
  },
  "ca": {
   "AQ-XNO": "Terra de la Reina Maud",
@@ -346,6 +392,11 @@
   "XB-NC": "Nafarroa",
   "XB-LA": "Lapurdi",
   "XB-NB": "Nafarroa Beherea",
-  "XB-ZU": "Zuberoa"
+  "XB-ZU": "Zuberoa",
+  "XB.NCPAM": "Iruña",
+  "XB.NCEST": "Lizarra",
+  "XB.NCTUD": "Tutera",
+  "XB.NCSAN": "Zangoza",
+  "XB.NCOLI": "Erriberri"
  }
 }
