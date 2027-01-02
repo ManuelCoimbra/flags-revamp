@@ -17,7 +17,7 @@
     ">Italic</button>": ">Cursiva</button>",
     ">Bold Italic</button>": ">Negrita cursiva</button>",
     "<label>Size ": "<label>Tamaño ",
-    "1,025 regions of 89 countries: from the states of Brazil and the cantons of Switzerland to the prefectures of Japan, the counties of Sweden, Madeira and Kurdistan.": "1025 regiones de 89 países: desde los estados de Brasil y los cantones de Suiza hasta las prefecturas de Japón, los condados de Suecia, Madeira y el Kurdistán.",
+    "1,042 regions of 90 countries: from the states of Brazil and the cantons of Switzerland to the prefectures of Japan, the counties of Sweden, Madeira and Kurdistan.": "1042 regiones de 90 países: desde los estados de Brasil y los cantones de Suiza hasta las prefecturas de Japón, los condados de Suecia, Madeira y el Kurdistán.",
     "A map where every country wears its flag": "Un mapa en el que cada país viste su bandera",
     "Turn the globe and tap a country to open its regions, then its towns. Portugal goes furthest: all 308 municipalities, and the first 953 of its 3,259 parishes.": "Gira el globo y toca un país para abrir sus regiones y después sus municipios. Portugal es el que llega más lejos: los 308 municipios y las primeras 953 de sus 3259 freguesías.",
     ">Open the flag map<": ">Abrir el mapa de banderas<",
@@ -65,7 +65,7 @@
     "Portugal 🇵🇹, and you?": "Portugal 🇵🇹, ¿y tú?",
     "São Tomé! 🇸🇹 Then Ohio 🏴󠁵󠁳󠁯󠁨󠁿 🔥": "¡São Tomé! 🇸🇹 Luego Ohio 🏴󠁵󠁳󠁯󠁨󠁿 🔥",
     "<span>countries and territories</span>": "<span>países y territorios</span>",
-    "<b>1,025</b>": "<b>1025</b>",
+    "<b>1,042</b>": "<b>1042</b>",
     "<b>1,665</b>": "<b>1665</b>",
     "<span>states and regions</span>": "<span>estados y regiones</span>",
     "<span>Portuguese municipalities</span>": "<span>municipios portugueses</span>",
@@ -108,7 +108,7 @@
     "<h3>Cities of the world</h3>": "<h3>Ciudades del mundo</h3>",
     "Flags of capitals and large cities, wherever there is a free picture.": "Banderas de capitales y grandes ciudades, donde haya una imagen libre.",
     "<h4 class=\"later\">Done lately</h4>": "<h4 class=\"later\">Hecho hace poco</h4>",
-    "The timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 16 regions of Peru.": "La cronología del mundo, juegos con banderas y mapas, una fuente para código, más de 130 sistemas de escritura más y 16 regiones de Perú."
+    "The timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 33 regions of Africa and Peru.": "La cronología del mundo, juegos con banderas y mapas, una fuente para código, más de 130 sistemas de escritura más y 33 regiones de África y Perú."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderas y emojis para copiar</title>",

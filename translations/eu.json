@@ -17,7 +17,7 @@
     ">Italic</button>": ">Etzana</button>",
     ">Bold Italic</button>": ">Lodi etzana</button>",
     "<label>Size ": "<label>Tamaina ",
-    "1,025 regions of 89 countries: from the states of Brazil and the cantons of Switzerland to the prefectures of Japan, the counties of Sweden, Madeira and Kurdistan.": "89 herrialdetako 1025 eskualde: Brasilgo estatuetatik eta Suitzako kantonamenduetatik Japoniako prefekturetara, Suediako konderrietara, Madeirara eta Kurdistanera.",
+    "1,042 regions of 90 countries: from the states of Brazil and the cantons of Switzerland to the prefectures of Japan, the counties of Sweden, Madeira and Kurdistan.": "90 herrialdetako 1042 eskualde: Brasilgo estatuetatik eta Suitzako kantonamenduetatik Japoniako prefekturetara, Suediako konderrietara, Madeirara eta Kurdistanera.",
     "A map where every country wears its flag": "Herrialde bakoitzak bere bandera daraman mapa",
     "Turn the globe and tap a country to open its regions, then its towns. Portugal goes furthest: all 308 municipalities, and the first 953 of its 3,259 parishes.": "Biratu globoa eta ukitu herrialde bat haren eskualdeak eta gero udalerriak irekitzeko. Portugal da urrunen iristen dena: 308 udalerriak eta 3.259 freguesietatik lehen 953ak.",
     ">Open the flag map<": ">Ireki banderen mapa<",
@@ -65,7 +65,7 @@
     "Portugal 🇵🇹, and you?": "Portugal 🇵🇹, eta zu?",
     "São Tomé! 🇸🇹 Then Ohio 🏴󠁵󠁳󠁯󠁨󠁿 🔥": "São Tomé! 🇸🇹 Gero Ohio 🏴󠁵󠁳󠁯󠁨󠁿 🔥",
     "<span>countries and territories</span>": "<span>herrialde eta lurralde</span>",
-    "<b>1,025</b>": "<b>1025</b>",
+    "<b>1,042</b>": "<b>1042</b>",
     "<b>1,665</b>": "<b>1665</b>",
     "<span>states and regions</span>": "<span>estatu eta eskualde</span>",
     "<span>Portuguese municipalities</span>": "<span>Portugalgo udalerri</span>",
@@ -108,7 +108,7 @@
     "<h3>Cities of the world</h3>": "<h3>Munduko hiriak</h3>",
     "Flags of capitals and large cities, wherever there is a free picture.": "Hiriburuen eta hiri handien banderak, irudi librea dagoen tokietan.",
     "<h4 class=\"later\">Done lately</h4>": "<h4 class=\"later\">Duela gutxi egina</h4>",
-    "The timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 16 regions of Peru.": "Munduaren kronologia, banderekin eta mapekin jolasteko jokoak, koderako letra-tipo bat, 130 idazkera-sistema baino gehiago eta Peruko 16 eskualde."
+    "The timeline of the world, games with flags and maps, a font for code, more than 130 more writing systems, and 33 regions of Africa and Peru.": "Munduaren kronologia, banderekin eta mapekin jolasteko jokoak, koderako letra-tipo bat, 130 idazkera-sistema baino gehiago eta Afrikako eta Peruko 33 eskualde."
   },
   "picker": {
     "<title>Flag and emoji picker</title>": "<title>Banderak eta emojiak kopiatzeko</title>",
