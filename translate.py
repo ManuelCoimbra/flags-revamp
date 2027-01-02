@@ -13,11 +13,13 @@ from test_page import SAMPLES
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-PAGES = {"site": "index", "picker": "picker", "test": "test", "map": "map"}
+PAGES = {"site": "index", "picker": "picker", "test": "test", "map": "map", "play": "play"}
 region = lambda code: "\U0001F3F4" + "".join(chr(0xE0000 + ord(c)) for c in code) + "\U000E007F"
 LANGUAGES = {"en": ("🇺🇸", "English"), "pt": ("🇵🇹", "Português"), "pt-BR": ("🇧🇷", "Português (Brasil)"), "es": ("🇪🇸", "Español"),
              "ca": (region("esct"), "Català"), "eu": (region("espv"), "Euskara")}
 LINKS = "<!-- languages -->", "<!-- /languages -->"
+BAR = "<!-- menu -->", "<!-- /menu -->"
+MENU = [("Flags", "index", "#flags"), ("Map", "map", ""), ("Play", "play", ""), ("Find and copy", "picker", ""), ("Roadmap", "index", "#next"), ("Test your device", "test", "")]
 PLACES = {"Ethiopia": "ET", "Greece": "GR", "Ukraine": "UA", "Saudi Arabia": "SA", "Israel": "IL", "India": "IN", "Bangladesh": "BD",
           "Sri Lanka": "LK", "Thailand": "TH", "Laos": "LA", "Cambodia": "KH", "Myanmar": "MM", "Armenia": "AM", "Georgia": "GE",
           "Maldives": "MV", "Bhutan": "BT", "Vietnam": "VN"}
@@ -28,6 +30,7 @@ FIXED = {
                ": grid(tab, mine))": ": grid(GROUPS[tab], mine))"},
     "test": {},
     "map": {},
+    "play": {},
 }
 # The language's names go first; the English ones, and Portugal's in Brazil, can still be searched for.
 SWAP = """<script>
@@ -50,16 +53,25 @@ def address(page, lang):
     return f"{lang.lower()}.html" if page == "index" else f"{page}-{lang.lower()}.html"
 
 
-def links(page, current):
+def menu(page, lang, words):
+    """The logo and the links to the other pages, for the bar at the top."""
+    at = lambda to, part: part if to == page and part else address(to, lang) + part
+    return BAR[0] + f'<a class="logo" href="{at("index", "#top")}" aria-label="Flags Revamp"><img src="brand/flags-revamp-badge.svg" width="826" height="332" alt=""></a><nav>' + "".join(
+        f'<a href="{at(to, part)}"{" aria-current=page" if to == page and not part else ""}>{words.get(name, name)}</a>' for name, to, part in MENU) + "</nav>" + BAR[1]
+
+
+def links(page, current, words):
     flag, name = LANGUAGES[current]
     return LINKS[0] + f'<details class="languages"><summary><span aria-hidden="true">{flag}</span><span>{name}</span></summary><div>' + "".join(
         f'<a href="{address(page, lang)}" hreflang="{lang}" lang="{lang}"{" aria-current=page" if lang == current else ""}>'
-        f'<span aria-hidden="true">{flag}</span> {name}</a>' for lang, (flag, name) in LANGUAGES.items()) + "</div></details>" + LINKS[1]
+        f'<span aria-hidden="true">{flag}</span> {name}</a>' for lang, (flag, name) in LANGUAGES.items()) + "</div></details>" + (
+        "" if page == "map" else f'<a class="pill" href="{"" if page == "index" else address("index", current)}#get">{words.get("Download", "Download")}</a>') + LINKS[1]
 
 
-def with_links(text, page, current):
-    text, count = re.subn(f"{LINKS[0]}.*?{LINKS[1]}", links(page, current), text)
-    assert count == 1, page
+def with_links(text, page, current, words={}):
+    for (start, end), new in ((BAR, menu(page, current, words)), (LINKS, links(page, current, words))):
+        text, count = re.subn(f"{start}.*?{end}", new, text)
+        assert count == 1, page
     return text
 
 
@@ -100,6 +112,7 @@ def main():
             "index": {items: swap},
             "picker": {items: swap + f"<script>const GROUPS = {as_json(texts['groups'])};</script>\n"},
             "map": {"names-en.js": f"names-{lang}.js"},
+            "play": {"names-en.js": f"names-{lang}.js"},
             "test": {samples: samples + "<script>\n{\n" + f"const TEXTS = {as_json(texts['samples'])};\n"
                      "for (const s of SAMPLES) [s.name, s.hint] = [TEXTS[s.name], TEXTS[s.hint] || \"\"];\n}\n</script>\n"}}
         countries = territories(lang)
@@ -110,7 +123,7 @@ def main():
             text = translate(page, english[page], pairs)
             for other in PAGES.values():
                 text = text.replace(f'href="{other}.html"', f'href="{address(other, lang)}"')
-            (DIST / address(page, lang)).write_text(with_links(text, page, lang), "utf-8")
+            (DIST / address(page, lang)).write_text(with_links(text, page, lang, texts["menu"]), "utf-8")
         print(lang, *(address(page, lang) for page in PAGES.values()))
 
 

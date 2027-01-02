@@ -6,42 +6,34 @@
 <meta name="claude:search" content="Test page for the Flags Revamp font. Each row shows how a sample of flags, emojis or text should look above what this device draws, and says whether they match. It ends with a short report to copy. Yellow header, plain rows. Also a font check, emoji support test.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="site.css">
 <style>
 /* The installed fonts, by both kinds of name that systems use */
 @font-face{font-family:"Installed";src:local("Flags Revamp"),local("FlagsRevamp")}
 @font-face{font-family:"Installed";font-weight:700;src:local("Flags Revamp Bold"),local("FlagsRevamp-Bold")}
 @font-face{font-family:"Installed";font-style:italic;src:local("Flags Revamp Italic"),local("FlagsRevamp-Italic")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#635c49,#b8af97);--card:light-dark(#efe9d8,#2c281d);--good:light-dark(#17692f,#7fdc98);--bad:light-dark(#b3161b,#ff9a8f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* For browsers before Chrome 123, such as Huawei's own */
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#635c49;--card:#efe9d8;--good:#17692f;--bad:#b3161b}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--good:#7fdc98;--bad:#ff9a8f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b8af97;--card:#2c281d;--good:#7fdc98;--bad:#ff9a8f}}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-x:clip}
-header{background:#ffcb1f;color:#1d1a12;padding-block:20px}
-header,main{padding-inline:max(4vw,16px)}header>*,main>*{max-width:900px;margin-inline:auto}
-h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin-block:0 8px}h2{font-size:26px;margin-block:36px 4px}p{margin-block:0 12px}
-article{background:var(--card);border-radius:14px;padding:14px 16px;margin-block:12px}
-h3{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:18px;margin:0 0 8px}h3 b{margin-left:auto}.good{color:var(--good)}.bad{color:var(--bad)}
-figure{margin:0}figcaption{font-size:14px;color:var(--soft)}img{display:block;width:100%;max-width:640px;height:auto;background:#fff;border-radius:6px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Flags Revamp",system-ui,sans-serif;overflow-x:clip;--good:#17692f;--bad:#b3161b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{--good:#7fdc98;--bad:#ff9a8f}}:root[data-theme=dark] body{--good:#7fdc98;--bad:#ff9a8f}
+header{background:var(--sun);color:#17150f;padding-block:clamp(28px,5vw,60px)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.025em;margin:0 0 18px}h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}p{max-width:68ch;margin:0 0 14px}
+#sum{display:inline-block;margin:0;background:#17150f;color:#fff;border-radius:22px;padding:10px 20px;font-weight:700}
+section{padding-top:clamp(32px,5vw,56px)}main{padding-bottom:64px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+h3{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:18px;margin:0 0 8px}h3 b{margin-left:auto;font-size:15px}.good{color:var(--good)}.bad{color:var(--bad)}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft)}img{max-width:100%}figure img{display:block;width:100%;height:auto;background:#fff;border-radius:8px}figure+figure{margin-top:6px}
 small{font-size:15px}
-textarea{width:100%;height:190px;font:15px/1.5 ui-monospace,monospace;padding:12px;border-radius:10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
-button{font:inherit;font-weight:700;min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:#d8262c;color:#fff;cursor:pointer;margin-block:8px 40px}
-:focus-visible{outline:3px solid #d8262c;outline-offset:2px}
-.languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
-.languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
-.languages summary::-webkit-details-marker{display:none}.languages summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.languages div{position:absolute;z-index:5;top:48px;right:0;min-width:100%;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 24px #0005}
-.languages a{color:inherit;text-decoration:none;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:7px;display:flex;align-items:center;gap:8px}
-.languages a span{width:28px;text-align:center}.languages a:hover{background:#ffe9a3}.languages [aria-current]{font-weight:700}
-header .languages{margin:0 auto 14px max(0px,50% - 450px)}.languages div{right:auto;left:0}
+textarea{width:100%;height:190px;font:15px/1.5 ui-monospace,monospace;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+#copy{border:0;background:var(--ink);color:var(--paper)}
 </style></head><body>
-<header><!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span><span>Català</span></summary><div><a href="test.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="test-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="test-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="test-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="test-ca.html" hreflang="ca" lang="ca" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="test-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages --><h1>Funciona en aquest dispositiu?</h1><p id="sum" role="status">S’estan dibuixant les mostres…</p></header>
-<main><h2>Des d’aquest lloc web</h2><p>El navegador baixa el tipus de lletra. Hauria de funcionar en qualsevol mòbil o ordinador.</p><div id="web"></div>
-<h2>Instal·lat en aquest dispositiu</h2><p id="note"></p><div id="local"></div>
-<h2>Als teus programes</h2><p>Amb el tipus de lletra instal·lat, tria Flags Revamp en un programa com el Word, enganxa aquesta línia i compara-la amb les imatges de dalt:</p>
-<article style="font-family:'Flags Revamp';font-size:26px;overflow-wrap:anywhere">🇬🇹 🏴󠁵󠁳󠁯󠁨󠁿 😀 👍🏽 👩🏻‍❤️‍👨🏿 👩‍🚀 São Tomé</article>
-<h2>Informe</h2><p>Copia això i envia-ho amb qualsevol cosa que es vegi malament.</p>
-<textarea id="report" readonly aria-label="Informe"></textarea><button id="copy">Copia l’informe</button>
+<div class="site"><div class="in"><!-- menu --><a class="logo" href="ca.html#top" aria-label="Flags Revamp"><img src="brand/flags-revamp-badge.svg" width="826" height="332" alt=""></a><nav><a href="ca.html#flags">Banderes</a><a href="map-ca.html">Mapa</a><a href="play-ca.html">Juga</a><a href="picker-ca.html">Cerca i copia</a><a href="ca.html#next">Plans</a><a href="test-ca.html" aria-current=page>Prova el teu dispositiu</a></nav><!-- /menu --><!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span><span>Català</span></summary><div><a href="test.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="test-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="test-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="test-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="test-ca.html" hreflang="ca" lang="ca" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="test-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><a class="pill" href="ca.html#get">Descarrega</a><!-- /languages --></div></div>
+<header><div class="in"><h1>Funciona en aquest dispositiu?</h1><p id="sum" role="status">S’estan dibuixant les mostres…</p></div></header>
+<main class="in"><section><h2>Des d’aquest lloc web</h2><p>El navegador baixa el tipus de lletra. Hauria de funcionar en qualsevol mòbil o ordinador.</p><div id="web" class="rows"></div></section>
+<section><h2>Instal·lat en aquest dispositiu</h2><p id="note"></p><div id="local" class="rows"></div></section>
+<section><h2>Als teus programes</h2><p>Amb el tipus de lletra instal·lat, tria Flags Revamp en un programa com el Word, enganxa aquesta línia i compara-la amb les imatges de dalt:</p>
+<article style="font-family:'Flags Revamp';font-size:26px;overflow-wrap:anywhere">🇬🇹 🏴󠁵󠁳󠁯󠁨󠁿 😀 👍🏽 👩🏻‍❤️‍👨🏿 👩‍🚀 São Tomé</article></section>
+<section><h2>Informe</h2><p>Copia això i envia-ho amb qualsevol cosa que es vegi malament.</p>
+<textarea id="report" readonly aria-label="Informe"></textarea><button id="copy" class="pill">Copia l’informe</button></section>
 </main>
 <script src="test.js"></script>
 <script>

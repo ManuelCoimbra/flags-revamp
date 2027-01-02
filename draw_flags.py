@@ -95,6 +95,7 @@ def named(name, first=0):
 
 INK = '<g fill="none" stroke="#000" stroke-width=".39">{}</g>'
 CASTLE = Part("ES-CM", leaves(2, 22), (76, 123, 299, 377), [("#cab313", "#fcdd09")])
+# flags/ES.svg is not in the font (it has the original BabelStone flag of Spain); it is kept for these parts
 CROWN = Part("ES", named("crown_crest"), (195, 156, 305, 226), around=INK)  # the closed royal one
 OPEN = Part("ES-EX", leaves(3, 31), (186, 134, 317, 196))
 LION = [("#db4446", RED), ("#c8b100", GOLD)]  # tongue and claws, crown

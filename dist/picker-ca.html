@@ -6,63 +6,47 @@
 <meta name="claude:search" content="Emoji picker and flag picker drawn in the Flags Revamp font. Search in English or Portuguese, tap one of about 2,000 emojis, country flags or region flags, choose a skin tone, and it is copied to paste elsewhere. A yellow header with a search field and tabs sits above a grid of glossy emojis. Also an emoji keyboard, flag keyboard, copy and paste emojis.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="web/flags-revamp.css">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f0df);--soft:light-dark(#6a6350,#b5ac94);--hit:light-dark(#fff1bf,#3b331a);--sun:#ffcb1f;--red:#d8262c;--c1:light-dark(#efe9d8,#2c281d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* For browsers before Chrome 123, such as Huawei's own */
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#1d1a12;--soft:#6a6350;--hit:#fff1bf;--c1:#efe9d8}:root[data-theme=dark]{--bg:#17150f;--ink:#f6f0df;--soft:#b5ac94;--hit:#3b331a;--c1:#2c281d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--ink:#f6f0df;--soft:#b5ac94;--hit:#3b331a;--c1:#2c281d}}}
-*{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
-header{position:sticky;top:0;z-index:1;background:var(--sun);color:#1d1a12;padding:14px max(4vw,16px) 0}
-header>*,main,footer{max-width:1240px;margin-inline:auto}
-.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
-h1{font-size:24px;line-height:1.1;margin:0;flex:none}
-.top div{flex:1 1 280px;position:relative}
-#tone{order:1;margin-left:auto}@media(min-width:700px){#tone{order:3;margin-left:0}}.top div{order:2}
-#tone,#tones button{width:44px;height:44px;border:0;border-radius:10px;background:#fff4c9;font:30px/1 "Flags Revamp";padding:0;cursor:pointer}
-#tone:hover,#tone[aria-expanded=true],#tones button:hover{background:#fff}#tones button[aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}
-#tones{display:flex;gap:4px;align-items:center;padding-top:8px}#tones[hidden]{display:none}#tones span{margin-right:auto}
-input{width:100%;height:48px;font:inherit;font-size:17px;border:0;border-radius:10px;padding:0 52px 0 16px;background:#fff;color:#1d1a12}
-input::placeholder{color:#6a6350}
-#clear{position:absolute;right:2px;top:2px;width:44px;height:44px;font-size:24px;line-height:1;background:none;border:0;color:#1d1a12;cursor:pointer}
-nav{display:flex;overflow-x:auto;gap:4px;padding-block:8px;scrollbar-width:none}
-nav button{flex:none;height:44px;padding:0 14px;font:inherit;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}
-nav button:hover{background:#ffe07a}nav button[aria-pressed=true]{background:#1d1a12;color:#fff}
-:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-main{padding:8px max(4vw,16px) 110px;min-height:60vh}
-h2{font-size:20px;line-height:1.2;margin:20px 0 8px;display:flex;gap:16px;align-items:center}
-h2 button{font:inherit;font-size:15px;font-weight:400;min-height:44px;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px}
-.wide{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.grid button{font:inherit;font-size:14px;line-height:1.25;color:inherit;background:none;border:0;border-radius:12px;padding:6px 2px;cursor:pointer;overflow-wrap:break-word;display:flex;flex-direction:column;align-items:center;gap:4px;content-visibility:auto;contain-intrinsic-size:auto 60px auto 62px}
-.wide button{background:var(--c1);padding:8px 2px;contain-intrinsic-size:auto 104px auto 95px}
-.grid button:hover,.grid .done{background:var(--hit)}
-.grid i{font-style:normal;font-size:42px;line-height:1.2;white-space:nowrap}.wide i{font-size:58px;line-height:1.05}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Flags Revamp",system-ui,sans-serif;overflow-x:clip}
+.title{background:var(--sun);color:#17150f;padding-block:clamp(20px,4vw,40px) 8px}
+h1{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.025em;line-height:1.06;margin:0}
+header{position:sticky;top:0;z-index:2;background:var(--sun);color:#17150f;padding-block:8px}
+.top{display:flex;gap:8px}.top div{flex:1 1 280px;position:relative}
+input{width:100%;height:52px;font:inherit;font-size:18px;border:0;border-radius:14px;padding:0 52px 0 18px;background:#fff;color:#17150f}input::placeholder{color:#635c49}
+#clear{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:24px;line-height:1;background:none;border:0;color:#17150f;cursor:pointer}
+#tone,#tones button{flex:none;width:52px;height:52px;border:0;border-radius:14px;background:#fff4c9;font:30px/1 "Flags Revamp";padding:0;cursor:pointer}
+#tones button{width:46px;height:46px}#tone:hover,#tone[aria-expanded=true],#tones button:hover{background:#fff}#tones button[aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}
+#tones{display:flex;gap:5px;align-items:center;padding-top:10px}#tones span{margin-right:auto}
+#tabs{display:flex;overflow-x:auto;gap:6px;padding-top:8px;scrollbar-width:none}
+#tabs button{flex:none;height:44px;padding:0 16px;font:inherit;font-size:15px;border:0;border-radius:99px;background:#fff4c9;color:inherit;cursor:pointer}
+#tabs button:hover{background:#fff}#tabs [aria-pressed=true],#tabs [aria-pressed=true]:hover{background:#17150f;color:#fff}
+#tabs button:focus-visible,input:focus-visible{outline-offset:-3px}
+main{padding-block:8px 110px;min-height:70vh}
+h2{font-size:22px;letter-spacing:-.01em;line-height:1.2;margin:24px 0 10px;display:flex;gap:16px;align-items:center}
+h2 button{font:inherit;font-size:15px;font-weight:400;letter-spacing:0;min-height:44px;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px}.wide{grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:10px}
+.grid button{font:inherit;font-size:13px;line-height:1.3;color:inherit;background:none;border:1px solid transparent;border-radius:14px;padding:6px 2px;cursor:pointer;overflow-wrap:break-word;display:flex;flex-direction:column;align-items:center;gap:4px;content-visibility:auto;contain-intrinsic-size:auto 60px auto 64px}
+.wide button{background:var(--card);border-color:var(--line);color:var(--soft);padding:10px 6px;contain-intrinsic-size:auto 106px auto 106px}
+.grid button:hover{background:var(--card);border-color:var(--ink)}.grid .done,.grid .done:hover{background:var(--sun);border-color:var(--sun);color:#17150f}
+.grid i{font-style:normal;font-size:42px;line-height:1.2;white-space:nowrap}.wide i{font-size:54px;line-height:1.05;filter:drop-shadow(0 0 .6px #000a)}
 #none{font-size:18px;margin:32px 0}
-footer{padding:0 max(4vw,16px) 120px;color:var(--soft);font-size:14px}
-#said{position:fixed;inset:auto 0 0;background:#1d1a12;color:#fff;padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;transform:translateY(110%);transition:transform .15s;visibility:hidden}
-#said.on{transform:none;visibility:visible}
-#said i{flex:none;font-style:normal;font-size:44px;line-height:1.1;white-space:nowrap}#said small{display:block;font-size:14px;color:#ddd3b8}
-#said{flex-wrap:wrap}#said>div:not(.picture){flex:1}#said .picture{flex-basis:100%;margin:0;padding-right:52px}#said .keep{font:inherit;height:44px;padding:0 16px;border:0;border-radius:10px;background:#3b3524;color:#fff;cursor:pointer}#said .shut{position:absolute;right:8px;top:8px;width:44px;height:44px;font:26px/1 system-ui;border:0;background:none;color:#fff;cursor:pointer}#said .picture button,#said .picture select{background:#3b3524;color:#fff}
+footer{padding-bottom:120px;color:var(--soft);font-size:14px}footer .in{max-width:1228px}
+#said{position:fixed;z-index:20;left:50%;bottom:12px;width:min(calc(100% - 24px),480px);background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px #0006;display:flex;flex-wrap:wrap;gap:12px;align-items:center;transform:translate(-50%,130%);transition:transform .15s;visibility:hidden}
+#said.on{transform:translate(-50%,0);visibility:visible}#said i{flex:none;font-style:normal;font-size:44px;line-height:1.1;white-space:nowrap}#said small{display:block;font-size:14px;color:var(--soft)}
+#said>div:not(.picture){flex:1}#said .picture{flex-basis:100%;margin:0}#said:has(.shut)>div:not(.picture){padding-right:48px}#said .keep{font:inherit;font-weight:700;height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);cursor:pointer}
+#said .shut{position:absolute;right:12px;top:12px;width:44px;height:44px;font:inherit;border:0;border-radius:99px;background:var(--line);color:var(--ink);cursor:pointer}
 @media(prefers-reduced-motion:reduce){#said{transition:none}}
-.languages{position:relative;flex:none;width:max-content;font:16px/1.4 "Flags Revamp",system-ui,sans-serif;color:#1d1a12}
-.languages summary{min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff4c9;border-radius:10px;cursor:pointer;list-style:none}
-.languages summary::-webkit-details-marker{display:none}.languages summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.languages div{position:absolute;z-index:5;top:48px;right:0;min-width:100%;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 24px #0005}
-.languages a{color:inherit;text-decoration:none;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:7px;display:flex;align-items:center;gap:8px}
-.languages a span{width:28px;text-align:center}.languages a:hover{background:#ffe9a3}.languages [aria-current]{font-weight:700}
-.top .languages{order:1;margin-left:auto}.top .languages+#tone{margin-left:-16px}@media(min-width:700px){.top .languages{order:3;margin-left:0}}
-@media(max-width:699px){header .top{column-gap:8px}header .top .languages+#tone{margin-left:0}.top h1{font-size:19px}.languages summary span+span{position:absolute;clip-path:inset(50%)}}
 </style></head><body>
-<header><div class="top"><h1>Banderes i emojis</h1>
-<div><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Cerca: cor, heart, Andorra, ES-CT" aria-label="Cerca banderes i emojis"><button id="clear" aria-label="Esborra la cerca" hidden>×</button></div>
-<!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span><span>Català</span></summary><div><a href="picker.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="picker-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="picker-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="picker-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="picker-ca.html" hreflang="ca" lang="ca" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="picker-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><!-- /languages -->
+<div class="site"><div class="in"><!-- menu --><a class="logo" href="ca.html#top" aria-label="Flags Revamp"><img src="brand/flags-revamp-badge.svg" width="826" height="332" alt=""></a><nav><a href="ca.html#flags">Banderes</a><a href="map-ca.html">Mapa</a><a href="play-ca.html">Juga</a><a href="picker-ca.html" aria-current=page>Cerca i copia</a><a href="ca.html#next">Plans</a><a href="test-ca.html">Prova el teu dispositiu</a></nav><!-- /menu --><!-- languages --><details class="languages"><summary><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span><span>Català</span></summary><div><a href="picker.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="picker-pt.html" hreflang="pt" lang="pt"><span aria-hidden="true">🇵🇹</span> Português</a><a href="picker-pt-br.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">🇧🇷</span> Português (Brasil)</a><a href="picker-es.html" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</a><a href="picker-ca.html" hreflang="ca" lang="ca" aria-current=page><span aria-hidden="true">🏴󠁥󠁳󠁣󠁴󠁿</span> Català</a><a href="picker-eu.html" hreflang="eu" lang="eu"><span aria-hidden="true">🏴󠁥󠁳󠁰󠁶󠁿</span> Euskara</a></div></details><a class="pill" href="ca.html#get">Descarrega</a><!-- /languages --></div></div>
+<div class="title"><div class="in"><h1>Banderes i emojis</h1></div></div>
+<header><div class="in"><div class="top"><div><input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Cerca: cor, heart, Andorra, ES-CT" aria-label="Cerca banderes i emojis"><button id="clear" aria-label="Esborra la cerca" hidden>×</button></div>
 <button id="tone" aria-label="To de pell" aria-controls="tones" aria-expanded="false" title="To de pell"></button></div>
 <p id="tones" style="margin-block:0" hidden></p>
-<nav id="tabs" aria-label="Grups"></nav></header>
-<main id="list"></main>
-<footer>Dibuixat amb Flags Revamp. Quan els enganxes en un altre lloc, els emojis i les banderes prenen l'aspecte del tipus de lletra d'aquella aplicació, tret que faci servir aquest. Els emojis són Noto 3D de Google; els noms, d'emojibase i Unicode CLDR.</footer>
+<nav id="tabs" aria-label="Grups"></nav></div></header>
+<main id="list" class="in"></main>
+<footer><div class="in">Dibuixat amb Flags Revamp. Quan els enganxes en un altre lloc, els emojis i les banderes prenen l'aspecte del tipus de lletra d'aquella aplicació, tret que faci servir aquest. Els emojis són Noto 3D de Google; els noms, d'emojibase i Unicode CLDR.</div></footer>
 <div id="said" role="status"></div>
 <script src="picker.js"></script>
 <script src="names-ca.js"></script>
@@ -172,18 +156,20 @@ $("list").onclick = async e => {
 $("tabs").onclick = e => {
   const t = e.target.dataset.t;
   if (!t) return;
-  tab = t; $("search").value = ""; save(); draw(); scrollTo(0, 0);
+  tab = t; $("search").value = ""; save(); draw(); up();
   $("tabs").querySelector("[aria-pressed=true]").focus({preventScroll: true});
   show();
 };
-const show = () => { const b = $("tabs").querySelector("[aria-pressed=true]"); if (b) $("tabs").scrollLeft = b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2 };
+// To the start of the list, with the search at the top of the window
+const up = () => scrollTo(0, Math.min(scrollY, $("list").offsetTop - document.querySelector("header").offsetHeight));
+const show = () => { const b = $("tabs").querySelector("[aria-pressed=true]"); if (b) $("tabs").scrollLeft = b.offsetLeft - $("tabs").offsetLeft - $("tabs").offsetWidth / 2 + b.offsetWidth / 2 };
 $("tone").onclick = () => { $("tones").hidden = !$("tones").hidden; $("tone").setAttribute("aria-expanded", !$("tones").hidden) };
 $("tones").onclick = e => {
   const t = e.target.dataset.t;
   if (t === undefined) return;
   tone = t; $("tones").hidden = true; $("tone").setAttribute("aria-expanded", false); $("tone").focus({preventScroll: true}); save(); draw();
 };
-$("search").oninput = () => { draw(); scrollTo(0, 0) };
+$("search").oninput = () => { draw(); up() };
 $("search").onkeydown = e => {
   if (e.key === "Escape") { $("search").value = ""; draw() }
   if (e.key === "Enter") $("search").value.trim() && $("list").querySelector("[data-n]")?.click();
